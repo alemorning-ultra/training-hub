@@ -1,0 +1,134 @@
+{
+    "athlete_id": "alemorning",
+    "personal_info": {
+        "name": "AleMorning",
+        "category": "Master SM45",
+        "club": "Trail & Ultra Team"
+    },
+    "personal_bests": {
+        "10k": "3:44/km",
+        "half_marathon": "1:28:55",
+        "trail": [
+            "Competizioni internazionali Mountain/Trail Running",
+            "Ultra Trail 50km 3500m D+ (Top 10 assoluto)",
+            "Trail 40km 2000m D+ (Podio assoluto)",
+            "Trail 21.6km 1000m D+ (Podio assoluto)"
+        ]
+    },
+    "clinical_and_hematology": {
+        "condition": "Monitoraggio marziale ed ematologico per endurance (gestione ferritina ed epcidina)",
+        "pain_stop_threshold": "1-2/10",
+        "blood_tests": [
+            {
+                "date": "2026-12-09",
+                "status": "baseline",
+                "notes": "Baseline pre-preparazione (valori nella norma)"
+            },
+            {
+                "date": "2026-12-11",
+                "status": "scheduled",
+                "notes": "Prelievo controllo ore 7:30 (Laboratorio Analisi)"
+            },
+            {
+                "date": "2027-02-03",
+                "status": "scheduled",
+                "notes": "Scarico muscolare 48-60h su Lun 1 e Mar 2 Feb"
+            }
+        ],
+        "iron_rules": [
+            "Stop Ferrograd preventivo finché ferritina > 35-40 ng/ml",
+            "Pasti con ferro a >= 3-4h post-corsa lunga/intensa",
+            "Caffè a >= 90' dai pasti con ferro"
+        ],
+        "conditions": [
+            {
+                "title": "Sovraccarico funzionale miofasciale periarticolare anca/bacino",
+                "status": "active",
+                "notes": "Sovraccarico funzionale miofasciale periarticolare anca/bacino (Ecografia 09/12/2026: escluse lesioni strutturali)"
+            }
+        ]
+    },
+    "training_rules": {
+        "paces": {
+            "z1": "5:00\"-5:20\"/km",
+            "z2": "4:40\"-4:55\"/km (mai < 4:35\"/km)",
+            "medio": "4:20\"-4:30\"/km",
+            "quality_ceiling": "4:12\"-4:18\"/km (mai < 4:10\"/km)"
+        },
+        "weekly_constraints": {
+            "running_days": 5,
+            "gym_leg_days": "2 (Lun GYM-A1 + Gio GYM-B1)",
+            "ankle_pro_days": "2 (Lun + Gio)",
+            "mobility_days": "4 sere (Lun-Gio: MOB-10 + Caviglie 12')",
+            "sunday": "Solo corsa (ZERO GYM, ZERO Upper, ZERO MOB-10)"
+        },
+        "fallback_rules": [
+            "Mai raddoppiare o comprimere gli allenamenti saltati",
+            "Lungo Sabato (Priorità #1): se salta, spostare a Domenica cancellando la rigenerante (Lunedì riposo corsa)",
+            "Medio/Collinare (Priorità #2): accorciare 20-30% o 45' facili Z2",
+            "Rigeneranti Mer/Dom (Priorità #3): sacrificabili a zero impatto",
+            "GYM saltata: mai recuperare Ven/Sab pre-lungo; usare Express 12' o ANKLE-PRO 5' la sera"
+        ]
+    },
+    "gear_rotation": [
+        {
+            "model": "Saucony Azura",
+            "role": "Rientro Sett. 3-4 + Poetto"
+        },
+        {
+            "model": "NB Rebel v5",
+            "role": "Z2 e sterrato bianco Molentargius"
+        },
+        {
+            "model": "Adidas Hyperboost Run",
+            "role": "Volume piano/ondulato da Sett. 5"
+        },
+        {
+            "model": "La Sportiva Prodigio Pro",
+            "role": "Trail da Sett. 5 + Gara 100K Marganai"
+        },
+        {
+            "model": "Hoka Stinson 8",
+            "role": "Solo pietraie estreme"
+        },
+        {
+            "model": "Saucony Endorphin Pro 4",
+            "role": "Vietate fino a metà Febbraio"
+        }
+    ],
+    "supplements": {
+        "keep": [
+            "Enervit Salt Caps (lunghi >60-75' e rulli: 500-800mg Na/h)",
+            "Omega-3 Fish Oil"
+        ],
+        "targeted": [
+            "Vitamina C 1000mg (ai pasti con ferro/ossalati Mar/Ven)"
+        ],
+        "optional": [
+            "Ashwagandha (solo picchi Gen-Feb se cala il sonno)"
+        ],
+        "cut": [
+            "EAA",
+            "Vitamina B Complex",
+            "NAC 600",
+            "Spirulina"
+        ]
+    },
+    "plans": [
+        {
+            "plan_id": "marganai-100k",
+            "season_year": 2027,
+            "title": "100K del Marganai",
+            "race_date": "2027-03-06",
+            "distance_km": 100,
+            "elevation_d_plus": 5000,
+            "status": "active",
+            "file_path": "plan.html?athlete=alemorning&year=2027&race=marganai-100k",
+            "start_date": "2026-12-09",
+            "end_date": "2027-03-06",
+            "plan_type": "race",
+            "protocol_summary": "Ciclo 2:1 \"Zero Massacro Reale\"",
+            "goal_summary": "15h30'–16h45' (Ottimale 14h30'–15h30')"
+        }
+    ]
+}

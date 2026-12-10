@@ -1,0 +1,10 @@
+{
+    "default_athlete_id": "alemorning",
+    "athletes": [
+        {
+            "id": "alemorning",
+            "label": "AleMorning (Master SM45)",
+            "status": "active"
+        }
+    ]
+}
