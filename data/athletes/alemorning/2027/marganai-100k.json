@@ -27,7 +27,7 @@
             },
             {
                 "title": "Profilo Prestazionale & Motore Aerobico",
-                "content": "Atleta Master (Master SM45) con motore sviluppato sia sul veloce (3:44/km sui 10 km, 1:28:55 in Mezza Maratona) sia sull'endurance tecnico e dislivello importante: esperienze internazionali in mountain running e piazzamenti di vertice in gare trail tecniche (50 km / 3.500 m D+, 40 km / 2.000 m D+, 21 km / 1.000 m D+) con numerosi podi di categoria SM45. <em>Nota clinica:</em> mezza maratona del 6/12/2026 (1:40:16) corsa in gestione controllata per sovraccarico miofasciale.",
+                "content": "Atleta Master SM45 con motore sviluppato sia sul veloce (3:44/km sui 10 km, 1:28:55 in Mezza Maratona) sia sull'endurance tecnico e dislivello importante: esperienze internazionali in mountain running e piazzamenti di vertice in gare trail tecniche (50 km / 3.500 m D+, 40 km / 2.000 m D+, 21 km / 1.000 m D+) con numerosi podi di categoria SM45. <em>Nota clinica:</em> mezza maratona del 6/12/2026 (1:40:16) corsa in gestione controllata per sovraccarico miofasciale.",
                 "sub_items": []
             }
         ],
@@ -300,7 +300,7 @@
                 ]
             },
             {
-                "title": "GYM-B2 (Isometria), ANKLE-PRO (Caviglie Lun/Gio) & MOB-10 (4 sere Sett. 2–4 | Mar/Gio Sett. 5+)",
+                "title": "GYM-B2 (Isometria), ANKLE-PRO (Caviglie Mer/Ven) & MOB-10 (4 sere Sett. 2–4 | Mar/Gio Sett. 5+)",
                 "exercises": [
                     {
                         "name": "GYM-B2: Wall Sit Monopodalico",
@@ -566,7 +566,7 @@
                 ]
             },
             {
-                "header": "SETTIMANA 3 (21–27 Dic 2026) — FASE 1: CONSOLIDAMENTO AEROBICO (~52 km | 1.000 m D+)",
+                "header": "SETTIMANA 3 (21–27 Dic 2026) — FASE 1: CONSOLIDAMENTO AEROBICO (~50,5 km | 1.000 m D+)",
                 "diet_tag": "Tabella A",
                 "days": [
                     {
@@ -703,7 +703,7 @@
                     {
                         "date": "Gio 7 Gen",
                         "run": "11 km salite controllate: 3 km risc + 4&times;800m salita 6–8% (sforzo Medio) + def (400 m D+)",
-                        "shoe": "Hyperboost Run",
+                        "shoe": "Adidas Hyperboost Run",
                         "gym": "GYM-B1",
                         "mobility": "Upper (Bicipiti) + MOB-10"
                     },
