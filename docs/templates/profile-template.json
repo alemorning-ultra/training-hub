@@ -1,0 +1,64 @@
+﻿{
+    "athlete_id": "nome-cognome-slug",
+    "personal_info": {
+        "name": "Nome Cognome (o Alias)",
+        "category": "Categoria (es. Senior / Master SM45)",
+        "club": "Societa Sportiva"
+    },
+    "personal_bests": {
+        "10k": "00:00 (Gara)",
+        "half_marathon": "0:00:00 (Gara)",
+        "trail": [
+            "Gara Trail 1 (Distanza e D+)"
+        ]
+    },
+    "clinical_and_hematology": {
+        "condition": "Nessuna nota clinica particolare",
+        "conditions": [],
+        "pain_stop_threshold": "1-2/10",
+        "blood_tests": [],
+        "iron_rules": []
+    },
+    "training_rules": {
+        "paces": {
+            "z1": "5:10\"-5:30\"/km",
+            "z2": "4:45\"-5:00\"/km",
+            "medio": "4:20\"-4:30\"/km",
+            "quality_ceiling": "4:05\"-4:15\"/km"
+        },
+        "weekly_constraints": {
+            "running_days": 4,
+            "gym_leg_days": "1-2 sedute/sett.",
+            "mobility_days": "2 sere/sett."
+        },
+        "fallback_rules": [
+            "Un allenamento saltato si archivia, mai raddoppiare o comprimere"
+        ]
+    },
+    "gear_rotation": [
+        { "model": "Scarpa Strada 1", "role": "Strada: Z2 e lavori quotidiani" },
+        { "model": "Scarpa Trail 1", "role": "Trail: lunghi e gara" }
+    ],
+    "supplements": {
+        "keep": [],
+        "targeted": [],
+        "optional": [],
+        "cut": []
+    },
+    "plans": [
+        {
+            "plan_id": "slug-gara-o-ciclo",
+            "season_year": 2027,
+            "title": "Titolo Gara o Ciclo Continuo",
+            "start_date": "2027-01-01",
+            "end_date": "2027-06-30",
+            "plan_type": "race",
+            "distance_km": 42,
+            "elevation_d_plus": 2000,
+            "status": "active",
+            "protocol_summary": "Descrizione sintetica protocollo",
+            "goal_summary": "Obiettivo cronometrico o tecnico",
+            "file_path": "plan.html?athlete=nome-cognome-slug&year=2027&race=slug-gara-o-ciclo"
+        }
+    ]
+}

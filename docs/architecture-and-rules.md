@@ -38,6 +38,9 @@ training-hub/
 ?               ??? marganai-100k.json          # Dati strutturati della singola gara (clinica, dieta, forza, settimane)
 ??? docs/
     ??? architecture-and-rules.md               # Documentazione tecnica e standard di sviluppo
+    ??? templates/
+        ??? profile-template.json               # Stampo JSON per nuovi atleti
+        ??? plan-template.json                  # Stampo JSON per nuove gare o cicli forever
 ```
 
 ## 3. Flusso Operativo per Nuovi Atleti, Nuove Gare, Cicli & Export PDF
