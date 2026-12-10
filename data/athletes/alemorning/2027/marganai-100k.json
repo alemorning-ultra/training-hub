@@ -49,7 +49,7 @@
             },
             {
                 "area": "Logistica & Nodo 65° Km",
-                "details": "<strong>Lun–Ven (Quartello / Poetto / Molentargius):</strong> volume aerobico e qualità in piano fino al picco controllato di 76–78 km/sett. con cadenza +5–7%, appoggio su \"due binari paralleli\" e bacino in bolla. <strong>Sab–Dom (Sentieri):</strong> dislivello specifico, discese a passi cortissimi senza frenare sui talloni e uso attivo dei bastoncini (-15/20% carico sullo psoas)."
+                "details": "<strong>Lun–Ven (Quartello / Poetto / Molentargius):</strong> volume aerobico e qualità in piano fino al picco controllato di 75–82 km/sett. con cadenza +5–7%, appoggio su \"due binari paralleli\" e bacino in bolla. <strong>Sab–Dom (Sentieri):</strong> dislivello specifico, discese a passi cortissimi senza frenare sui talloni e uso attivo dei bastoncini (-15/20% carico sullo psoas)."
             },
             {
                 "area": "Scarpiera (Avampiede Largo)",
@@ -357,7 +357,7 @@
     },
     "schedule": {
         "section_title": "5. Piano Giorno per Giorno — \"Zero Massacro Reale\" (9 Dicembre 2026 — 6 Marzo 2027)",
-        "intro": "<strong>Struttura del Piano Rivisto:</strong> Ciclo 2:1 (2 settimane carico + 1 scarico), picco massimo 76–78 km/sett., zero back-to-back trail distruttivi (domenica post-lungo max 35–55' piano rigenerante), <strong>2 sedute GYM gambe/sett.</strong> (Lun GYM-A1 + Gio GYM-B1; GYM-A2 core/anti-rotazione Venerdì leggero o scarico), <strong>ANKLE-PRO</strong> 2 volte/sett. (Lun + Gio) e <strong>MOB-10 + Caviglie (12')</strong> tutte le sere. <strong>Ritmi:</strong> Z1 5:00\"-5:20\"/km | Z2 4:40\"-4:55\"/km | Medio 4:20\"-4:30\"/km | Tetto Qualità 4:12\"-4:18\"/km (mai &lt;4:10\"/km).",
+        "intro": "<strong>Struttura del Piano Rivisto:</strong> Ciclo 2:1 (2 settimane carico + 1 scarico), picco massimo 75–82 km/sett., zero back-to-back trail distruttivi (domenica post-lungo max 35–55' piano rigenerante), <strong>2 sedute GYM gambe/sett.</strong> (Lun GYM-A1 + Gio GYM-B1; GYM-A2 core/anti-rotazione Venerdì leggero o scarico), <strong>ANKLE-PRO</strong> 2 volte/sett. (Lun + Gio) e <strong>MOB-10 + Caviglie (12')</strong> tutte le sere. <strong>Ritmi:</strong> Z1 5:00\"-5:20\"/km | Z2 4:40\"-4:55\"/km | Medio 4:20\"-4:30\"/km | Tetto Qualità 4:12\"-4:18\"/km (mai &lt;4:10\"/km).",
         "weeks": [
             {
                 "header": "SETTIMANA 1 (9–13 Dic 2026) — SCARICO MIOFASCIALE & CONTROLLO EMATICO",
@@ -731,7 +731,7 @@
                 ]
             },
             {
-                "header": "SETTIMANA 8 (25–31 Gen 2027) — FASE 3: PICCO SPECIFICO 1 (~76 km | 2.600 m D+)",
+                "header": "SETTIMANA 8 (25–31 Gen 2027) — FASE 3: PICCO SPECIFICO 1 (~75 km | 2.600 m D+)",
                 "diet_tag": "Tabella B",
                 "days": [
                     {
@@ -786,7 +786,7 @@
                 ]
             },
             {
-                "header": "SETTIMANA 9 (1°–7 Feb 2027) — FASE 3: PICCO SPECIFICO 2 & ESAMI EMATICI (~68 km | 2.800 m D+)",
+                "header": "SETTIMANA 9 (1°–7 Feb 2027) — FASE 3: PICCO SPECIFICO 2 & ESAMI EMATICI (~69 km | 2.900 m D+)",
                 "diet_tag": "Tabella B",
                 "days": [
                     {
@@ -841,7 +841,7 @@
                 ]
             },
             {
-                "header": "SETTIMANA 10 (8–14 Feb 2027) — FASE 3: PICCO CHIAVE MARGANAI (~78 km | 3.000 m D+)",
+                "header": "SETTIMANA 10 (8–14 Feb 2027) — FASE 3: PICCO CHIAVE MARGANAI (~81–83 km | 2.900 m D+)",
                 "diet_tag": "Tabella B",
                 "days": [
                     {
