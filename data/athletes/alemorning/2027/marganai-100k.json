@@ -53,7 +53,7 @@
             },
             {
                 "area": "Scarpiera (Avampiede Largo)",
-                "details": "<strong>Saucony Azura:</strong> rientro Sett. 3–4 + Z2/ritmo Poetto &bull; <strong>NB Rebel v5:</strong> Z2 e sterrato bianco Molentargius &bull; <strong>Adidas Hyperboost Run:</strong> volume piano/ondulato da Sett. 5 &bull; <strong>La Sportiva Prodigio Pro:</strong> weekend trail da Sett. 5 + GARA MARGANAI &bull; <strong>Hoka Stinson 8:</strong> solo pietraie estreme &bull; <strong>Endorphin Pro 4:</strong> vietate fino a metà Febbraio."
+                "details": "<strong>Strada/Pista:</strong> <em>Saucony Azura</em> (rientro Sett. 3–4 + Poetto) &bull; <em>NB Rebel v5</em> (Z2 e sterrato bianco Molentargius) &bull; <em>Adidas Hyperboost Run</em> (volume piano/ondulato da Sett. 5) &bull; <em>Endorphin Pro 4</em> (vietate fino a metà Febbraio).<br><strong>Trail (Rotazione Anti-Usura):</strong> <em>Asics Trabuco Max 5</em> (rientro Sett. 2–4 + lunghi corribili Sett. 5, 7) &bull; <em>Asics Trabuco 14</em> (misto/collinare Sett. 6, 8, 12) &bull; <em>La Sportiva Prodigio Max</em> (lunghissimi volume Sett. 9–10) &bull; <em>La Sportiva Prodigio Pro</em> (test specifici Sett. 8, 11 + GARA MARGANAI) &bull; <em>Hoka Stinson 8</em> (solo pietraie estreme)."
             },
             {
                 "area": "Integrazione Mirata",
@@ -300,7 +300,7 @@
                 ]
             },
             {
-                "title": "GYM-B2 (Isometria), ANKLE-PRO (Caviglie Lun/Gio) & MOB-10 (12' ogni sera)",
+                "title": "GYM-B2 (Isometria), ANKLE-PRO (Caviglie Lun/Gio) & MOB-10 (4 sere Sett. 2–4 | Mar/Gio Sett. 5+)",
                 "exercises": [
                     {
                         "name": "GYM-B2: Wall Sit Monopodalico",
@@ -442,7 +442,7 @@
                     {
                         "date": "Sab 19 Dic",
                         "run": "Lungo Trail facile: 1h30' (~13 km, 500 m D+) sforzo conversazionale",
-                        "shoe": "Trail",
+                        "shoe": "Asics Trabuco Max 5",
                         "gym": "—",
                         "mobility": "Upper"
                     },
@@ -497,7 +497,7 @@
                     {
                         "date": "Sab 26 Dic",
                         "run": "Lungo Trail: 2h00' (~17 km, 700 m D+) sforzo facile + test gel",
-                        "shoe": "Trail",
+                        "shoe": "Asics Trabuco Max 5",
                         "gym": "—",
                         "mobility": "Upper"
                     },
@@ -552,7 +552,7 @@
                     {
                         "date": "Sab 2 Gen",
                         "run": "Trail leggero: 1h20' (~12 km, 400 m D+) sforzo facile + bastoncini",
-                        "shoe": "Trail",
+                        "shoe": "Asics Trabuco Max 5",
                         "gym": "—",
                         "mobility": "Upper"
                     },
@@ -607,7 +607,7 @@
                     {
                         "date": "Sab 9 Gen",
                         "run": "Lungo Trail: 2h45' (~23 km, 1.200 m D+) + uso attivo bastoncini",
-                        "shoe": "La Sportiva Prodigio Pro",
+                        "shoe": "Asics Trabuco Max 5",
                         "gym": "—",
                         "mobility": "Upper"
                     },
@@ -662,7 +662,7 @@
                     {
                         "date": "Sab 16 Gen",
                         "run": "Lungo Trail: 3h15' (~27 km, 1.600 m D+) test 65g CHO/ora",
-                        "shoe": "La Sportiva Prodigio Pro",
+                        "shoe": "Asics Trabuco 14",
                         "gym": "—",
                         "mobility": "Upper"
                     },
@@ -717,7 +717,7 @@
                     {
                         "date": "Sab 23 Gen",
                         "run": "Trail rigenerante: 1h35' (~14 km, 600 m D+) sforzo conversazionale",
-                        "shoe": "La Sportiva Prodigio Pro",
+                        "shoe": "Asics Trabuco Max 5",
                         "gym": "—",
                         "mobility": "Upper"
                     },
@@ -758,7 +758,7 @@
                     {
                         "date": "Gio 28 Gen",
                         "run": "13 km Salite Lunghe: 2&times;12' salita continua sforzo Medio + discesa passi corti (700 m D+)",
-                        "shoe": "Prodigio Pro",
+                        "shoe": "Asics Trabuco 14",
                         "gym": "GYM-B1 + ANKLE-PRO",
                         "mobility": "Upper + MOB-10"
                     },
@@ -827,7 +827,7 @@
                     {
                         "date": "Sab 6 Feb",
                         "run": "Lungo Trail: 4h30' (~37 km, 2.300 m D+) + power hiking controllato in salita e bastoncini",
-                        "shoe": "La Sportiva Prodigio Pro",
+                        "shoe": "La Sportiva Prodigio Max",
                         "gym": "—",
                         "mobility": "Upper"
                     },
@@ -882,13 +882,13 @@
                     {
                         "date": "Sab 13 Feb",
                         "run": "<strong>LUNGHISSIMO CHIAVE MARGANAI (Durata Specifica):</strong> 5h30'–6h00' (~42–44 km, 2.500 m D+ con tratti di power hiking in salita) full test materiale &amp; nutrizione",
-                        "shoe": "La Sportiva Prodigio Pro",
+                        "shoe": "La Sportiva Prodigio Max",
                         "gym": "—",
                         "mobility": "Upper"
                     },
                     {
                         "date": "Dom 14 Feb",
-                        "run": "Recupero attivo: 45' (~8 km) corsa rigenerante piano 5:05\"-5:20\"/km",
+                        "run": "Recupero attivo: 35–40' rulli agilità pura (oppure max 35' corsa facile piano 5:10\"-5:20\"/km solo se gambe sciolte)",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
                         "mobility": "—"
@@ -993,7 +993,7 @@
                     {
                         "date": "Sab 27 Feb",
                         "run": "Trail Rifinitura: 1h30' (~13 km, 550 m D+) sciolto",
-                        "shoe": "La Sportiva Prodigio Pro",
+                        "shoe": "Asics Trabuco 14",
                         "gym": "—",
                         "mobility": "Upper"
                     },
@@ -1040,15 +1040,15 @@
                     },
                     {
                         "date": "Ven 5 Mar",
-                        "run": "25' (~4,5 km) sgambata pre-gara 5:05\"-5:20\"/km + 3 allunghi + ritiro pettorale (Tabella C)",
+                        "run": "25' (~4,5 km) sgambata pre-gara 5:05\"-5:20\"/km + 3 allunghi + ritiro pettorale (Tabella C | Notte chiave: puntare a 8–9h di sonno)",
                         "shoe": "",
                         "gym": "—",
                         "mobility": "—"
                     },
                     {
                         "date": "Sab 6 Mar",
-                        "run": "<strong>GARA: 100K DEL MARGANAI (Partenza ore 15:30)</strong> — Target 15h30'–16h45' (Ottimale 14h30'–15h30'), 65–80g CHO/h, 500–800mg Na/h",
-                        "shoe": "Prodigio Pro",
+                        "run": "<strong>GARA: 100K DEL MARGANAI (Partenza ore 15:30)</strong> — Power nap 45' ore 12:00, pasto pre-gara ore 13:00 | Target 15h30'–16h45' (Ottimale 14h30'–15h30'), 65–80g CHO/h, 500–800mg Na/h",
+                        "shoe": "La Sportiva Prodigio Pro",
                         "gym": "—",
                         "mobility": "—",
                         "is_race_day": true
