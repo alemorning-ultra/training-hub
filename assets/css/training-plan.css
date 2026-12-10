@@ -278,3 +278,21 @@ a.yt-btn:hover {
     color: #334155;
     border: 1px solid #e2e8f0;
 }
+
+/* Riquadro evidenziato per sottotitoli h3 (Tabelle Alimentari & Schede Forza) */
+h3 {
+    background-color: #fff7ed;
+    color: #9a3412;
+    border-left: 4px solid #c2410c;
+    border-top: 1px solid #fed7aa;
+    border-right: 1px solid #fed7aa;
+    border-bottom: 1px solid #fed7aa;
+    padding: 6px 10px;
+    border-radius: 0 5px 5px 0;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+    break-after: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
