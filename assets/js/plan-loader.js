@@ -174,6 +174,34 @@ function RenderStrengthSection(strength_data) {
     container.innerHTML = html;
 }
 
+function FormatCategoryBadges(raw_text) {
+    if (!raw_text || raw_text === "—" || raw_text === "&mdash;" || raw_text === "-") {
+        return "&mdash;";
+    }
+    const tokens = raw_text.split("+");
+    let badges_html = '<div class="tag-list">';
+    for (let idx = 0; idx < tokens.length; idx++) {
+        const label = tokens[idx].trim();
+        if (!label) {
+            continue;
+        }
+        const upper_label = label.toUpperCase();
+        let badge_cls = "badge-default";
+        if (upper_label.indexOf("GYM") !== -1) {
+            badge_cls = "badge-gym";
+        } else if (upper_label.indexOf("ANKLE") !== -1) {
+            badge_cls = "badge-ankle";
+        } else if (upper_label.indexOf("UPPER") !== -1) {
+            badge_cls = "badge-upper";
+        } else if (upper_label.indexOf("MOB") !== -1) {
+            badge_cls = "badge-mob";
+        }
+        badges_html += '<span class="plan-badge ' + badge_cls + '">' + label + "</span>";
+    }
+    badges_html += "</div>";
+    return badges_html;
+}
+
 function RenderScheduleSection(schedule_data, meta_data) {
     const container = document.getElementById("section-schedule");
     if (!container || !schedule_data) {
@@ -216,8 +244,8 @@ function RenderScheduleSection(schedule_data, meta_data) {
                 "<tr" + row_style + ">" +
                     "<td><strong>" + day.date + "</strong></td>" +
                     "<td>" + day.run + shoe_html + "</td>" +
-                    "<td>" + (day.gym || "&mdash;") + "</td>" +
-                    "<td>" + (day.mobility || "&mdash;") + "</td>" +
+                    "<td>" + FormatCategoryBadges(day.gym) + "</td>" +
+                    "<td>" + FormatCategoryBadges(day.mobility) + "</td>" +
                 "</tr>";
         }
 
