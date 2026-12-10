@@ -150,8 +150,9 @@ function RenderStrengthSection(strength_data) {
         for (let e_idx = 0; e_idx < routine.exercises.length; e_idx++) {
             const ex = routine.exercises[e_idx];
             const yt_attr = ex.yt_id ? ' data-yt="' + ex.yt_id + '"' : "";
+            const grp_cls = ex.row_group ? ' class="row-group-' + ex.row_group + '"' : "";
             rows_html +=
-                "<tr>" +
+                "<tr" + grp_cls + ">" +
                     "<td><strong>" + ex.name + "</strong><br>" + ex.dose + "</td>" +
                     "<td>" + ex.load + "</td>" +
                     "<td>" + ex.cues + "</td>" +
