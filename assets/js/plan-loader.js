@@ -223,19 +223,55 @@ function RenderProtocolSection(protocol_data) {
         "</table>";
 }
 
-function RenderNutritionSection(nutrition_data) {
+function DetectActiveDietTableName(schedule_data) {
+    if (!schedule_data || !schedule_data.weeks) {
+        return "Tabella A";
+    }
+    const now_date = new Date();
+    const today_ms = new Date(now_date.getFullYear(), now_date.getMonth(), now_date.getDate()).getTime();
+    const today_wd = GetCurrentItalianWeekday().toLowerCase();
+
+    for (let w = 0; w < schedule_data.weeks.length; w++) {
+        const wk = schedule_data.weeks[w];
+        for (let d = 0; d < wk.days.length; d++) {
+            const parsed_d = ParseItalianDayRowDate(wk.days[d].date, wk.header);
+            if (parsed_d && parsed_d.getTime() === today_ms) {
+                const tag = wk.diet_tag || "Tabella A";
+                if (tag.indexOf("Tabella C") !== -1 && (today_wd.indexOf("gioved") !== -1 || today_wd.indexOf("venerd") !== -1)) {
+                    return "Tabella C";
+                }
+                if (tag.indexOf("Tabella B") !== -1) {
+                    return "Tabella B";
+                }
+                return "Tabella A";
+            }
+        }
+    }
+    return "Tabella A";
+}
+
+function RenderNutritionSection(nutrition_data, schedule_data) {
     const container = document.getElementById("section-nutrition");
     if (!container || !nutrition_data) {
         return;
     }
     container.style.display = "block";
 
+    const active_table_name = DetectActiveDietTableName(schedule_data);
+    const today_wd = GetCurrentItalianWeekday().toLowerCase();
+    let has_diet_anchor = false;
+
     let html = '<div class="page-break"></div><h2>' + (nutrition_data.section_title || "3. Piani Alimentari") + "</h2>";
     const tables = nutrition_data.tables || [];
 
     for (let t_idx = 0; t_idx < tables.length; t_idx++) {
         const table = tables[t_idx];
-        html += "<h3>" + table.title + "</h3>";
+        const is_target_table = table.title.indexOf(active_table_name) !== -1;
+        const table_id_attr = (is_target_table && table.type === "card" && !has_diet_anchor) ? ' id="today-diet"' : "";
+        if (table_id_attr) {
+            has_diet_anchor = true;
+        }
+        html += "<h3" + table_id_attr + ">" + table.title + "</h3>";
 
         if (table.type === "card" && table.items) {
             let list_html = "";
@@ -252,12 +288,21 @@ function RenderNutritionSection(nutrition_data) {
             let rows_html = "";
             for (let d_idx = 0; d_idx < table.days.length; d_idx++) {
                 const day = table.days[d_idx];
+                const is_today_diet = is_target_table && day.day.toLowerCase().indexOf(today_wd) !== -1;
+                const row_style = is_today_diet ? ' style="background:#fdf0e8; border-color:#c2410c;"' : "";
+                let row_id = "";
+                if (is_today_diet && !has_diet_anchor) {
+                    row_id = ' id="today-diet"';
+                    has_diet_anchor = true;
+                }
+                const today_badge = is_today_diet ? ' <span style="background:#c2410c; color:#ffffff; font-size:7pt; padding:1px 5px; border-radius:3px; margin-left:4px; vertical-align:middle;">OGGI</span>' : "";
+
                 if (day.full_row_text) {
-                    rows_html += "<tr><td><strong>" + day.day + '</strong></td><td colspan="5">' + day.full_row_text + "</td></tr>";
+                    rows_html += "<tr" + row_id + row_style + "><td><strong>" + day.day + "</strong>" + today_badge + '</td><td colspan="5">' + day.full_row_text + "</td></tr>";
                 } else {
                     rows_html +=
-                        "<tr>" +
-                            "<td><strong>" + day.day + "</strong></td>" +
+                        "<tr" + row_id + row_style + ">" +
+                            "<td><strong>" + day.day + "</strong>" + today_badge + "</td>" +
                             "<td>" + (day.breakfast || "&mdash;") + "</td>" +
                             "<td>" + (day.mid_morning || "&mdash;") + "</td>" +
                             "<td>" + (day.lunch || "&mdash;") + "</td>" +
@@ -414,6 +459,43 @@ function RenderScheduleSection(schedule_data, meta_data) {
     container.innerHTML = html;
 }
 
+function DetectTodayStrengthAnchor(schedule_data) {
+    if (!schedule_data || !schedule_data.weeks) {
+        return "#section-strength";
+    }
+    const now_date = new Date();
+    const today_ms = new Date(now_date.getFullYear(), now_date.getMonth(), now_date.getDate()).getTime();
+
+    for (let w = 0; w < schedule_data.weeks.length; w++) {
+        const wk = schedule_data.weeks[w];
+        for (let d = 0; d < wk.days.length; d++) {
+            const day = wk.days[d];
+            const parsed_d = ParseItalianDayRowDate(day.date, wk.header);
+            if (parsed_d && parsed_d.getTime() === today_ms) {
+                const gym_txt = (day.gym || "").toUpperCase();
+                const mob_txt = (day.mobility || "").toUpperCase();
+
+                if (gym_txt.indexOf("GYM-A1") !== -1) return "#routine-0";
+                if (gym_txt.indexOf("GYM-A2") !== -1) return "#routine-1";
+                if (gym_txt.indexOf("GYM-B1") !== -1) return "#routine-2";
+                if (gym_txt.indexOf("GYM-B2") !== -1) return "#ex-gym-b2";
+                if (gym_txt.indexOf("ANKLE") !== -1) return "#ex-ankle-pro";
+
+                if (mob_txt.indexOf("PETTO") !== -1) return "#ex-upper-petto";
+                if (mob_txt.indexOf("DORSO") !== -1) return "#ex-upper-dorso";
+                if (mob_txt.indexOf("SPALLE") !== -1) return "#ex-upper-spalle";
+                if (mob_txt.indexOf("BICIPITI") !== -1) return "#ex-upper-bicipiti";
+                if (mob_txt.indexOf("TRICIPITI") !== -1) return "#ex-upper-tricipiti";
+                if (mob_txt.indexOf("POSTURA") !== -1) return "#ex-upper-postura";
+                if (mob_txt.indexOf("MOB") !== -1) return "#ex-mob-10";
+
+                return "#section-strength";
+            }
+        }
+    }
+    return "#section-strength";
+}
+
 async function LoadTrainingPlan() {
     const url_params = new URLSearchParams(window.location.search);
     const athlete_id = url_params.get("athlete") || DEFAULT_PLAN_ATHLETE;
@@ -434,7 +516,7 @@ async function LoadTrainingPlan() {
 
         RenderClinicalSection(plan_data.clinical);
         RenderProtocolSection(plan_data.protocol);
-        RenderNutritionSection(plan_data.nutrition);
+        RenderNutritionSection(plan_data.nutrition, plan_data.schedule);
         RenderStrengthSection(plan_data.strength);
         RenderScheduleSection(plan_data.schedule, plan_data.meta);
 
@@ -453,6 +535,20 @@ async function LoadTrainingPlan() {
             const jump_btns = document.querySelectorAll(".jump-primary, .back-to-schedule-btn");
             for (let j = 0; j < jump_btns.length; j++) {
                 jump_btns[j].setAttribute("href", "#today-workout");
+            }
+        }
+        if (document.getElementById("today-diet")) {
+            const diet_btns = document.querySelectorAll('a[href="#section-nutrition"]');
+            for (let k = 0; k < diet_btns.length; k++) {
+                diet_btns[k].setAttribute("href", "#today-diet");
+            }
+        }
+
+        const strength_target = DetectTodayStrengthAnchor(plan_data.schedule);
+        if (strength_target !== "#section-strength") {
+            const strength_btns = document.querySelectorAll('a[href="#section-strength"]');
+            for (let s = 0; s < strength_btns.length; s++) {
+                strength_btns[s].setAttribute("href", strength_target);
             }
         }
     } catch (error) {
