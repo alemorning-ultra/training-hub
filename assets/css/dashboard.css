@@ -1,0 +1,227 @@
+:root {
+    --primary: #14362b;
+    --primary-light: #e8f1ee;
+    --accent: #c85a17;
+    --accent-light: #fdf0e8;
+    --slate: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --bg: #f1f5f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--slate);
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.header {
+    background: linear-gradient(135deg, #14362b 0%, #1f4e3d 100%);
+    color: #ffffff;
+    padding: 24px 20px;
+    border-bottom: 4px solid var(--accent);
+}
+
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.header h1 {
+    margin: 0 0 4px 0;
+    font-size: 1.55rem;
+    letter-spacing: 0.4px;
+}
+
+.header p {
+    margin: 0;
+    color: #d1fae5;
+    font-size: 0.92rem;
+}
+
+.container {
+    max-width: 960px;
+    margin: 22px auto;
+    padding: 0 16px;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 220px;
+}
+
+.filter-group label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: var(--slate);
+    background-color: #f8fafc;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.stat-pill {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+}
+
+.stat-pill span {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 2px;
+}
+
+.stat-pill strong {
+    color: var(--primary);
+    font-size: 0.9rem;
+}
+
+.section-title {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
+    margin: 0 0 14px 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 16px;
+}
+
+.plan-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+}
+
+.badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.badge-active {
+    background: var(--accent-light);
+    color: var(--accent);
+}
+
+.badge-archive {
+    background: #e2e8f0;
+    color: var(--muted);
+}
+
+.plan-card h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.18rem;
+    color: var(--primary);
+}
+
+.plan-meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.plan-stats {
+    background: var(--primary-light);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.83rem;
+    margin-bottom: 14px;
+    color: var(--primary);
+}
+
+.btn {
+    display: block;
+    text-align: center;
+    background: var(--primary);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 11px 14px;
+    border-radius: 6px;
+    transition: background 0.15s;
+}
+
+.btn:hover {
+    background: #1f4e3d;
+}
+
+footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 40px 0 24px 0;
+}

@@ -1,0 +1,53 @@
+name: Deploy Training Hub to GitHub Pages
+
+on:
+    push:
+        branches: ["main"]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+    pages: write
+    id-token: write
+
+concurrency:
+    group: "pages"
+    cancel-in-progress: false
+
+jobs:
+    build-and-deploy:
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Inject automatic commit hash for cache busting
+              run: |
+                  python3 -c '
+                  import os, re
+                  sha = os.environ["GITHUB_SHA"][:7]
+                  for root, _, files in os.walk("."):
+                      if ".git" in root:
+                          continue
+                      for f in files:
+                          if f.endswith(".html"):
+                              p = os.path.join(root, f)
+                              txt = open(p, encoding="utf-8").read()
+                              txt = re.sub(r"\.(css|js)(\?v=[a-zA-Z0-9_-]+)?\"", rf".\1?v={sha}\"", txt)
+                              open(p, "w", encoding="utf-8").write(txt)
+                  '
+
+            - name: Setup Pages
+              uses: actions/configure-pages@v5
+
+            - name: Upload artifact
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: "."
+
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4

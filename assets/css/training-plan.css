@@ -1,0 +1,236 @@
+@page {
+    size: A4 portrait;
+    margin: 12mm;
+}
+
+:root {
+    --primary: #14362b;
+    --primary-light: #e8f1ee;
+    --accent: #c85a17;
+    --accent-light: #fdf0e8;
+    --slate: #1e293b;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --bg-soft: #f8fafc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--slate);
+    font-size: 9pt;
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 14px;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    .container {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .page-break {
+        page-break-before: always;
+    }
+
+    tr,
+    .card,
+    .alert-box,
+    .prompt-box {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    h1,
+    h2,
+    h3,
+    .week-header {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+}
+
+.floating-nav-btn {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    background: var(--primary);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+}
+
+.floating-export-btn {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+}
+
+.header {
+    background: linear-gradient(135deg, #14362b 0%, #1f4e3d 100%);
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-bottom: 4px solid var(--accent);
+}
+
+.header h1 {
+    margin: 0 0 4px 0;
+    font-size: 16pt;
+}
+
+.header .sub {
+    margin: 0;
+    font-size: 9.2pt;
+    color: #d1fae5;
+}
+
+h2 {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-left: 4px solid var(--primary);
+    padding: 5px 10px;
+    font-size: 10.5pt;
+    margin: 14px 0 8px 0;
+    text-transform: uppercase;
+}
+
+h3 {
+    color: var(--accent);
+    font-size: 9.8pt;
+    margin: 10px 0 5px 0;
+    border-bottom: 1px solid #fed7aa;
+    padding-bottom: 2px;
+}
+
+ul {
+    margin: 4px 0 6px 0;
+    padding-left: 18px;
+}
+
+li {
+    margin-bottom: 3px;
+}
+
+.card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 9px;
+}
+
+.alert-box {
+    background: var(--accent-light);
+    border: 1px solid #fdba74;
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+}
+
+.alert-box strong.title {
+    color: #9a3412;
+    display: block;
+    margin-bottom: 3px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 5px 0 10px 0;
+    font-size: 8.3pt;
+}
+
+th {
+    background: var(--primary);
+    color: #ffffff;
+    text-align: left;
+    padding: 5px 6px;
+    border: 1px solid var(--primary);
+}
+
+td {
+    padding: 4px 6px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+}
+
+tr:nth-child(even) td {
+    background: #f8fafc;
+}
+
+a.yt-btn {
+    display: inline-block;
+    background: #dc2626;
+    color: #ffffff !important;
+    text-decoration: none;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 7.4pt;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+a.yt-btn:hover {
+    background: #991b1b;
+}
+
+.week-header {
+    background: #1e293b;
+    color: #ffffff;
+    padding: 5px 9px;
+    font-size: 8.8pt;
+    font-weight: 700;
+    border-radius: 4px 4px 0 0;
+    margin-top: 9px;
+}
+
+.week-header span {
+    color: #fb923c;
+}
+
+.week-table {
+    margin-top: 0;
+}
+
+.prompt-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 7.8pt;
+    line-height: 1.4;
+    padding: 11px 13px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}

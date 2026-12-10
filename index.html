@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Hub</title>
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="header-inner">
+        <h1>TRAINING HUB</h1>
+        <p id="header-subtitle">Caricamento profilo...</p>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="filter-bar">
+        <div class="filter-group">
+            <label for="athlete-select">Atleta</label>
+            <select id="athlete-select"></select>
+        </div>
+        <div class="filter-group">
+            <label for="year-select">Stagione</label>
+            <select id="year-select"></select>
+        </div>
+    </div>
+
+    <div id="quick-stats-bar" class="stats-bar"></div>
+
+    <h2 class="section-title">Piani di Preparazione</h2>
+    <div id="plans-grid" class="grid"></div>
+
+</div>
+
+<footer>
+    Training Hub &bull; Architettura Modulare Multi-Atleta
+</footer>
+
+<script src="assets/js/dashboard-loader.js"></script>
+</body>
+</html>

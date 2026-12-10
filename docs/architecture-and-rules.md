@@ -1,0 +1,59 @@
+# Training Hub — Documentazione Tecnica e Regole di Progetto
+
+## 1. Regole Tassative di Sintassi, Coding Standards & Regole AI
+
+1. **Modularità universale per servizio:** Nessun file monolitico. Ogni file JS, CSS, Python o HTML gestisce una sola area funzionale ed è nominato in `kebab-case`. Eventuali script Python in PowerShell si eseguono tramite il comando `py` utilizzando escape Unicode ASCII per i caratteri speciali.
+2. **Formattazione a 4 spazi:** Tutti i file (JS, Python, CSS, HTML, JSON) devono usare esclusivamente **4 spazi (`space`)**. Il carattere `Tab` è severamente vietato (forzato anche da `.editorconfig`).
+3. **Lingua del codice:** Nomi di file, costanti, variabili, funzioni, classi e selettori CSS rigorosamente in **inglese**; commenti esplicativi e testi dell'interfaccia utente in **italiano**.
+4. **Convenzioni di Naming:**
+    * **Costanti (globali e locali):** `UPPER_SNAKE_CASE` (es. `DEFAULT_YEAR = "2026"`, `YOUTUBE_HOST`)
+    * **Variabili mutabili (inclusi booleani):** `snake_case` (es. `current_year`, `is_loading`, `button_list`)
+    * **Funzioni e Metodi:** `PascalCase` (es. `ResolveYoutubeLinks()`, `SetPdfDocumentTitle()`)
+    * **Classi (JS e Python):** `_PascalCase` con underscore iniziale (es. `_GitHubSyncManager`, `_VideoLinkResolver`)
+    * **File e Moduli:** `kebab-case` (es. `training-plan.css`, `marganai-100k.json`, `plan-loader.js`)
+5. **Convenzioni Git:** Tutti i messaggi di commit devono essere scritti rigorosamente in **inglese** (es. `feat: ...`, `fix: ...`, `docs: ...`, `refactor: ...`).
+
+## 2. Architettura Modulare Multi-Atleta & Stagioni (100% Data-Driven)
+
+```text
+training-hub/
+??? index.html                                  # Dashboard principale e selettore atleta/piani
+??? plan.html                                   # Template HTML unico universale per tutti i piani gara
+??? README.md                                   # Descrizione sintetica del repository
+??? .editorconfig                               # Configurazione formattazione (4 spazi, UTF-8, LF)
+??? assets/
+?   ??? css/
+?   ?   ??? dashboard.css                       # Stili dedicati esclusivamente alla Dashboard
+?   ?   ??? training-plan.css                   # Stili condivisi per i piani gara e stampa PDF
+?   ??? js/
+?       ??? app.js                              # Logica centrale (risoluzione YouTube Shorts, titolo PDF)
+?       ??? dashboard-loader.js                 # Caricamento dinamico Dashboard da index.json e profile.json
+?       ??? plan-loader.js                      # Motore dinamico che popola plan.html dal JSON gara
+??? data/
+?   ??? athletes/
+?       ??? index.json                          # Registro globale degli atleti (zero hardcoding nel JS)
+?       ??? alemorning/
+?           ??? profile.json                    # Profilo, PB, storico esami, condizioni, scarpe, indice piani
+?           ??? 2027/
+?               ??? marganai-100k.json          # Dati strutturati della singola gara (clinica, dieta, forza, settimane)
+??? docs/
+    ??? architecture-and-rules.md               # Documentazione tecnica e standard di sviluppo
+```
+
+## 3. Flusso Operativo per Nuovi Atleti, Nuove Gare, Cicli & Export PDF
+
+1. **Aggiunta di una nuova gara o ciclo (stesso atleta):** Creare un file JSON dentro `data/athletes/<athlete-id>/<year>/` nominandolo in `kebab-case` (es. `data/athletes/alemorning/2027/oliena-sky-trail.json`) e aggiungere il relativo oggetto nel campo `plans` di `profile.json` con `"file_path": "plan.html?athlete=<athlete-id>&year=<year>&race=<race-slug>"`, `"protocol_summary"` e `"goal_summary"`. Non serve modificare nessun file HTML o JS.
+2. **Finestra temporale (`start_date`, `end_date` / `forever`):** Ogni piano definisce `"start_date"` (ISO `YYYY-MM-DD`) e `"end_date"` (ISO `YYYY-MM-DD` per preparazioni finalizzate oppure `"forever"` per piani ciclici settimanali continui di mantenimento).
+3. **Aggiunta di un nuovo atleta:** Creare la cartella `data/athletes/<new-athlete-id>/` (rigorosamente in `kebab-case`) con il proprio `profile.json`, aggiungere l'atleta in `data/athletes/index.json` e creare le sottocartelle annuali per i JSON gara. Nessuna modifica richiesta a HTML o JS.
+4. **Gestione video esercizi:** Ogni esercizio nel JSON usa il campo `"yt_id": "CODICE_11_CARATTERI"`. Il modulo `plan-loader.js` genera i pulsanti `a.yt-btn` e invoca `ResolveYoutubeLinks()` (`assets/js/app.js`) per risolvere i collegamenti agli YouTube Shorts.
+5. **Esportazione PDF:** Utilizzare il pulsante **Esporta PDF** in alto a destra (`window.print()` -> *Salva come PDF*), che legge il parametro URL `?race=` per impostare automaticamente il nome del file PDF uguale allo slug della gara.
+
+## 4. Continuità AI & Aggiornamento Piani
+
+1. **Contesto rapido per nuove sessioni AI:** Allegare sempre `docs/architecture-and-rules.md`, `data/athletes/index.json`, `data/athletes/<athlete-id>/profile.json` e il file JSON del piano attivo (es. `data/athletes/alemorning/2027/marganai-100k.json`).
+2. **Sincronizzazione costante della documentazione:** Ogni modifica strutturale, aggiunta di file o cambio di flusso operativo deve includere l'aggiornamento immediato di `docs/architecture-and-rules.md` nella stessa risposta.
+3. **Gestione finestra di contesto (Memoria AI):** Nelle sessioni lunghe, se l'assistente AI rileva che `docs/architecture-and-rules.md` è uscito dalla finestra di contesto attiva, deve fermarsi e chiedere esplicitamente all'utente di allegare nuovamente il file `.md` aggiornato.
+4. **Formato modifiche sul codice & Suddivisione in Chunk:**
+    * Applicare sempre le regole della **Sezione 1** (4 spazi, naming inglese, commenti/UI in italiano, commit in inglese).
+    * Fornire modifiche mirate tramite coppie `TROVA -> SOSTITUISCI`, singoli blocchi modulari o script `py` autonomi (usando sempre escape Unicode ASCII).
+    * **Regola Anti-Troncamento:** Suddividere sempre gli output corposi in **chunk chiari, corti e auto-consistenti** tra più messaggi consecutivi, senza mai troncare un blocco di codice a metà.
