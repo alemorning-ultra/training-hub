@@ -202,6 +202,23 @@ function FormatCategoryBadges(raw_text) {
     return badges_html;
 }
 
+function FormatPlanDateItalian(iso_date) {
+    if (!iso_date) {
+        return "";
+    }
+    const parts = iso_date.split("-");
+    if (parts.length !== 3) {
+        return iso_date;
+    }
+    const months = [
+        "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
+        "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"
+    ];
+    const day = parseInt(parts[2], 10);
+    const month_name = months[parseInt(parts[1], 10) - 1] || parts[1];
+    return day + " " + month_name + " " + parts[0];
+}
+
 function RenderScheduleSection(schedule_data, meta_data) {
     const container = document.getElementById("section-schedule");
     if (!container || !schedule_data) {
@@ -214,8 +231,14 @@ function RenderScheduleSection(schedule_data, meta_data) {
 
     let period_banner = "";
     if (meta_data && meta_data.start_date) {
-        const end_label = is_cyclic ? "Ciclo Continuo (Settimana Tipo)" : meta_data.end_date;
-        period_banner = '<p style="margin:0 0 6px 0; font-size:8.4pt; color:var(--accent);"><strong>Finestra Temporale:</strong> Dal ' + meta_data.start_date + " &rarr; " + end_label + "</p>";
+        const start_label = FormatPlanDateItalian(meta_data.start_date);
+        const end_label = is_cyclic ? "Ciclo Continuo (Settimana Tipo)" : FormatPlanDateItalian(meta_data.end_date);
+        const mode_badge = is_cyclic ? "CICLO CONTINUO" : "PREPARAZIONE FINALIZZATA";
+        period_banner =
+            '<div style="display:inline-flex; align-items:center; gap:8px; background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid #1d4ed8; color:#1e3a8a; padding:5px 10px; border-radius:4px; margin:2px 0 8px 0; font-size:8.6pt; -webkit-print-color-adjust:exact; print-color-adjust:exact;">' +
+                '<span style="background:#1d4ed8; color:#ffffff; font-size:7pt; font-weight:700; padding:2px 6px; border-radius:3px; letter-spacing:0.4px;">' + mode_badge + "</span>" +
+                "<span><strong>Finestra Temporale:</strong> " + start_label + " &rarr; " + end_label + "</span>" +
+            "</div>";
     }
 
     let html =
@@ -230,7 +253,11 @@ function RenderScheduleSection(schedule_data, meta_data) {
         html += '<div class="week-header">' + week.header + (week.diet_tag ? " <span>(" + week.diet_tag + ")</span>" : "") + "</div>";
 
         if (week.warning) {
-            html += '<p style="margin:3px 0 4px 0; font-size:8pt; color:#b91c1c; font-weight:600;">' + week.warning + "</p>";
+            html +=
+                '<div style="display:flex; align-items:center; gap:8px; background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; color:#991b1b; padding:5px 10px; border-radius:4px; margin:4px 0 6px 0; font-size:8.2pt; font-weight:600; -webkit-print-color-adjust:exact; print-color-adjust:exact;">' +
+                    '<span style="background:#dc2626; color:#ffffff; font-size:6.8pt; font-weight:700; padding:2px 6px; border-radius:3px; letter-spacing:0.4px; white-space:nowrap;">ATTENZIONE</span>' +
+                    "<span>" + week.warning + "</span>" +
+                "</div>";
         }
 
         let rows_html = "";
