@@ -7,6 +7,151 @@ function GetCurrentItalianWeekday() {
     return days[new Date().getDay()];
 }
 
+function ParseItalianDayRowDate(date_label, week_header) {
+    if (!date_label) {
+        return null;
+    }
+    const months_map = {
+        "gen": 0, "feb": 1, "mar": 2, "apr": 3, "mag": 4, "giu": 5,
+        "lug": 6, "ago": 7, "set": 8, "ott": 9, "nov": 10, "dic": 11
+    };
+    const parts = date_label.trim().split(/\s+/);
+    if (parts.length < 3) {
+        return null;
+    }
+    const day_num = parseInt(parts[1], 10);
+    const month_key = parts[2].toLowerCase().slice(0, 3);
+    const month_idx = months_map[month_key];
+    if (isNaN(day_num) || month_idx === undefined) {
+        return null;
+    }
+    let year_num = new Date().getFullYear();
+    if (week_header) {
+        const year_matches = week_header.match(/20[0-9]{2}/g);
+        if (year_matches && year_matches.length > 0) {
+            if (year_matches.length > 1 && month_idx === 11) {
+                year_num = parseInt(year_matches[0], 10);
+            } else {
+                year_num = parseInt(year_matches[year_matches.length - 1], 10);
+            }
+        }
+    }
+    return new Date(year_num, month_idx, day_num);
+}
+
+function GetExerciseAnchorId(ex_name, routine_idx) {
+    const low = ex_name.toLowerCase();
+    if (routine_idx === 3) {
+        if (low.indexOf("ankle-pro: peroneal") !== -1) {
+            return "ex-ankle-pro";
+        }
+        if (low.indexOf("mob-10") !== -1 && low.indexOf("mobilit") !== -1) {
+            return "ex-mob-10";
+        }
+        if (low.indexOf("wall sit") !== -1) {
+            return "ex-gym-b2";
+        }
+    }
+    if (routine_idx === 4) {
+        if (low.indexOf("(petto) — 1.") !== -1) {
+            return "ex-upper-petto";
+        }
+        if (low.indexOf("(dorso) — 1.") !== -1) {
+            return "ex-upper-dorso";
+        }
+        if (low.indexOf("(spalle) — 1.") !== -1) {
+            return "ex-upper-spalle";
+        }
+        if (low.indexOf("(bicipiti) — 1.") !== -1) {
+            return "ex-upper-bicipiti";
+        }
+        if (low.indexOf("(tricipiti) — 1.") !== -1) {
+            return "ex-upper-tricipiti";
+        }
+        if (low.indexOf("(postura) — 1.") !== -1) {
+            return "ex-upper-postura";
+        }
+    }
+    return "";
+}
+
+function FormatPlanDateItalian(iso_date) {
+    if (!iso_date) {
+        return "";
+    }
+    const parts = iso_date.split("-");
+    if (parts.length !== 3) {
+        return iso_date;
+    }
+    const months = [
+        "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
+        "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"
+    ];
+    const day = parseInt(parts[2], 10);
+    const month_name = months[parseInt(parts[1], 10) - 1] || parts[1];
+    return day + " " + month_name + " " + parts[0];
+}
+
+function FormatCategoryBadges(raw_text) {
+    if (!raw_text || raw_text === "—" || raw_text === "&mdash;" || raw_text === "-") {
+        return "&mdash;";
+    }
+    const tokens = raw_text.split("+");
+    let badges_html = '<div class="tag-list">';
+    for (let idx = 0; idx < tokens.length; idx++) {
+        const label = tokens[idx].trim();
+        if (!label) {
+            continue;
+        }
+        const upper_label = label.toUpperCase();
+        let badge_cls = "badge-default";
+        let target_href = "#section-strength";
+
+        if (upper_label.indexOf("GYM-A1") !== -1) {
+            badge_cls = "badge-gym";
+            target_href = "#routine-0";
+        } else if (upper_label.indexOf("GYM-A2") !== -1) {
+            badge_cls = "badge-gym";
+            target_href = "#routine-1";
+        } else if (upper_label.indexOf("GYM-B1") !== -1) {
+            badge_cls = "badge-gym";
+            target_href = "#routine-2";
+        } else if (upper_label.indexOf("GYM-B2") !== -1) {
+            badge_cls = "badge-gym";
+            target_href = "#ex-gym-b2";
+        } else if (upper_label.indexOf("ANKLE") !== -1) {
+            badge_cls = "badge-ankle";
+            target_href = "#ex-ankle-pro";
+        } else if (upper_label.indexOf("MOB") !== -1) {
+            badge_cls = "badge-mob";
+            target_href = "#ex-mob-10";
+        } else if (upper_label.indexOf("UPPER") !== -1) {
+            badge_cls = "badge-upper";
+            if (upper_label.indexOf("PETTO") !== -1) {
+                target_href = "#ex-upper-petto";
+            } else if (upper_label.indexOf("DORSO") !== -1) {
+                target_href = "#ex-upper-dorso";
+            } else if (upper_label.indexOf("SPALLE") !== -1) {
+                target_href = "#ex-upper-spalle";
+            } else if (upper_label.indexOf("BICIPITI") !== -1) {
+                target_href = "#ex-upper-bicipiti";
+            } else if (upper_label.indexOf("TRICIPITI") !== -1) {
+                target_href = "#ex-upper-tricipiti";
+            } else if (upper_label.indexOf("POSTURA") !== -1) {
+                target_href = "#ex-upper-postura";
+            } else {
+                target_href = "#routine-4";
+            }
+        } else if (upper_label.indexOf("GYM") !== -1) {
+            badge_cls = "badge-gym";
+        }
+
+        badges_html += '<a href="' + target_href + '" class="plan-badge ' + badge_cls + '">' + label + "</a>";
+    }
+    badges_html += "</div>";
+    return badges_html;
+}
+
 function RenderClinicalSection(clinical_data) {
     const container = document.getElementById("section-clinical");
     if (!container || !clinical_data) {
@@ -14,39 +159,40 @@ function RenderClinicalSection(clinical_data) {
     }
     container.style.display = "block";
 
-    let items_html = "";
+    let html = "<h2>" + (clinical_data.section_title || "1. Quadro Clinico") + "</h2>";
     const blocks = clinical_data.blocks || [];
-    for (let index = 0; index < blocks.length; index++) {
-        const block = blocks[index];
+
+    for (let idx = 0; idx < blocks.length; idx++) {
+        const block = blocks[idx];
         let sub_html = "";
         if (block.sub_items && block.sub_items.length > 0) {
-            sub_html += "<ul>";
-            for (let sub_idx = 0; sub_idx < block.sub_items.length; sub_idx++) {
-                sub_html += "<li>" + block.sub_items[sub_idx] + "</li>";
+            sub_html = "<ul>";
+            for (let s_idx = 0; s_idx < block.sub_items.length; s_idx++) {
+                sub_html += "<li>" + block.sub_items[s_idx] + "</li>";
             }
             sub_html += "</ul>";
         }
-        items_html += "<li><strong>" + block.title + ":</strong> " + block.content + sub_html + "</li>";
-    }
-
-    let alert_html = "";
-    if (clinical_data.alert_box) {
-        const alert_items = clinical_data.alert_box.items || [];
-        let list_str = "";
-        for (let idx = 0; idx < alert_items.length; idx++) {
-            list_str += "<li>" + alert_items[idx] + "</li>";
-        }
-        alert_html =
-            '<div class="alert-box">' +
-                '<strong class="title">' + clinical_data.alert_box.title + "</strong>" +
-                "<ul>" + list_str + "</ul>" +
+        html +=
+            '<div class="card">' +
+                '<div class="card-title">' + block.title + "</div>" +
+                "<p>" + block.content + "</p>" +
+                sub_html +
             "</div>";
     }
 
-    container.innerHTML =
-        "<h2>" + (clinical_data.section_title || "1. Quadro Clinico & Profilo") + "</h2>" +
-        '<div class="card"><ul>' + items_html + "</ul></div>" +
-        alert_html;
+    if (clinical_data.alert_box) {
+        let alert_items = "";
+        for (let a_idx = 0; a_idx < clinical_data.alert_box.items.length; a_idx++) {
+            alert_items += "<li>" + clinical_data.alert_box.items[a_idx] + "</li>";
+        }
+        html +=
+            '<div class="alert-box">' +
+                '<div class="alert-title">' + clinical_data.alert_box.title + "</div>" +
+                "<ul>" + alert_items + "</ul>" +
+            "</div>";
+    }
+
+    container.innerHTML = html;
 }
 
 function RenderProtocolSection(protocol_data) {
@@ -58,14 +204,21 @@ function RenderProtocolSection(protocol_data) {
 
     let rows_html = "";
     const rows = protocol_data.rows || [];
-    for (let index = 0; index < rows.length; index++) {
-        rows_html += "<tr><td><strong>" + rows[index].area + "</strong></td><td>" + rows[index].details + "</td></tr>";
+    for (let idx = 0; idx < rows.length; idx++) {
+        rows_html +=
+            "<tr>" +
+                "<td><strong>" + rows[idx].area + "</strong></td>" +
+                "<td>" + rows[idx].details + "</td>" +
+            "</tr>";
     }
 
     container.innerHTML =
         "<h2>" + (protocol_data.section_title || "2. Protocollo Operativo") + "</h2>" +
         "<table>" +
-            '<thead><tr><th style="width:22%;">Area Operativa</th><th>Protocollo Ufficiale Integrato</th></tr></thead>' +
+            "<thead><tr>" +
+                '<th style="width:18%;">Area</th>' +
+                '<th style="width:82%;">Regole Operative &amp; Parametri</th>' +
+            "</tr></thead>" +
             "<tbody>" + rows_html + "</tbody>" +
         "</table>";
 }
@@ -151,8 +304,10 @@ function RenderStrengthSection(strength_data) {
             const ex = routine.exercises[e_idx];
             const yt_attr = ex.yt_id ? ' data-yt="' + ex.yt_id + '"' : "";
             const grp_cls = ex.row_group ? ' class="row-group-' + ex.row_group + '"' : "";
+            const ex_anchor = GetExerciseAnchorId(ex.name, r_idx);
+            const id_attr = ex_anchor ? ' id="' + ex_anchor + '"' : "";
             rows_html +=
-                "<tr" + grp_cls + ">" +
+                "<tr" + id_attr + grp_cls + ">" +
                     "<td><strong>" + ex.name + "</strong><br>" + ex.dose + "</td>" +
                     "<td>" + ex.load + "</td>" +
                     "<td>" + ex.cues + "</td>" +
@@ -160,7 +315,7 @@ function RenderStrengthSection(strength_data) {
                 "</tr>";
         }
         html +=
-            "<h3>" + routine.title + "</h3>" +
+            '<h3 id="routine-' + r_idx + '">' + routine.title + "</h3>" +
             "<table>" +
                 "<thead><tr>" +
                     '<th style="width:24%;">Esercizio &amp; Dose</th>' +
@@ -175,51 +330,6 @@ function RenderStrengthSection(strength_data) {
     container.innerHTML = html;
 }
 
-function FormatCategoryBadges(raw_text) {
-    if (!raw_text || raw_text === "—" || raw_text === "&mdash;" || raw_text === "-") {
-        return "&mdash;";
-    }
-    const tokens = raw_text.split("+");
-    let badges_html = '<div class="tag-list">';
-    for (let idx = 0; idx < tokens.length; idx++) {
-        const label = tokens[idx].trim();
-        if (!label) {
-            continue;
-        }
-        const upper_label = label.toUpperCase();
-        let badge_cls = "badge-default";
-        if (upper_label.indexOf("GYM") !== -1) {
-            badge_cls = "badge-gym";
-        } else if (upper_label.indexOf("ANKLE") !== -1) {
-            badge_cls = "badge-ankle";
-        } else if (upper_label.indexOf("UPPER") !== -1) {
-            badge_cls = "badge-upper";
-        } else if (upper_label.indexOf("MOB") !== -1) {
-            badge_cls = "badge-mob";
-        }
-        badges_html += '<span class="plan-badge ' + badge_cls + '">' + label + "</span>";
-    }
-    badges_html += "</div>";
-    return badges_html;
-}
-
-function FormatPlanDateItalian(iso_date) {
-    if (!iso_date) {
-        return "";
-    }
-    const parts = iso_date.split("-");
-    if (parts.length !== 3) {
-        return iso_date;
-    }
-    const months = [
-        "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
-        "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"
-    ];
-    const day = parseInt(parts[2], 10);
-    const month_name = months[parseInt(parts[1], 10) - 1] || parts[1];
-    return day + " " + month_name + " " + parts[0];
-}
-
 function RenderScheduleSection(schedule_data, meta_data) {
     const container = document.getElementById("section-schedule");
     if (!container || !schedule_data) {
@@ -229,6 +339,9 @@ function RenderScheduleSection(schedule_data, meta_data) {
 
     const is_cyclic = meta_data && (meta_data.end_date === "forever" || meta_data.plan_type === "cyclic");
     const today_weekday = GetCurrentItalianWeekday().toLowerCase();
+    const now_date = new Date();
+    const today_midnight = new Date(now_date.getFullYear(), now_date.getMonth(), now_date.getDate()).getTime();
+    let has_today_anchor = false;
 
     let period_banner = "";
     if (meta_data && meta_data.start_date) {
@@ -264,13 +377,22 @@ function RenderScheduleSection(schedule_data, meta_data) {
         let rows_html = "";
         for (let d_idx = 0; d_idx < week.days.length; d_idx++) {
             const day = week.days[d_idx];
+            const parsed_d = !is_cyclic ? ParseItalianDayRowDate(day.date, week.header) : null;
+            const is_today_exact = parsed_d !== null && parsed_d.getTime() === today_midnight;
             const is_today_cyclic = is_cyclic && day.date && day.date.toLowerCase().indexOf(today_weekday) !== -1;
-            const highlight = day.is_race_day || is_today_cyclic;
-            const row_style = highlight ? ' style="background:#fdf0e8;"' : "";
+            const is_today = is_today_exact || is_today_cyclic;
+            const highlight = day.is_race_day || is_today;
+            const row_style = highlight ? ' style="background:#fdf0e8; border-color:#c2410c;"' : "";
+            let row_id_attr = "";
+            if (is_today && !has_today_anchor) {
+                row_id_attr = ' id="today-workout"';
+                has_today_anchor = true;
+            }
+            const today_tag = is_today ? ' <span style="background:#c2410c; color:#ffffff; font-size:7pt; padding:1px 5px; border-radius:3px; margin-left:4px; vertical-align:middle;">OGGI</span>' : "";
             const shoe_html = day.shoe ? " <em>(" + day.shoe + ")</em>" : "";
             rows_html +=
-                "<tr" + row_style + ">" +
-                    "<td><strong>" + day.date + "</strong></td>" +
+                "<tr" + row_id_attr + row_style + ">" +
+                    "<td><strong>" + day.date + "</strong>" + today_tag + "</td>" +
                     "<td>" + day.run + shoe_html + "</td>" +
                     "<td>" + FormatCategoryBadges(day.gym) + "</td>" +
                     "<td>" + FormatCategoryBadges(day.mobility) + "</td>" +
@@ -278,12 +400,12 @@ function RenderScheduleSection(schedule_data, meta_data) {
         }
 
         html +=
-            '<table class="week-table">' +
+            '<table style="margin-bottom:4px;">' +
                 "<thead><tr>" +
                     '<th style="width:11%;">' + (is_cyclic ? "Giorno" : "Data") + "</th>" +
-                    '<th style="width:53%;">Piano Allenamento Corsa &amp; Scarpe</th>' +
-                    '<th style="width:20%;">Categoria Gym &amp; Caviglie</th>' +
-                    '<th style="width:16%;">Upper &amp; Mob</th>' +
+                    '<th style="width:57%;">Piano Allenamento Corsa &amp; Scarpe</th>' +
+                    '<th style="width:17%;">Categoria Gym &amp; Caviglie</th>' +
+                    '<th style="width:15%;">Upper &amp; Mob</th>' +
                 "</tr></thead>" +
                 "<tbody>" + rows_html + "</tbody>" +
             "</table>";
@@ -326,11 +448,40 @@ async function LoadTrainingPlan() {
         if (typeof ResolveYoutubeLinks === "function") {
             ResolveYoutubeLinks();
         }
+
+        if (document.getElementById("today-workout")) {
+            const jump_btns = document.querySelectorAll(".jump-primary, .back-to-schedule-btn");
+            for (let j = 0; j < jump_btns.length; j++) {
+                jump_btns[j].setAttribute("href", "#today-workout");
+            }
+        }
     } catch (error) {
         document.getElementById("plan-title").textContent = "Errore caricamento piano";
         document.getElementById("plan-subtitle").textContent = "Verifica il percorso: " + json_path;
     }
 }
+
+function HighlightSelectedExerciseGroup() {
+    const prev_active = document.querySelectorAll(".active-target-group, .active-target-first");
+    for (let i = 0; i < prev_active.length; i++) {
+        prev_active[i].classList.remove("active-target-group", "active-target-first");
+    }
+    const current_hash = window.location.hash;
+    if (!current_hash || (current_hash.indexOf("#ex-upper-") !== 0 && current_hash !== "#ex-mob-10")) {
+        return;
+    }
+    const target_row = document.querySelector(current_hash);
+    if (!target_row) {
+        return;
+    }
+    target_row.classList.add("active-target-group", "active-target-first");
+    const next_row = target_row.nextElementSibling;
+    if (next_row && next_row.tagName === "TR") {
+        next_row.classList.add("active-target-group");
+    }
+}
+
+window.addEventListener("hashchange", HighlightSelectedExerciseGroup);
 
 window.addEventListener("DOMContentLoaded", function () {
     LoadTrainingPlan();
