@@ -296,3 +296,11 @@ h3 {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
 }
+
+/* 6 colori pastello dedicati per i giorni Lun-Sab nella scheda UPPER-TONE */
+tr.row-group-day-1 td { background-color: #eff6ff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+tr.row-group-day-2 td { background-color: #f0fdf4 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+tr.row-group-day-3 td { background-color: #fff7ed !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+tr.row-group-day-4 td { background-color: #faf5ff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+tr.row-group-day-5 td { background-color: #fefce8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+tr.row-group-day-6 td { background-color: #f8fafc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
