@@ -65,7 +65,7 @@
             },
             {
                 "area": "Margine di Manovra",
-                "details": "<strong>Mai raddoppiare o comprimere:</strong> un allenamento saltato si archivia. <strong>1) Lungo Sabato (Priorità #1):</strong> se salta, spostarlo alla Domenica cancellando la corsa rigenerante (Lunedì riposo corsa). <strong>2) Medio/Collinare (Priorità #2):</strong> accorciare del 20–30% mantenendo il ritmo, oppure trasformare in 45' facili Z2. <strong>3) Rigeneranti Mer/Dom (Priorità #3):</strong> sacrificabili a zero impatto. <strong>4) GYM saltata:</strong> non recuperare Ven/Sab pre-lungo; usare versione Express 12' (2 serie dei primi 2 esercizi) o recuperare <code>ANKLE-PRO</code> (5') la sera."
+                "details": "<strong>Regola Base (Mai raddoppiare o comprimere):</strong> un allenamento saltato si archivia, non si recupera comprimendo i giorni successivi. <strong>1) Lungo Sabato (Priorità #1):</strong> se salta, spostarlo a Domenica cancellando la rigenerante (Lunedì riposo corsa). <strong>2) Medio/Collinare (Priorità #2):</strong> accorciare del 20–30% mantenendo i ritmi, oppure trasformare in 45' facili Z2 (mai spostare lavori di ritmo a Gio/Ven pre-lungo). <strong>3) Rigeneranti Mer/Dom (Priorità #3):</strong> sacrificabili a zero impatto. <strong>4) GYM saltata:</strong> mai recuperare Ven/Sab pre-lungo; usare versione Express 12' (2 serie dei primi 2 esercizi) o solo <code>ANKLE-PRO</code> (5') la sera.<br><strong>Stop Prolungato (3–7 giorni):</strong> <em>3–4 gg:</em> riprendere dal giorno corrente riducendo il primo lungo del 25–30% e correndo i primi 2 gg solo in Z1/Z2. <em>5–7 gg (febbre/virus):</em> attendere 24–48h senza febbre, poi 1 settimana di transizione (40–50' facili a giorni alterni, zero qualità/dislivello).<br><strong>Semaforo Clinico Anca/Bacino (0–10):</strong> <em>0–1/10</em> (sparisce dopo 5–10' risc.): ok | <em>2–3/10</em> (percepibile ma passo fluido): rallentare in Z1, evitare salite/discese ripide e accorciare | <em>&ge;4/10 o altera l'appoggio:</em> <strong>STOP immediato</strong> + 48h scarico gambe e calore dolce serale."
             }
         ]
     },
@@ -205,7 +205,7 @@
     },
     "strength": {
         "section_title": "4. Schede Dettagliate Forza Gambe, Caviglie & Mobilità (Con Carichi, Attrezzi & Video)",
-        "intro": "<strong>Attrezzatura &amp; Progressione Carichi:</strong> Manubri/KB, Bilanciere dritto o sagomato, Box pliometrico (40–45 cm), Elastici/Cavo, Panca/Gradino. Partire dal limite inferiore in Sett. 2–3 (fastidio miofasciale anca/bacino &le; 1–2/10, mai a cedimento); ridurre i carichi del 35% in Tapering (Sett. 11–12). <strong>Frequenza:</strong> 2 sedute GYM gambe/sett. (Lun GYM-A1 + Gio GYM-B1; GYM-A2 solo core/anti-rotazione quando previsto), <strong>ANKLE-PRO</strong> 2 volte/sett. e <strong>MOB-10 + Caviglie (12')</strong> tutte le sere. <strong>Domenica:</strong> ZERO GYM e ZERO Upper (solo corsa).",
+        "intro": "<strong>Attrezzatura &amp; Progressione Carichi:</strong> Manubri/KB, Bilanciere dritto o sagomato, Box pliometrico (40–45 cm), Elastici/Cavo, Panca/Gradino. Partire dal limite inferiore in Sett. 2–3 (fastidio miofasciale anca/bacino &le; 1–2/10, mai a cedimento); ridurre i carichi del 35% in Tapering (Sett. 11–12). <strong>Frequenza:</strong> 2 sedute GYM gambe/sett. (Lun GYM-A1 + Gio GYM-B1; GYM-A2 core/anti-rotazione Venerdì leggero o scarico), <strong>ANKLE-PRO</strong> 2 volte/sett. e <strong>MOB-10 + Caviglie (12')</strong> 4 sere in Sett. 2–4 (rientro), poi <strong>2 sere mirate (Mar/Gio)</strong> da Sett. 5 in poi (tensione dolce 4–5/10, mai forzare). <strong>Domenica:</strong> ZERO GYM e ZERO Upper (solo corsa).",
         "routines": [
             {
                 "title": "GYM-A1 — Forza Funzionale, Glutei & Stabilità Bacino (Lunedì — 30')",
@@ -345,7 +345,7 @@
                         "yt_id": "doJmPLrnKP4"
                     },
                     {
-                        "name": "MOB-10 + Caviglie (4 Sere: Lun–Gio)",
+                        "name": "MOB-10 + Caviglie (Sett. 2–4: Lun–Gio | Sett. 5+: Mar/Gio)",
                         "dose": "10' + 2' (2&times;10/lato)",
                         "load": "Corpo libero + Muro (Knee-to-Wall)",
                         "cues": "90/90 Hip Switch + Couch Stretch (10') + Knee-to-Wall al muro (2' per dorsiflessione caviglie).",
@@ -357,7 +357,7 @@
     },
     "schedule": {
         "section_title": "5. Piano Giorno per Giorno — \"Zero Massacro Reale\" (9 Dicembre 2026 — 6 Marzo 2027)",
-        "intro": "<strong>Struttura del Piano Rivisto:</strong> Ciclo 2:1 (2 settimane carico + 1 scarico), picco massimo 75–82 km/sett., zero back-to-back trail distruttivi (domenica post-lungo max 35–55' piano rigenerante), <strong>2 sedute GYM gambe/sett.</strong> (Lun GYM-A1 + Gio GYM-B1; GYM-A2 core/anti-rotazione Venerdì leggero o scarico), <strong>ANKLE-PRO</strong> 2 volte/sett. (Lun + Gio) e <strong>MOB-10 + Caviglie (12')</strong> tutte le sere. <strong>Ritmi:</strong> Z1 5:00\"-5:20\"/km | Z2 4:40\"-4:55\"/km | Medio 4:20\"-4:30\"/km | Tetto Qualità 4:12\"-4:18\"/km (mai &lt;4:10\"/km).",
+        "intro": "<strong>Struttura del Piano Rivisto:</strong> Ciclo 2:1 (2 settimane carico + 1 scarico), picco massimo 75–82 km/sett., zero back-to-back trail distruttivi (domenica post-lungo max 35–55' piano rigenerante), <strong>2 sedute GYM gambe/sett.</strong> (Lun GYM-A1 + Gio GYM-B1; GYM-A2 core/anti-rotazione Venerdì leggero o scarico), <strong>ANKLE-PRO</strong> 2 volte/sett. (Lun + Gio) e <strong>MOB-10 + Caviglie (12')</strong> 4 sere in Sett. 2–4, poi 2 sere mirate (Mar/Gio) da Sett. 5. <strong>Ritmi:</strong> Z1 5:00\"-5:20\"/km | Z2 4:40\"-4:55\"/km | Medio 4:20\"-4:30\"/km | Tetto Qualità 4:12\"-4:18\"/km (mai &lt;4:10\"/km).",
         "weeks": [
             {
                 "header": "SETTIMANA 1 (9–13 Dic 2026) — SCARICO MIOFASCIALE & CONTROLLO EMATICO",
@@ -574,7 +574,7 @@
                         "run": "Riposo corsa (o 35' rulli agilità)",
                         "shoe": "",
                         "gym": "GYM-A1 + ANKLE-PRO",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Mar 5 Gen",
@@ -588,7 +588,7 @@
                         "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Gio 7 Gen",
@@ -629,7 +629,7 @@
                         "run": "Riposo corsa (o 35' rulli agilità)",
                         "shoe": "",
                         "gym": "GYM-A1 + ANKLE-PRO",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Mar 12 Gen",
@@ -643,7 +643,7 @@
                         "run": "9 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Gio 14 Gen",
@@ -684,7 +684,7 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "GYM-B2 (isometria) + ANKLE-PRO",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Mar 19 Gen",
@@ -698,7 +698,7 @@
                         "run": "7 km corsa rigenerante 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Gio 21 Gen",
@@ -739,7 +739,7 @@
                         "run": "Riposo corsa (o 35' rulli agilità)",
                         "shoe": "",
                         "gym": "GYM-A1 + ANKLE-PRO",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Mar 26 Gen",
@@ -753,7 +753,7 @@
                         "run": "9 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Gio 28 Gen",
@@ -794,7 +794,7 @@
                         "run": "Riposo corsa (scarico muscolare 48h pre-esami)",
                         "shoe": "",
                         "gym": "ANKLE-PRO (no sovraccarico CPK)",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Mar 2 Feb",
@@ -808,7 +808,7 @@
                         "run": "<strong>PRELIEVO CONTROLLO FEBBRAIO (ore 7:30).</strong> Pom: 10 km corsa facile Z2 4:45\"-4:55\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Gio 4 Feb",
@@ -849,7 +849,7 @@
                         "run": "Riposo corsa (o 35' rulli agilità)",
                         "shoe": "",
                         "gym": "GYM-A1 + ANKLE-PRO",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Mar 9 Feb",
@@ -863,7 +863,7 @@
                         "run": "9 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Gio 11 Feb",
@@ -905,7 +905,7 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "GYM-A1 (-35% carico) + ANKLE-PRO",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Mar 16 Feb",
@@ -919,7 +919,7 @@
                         "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Gio 18 Feb",
@@ -960,7 +960,7 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Mar 23 Feb",
@@ -974,7 +974,7 @@
                         "run": "7 km corsa rigenerante 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
-                        "mobility": "Upper + MOB-10"
+                        "mobility": "Upper"
                     },
                     {
                         "date": "Gio 25 Feb",
@@ -1015,7 +1015,7 @@
                         "run": "Riposo corsa + controllo materiale obbligatorio",
                         "shoe": "",
                         "gym": "—",
-                        "mobility": "Upper leggero + MOB-10"
+                        "mobility": "Upper leggero"
                     },
                     {
                         "date": "Mar 2 Mar",
@@ -1029,7 +1029,7 @@
                         "run": "5 km corsa rigenerante 5:05\"-5:20\"/km + inizio carico glicogeno",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
-                        "mobility": "MOB-10"
+                        "mobility": "—"
                     },
                     {
                         "date": "Gio 4 Mar",
@@ -1043,7 +1043,7 @@
                         "run": "25' (~4,5 km) sgambata pre-gara 5:05\"-5:20\"/km + 3 allunghi + ritiro pettorale (Tabella C)",
                         "shoe": "",
                         "gym": "—",
-                        "mobility": "MOB-10"
+                        "mobility": "—"
                     },
                     {
                         "date": "Sab 6 Mar",
