@@ -1,0 +1,66 @@
+﻿{
+    "meta": {
+        "title": "PIANO DI PREPARAZIONE - NOME GARA O CICLO",
+        "subtitle": "Programmazione Atletica, Forza & Nutrizione",
+        "start_date": "2027-01-01",
+        "end_date": "2027-06-30",
+        "plan_type": "race"
+    },
+    "protocol": {
+        "section_title": "1. Linee Guida Operative, Ritmi & Scarpe",
+        "rows": [
+            {
+                "area": "Ritmi di Riferimento",
+                "details": "<strong>Z1:</strong> 5:10\"-5:30\"/km &bull; <strong>Z2:</strong> 4:45\"-5:00\"/km &bull; <strong>Medio:</strong> 4:20\"-4:30\"/km"
+            },
+            {
+                "area": "Scarpiera",
+                "details": "<strong>Scarpa Strada 1:</strong> lavori in piano &bull; <strong>Scarpa Trail 1:</strong> uscite su sentiero"
+            }
+        ]
+    },
+    "strength": {
+        "section_title": "2. Forza & Mobilita",
+        "intro": "<strong>Frequenza:</strong> 1-2 sedute a settimana.",
+        "routines": [
+            {
+                "title": "GYM-BASE - Forza Funzionale (30')",
+                "exercises": [
+                    {
+                        "name": "1. Bulgarian Split Squat",
+                        "dose": "3 &times; 8/lato (rec. 90\")",
+                        "load": "Corpo libero o manubri",
+                        "cues": "Ginocchio allineato al 2&deg; dito, spinta dal tallone.",
+                        "yt_id": "lG3MsPmEQQk"
+                    }
+                ]
+            }
+        ]
+    },
+    "schedule": {
+        "section_title": "3. Piano Giorno per Giorno",
+        "intro": "<strong>Note:</strong> Se end_date = 'forever', usare i giorni della settimana (Lunedi-Domenica).",
+        "weeks": [
+            {
+                "header": "SETTIMANA 1 - BASE AEROBICA",
+                "diet_tag": "",
+                "days": [
+                    {
+                        "date": "Lunedi",
+                        "run": "Riposo corsa",
+                        "shoe": "",
+                        "gym": "GYM-BASE",
+                        "mobility": "MOB-10"
+                    },
+                    {
+                        "date": "Martedi",
+                        "run": "10 km corsa facile Z2",
+                        "shoe": "Scarpa Strada 1",
+                        "gym": "&mdash;",
+                        "mobility": "&mdash;"
+                    }
+                ]
+            }
+        ]
+    }
+}
