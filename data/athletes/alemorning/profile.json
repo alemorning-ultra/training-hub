@@ -73,27 +73,39 @@
     "gear_rotation": [
         {
             "model": "Saucony Azura",
-            "role": "Rientro Sett. 3-4 + Poetto"
+            "role": "Strada: rientro Sett. 3-4 + Poetto"
         },
         {
             "model": "NB Rebel v5",
-            "role": "Z2 e sterrato bianco Molentargius"
+            "role": "Strada: Z2 e sterrato bianco Molentargius"
         },
         {
             "model": "Adidas Hyperboost Run",
-            "role": "Volume piano/ondulato da Sett. 5"
-        },
-        {
-            "model": "La Sportiva Prodigio Pro",
-            "role": "Trail da Sett. 5 + Gara 100K Marganai"
-        },
-        {
-            "model": "Hoka Stinson 8",
-            "role": "Solo pietraie estreme"
+            "role": "Strada: volume piano/ondulato da Sett. 5"
         },
         {
             "model": "Saucony Endorphin Pro 4",
-            "role": "Vietate fino a metà Febbraio"
+            "role": "Strada: vietate fino a metà Febbraio"
+        },
+        {
+            "model": "Asics Trabuco Max 5",
+            "role": "Trail: rientro Sett. 2-4 + lunghi corribili Sett. 5, 7"
+        },
+        {
+            "model": "Asics Trabuco 14",
+            "role": "Trail: misto/collinare Sett. 6, 8, 12"
+        },
+        {
+            "model": "La Sportiva Prodigio Max",
+            "role": "Trail: lunghissimi volume Sett. 9-10"
+        },
+        {
+            "model": "La Sportiva Prodigio Pro",
+            "role": "Trail: test specifici Sett. 8, 11 + Gara 100K Marganai"
+        },
+        {
+            "model": "Hoka Stinson 8",
+            "role": "Trail: solo pietraie estreme"
         }
     ],
     "supplements": {
