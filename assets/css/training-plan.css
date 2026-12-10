@@ -244,39 +244,40 @@ a.yt-btn:hover {
 }
 .plan-badge {
     display: inline-block;
-    padding: 2px 6px;
+    padding: 2px 7px;
     border-radius: 4px;
     font-size: 7.4pt;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.3;
     white-space: nowrap;
+    letter-spacing: 0.2px;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
 }
 .badge-gym {
-    background-color: #dbeafe;
-    color: #1e40af;
-    border: 1px solid #bfdbfe;
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border: 1px solid #1e40af;
 }
 .badge-ankle {
-    background-color: #fef3c7;
-    color: #92400e;
-    border: 1px solid #fde68a;
+    background-color: #d97706;
+    color: #ffffff;
+    border: 1px solid #b45309;
 }
 .badge-upper {
-    background-color: #dcfce7;
-    color: #166534;
-    border: 1px solid #bbf7d0;
+    background-color: #15803d;
+    color: #ffffff;
+    border: 1px solid #166534;
 }
 .badge-mob {
-    background-color: #f3e8ff;
-    color: #6b21a8;
-    border: 1px solid #e9d5ff;
+    background-color: #7e22ce;
+    color: #ffffff;
+    border: 1px solid #6b21a8;
 }
 .badge-default {
-    background-color: #f1f5f9;
-    color: #334155;
-    border: 1px solid #e2e8f0;
+    background-color: #475569;
+    color: #ffffff;
+    border: 1px solid #334155;
 }
 
 /* Riquadro evidenziato per sottotitoli h3 (Tabelle Alimentari & Schede Forza) */
@@ -304,3 +305,179 @@ tr.row-group-day-3 td { background-color: #fff7ed !important; -webkit-print-colo
 tr.row-group-day-4 td { background-color: #faf5ff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 tr.row-group-day-5 td { background-color: #fefce8 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 tr.row-group-day-6 td { background-color: #f8fafc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Barra navigazione rapida (visibile su schermo, nascosta in stampa) */
+.mobile-jump-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 14px 0;
+    padding: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+}
+.jump-pill {
+    text-decoration: none;
+    font-size: 8.2pt;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+}
+.jump-pill.jump-primary {
+    background: #c2410c;
+    color: #ffffff;
+    border-color: #c2410c;
+}
+
+/* Ottimizzazione leggibilita Mobile: schede verticali impilate senza scroll orizzontale */
+@media screen and (max-width: 768px) {
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        font-size: 14px;
+        padding: 8px;
+    }
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+    }
+    .floating-nav-btn,
+    .floating-export-btn {
+        position: static;
+        display: inline-block;
+        margin: 0 6px 10px 0;
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+    .jump-pill {
+        font-size: 13px;
+        padding: 7px 12px;
+    }
+    h1 {
+        font-size: 18px;
+    }
+    h2 {
+        font-size: 16px;
+    }
+    h3 {
+        font-size: 14px;
+    }
+    .week-header {
+        font-size: 13.5px;
+        padding: 8px 10px;
+        line-height: 1.35;
+    }
+    table, thead, tbody, tr, td {
+        display: block;
+        width: 100%;
+    }
+    thead {
+        display: none;
+    }
+    tr {
+        margin-bottom: 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 8px 10px;
+        background: #ffffff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    td {
+        border: none !important;
+        padding: 4px 0 !important;
+        min-width: 0 !important;
+        font-size: 13.5px;
+        line-height: 1.4;
+    }
+    td:first-child {
+        font-size: 14.5px;
+        border-bottom: 1px solid #e2e8f0 !important;
+        padding-bottom: 6px !important;
+        margin-bottom: 4px;
+    }
+    td:empty {
+        display: none;
+    }
+    .plan-badge {
+        font-size: 11.5px;
+        padding: 3px 8px;
+    }
+    .yt-btn {
+        display: inline-block;
+        margin-top: 4px;
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+}
+
+/* Stile link interattivi sui badge e pulsante rapido ritorno agli allenamenti */
+a.plan-badge {
+    text-decoration: none;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+a.plan-badge:hover {
+    opacity: 0.85;
+    text-decoration: underline;
+}
+.back-to-schedule-btn {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: #1e293b;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 8.5pt;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 24px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    z-index: 999;
+}
+.back-to-schedule-btn:hover {
+    background: #c2410c;
+}
+
+/* Evidenziazione visiva quando si clicca su un badge del calendario (:target) */
+h3:target {
+    background-color: #ffedd5 !important;
+    border-left: 6px solid #c2410c !important;
+    box-shadow: 0 0 0 2px #c2410c;
+}
+h3:target::after {
+    content: "SELEZIONATO";
+    display: inline-block;
+    background: #c2410c;
+    color: #ffffff;
+    font-size: 7pt;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+tr:target,
+tr.active-target-group {
+    outline: 2px solid #c2410c !important;
+    background-color: #fff7ed !important;
+}
+tr:target td:first-child::after,
+tr.active-target-first td:first-child::after {
+    content: "SELEZIONATO";
+    display: inline-block;
+    background: #c2410c;
+    color: #ffffff;
+    font-size: 7pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+tr.row-group-mob td { background-color: #faf5ff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

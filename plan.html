@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Piano di Preparazione — Training Hub</title>
     <link rel="stylesheet" href="assets/css/training-plan.css">
 </head>
@@ -15,6 +16,14 @@
             <p class="sub" id="plan-subtitle"></p>
         </div>
 
+        <nav class="no-print mobile-jump-bar" aria-label="Navigazione rapida sezioni">
+            <a href="#section-schedule" class="jump-pill jump-primary">Vai agli Allenamenti &darr;</a>
+            <a href="#section-strength" class="jump-pill">Forza &amp; Upper</a>
+            <a href="#section-nutrition" class="jump-pill">Dieta</a>
+            <a href="#section-protocol" class="jump-pill">Protocollo</a>
+            <a href="#section-clinical" class="jump-pill">Clinica</a>
+        </nav>
+
         <div id="section-clinical" style="display:none;"></div>
         <div id="section-protocol" style="display:none;"></div>
         <div id="section-nutrition" style="display:none;"></div>
@@ -26,5 +35,6 @@
 
     <script src="assets/js/app.js"></script>
     <script src="assets/js/plan-loader.js"></script>
+    <a href="#section-schedule" class="no-print back-to-schedule-btn" title="Torna al calendario">Allenamenti &uarr;</a>
 </body>
 </html>

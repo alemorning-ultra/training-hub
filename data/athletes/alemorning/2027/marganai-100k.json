@@ -205,10 +205,10 @@
     },
     "strength": {
         "section_title": "4. Schede Dettagliate Forza Gambe, Upper Home Gym, Caviglie & Mobilità (Con Carichi & Video)",
-        "intro": "<strong>Attrezzatura &amp; Progressione Carichi:</strong> Manubri/KB, Bilanciere lungo e sagomato (EZ), Box pliometrico (40–45 cm), Elastici, Panca/Gradino, Sbarra trazioni. Partire dal limite inferiore in Sett. 2–3 (fastidio miofasciale anca/bacino &le; 1–2/10, mai a cedimento); ridurre i carichi del 35% in Tapering (Sett. 11–12). <strong>Sequenza Fisiologica &amp; Sostenibilità Lavoro (Lun–Sab 1 gruppo Upper/gg ~10–12' + ANKLE-PRO Mer/Ven):</strong> Lun <code>GYM-A1</code> + <code>Upper (Petto)</code> &bull; Mar <code>Upper (Dorso)</code> + <code>MOB-10</code> &bull; Mer <code>ANKLE-PRO</code> + <code>Upper (Spalle)</code> &bull; Gio <code>GYM-B1</code> + <code>Upper (Bicipiti)</code> + <code>MOB-10</code> &bull; Ven <code>ANKLE-PRO</code> + <code>Upper (Tricipiti)</code> (+ <code>GYM-A2</code> se previsto) &bull; Sab <code>Upper (Postura, 6')</code>. <strong>Domenica:</strong> ZERO GYM e ZERO Upper (solo corsa).",
+        "intro": "",
         "routines": [
             {
-                "title": "GYM-A1 — Forza Funzionale, Glutei & Stabilità Bacino (Lunedì — 30')",
+                "title": "GYM-A1 — Forza Funzionale, Glutei & Stabilità Bacino (30')",
                 "exercises": [
                     {
                         "name": "1. Bulgarian Split Squat",
@@ -345,16 +345,25 @@
                         "yt_id": "doJmPLrnKP4"
                     },
                     {
-                        "name": "MOB-10 + Caviglie (Sett. 2–4: Lun–Gio | Sett. 5+: Mar/Gio)",
-                        "dose": "10' + 2' (2&times;10/lato)",
-                        "load": "Corpo libero + Muro (Knee-to-Wall)",
-                        "cues": "90/90 Hip Switch + Couch Stretch (10') + Knee-to-Wall al muro (2' per dorsiflessione caviglie).",
-                        "yt_id": "LMIyfly2MCU"
+                        "name": "MOB-10 — 1. Mobilità Anca (90/90 Hip Switch + Couch Stretch)",
+                        "dose": "10' (respirazione lenta, tensione 4–5/10)",
+                        "load": "Tappetino / Cuscino sotto il ginocchio",
+                        "cues": "Decomprime ileopsoas e rotatori dell'anca dopo la corsa; mai forzare il fine corsa.",
+                        "yt_id": "t4_124468-0",
+                        "row_group": "mob"
+                    },
+                    {
+                        "name": "MOB-10 — 2. Dorsiflessione Caviglia (Knee-to-Wall)",
+                        "dose": "2' (2 &times; 10/lato)",
+                        "load": "Corpo libero al muro",
+                        "cues": "Spingere il ginocchio verso il muro senza sollevare il tallone; migliora l'escursione in salita e discesa.",
+                        "yt_id": "IikP_teeLkI",
+                        "row_group": "mob"
                     }
                 ]
             },
             {
-                "title": "UPPER-TONE (Home Gym) — Sequenza Fisiologica Lun–Sab (6 Serie/Gruppo | ~10–12' | RIR 2)",
+                "title": "UPPER-TONE (Home Gym) — Tono & Postura (6 Serie/Gruppo | ~10–12' | RIR 2)",
                 "exercises": [
                     {
                         "name": "Lunedì (Petto) — 1. Distensioni su Panca",
@@ -447,7 +456,7 @@
                     {
                         "name": "Sabato (Postura) — 2. Scrollate (Shrug) con Manubri",
                         "dose": "2 &times; 12 (rec. 30\", ~6' post-lungo)",
-                        "load": "Manubri 16–20 kg/lato (Tapering Sett. 11–12: ridurre tutto a 2 serie)",
+                        "load": "Manubri 16–20 kg/lato",
                         "cues": "Elevazione controllata delle spalle con pausa 1\" in alto per rilassare il trapezio superiore.",
                         "yt_id": "cJRVVxmytaM",
                         "row_group": "day-6"
@@ -530,7 +539,7 @@
                         "date": "Gio 17 Dic",
                         "run": "9 km collinare leggero passo facile 4:50\"-5:05\"/km eq. (200 m D+)",
                         "shoe": "NB Rebel v5",
-                        "gym": "GYM-B1",
+                        "gym": "GYM-B1 (carico base, anca ≤1–2/10)",
                         "mobility": "Upper (Bicipiti) + MOB-10"
                     },
                     {
@@ -564,7 +573,7 @@
                         "date": "Lun 21 Dic",
                         "run": "Riposo corsa (o 35' rulli agilità)",
                         "shoe": "",
-                        "gym": "GYM-A1",
+                        "gym": "GYM-A1 (carico base, anca ≤1–2/10)",
                         "mobility": "Upper (Petto) + MOB-10"
                     },
                     {
@@ -585,7 +594,7 @@
                         "date": "Gio 24 Dic",
                         "run": "10 km collinare passo facile 4:45\"-5:00\"/km eq. (300 m D+)",
                         "shoe": "Saucony Azura",
-                        "gym": "GYM-B1",
+                        "gym": "GYM-B1 (carico base, anca ≤1–2/10)",
                         "mobility": "Upper (Bicipiti) + MOB-10"
                     },
                     {
@@ -1006,42 +1015,42 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "GYM-A1 (-35% carico)",
-                        "mobility": "Upper (Petto)"
+                        "mobility": "Upper (Petto - 2 serie)"
                     },
                     {
                         "date": "Mar 16 Feb",
                         "run": "Medio breve (Poetto): 3 km risc + 5 km @ 4:22\"-4:28\"/km + 2 km def",
                         "shoe": "Endorphin Pro 4 / Azura",
                         "gym": "—",
-                        "mobility": "Upper (Dorso) + MOB-10"
+                        "mobility": "Upper (Dorso - 2 serie) + MOB-10"
                     },
                     {
                         "date": "Mer 17 Feb",
                         "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle)"
+                        "mobility": "Upper (Spalle - 2 serie)"
                     },
                     {
                         "date": "Gio 18 Feb",
                         "run": "10 km collinare facile 4:45\"-4:55\"/km eq. (400 m D+)",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "GYM-B1 (-35% carico)",
-                        "mobility": "Upper (Bicipiti) + MOB-10"
+                        "mobility": "Upper (Bicipiti - 2 serie) + MOB-10"
                     },
                     {
                         "date": "Ven 19 Feb",
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Tricipiti)"
+                        "mobility": "Upper (Tricipiti - 2 serie)"
                     },
                     {
                         "date": "Sab 20 Feb",
                         "run": "Ultimo Lungo Trail: 2h30' (~21 km, 1.100 m D+) sforzo facile",
                         "shoe": "La Sportiva Prodigio Pro",
                         "gym": "—",
-                        "mobility": "Upper (Postura)"
+                        "mobility": "Upper (Postura - 2 serie)"
                     },
                     {
                         "date": "Dom 21 Feb",
@@ -1061,42 +1070,42 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Petto)"
+                        "mobility": "Upper (Petto - 2 serie)"
                     },
                     {
                         "date": "Mar 23 Feb",
                         "run": "Richiamo neuromuscolare (Poetto): 3 km risc + 4&times;800m @ 4:12\"-4:16\"/km (rec 2') + 2 km def",
                         "shoe": "Endorphin Pro 4 / Azura",
                         "gym": "—",
-                        "mobility": "Upper (Dorso) + MOB-10"
+                        "mobility": "Upper (Dorso - 2 serie) + MOB-10"
                     },
                     {
                         "date": "Mer 24 Feb",
                         "run": "7 km corsa rigenerante 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle)"
+                        "mobility": "Upper (Spalle - 2 serie)"
                     },
                     {
                         "date": "Gio 25 Feb",
                         "run": "9 km collinare facile 4:45\"-4:55\"/km eq. (300 m D+)",
                         "shoe": "Saucony Azura",
-                        "gym": "GYM-B2 (isometria)",
-                        "mobility": "Upper (Bicipiti) + MOB-10"
+                        "gym": "GYM-B2 (isometria) (-35% carico)",
+                        "mobility": "Upper (Bicipiti - 2 serie) + MOB-10"
                     },
                     {
                         "date": "Ven 26 Feb",
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Tricipiti)"
+                        "mobility": "Upper (Tricipiti - 2 serie)"
                     },
                     {
                         "date": "Sab 27 Feb",
                         "run": "Trail Rifinitura: 1h30' (~13 km, 550 m D+) sciolto",
                         "shoe": "Asics Trabuco 14",
                         "gym": "—",
-                        "mobility": "Upper (Postura)"
+                        "mobility": "Upper (Postura - 2 serie)"
                     },
                     {
                         "date": "Dom 28 Feb",
