@@ -359,7 +359,7 @@
                     {
                         "name": "Lunedì (Petto) — 1. Distensioni su Panca",
                         "dose": "3 &times; 10–12 (rec. 60\")",
-                        "load": "Panca piana/inclinata + Bilanciere lungo o Manubri",
+                        "load": "Panca piana/inclinata: Bilanciere 40–50 kg (o Manubri 16–20 kg/lato)",
                         "cues": "Spinta anteriore a inizio settimana: scapole addotte, RIR 2 (no cedimento).",
                         "yt_id": "VmB1G1K7v94",
                         "row_group": "day-1"
@@ -367,7 +367,7 @@
                     {
                         "name": "Lunedì (Petto) — 2. Croci su Panca con Manubri",
                         "dose": "3 &times; 12 (rec. 45\")",
-                        "load": "Panca piana + Manubri (o Push-Up con elastico dietro la schiena)",
+                        "load": "Panca piana: Manubri 10–12 kg/lato (o Push-Up con elastico medio)",
                         "cues": "Apertura controllata senza forzare l'articolazione della spalla, mantiene pieno il pettorale.",
                         "yt_id": "eozdVDA78K0",
                         "row_group": "day-1"
@@ -375,7 +375,7 @@
                     {
                         "name": "Martedì (Dorso) — 1. Trazioni alla Sbarra",
                         "dose": "3 &times; 8–10 (rec. 60\")",
-                        "load": "Sbarra trazioni (con elastico di aiuto se necessario)",
+                        "load": "Sbarra trazioni: Corpo libero (+ eventuale disco 5 kg da Sett. 5 | elastico se serve)",
                         "cues": "Antagonista diretto del petto: attiva gran dorsale e potenzia la spinta dei bastoncini.",
                         "yt_id": "eGo4IYlbE5g",
                         "row_group": "day-2"
@@ -383,7 +383,7 @@
                     {
                         "name": "Martedì (Dorso) — 2. Rematore Bilanciere / Manubri",
                         "dose": "3 &times; 10–12 (rec. 60\")",
-                        "load": "Bilanciere lungo o Manubri su panca inclinabile",
+                        "load": "Bilanciere lungo 35–45 kg (o Manubrio 16–20 kg su panca inclinabile)",
                         "cues": "Schiena neutra, tirata verso i fianchi stringendo le scapole; sostiene la postura con lo zaino.",
                         "yt_id": "9efgcAjQe7E",
                         "row_group": "day-2"
@@ -391,7 +391,7 @@
                     {
                         "name": "Mercoledì (Spalle) — 1. Military Press / Lento Avanti",
                         "dose": "3 &times; 10–12 (rec. 60\")",
-                        "load": "Bilanciere lungo o Manubri da seduto su panca",
+                        "load": "Bilanciere lungo 24–30 kg (o Manubri 10–14 kg/lato da seduto su panca)",
                         "cues": "A 48h dal petto: spinta verticale controllata senza inarcare la zona lombare.",
                         "yt_id": "2yjwXTZQDDI",
                         "row_group": "day-3"
@@ -399,7 +399,7 @@
                     {
                         "name": "Mercoledì (Spalle) — 2. Alzate Laterali (+ Face Pull)",
                         "dose": "3 &times; 12–15 (rec. 45\")",
-                        "load": "Manubri leggeri + 2 serie Face Pull con elastico",
+                        "load": "Manubri leggeri 6–8 kg/lato + Elastico medio (2 serie Face Pull)",
                         "cues": "Rotondità deltoidi e protezione di spalle/trapezio dagli spallacci dello zaino idrico.",
                         "yt_id": "3VcKaXpzqRo",
                         "row_group": "day-3"
@@ -407,7 +407,7 @@
                     {
                         "name": "Giovedì (Bicipiti) — 1. Curl con Bilanciere Sagomato (EZ)",
                         "dose": "3 &times; 10–12 (rec. 45\")",
-                        "load": "Bilanciere sagomato (EZ) in piedi",
+                        "load": "Bilanciere sagomato (EZ): 22–28 kg totali (bilanciere incluso)",
                         "cues": "A 48h dal dorso (bicipiti freschi, tricipiti a riposo): gomiti fermi ai fianchi, zero slancio.",
                         "yt_id": "kwG2ipFRgfo",
                         "row_group": "day-4"
@@ -415,7 +415,7 @@
                     {
                         "name": "Giovedì (Bicipiti) — 2. Hammer Curl (Presa Martello)",
                         "dose": "3 &times; 12/lato (rec. 45\")",
-                        "load": "Manubri (in piedi o su panca inclinabile)",
+                        "load": "Manubri 10–12 kg/lato (in piedi o su panca inclinabile)",
                         "cues": "La presa neutra allena anche brachioradiale e avambracci per impugnare saldamente i bastoncini.",
                         "yt_id": "zC3nLlEvin4",
                         "row_group": "day-4"
@@ -423,7 +423,7 @@
                     {
                         "name": "Venerdì (Tricipiti) — 1. French Press su Panca (EZ)",
                         "dose": "3 &times; 10–12 (rec. 45\")",
-                        "load": "Bilanciere sagomato (EZ) su panca piana",
+                        "load": "Bilanciere sagomato (EZ) su panca: 20–26 kg totali (bilanciere incluso)",
                         "cues": "A 48h dalle spalle: il bilanciere sagomato tutela i polsi, gomiti stretti e controllati.",
                         "yt_id": "d_KZxkY_0cM",
                         "row_group": "day-5"
@@ -431,7 +431,7 @@
                     {
                         "name": "Venerdì (Tricipiti) — 2. Estensioni Sopra Testa / Pushdown",
                         "dose": "3 &times; 12–15 (rec. 45\")",
-                        "load": "Manubrio sopra la testa o Elastico ancorato alla sbarra",
+                        "load": "1 Manubrio 12–16 kg sopra la testa (o Elastico forte alla sbarra)",
                         "cues": "Motore principale nella fase finale di spinta con i bastoncini prima del lungo trail.",
                         "yt_id": "YbX7Wd8jQ-Q",
                         "row_group": "day-5"
@@ -439,7 +439,7 @@
                     {
                         "name": "Sabato (Postura) — 1. Y-T-W Prono su Panca Inclinata",
                         "dose": "2 &times; 10/lettera (rec. 30\")",
-                        "load": "Panca inclinabile + Manubri leggeri (2–4 kg)",
+                        "load": "Panca inclinabile + Manubri leggeri 2–4 kg/lato",
                         "cues": "Decomprime scapole e cuffia dei rotatori dopo il lungo con zaino e bastoncini.",
                         "yt_id": "rep-qVOkqgk",
                         "row_group": "day-6"
@@ -447,7 +447,7 @@
                     {
                         "name": "Sabato (Postura) — 2. Scrollate (Shrug) con Manubri",
                         "dose": "2 &times; 12 (rec. 30\", ~6' post-lungo)",
-                        "load": "Manubri medi (Tapering Sett. 11–12: ridurre tutto a 2 serie)",
+                        "load": "Manubri 16–20 kg/lato (Tapering Sett. 11–12: ridurre tutto a 2 serie)",
                         "cues": "Elevazione controllata delle spalle con pausa 1\" in alto per rilassare il trapezio superiore.",
                         "yt_id": "cJRVVxmytaM",
                         "row_group": "day-6"
