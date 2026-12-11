@@ -6,13 +6,13 @@
         "club": "Trail & Ultra Team"
     },
     "personal_bests": {
-        "10k": "3:44/km",
-        "half_marathon": "1:28:55",
+        "10k": "~3:45/km (sub 37'30\")",
+        "half_marathon": "~1h23' alto (~3:58\"/km)",
         "trail": [
-            "Competizioni internazionali Mountain/Trail Running",
-            "Ultra Trail 50km 3500m D+ (Top 10 assoluto)",
-            "Trail 40km 2000m D+ (Podio assoluto)",
-            "Trail 21.6km 1000m D+ (Podio assoluto)"
+            "Esperienze in gare Mountain/Trail Running",
+            "Ultra Trail 50km (3500m D+)",
+            "Trail 40km (2000m D+)",
+            "Trail 20-22km (1000m D+)"
         ]
     },
     "clinical_and_hematology": {
@@ -26,8 +26,8 @@
             },
             {
                 "date": "2026-12-11",
-                "status": "scheduled",
-                "notes": "Prelievo controllo ore 7:30 (Laboratorio Analisi)"
+                "status": "completed",
+                "notes": "Controllo ematico superato (valori nella norma, nessuna controindicazione alla ripresa; stop ferro preventivo confermato)."
             },
             {
                 "date": "2027-02-03",
@@ -73,11 +73,11 @@
     "gear_rotation": [
         {
             "model": "Saucony Azura",
-            "role": "Strada: rientro Sett. 3-4 + Poetto"
+            "role": "Strada: rientro Sett. 3-4 + Lungomare"
         },
         {
             "model": "NB Rebel v5",
-            "role": "Strada: Z2 e sterrato bianco Molentargius"
+            "role": "Strada: Z2 e sterrato bianco pianeggiante"
         },
         {
             "model": "Adidas Hyperboost Run",

@@ -10,29 +10,30 @@
         "section_title": "1. Quadro Clinico, Diagnostico & Profilo Prestazionale",
         "blocks": [
             {
-                "title": "Referto Ecografico 9 Dicembre 2026 — 88793 ECOGRAFIA MUSCOLOTENDINEA",
+                "title": "Referto Ecografico 9 Dicembre 2026 — Ecografia Muscolotendinea",
                 "content": "Indagine eseguita in studio comparativo controlaterale. Bilateralmente non si documentano versamenti articolari coxo-femorali né ispessimenti della capsula articolare. Regolare spessore ed ecostruttura dei tendini del medio e piccolo gluteo in sede inserzionale trocanterica, senza evidenza di alterazioni tendinosiche o calcificazioni. Non distensione fluida delle borse peritrocanteriche né segni di tendinopatia della bandelletta ileotibiale. Regolare rappresentazione del tendine dell'ileopsoas, in assenza di distensione della relativa borsa. Non alterazioni ecostrutturali dei ventri muscolari esplorabili né raccolte fluide nei tessuti molli periarticolari.",
                 "sub_items": [
-                    "<em>Inquadramento funzionale:</em> Escluse lesioni strutturali, borsiti, versamenti e tendinopatie. Sovraccarico funzionale miofasciale periarticolare dell'anca/bacino dopo 25 gare nel 2026 senza scarico. Con i 5 giorni residui di scarico gambe (9–13 Dicembre) e calore dolce serale (no ghiaccio, no foam roller aggressivo), lunedì 14 Dicembre parte la riattivazione graduale."
+                    "<em>Inquadramento funzionale:</em> Escluse lesioni strutturali, borsiti, versamenti e tendinopatie. Sovraccarico funzionale miofasciale periarticolare dell'anca/bacino da accumulo stagionale. Con i 5 giorni residui di scarico gambe (9–13 Dicembre) e calore dolce serale (no ghiaccio, no foam roller aggressivo), lunedì 14 Dicembre parte la riattivazione graduale."
                 ]
             },
             {
                 "title": "Assetto Ematologico & Monitoraggio Marziale Endurance",
-                "content": "Assetto marziale ed emocromo monitorati secondo protocollo preventivo (valori baseline nella norma).",
+                "content": "Controllo ematico dell'11 Dicembre 2026 superato con esito regolare: nessuna controindicazione alla ripresa del programma di carico.",
                 "sub_items": [
-                    "<strong>Regola 1:</strong> Stop Ferrograd preventivo finché ferritina &gt;35–40 ng/ml.",
+                    "<strong>Regola 1:</strong> Stop Ferrograd preventivo confermato (riserve marziali ampiamente nella norma).",
                     "<strong>Regola 2 (Finestra Epcidina):</strong> Pasti ricchi di ferro (Manzo Mer/Sab, Tonno Ven, Hamburger veg Mar/Ven) a &ge;3–4h dalla fine di corse lunghe/intense.",
-                    "<strong>Regola 3 (Caffè):</strong> Sempre a &ge;90' dai pasti con ferro (spostato a metà mattina Mar/Gio/Ven; mai a fine pasto)."
+                    "<strong>Regola 3 (Caffè):</strong> Sempre a &ge;90' dai pasti con ferro (spostato a metà mattina Mar/Gio/Ven; mai a fine pasto).",
+                    "<strong>Nota Inverno:</strong> Valutare con il medico eventuale supporto invernale per micronutrienti ai margini inferiori."
                 ]
             },
             {
                 "title": "Profilo Prestazionale & Motore Aerobico",
-                "content": "Atleta Master SM45 con motore sviluppato sia sul veloce (3:44/km sui 10 km, 1:28:55 in Mezza Maratona) sia sull'endurance tecnico e dislivello importante: esperienze internazionali in mountain running e piazzamenti di vertice in gare trail tecniche (50 km / 3.500 m D+, 40 km / 2.000 m D+, 21 km / 1.000 m D+) con numerosi podi di categoria SM45. <em>Nota clinica:</em> mezza maratona del 6/12/2026 (1:40:16) corsa in gestione controllata per sovraccarico miofasciale.",
+                "content": "Atleta Master con motore aerobico sviluppato sia sul veloce (~3:45/km sui 10 km, ~1h23' alto in Mezza Maratona) sia sull'endurance tecnico e dislivello importante (gare trail da 20 a 50+ km con D+ elevato).",
                 "sub_items": []
             }
         ],
         "alert_box": {
-            "title": "SCHEDA RAPIDA ACCETTAZIONE LABORATORIO — PRELIEVO VENERDÌ 11 DICEMBRE 2026 (ORE 7:30–8:00) & 3 FEBBRAIO 2027",
+            "title": "SCHEDA RAPIDA ACCETTAZIONE LABORATORIO — PROSSIMO PRELIEVO MERCOLEDÌ 3 FEBBRAIO 2027 (ORE 7:30–8:00)",
             "items": [
                 "<strong>Assetto Ferro &amp; Infiammazione:</strong> Emocromo completo con formula &bull; Ferritina &bull; Sideremia &bull; Transferrina &bull; PCR (Proteina C Reattiva)",
                 "<strong>Vitamine, Muscolo, Rene &amp; Elettroliti:</strong> Vitamina D (25-OH) &bull; Vitamina B12 &bull; Folati &bull; CPK &bull; Transaminasi (AST/ALT) &bull; Creatinina &bull; Sodio &bull; Potassio &bull; Magnesio",
@@ -41,7 +42,7 @@
         }
     },
     "protocol": {
-        "section_title": "2. Filosofia \"Zero Massacro\", Logistica Quartello/Poetto, Scarpe & Integratori",
+        "section_title": "2. Filosofia \"Zero Massacro\", Logistica Piano/Sentieri, Scarpe & Integratori",
         "rows": [
             {
                 "area": "Ritmi & Gestione Gare",
@@ -49,11 +50,11 @@
             },
             {
                 "area": "Logistica & Nodo 65° Km",
-                "details": "<strong>Lun–Ven (Quartello / Poetto / Molentargius):</strong> volume aerobico e qualità in piano fino al picco controllato di 75–82 km/sett. con cadenza +5–7%, appoggio su \"due binari paralleli\" e bacino in bolla. <strong>Sab–Dom (Sentieri):</strong> dislivello specifico, discese a passi cortissimi senza frenare sui talloni e uso attivo dei bastoncini (-15/20% carico sullo psoas)."
+                "details": "<strong>Lun–Ven (Percorsi pianeggianti / Lungomare / Parco):</strong> volume aerobico e qualità in piano fino al picco controllato di 75–82 km/sett. con cadenza +5–7%, appoggio su \"due binari paralleli\" e bacino in bolla. <strong>Sab–Dom (Sentieri):</strong> dislivello specifico, discese a passi cortissimi senza frenare sui talloni e uso attivo dei bastoncini (-15/20% carico sullo psoas)."
             },
             {
                 "area": "Scarpiera (Avampiede Largo)",
-                "details": "<strong>Strada/Pista:</strong> <em>Saucony Azura</em> (rientro Sett. 3–4 + Poetto) &bull; <em>NB Rebel v5</em> (Z2 e sterrato bianco Molentargius) &bull; <em>Adidas Hyperboost Run</em> (volume piano/ondulato da Sett. 5) &bull; <em>Endorphin Pro 4</em> (vietate fino a metà Febbraio).<br><strong>Trail (Rotazione Anti-Usura):</strong> <em>Asics Trabuco Max 5</em> (rientro Sett. 2–4 + lunghi corribili Sett. 5, 7) &bull; <em>Asics Trabuco 14</em> (misto/collinare Sett. 6, 8, 12) &bull; <em>La Sportiva Prodigio Max</em> (lunghissimi volume Sett. 9–10) &bull; <em>La Sportiva Prodigio Pro</em> (test specifici Sett. 8, 11 + GARA MARGANAI) &bull; <em>Hoka Stinson 8</em> (solo pietraie estreme)."
+                "details": "<strong>Strada/Pista:</strong> <em>Saucony Azura</em> (rientro Sett. 3–4 + Lungomare) &bull; <em>NB Rebel v5</em> (Z2 e sterrato bianco pianeggiante) &bull; <em>Adidas Hyperboost Run</em> (volume piano/ondulato da Sett. 5) &bull; <em>Endorphin Pro 4</em> (vietate fino a metà Febbraio).<br><strong>Trail (Rotazione Anti-Usura):</strong> <em>Asics Trabuco Max 5</em> (rientro Sett. 2–4 + lunghi corribili Sett. 5, 7) &bull; <em>Asics Trabuco 14</em> (misto/collinare Sett. 6, 8, 12) &bull; <em>La Sportiva Prodigio Max</em> (lunghissimi volume Sett. 9–10) &bull; <em>La Sportiva Prodigio Pro</em> (test specifici Sett. 8, 11 + GARA MARGANAI) &bull; <em>Hoka Stinson 8</em> (solo pietraie estreme)."
             },
             {
                 "area": "Integrazione Mirata",
@@ -523,14 +524,14 @@
                     },
                     {
                         "date": "Mar 15 Dic",
-                        "run": "9 km corsa facile 4:45\"-4:55\"/km (Poetto/Quartello, cadenza +5%) + 4 allunghi 80m",
+                        "run": "9 km corsa facile 4:45\"-4:55\"/km (Lungomare/Piano, cadenza +5%) + 4 allunghi 80m",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
                         "mobility": "Upper (Dorso) + MOB-10"
                     },
                     {
                         "date": "Mer 16 Dic",
-                        "run": "7 km corsa rigenerante 5:05\"-5:20\"/km (Molentargius)",
+                        "run": "7 km corsa rigenerante 5:05\"-5:20\"/km (Parco / Sterrato)",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
                         "mobility": "Upper (Spalle) + MOB-10"
@@ -578,14 +579,14 @@
                     },
                     {
                         "date": "Mar 22 Dic",
-                        "run": "Qualità controllata (Poetto): 3 km risc + 4&times;1000m @ 4:14\"-4:18\"/km (rec 2' jog) + 2 km def",
+                        "run": "Qualità controllata (Lungomare): 3 km risc + 4&times;1000m @ 4:14\"-4:18\"/km (rec 2' jog) + 2 km def",
                         "shoe": "Saucony Azura",
                         "gym": "—",
                         "mobility": "Upper (Dorso) + MOB-10"
                     },
                     {
                         "date": "Mer 23 Dic",
-                        "run": "8 km corsa rigenerante 5:00\"-5:20\"/km (Molentargius)",
+                        "run": "8 km corsa rigenerante 5:00\"-5:20\"/km (Parco / Sterrato)",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
                         "mobility": "Upper (Spalle) + MOB-10"
@@ -613,7 +614,7 @@
                     },
                     {
                         "date": "Dom 27 Dic",
-                        "run": "Recupero attivo: 45' (~8,5 km) sterrato bianco Molentargius 4:55\"-5:15\"/km",
+                        "run": "Recupero attivo: 45' (~8,5 km) sterrato bianco pianeggiante 4:55\"-5:15\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "—",
                         "mobility": "—"
@@ -688,7 +689,7 @@
                     },
                     {
                         "date": "Mar 5 Gen",
-                        "run": "Medio Strada (Poetto): 3 km risc + 5 km @ 4:22\"-4:30\"/km + 2 km def",
+                        "run": "Medio Strada (Lungomare): 3 km risc + 5 km @ 4:22\"-4:30\"/km + 2 km def",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "—",
                         "mobility": "Upper (Dorso) + MOB-10"
@@ -743,7 +744,7 @@
                     },
                     {
                         "date": "Mar 12 Gen",
-                        "run": "Medio Progressivo (Poetto): 3 km risc + 6 km @ 4:20\"-4:30\"/km + 2 km def",
+                        "run": "Medio Progressivo (Lungomare): 3 km risc + 6 km @ 4:20\"-4:30\"/km + 2 km def",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "—",
                         "mobility": "Upper (Dorso) + MOB-10"
@@ -853,7 +854,7 @@
                     },
                     {
                         "date": "Mar 26 Gen",
-                        "run": "Medio Strada (Poetto): 3 km risc + 7 km @ 4:20\"-4:28\"/km + 2 km def",
+                        "run": "Medio Strada (Lungomare): 3 km risc + 7 km @ 4:20\"-4:28\"/km + 2 km def",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "—",
                         "mobility": "Upper (Dorso) + MOB-10"
@@ -963,7 +964,7 @@
                     },
                     {
                         "date": "Mar 9 Feb",
-                        "run": "Richiamo brillantezza (Poetto): 3 km risc + 4&times;1000m @ 4:14\"-4:18\"/km (rec 90\") + 2 km def",
+                        "run": "Richiamo brillantezza (Lungomare): 3 km risc + 4&times;1000m @ 4:14\"-4:18\"/km (rec 90\") + 2 km def",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "—",
                         "mobility": "Upper (Dorso) + MOB-10"
@@ -1019,7 +1020,7 @@
                     },
                     {
                         "date": "Mar 16 Feb",
-                        "run": "Medio breve (Poetto): 3 km risc + 5 km @ 4:22\"-4:28\"/km + 2 km def",
+                        "run": "Medio breve (Lungomare): 3 km risc + 5 km @ 4:22\"-4:28\"/km + 2 km def",
                         "shoe": "Endorphin Pro 4 / Azura",
                         "gym": "—",
                         "mobility": "Upper (Dorso - 2 serie) + MOB-10"
@@ -1074,7 +1075,7 @@
                     },
                     {
                         "date": "Mar 23 Feb",
-                        "run": "Richiamo neuromuscolare (Poetto): 3 km risc + 4&times;800m @ 4:12\"-4:16\"/km (rec 2') + 2 km def",
+                        "run": "Richiamo neuromuscolare (Lungomare): 3 km risc + 4&times;800m @ 4:12\"-4:16\"/km (rec 2') + 2 km def",
                         "shoe": "Endorphin Pro 4 / Azura",
                         "gym": "—",
                         "mobility": "Upper (Dorso - 2 serie) + MOB-10"
