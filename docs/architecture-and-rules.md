@@ -65,3 +65,9 @@ training-hub/
 6. **Privacy & Anonimizzazione dei Dati nei JSON:**
     * Nei file JSON pubblici non inserire mai valori clinici numerici puntuali (referti ematici o strumentali), codici prestazione sanitaria, località geografiche specifiche di residenza/allenamento né crono/piazzamenti gara esatti incrociabili.
     * Riportare esclusivamente esiti operativi sintetici (es. controllo superato/nessuna controindicazione), diciture geografiche generiche e fasce di cilindrata atletica.
+7. **Protocollo di Ripartenza & Handover Sessione AI:**
+    * Ogni volta che l'utente apre una nuova sessione (es. *"ripartiamo"*), l'AI deve leggere subito la sezione `current_status` di `profile.json` e la data odierna, riepilogare in 3 righe lo stato attuale e porre **immediatamente** queste domande mirate:
+        1. **Stato fisico/clinico oggi:** Quanto vale il fastidio al lato sinistro (`0-10`) e come ha risposto l'ultima seduta?
+        2. **Aderenza piano & integrazione:** Hai completato gli allenamenti previsti e avviato/seguito l'integrazione mirata?
+        3. **Focus di oggi:** Vuoi aggiornare lo stato nel JSON, adattare i carichi della settimana o intervenire sul codice?
+    * Prima di chiudere ogni sessione in cui cambiano stato clinico, esami o settimana di carico, l'AI deve proporre uno script `py` per aggiornare `current_status` in `profile.json`.

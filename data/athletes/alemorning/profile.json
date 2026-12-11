@@ -144,5 +144,15 @@
             "protocol_summary": "Ciclo 2:1 \"Zero Massacro Reale\"",
             "goal_summary": "15h30'–16h45' (Ottimale 14h30'–15h30')"
         }
-    ]
+    ],
+    "current_status": {
+        "last_updated": "2026-12-11",
+        "current_phase": "Settimana 1 (Scarico miofasciale 9-13 Dic 2026) -> Ripartenza Settimana 2 Lun 14 Dic",
+        "clinical_focus": "Monitoraggio dolore lato sinistro anca/bacino (soglia stop >= 2/10; test rulli Sab 12 Dic solo se <= 1/10)",
+        "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; avviata Vitamina D3 + Acido Folico/Metilfolato invernale fino a controllo 03/02/2027)",
+        "pending_actions": [
+            "Valutare risposta lato sinistro nel weekend 12-13 Dicembre",
+            "Confermare avvio Settimana 2 (Riattivazione Graduale) Lun 14 Dicembre"
+        ]
+    }
 }
