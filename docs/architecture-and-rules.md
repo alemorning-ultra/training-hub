@@ -56,7 +56,12 @@ training-hub/
 1. **Contesto rapido per nuove sessioni AI:** Allegare sempre `docs/architecture-and-rules.md`, `data/athletes/index.json`, `data/athletes/<athlete-id>/profile.json` e il file JSON del piano attivo (es. `data/athletes/alemorning/2027/marganai-100k.json`).
 2. **Sincronizzazione costante della documentazione:** Ogni modifica strutturale, aggiunta di file o cambio di flusso operativo deve includere l'aggiornamento immediato di `docs/architecture-and-rules.md` nella stessa risposta.
 3. **Gestione finestra di contesto (Memoria AI):** Nelle sessioni lunghe, se l'assistente AI rileva che `docs/architecture-and-rules.md` è uscito dalla finestra di contesto attiva, deve fermarsi e chiedere esplicitamente all'utente di allegare nuovamente il file `.md` aggiornato.
-4. **Formato modifiche sul codice & Suddivisione in Chunk:**
+4. **Verifica Preventiva dei File (Read-First):**
+    * Prima di proporre o generare qualsiasi modifica o script su un file non ancora allegato nella sessione (o potenzialmente modificato in locale), l'AI deve **sempre** fermarsi e chiedere esplicitamente all'utente di allegare l'ultima versione aggiornata del file.
+5. **Formato modifiche sul codice & Suddivisione in Chunk:**
     * Applicare sempre le regole della **Sezione 1** (4 spazi, naming inglese, commenti/UI in italiano, commit in inglese).
-    * Fornire modifiche mirate tramite coppie `TROVA -> SOSTITUISCI`, singoli blocchi modulari o script `py` autonomi (usando sempre escape Unicode ASCII).
+    * **Priorità Script `py`:** Prima di proporre modifiche manuali tramite `TROVA -> SOSTITUISCI`, proporre sempre all'utente (chiedendo conferma prima dell'esecuzione) uno script `py` autonomo in PowerShell (con escape Unicode ASCII e auto-rimozione) per applicare e verificare gli aggiornamenti.
     * **Regola Anti-Troncamento:** Suddividere sempre gli output corposi in **chunk chiari, corti e auto-consistenti** tra più messaggi consecutivi, senza mai troncare un blocco di codice a metà.
+6. **Privacy & Anonimizzazione dei Dati nei JSON:**
+    * Nei file JSON pubblici non inserire mai valori clinici numerici puntuali (referti ematici o strumentali), codici prestazione sanitaria, località geografiche specifiche di residenza/allenamento né crono/piazzamenti gara esatti incrociabili.
+    * Riportare esclusivamente esiti operativi sintetici (es. controllo superato/nessuna controindicazione), diciture geografiche generiche e fasce di cilindrata atletica.
