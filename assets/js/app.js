@@ -9,8 +9,8 @@ function ExtractCleanExerciseName(row_element) {
         return "";
     }
     let clean = title_element.textContent;
-    if (clean.indexOf("—") !== -1) {
-        clean = clean.split("—").pop();
+    if (clean.indexOf("—") !== -1 || clean.indexOf("–") !== -1) {
+        clean = clean.split(/[—–]/).pop();
     }
     return clean
         .replace(/^\d+[a-z]?\.\s*/i, "")
