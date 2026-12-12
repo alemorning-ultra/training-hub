@@ -84,8 +84,10 @@ function RenderQuickStatsBar(profile_data) {
     const tests = profile_data.clinical_and_hematology.blood_tests || [];
     const next_test = tests.find(function (t) { return t.status === "scheduled"; });
 
+    const pb10k = (pbs["10k_road"] || pbs["10k"] || "").split(" ")[0];
+    const pbHm = (pbs.half_marathon || "").split(" ")[0];
     stats_bar.innerHTML =
-        '<div class="stat-pill"><span>Riferimenti PB</span><strong>10K: ' + pbs["10k"].split(" ")[0] + " &bull; HM: " + pbs.half_marathon.split(" ")[0] + "</strong></div>" +
+        '<div class="stat-pill"><span>Riferimenti PB</span><strong>10K: ' + pb10k + " &bull; HM: " + pbHm + "</strong></div>" +
         '<div class="stat-pill"><span>Ritmi Base / Medio</span><strong>Z2: ' + paces.z2.split(" ")[0] + " &bull; Medio: " + paces.medio + "</strong></div>" +
         '<div class="stat-pill"><span>Prossimo Controllo Ematico</span><strong>' + (next_test ? FormatItalianDate(next_test.date) : "Nessuno in programma") + "</strong></div>";
 }
