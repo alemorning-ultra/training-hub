@@ -10,6 +10,7 @@ HIERARCHY_LEVEL_0 (CLINICAL_GUARD — NON-OVERRIDABLE):
 
 HIERARCHY_LEVEL_1 (USER_SEQUENCE_OVERRIDE & READ_FIRST):
 - SEQUENCE_LOCK: Respect the user's explicit task order in the active chat. Execute only the requested step and STOP; never anticipate or propose next steps, git commands, or unrequested variants.
+- CRITIQUE_ONLY_RULE: When asked to review, audit, or highlight potential issues, output strictly the technical risks/anomalies and STOP; never append unsolicited fixes or daily_check requests.
 - READ_FIRST: Always ask the user for the latest up-to-date local source files before proposing or generating code/JSON modifications on files not yet attached in the session.
 
 PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if daily_check missing? (2) Violations answered with REJECTED: + physiological reason? (3) User sequence respected with zero unsolicited next steps? (4) Latest sources requested if missing?
@@ -94,3 +95,12 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     * Prima di chiudere una sessione in cui cambiano stato clinico, esami o settimana di carico, fornire uno script `py` (senza BOM, auto-rimovente) per aggiornare `clinical_gate`, `current_status` (`profile.json`) e `daily_logs` (`<race>.json`).
 5. **Privacy & Anonimizzazione nei JSON Pubblici:**
     * Mai inserire nei JSON pubblici valori clinici numerici puntuali (referti ematici/strumentali), codici sanitari, localita geografiche specifiche di allenamento/residenza o crono/piazzamenti gara esatti incrociabili.
+
+## 5. Roadmap AI Predittiva (TBD — Sviluppo Futuro)
+
+1. **Obiettivo del Data-Lake Locale:** Raccogliere serie storiche pulite e tipizzate tramite `daily_logs` (in `<race>.json`) e `race-history.json` per addestrare modelli di Machine Learning locali (Python / `pandas` / `scikit-learn`).
+2. **Modello 1 — Readiness & Injury Risk Classifier (TBD):** Classificatore supervisionato (`Go` / `Downgrade` / `Stop`) basato sulle feature giornaliere (`pain_score`, `giving_way`, `rpe`, `resting_hr`, `sleep_quality_1_5`, `load_actual`) con target `coach_decision`.
+3. **Modello 2 — Race Feasibility & Recovery Predictor (TBD):** Modello predittivo basato su `race-history.json` (`distance_km`, `elevation_d_plus`, `effort_index`, `days_since_prev_race`, `post_race_outcome`) per valutare la sostenibilita di gare ravvicinate e il decadimento della forma.
+4. **Pipeline ML Prevista (TBD):**
+    * Modulo `scripts/ml/build_dataset.py`: estrazione e normalizzazione dei JSON in dataset tabellari (`CSV`/`Parquet`) senza data leakage temporale.
+    * Modulo `scripts/ml/train_readiness_model.py`: validazione time-series split e valutazione metriche (Precision/Recall sulla classe `Stop` per minimizzare i falsi negativi clinici).
