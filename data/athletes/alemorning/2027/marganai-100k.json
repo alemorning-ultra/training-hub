@@ -1208,23 +1208,23 @@
     "daily_logs": [
         {
             "date": "2026-12-12",
-            "gate_status": "PHASE_0_STOP_RUN",
+            "gate_status": "PHASE_0_STOP_RUN_LEVEL_2",
             "biometrics": {
-                "pain_score": null,
-                "giving_way": null,
-                "rpe": null,
+                "pain_score": 4,
+                "giving_way": true,
+                "rpe": 4,
                 "resting_hr": null,
                 "sleep_quality_1_5": null
             },
             "load_actual": {
                 "run_km": 0,
                 "elevation_d_plus": 0,
-                "cross_training_min": 0,
+                "cross_training_min": 93,
                 "strength_done": false,
                 "core_mobility_done": false
             },
-            "coach_decision": "pending",
-            "notes": ""
+            "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
+            "notes": "Svolti 8.16 km camminata veloce in piano @ 11:25/km (0 km corsa). Morso sordo giunzione inguinale sx primi km e post; sensazione ospite ITB dx; trocanteri ok. Step-down post-uscita 4/10. Vietata passeggiata in montagna Dom 13 Dic: 48h riposo totale gambe + calore serale."
         }
     ]
 }
