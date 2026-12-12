@@ -9,6 +9,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
 * **Base Dati ML-Ready:**
     * `daily_logs`: vettori giornalieri tipizzati (biometria, carico reale, decisioni del coach) pronti per modelli predittivi di rischio infortunio e stato di forma.
     * `race-history.json`: storico gare anonimizzato per l'analisi della densita competitiva e del recupero post-gara.
+* **Sincronizzazione Automatica Video Shorts (Git Hook):** Al commit di un piano JSON, `scripts/sync-youtube-shorts.py` (tramite `scripts/hooks/pre-commit`) rileva automaticamente esercizi nuovi o sostituiti e aggiorna i link YouTube Shorts verticali verificati.
 * **Navigazione Rapida & Stampa PDF:** Badge interattivi collegati alle routine di forza/mobilita, risoluzione dinamica dei video dimostrativi ed esportazione PDF impaginata su A4 (`Esporta PDF`).
 * **Privacy by Design:** Nessun dato clinico numerico puntuale, localita geografica specifica o riferimento cronometrico incrociabile nei file pubblici.
 

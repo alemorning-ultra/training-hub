@@ -240,28 +240,32 @@
                         "dose": "3 &times; 8/lato (rec. 90\")",
                         "load": "Sett. 1-2: Corpo libero<br>Sett. 3-9: 2 Manubri 8-12 kg/lato (16-24 kg tot)",
                         "cues": "Busto leggermente inclinato, ginocchio in linea col 2&deg; dito, spinta dal tallone.",
-                        "yt_id": "or1frhkjBDc"
+                        "yt_id": "or1frhkjBDc",
+                        "yt_for": "1. Bulgarian Split Squat"
                     },
                     {
                         "name": "2. Stacco Rumeno (RDL)",
                         "dose": "3 &times; 8-10 (rec. 75\")",
                         "load": "Bilanciere 25-30 kg (Sett. 1-2) &rarr; 35-45 kg tot (Sett. 3-9)",
                         "cues": "Discesa controllata in 3\", bilanciere radente alle tibie, schiena neutra.",
-                        "yt_id": "jKJR3k6X7OA"
+                        "yt_id": "jKJR3k6X7OA",
+                        "yt_for": "2. Stacco Rumeno (RDL)"
                     },
                     {
                         "name": "3. Step-Up Alto su Box",
                         "dose": "3 &times; 10/lato (rec. 60\")",
                         "load": "Box Pliometrico 40-45 cm + 2 Manubri 6-10 kg/lato (o Bilanciere 15-25 kg)",
                         "cues": "Salita esplosiva senza spinta del piede a terra, discesa lenta in 3\".",
-                        "yt_id": "wEnxQmNwans"
+                        "yt_id": "8q9LVgN2RD4",
+                        "yt_for": "3. Step-Up Alto su Box"
                     },
                     {
                         "name": "4. Copenhagen Plank",
                         "dose": "3 &times; 20-30\"/lato (rec. 45\")",
                         "load": "Panca piana (leva corta ginocchio Sett. 1-3; leva lunga caviglia Sett. 4-9)",
                         "cues": "Bacino allineato (\"in bolla\"), zero rotazione lombare.",
-                        "yt_id": "IXjQrC45D7s"
+                        "yt_id": "DJk2fmMiUCk",
+                        "yt_for": "4. Copenhagen Plank"
                     }
                 ]
             },
@@ -273,21 +277,24 @@
                         "dose": "3 &times; 10 (2 serie Sett. 1, 7) (rec. 60\")",
                         "load": "Elastico forte ancorato + Goblet Manubrio 10-16 kg (da Sett. 3)",
                         "cues": "Tempo 4-1-1: discesa lenta 4\" con tibia verticale, isometria 1\".",
-                        "yt_id": "a-CZ0P9i2do"
+                        "yt_id": "a-CZ0P9i2do",
+                        "yt_for": "1. Spanish Squat con Elastico"
                     },
                     {
                         "name": "2. Eccentric Step-Down Box",
                         "dose": "3 &times; 8/lato (2 serie Sett. 1, 7) (rec. 60\")",
                         "load": "Box Pliometrico 30-40 cm + 2 Manubri 6-8 kg/lato (o Bilanciere 15-20 kg)",
                         "cues": "Discesa frenata in 4\", tocco leggero del tallone a terra e risalita.",
-                        "yt_id": "Ey2H3-zmzSk"
+                        "yt_id": "Ey2H3-zmzSk",
+                        "yt_for": "2. Eccentric Step-Down Box"
                     },
                     {
                         "name": "3. Eccentric Heel Drop",
                         "dose": "3 &times; 12/lato (rec. 45\")",
                         "load": "Box Plio / Gradino + 1 Manubrio 8-12 kg",
                         "cues": "Salita a due piedi, discesa lenta in 4\" su un piede solo a ginocchio teso.",
-                        "yt_id": "B_m4DQPN-Rg"
+                        "yt_id": "B_m4DQPN-Rg",
+                        "yt_for": "3. Eccentric Heel Drop"
                     }
                 ]
             },
@@ -299,21 +306,24 @@
                         "dose": "4 &times; 30\"/lato (rec. 45\")",
                         "load": "Parete + disco/manubrio 5-8 kg sulle cosce (da Sett. 6)",
                         "cues": "Angolo ginocchio ~110-120&deg; (non 90&deg; profondo).",
-                        "yt_id": "7TUaZ4LFYAo"
+                        "yt_id": "30ksF0CHufk",
+                        "yt_for": "1. Wall Sit Monopodalico"
                     },
                     {
                         "name": "2. Bent-Knee Calf Raise",
                         "dose": "3 &times; 15 (rec. 45\")",
                         "load": "Panca (da seduto) con Manubri 10-15 kg sulle ginocchia",
                         "cues": "Ginocchio flesso a 90&deg; per isolare il soleo.",
-                        "yt_id": "uQAIX2jrvYY"
+                        "yt_id": "uQAIX2jrvYY",
+                        "yt_for": "2. Bent-Knee Calf Raise"
                     },
                     {
                         "name": "3. Tibialis Wall Raise",
                         "dose": "3 &times; 15 (rec. 30\")",
                         "load": "Corpo libero (schiena al muro, talloni a 30 cm)",
                         "cues": "Sollevare al massimo le punte dei piedi; previene periostite.",
-                        "yt_id": "pQcvW08rnAk"
+                        "yt_id": "pQcvW08rnAk",
+                        "yt_for": "3. Tibialis Wall Raise"
                     }
                 ]
             },
@@ -326,47 +336,53 @@
                         "load": "Bilanciere 35-45 kg (o Manubrio 16-20 kg su panca)",
                         "cues": "Postura zaino, schiena neutra.",
                         "yt_id": "fkoFTmEdIXU",
-                        "row_group": "day-1"
+                        "row_group": "day-1",
+                        "yt_for": "UPPER 1 (Lun) — 1. Rematore Bilanciere / Manubrio"
                     },
                     {
                         "name": "UPPER 1 (Lun) — 2. Military Press / Lento Avanti",
                         "dose": "3 &times; 10-12 (rec. 60\")",
                         "load": "Bilanciere 24-30 kg (o Manubri 10-14 kg/lato seduto su panca)",
                         "cues": "Deltoidi e stabilita core senza inarcare.",
-                        "yt_id": "zoN5EH50Dro",
-                        "row_group": "day-1"
+                        "yt_id": "afy28KAZM2I",
+                        "row_group": "day-1",
+                        "yt_for": "UPPER 1 (Lun) — 2. Military Press / Lento Avanti"
                     },
                     {
                         "name": "UPPER 1 (Lun) — 3a. Alzate Laterali",
                         "dose": "3 &times; 12-15 (rec. 45\")",
                         "load": "Manubri 6-8 kg/lato",
                         "cues": "Deltoide laterale e protezione spallacci zaino.",
-                        "yt_id": "k_gxUwosPEE",
-                        "row_group": "day-1"
+                        "yt_id": "jUaqG4wou2k",
+                        "row_group": "day-1",
+                        "yt_for": "UPPER 1 (Lun) — 3a. Alzate Laterali"
                     },
                     {
                         "name": "UPPER 1 (Lun) — 3b. Face Pull con Elastico",
                         "dose": "2 &times; 15 (rec. 45\")",
                         "load": "Elastico medio ancorato",
                         "cues": "Deltoide posteriore ed extrarotazione scapolare.",
-                        "yt_id": "1s-0WtJMsu8",
-                        "row_group": "day-1"
+                        "yt_id": "bcaNXuEKPCI",
+                        "row_group": "day-1",
+                        "yt_for": "UPPER 1 (Lun) — 3b. Face Pull con Elastico"
                     },
                     {
                         "name": "UPPER 1 (Lun) — 4. Y-T-W Prono su Panca Inclinata",
                         "dose": "2 &times; 10/lettera (rec. 30\")",
                         "load": "Panca inclinabile + Manubri 2-4 kg/lato",
                         "cues": "Trapezio inferiore, cuffia rotatori, decompressione scapolare.",
-                        "yt_id": "3wgOMSF9LG8",
-                        "row_group": "day-1"
+                        "yt_id": "",
+                        "row_group": "day-1",
+                        "yt_for": "UPPER 1 (Lun) — 4. Y-T-W Prono su Panca Inclinata"
                     },
                     {
                         "name": "UPPER 2 (Ven) — 1. Distensioni su Panca Piana/Incl.",
                         "dose": "3 &times; 10-12 (rec. 60\")",
                         "load": "Bilanciere 40-50 kg (o Manubri 16-20 kg/lato)",
                         "cues": "Scapole addotte, RIR 2.",
-                        "yt_id": "LLgGmxfIk20",
-                        "row_group": "day-5"
+                        "yt_id": "",
+                        "row_group": "day-5",
+                        "yt_for": "UPPER 2 (Ven) — 1. Distensioni su Panca Piana/Incl."
                     },
                     {
                         "name": "UPPER 2 (Ven) — 2. Croci su Panca con Manubri",
@@ -374,23 +390,26 @@
                         "load": "Panca piana + Manubri 10-12 kg/lato (o Push-Up con elastico)",
                         "cues": "Apertura controllata pettorale.",
                         "yt_id": "tymPr7qj0Fs",
-                        "row_group": "day-5"
+                        "row_group": "day-5",
+                        "yt_for": "UPPER 2 (Ven) — 2. Croci su Panca con Manubri"
                     },
                     {
                         "name": "UPPER 2 (Ven) — 3. French Press / Estensioni Tric.",
                         "dose": "3 &times; 10-12 (rec. 45\")",
                         "load": "Bilanciere 20-26 kg su panca (o Manubrio 12-16 kg / Elastico)",
                         "cues": "Potenziamento spinta bastoncini.",
-                        "yt_id": "DVuYVA7DCJk",
-                        "row_group": "day-5"
+                        "yt_id": "HypQVUGTF6o",
+                        "row_group": "day-5",
+                        "yt_for": "UPPER 2 (Ven) — 3. French Press / Estensioni Tric."
                     },
                     {
                         "name": "UPPER 2 (Ven) — 4. Hammer Curl (Presa Martello)",
                         "dose": "3 &times; 12/lato (rec. 45\")",
                         "load": "Manubri 10-12 kg/lato",
                         "cues": "Bicipiti e avambracci per presa bastoncini.",
-                        "yt_id": "8H5oWMNWWeQ",
-                        "row_group": "day-5"
+                        "yt_id": "YC9QZiti-40",
+                        "row_group": "day-5",
+                        "yt_for": "UPPER 2 (Ven) — 4. Hammer Curl (Presa Martello)"
                     }
                 ]
             },
@@ -403,63 +422,71 @@
                         "load": "Corpo libero (piedi a terra, zero flessione anca)",
                         "cues": "Sollevare solo le scapole; NO sit-up/leg raise.",
                         "yt_id": "PkzgZxrf0Qs",
-                        "row_group": "day-2"
+                        "row_group": "day-2",
+                        "yt_for": "CORE (10' Tutti i giorni) — 1. Crunch Classico Corto"
                     },
                     {
                         "name": "CORE (10' Tutti i giorni) — 2. Dead Bug Lento",
                         "dose": "3 &times; 8/lato",
                         "load": "Corpo libero",
                         "cues": "Estendere gamba sx solo se dolore 0/10.",
-                        "yt_id": "ZfZnirOwTcU",
-                        "row_group": "day-2"
+                        "yt_id": "P6gJAj6qKZI",
+                        "row_group": "day-2",
+                        "yt_for": "CORE (10' Tutti i giorni) — 2. Dead Bug Lento"
                     },
                     {
                         "name": "CORE (10' Tutti i giorni) — 3. Plank Frontale & Side Plank",
                         "dose": "Plank 2 &times; 30-40\" + Side Plank 2 &times; 25\"/lato",
                         "load": "Corpo libero su tappetino",
                         "cues": "Bacino neutro, stabilizzazione profonda.",
-                        "yt_id": "_uBAvfZobXw",
-                        "row_group": "day-2"
+                        "yt_id": "JM7HRRU8-jk",
+                        "row_group": "day-2",
+                        "yt_for": "CORE (10' Tutti i giorni) — 3. Plank Frontale & Side Plank"
                     },
                     {
                         "name": "ANKLE-PRO (Mer & Ven) — 1. Peroneal Eversion",
                         "dose": "3 &times; 15/lato",
                         "load": "Elastico 10-15 kg",
                         "cues": "Eversione controllata contro resistenza elastica.",
-                        "yt_id": "fw_U2B7sfHA",
-                        "row_group": "day-3"
+                        "yt_id": "LJZP2E4ZYfE",
+                        "row_group": "day-3",
+                        "yt_for": "ANKLE-PRO (Mer & Ven) — 1. Peroneal Eversion"
                     },
                     {
                         "name": "ANKLE-PRO (Mer & Ven) — 2. Calf Raise + Pallina",
                         "dose": "3 &times; 12/lato",
                         "load": "Pallina morbida tra i talloni",
                         "cues": "Attivazione tibiale posteriore e stabilita caviglia.",
-                        "yt_id": "pU5ztPq5ehk",
-                        "row_group": "day-3"
+                        "yt_id": "JB83Y4d_J7g",
+                        "row_group": "day-3",
+                        "yt_for": "ANKLE-PRO (Mer & Ven) — 2. Calf Raise + Pallina"
                     },
                     {
                         "name": "ANKLE-PRO (Mer & Ven) — 3. Lateral Hop & Stick",
                         "dose": "3 &times; 6 salti/lato",
                         "load": "Corpo libero (blocco 2\")",
                         "cues": "Atterraggio silenzioso e blocco stabile monopodalico.",
-                        "yt_id": "WLuMjt02Rwo",
-                        "row_group": "day-3"
+                        "yt_id": "",
+                        "row_group": "day-3",
+                        "yt_for": "ANKLE-PRO (Mer & Ven) — 3. Lateral Hop & Stick"
                     },
                     {
                         "name": "MOB-10 (Mar & Gio) — 1. 90/90 Hip Switch + Couch Stretch",
                         "dose": "10' (tensione max 4-5/10)",
                         "load": "Cuscino sotto ginocchio",
                         "cues": "Decompressione dolce anca/ileopsoas; mai forzare fine corsa.",
-                        "yt_id": "GC7YJ217uoU",
-                        "row_group": "mob"
+                        "yt_id": "",
+                        "row_group": "mob",
+                        "yt_for": "MOB-10 (Mar & Gio) — 1. 90/90 Hip Switch + Couch Stretch"
                     },
                     {
                         "name": "MOB-10 (Mar & Gio) — 2. Knee-to-Wall Caviglia",
                         "dose": "2' (2 &times; 10/lato)",
                         "load": "Corpo libero al muro",
                         "cues": "Dorsiflessione caviglia senza sollevare il tallone.",
-                        "yt_id": "OmJ6vNfZwYQ",
-                        "row_group": "mob"
+                        "yt_id": "",
+                        "row_group": "mob",
+                        "yt_for": "MOB-10 (Mar & Gio) — 2. Knee-to-Wall Caviglia"
                     }
                 ]
             }
