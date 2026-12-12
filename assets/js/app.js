@@ -8,8 +8,12 @@ function ExtractCleanExerciseName(row_element) {
     if (!title_element) {
         return "";
     }
-    return title_element.textContent
-        .replace(/^\d+\.\s*/, "")
+    let clean = title_element.textContent;
+    if (clean.indexOf("—") !== -1) {
+        clean = clean.split("—").pop();
+    }
+    return clean
+        .replace(/^\d+[a-z]?\.\s*/i, "")
         .replace(/^[A-Z0-9-]+:\s*/, "")
         .trim();
 }
