@@ -63,6 +63,9 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 |   |-- sync-youtube-shorts.py              # Servizio automatico risoluzione YouTube Shorts verticali (oEmbed)
 |   |-- hooks/
 |       |-- pre-commit                          # Git pre-commit hook (copiare in .git/hooks/pre-commit)
+|-- backend/
+|   |-- ml-datasets/
+|       |-- alemorning-2026-races-training.json # Dataset storico gare ML (non esposto al frontend)
 |-- docs/
         |-- architecture-and-rules.md               # Documentazione tecnica, regole AI & protocolli operativi
         |-- templates/
