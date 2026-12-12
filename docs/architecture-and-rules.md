@@ -58,7 +58,12 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |           |-- race-history.json               # Storico gare anonimizzato ML-ready (densita, effort, outcome)
     |           |-- 2027/
     |               |-- marganai-100k.json          # Dati gara (meta + coaching_profile, clinica, dieta, forza, settimane, daily_logs)
-    |-- docs/
+    |-- scripts/
+
+|   |-- sync-youtube-shorts.py              # Servizio automatico risoluzione YouTube Shorts verticali (oEmbed)
+|   |-- hooks/
+|       |-- pre-commit                          # Git pre-commit hook (copiare in .git/hooks/pre-commit)
+|-- docs/
         |-- architecture-and-rules.md               # Documentazione tecnica, regole AI & protocolli operativi
         |-- templates/
             |-- profile-template.json               # Stampo JSON per nuovi atleti
@@ -72,7 +77,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 4. **Predisposizione Modelli Predittivi (`daily_logs` & `race-history.json`):**
     * `daily_logs` (in `<race>.json`): array tipizzato di feature giornaliere (`gate_status`, `biometrics`, `load_actual`, target `coach_decision`).
     * `race-history.json` (per atleta): storico anonimizzato delle gare (`discipline`, `role`, `distance_km`, `elevation_d_plus`, `effort_index`, `days_since_prev_race`, `post_race_outcome`, `coach_verdict_retrospective`).
-5. **Gestione video e raggruppamento esercizi:** Ogni esercizio nel JSON usa `"yt_id": "CODICE_11_CARATTERI"` e puo includere `"row_group"` (`day-1`..`day-6`, `mob`). Gli esercizi accorpati devono essere splittati in chiavi separate per non perdere i collegamenti video nella UI.
+5. **Sincronizzazione automatica video YouTube Shorts (`yt_id` + `yt_for` + Git Hook):** Ogni esercizio usa `"yt_id"` e `"yt_for"`. Quando un esercizio viene aggiunto o sostituito nel JSON (`name != yt_for`), l'hook `.git/hooks/pre-commit` invoca automaticamente `scripts/sync-youtube-shorts.py` che cerca e valida via `oEmbed` uno Short verticale (`height > width`), aggiornando il JSON prima del commit (installare con `Copy-Item scripts/hooks/pre-commit .git/hooks/pre-commit` su nuovi cloni).
 6. **Esportazione PDF:** Pulsante **Esporta PDF** (`window.print()` -> *Salva come PDF*), che imposta automaticamente il nome file uguale allo slug `?race=`.
 
 ## 4. Direttive AI Tassative (Coach Kernel v7 & Continuita Sessione)
