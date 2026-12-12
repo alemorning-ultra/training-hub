@@ -534,14 +534,14 @@
                 "days": [
                     {
                         "date": "Sab 12 Dic",
-                        "run": "<strong>VIETATO CORRERE.</strong> Test step-down al risveglio. Se step-down &le;1/10: 25' rulli agilita pura Z1 (90-95 RPM, resistenza minima, stop se pizzicotto inguine sx). Se &ge;2/10: riposo totale.",
+                        "run": "25' rulli agilita pura Z1 90-95 RPM (riposo totale se step-down >=2/10)",
                         "shoe": "",
                         "gym": "ANKLE-PRO (leggero)",
                         "mobility": "Core 10' + Calore sera"
                     },
                     {
                         "date": "Dom 13 Dic",
-                        "run": "<strong>VIETATO CORRERE.</strong> Test step-down al risveglio. Se step-down &le;1/10: 30' rulli agilita pura Z1 (90-95 RPM) o camminata blanda. Se &ge;2/10: riposo totale.",
+                        "run": "30' rulli agilita pura Z1 90-95 RPM (riposo totale se step-down >=2/10)",
                         "shoe": "",
                         "gym": "&mdash;",
                         "mobility": "Core 10' + Calore sera"
@@ -554,14 +554,14 @@
                 "days": [
                     {
                         "date": "Lun 14 Dic",
-                        "run": "<strong>VIETATO CORRERE.</strong> Test step-down al risveglio: se &le;1/10, 30' rulli agilita Z1.",
+                        "run": "30' rulli agilita pura Z1 90-95 RPM (riposo totale se step-down >=2/10)",
                         "shoe": "",
                         "gym": "GYM-A1 (corpo libero o RIPIEGO_ANCA se step-down >=2/10)",
                         "mobility": "Core 10' + Upper 1"
                     },
                     {
                         "date": "Mar 15 Dic",
-                        "run": "<strong>TEST RIENTRO CORSA</strong> (solo se step-down 0-1/10): 30' (~5,5-6 km) corsa facile su asfalto piatto 5:10\"-5:25\"/km (cadenza +5-7%). Se step-down &ge;2/10: 30' rulli Z1.",
+                        "run": "<strong>TEST RIENTRO CORSA:</strong> 30' (~5,5-6 km) asfalto piatto @ 5:10\"-5:25\"/km (30' rulli Z1 se step-down >=2/10)",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
                         "mobility": "Core 10' + MOB-10"
@@ -575,7 +575,7 @@
                     },
                     {
                         "date": "Gio 17 Dic",
-                        "run": "8 km collinare leggero asfalto 4:50\"-5:05\"/km eq. (150-200 m D+, discesa passi corti) [In piano se ancora fastidio]",
+                        "run": "8 km collinare leggero asfalto 4:50\"-5:05\"/km eq., 150-200 m D+ (in piano se step-down >=2/10)",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
                         "mobility": "Core 10' + MOB-10"
@@ -589,7 +589,7 @@
                     },
                     {
                         "date": "Sab 19 Dic",
-                        "run": "Lungo Trail facile: 1h15'-1h30' (~11-13 km, 350-400 m D+) sforzo conversazionale [Asfalto/sterrato piano se step-down &ge;2/10]",
+                        "run": "Lungo Trail facile: 1h15'-1h30' (~11-13 km, 350-400 m D+) (asfalto/sterrato piano se step-down >=2/10)",
                         "shoe": "Asics Trabuco Max 5",
                         "gym": "&mdash;",
                         "mobility": "Core 10'"
