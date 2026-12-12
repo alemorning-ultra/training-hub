@@ -324,7 +324,7 @@ function RenderStrengthSection(strength_data) {
         let rows_html = "";
         for (let e_idx = 0; e_idx < routine.exercises.length; e_idx++) {
             const ex = routine.exercises[e_idx];
-            const yt_attr = ex.yt_id ? ' data-yt="' + ex.yt_id + '"' : "";
+            const yt_attr = ex.yt_id ? ' data-yt="' + ex.yt_id + '" data-start="' + (ex.yt_start || 0) + '"' : "";
             const grp_cls = ex.row_group ? ' class="row-group-' + ex.row_group + '"' : "";
             const ex_anchor = GetExerciseAnchorId(ex.name, r_idx);
             const id_attr = ex_anchor ? ' id="' + ex_anchor + '"' : "";
