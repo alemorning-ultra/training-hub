@@ -171,17 +171,17 @@
     ],
     "current_status": {
         "last_updated": "2026-12-12",
-        "current_phase": "Pre-Rientro PHASE_0_STOP_RUN (Stop corsa fino a Lun 14 Dic incluso -> Test rientro Mar 15 Dic solo se step-down <=1/10)",
+        "current_phase": "PHASE_0_STOP_RUN (Level 2 Escalation: 48h riposo totale gambe Dom 13 - Lun 14 Dic dopo step-down 4/10 post-camminata 8.16 km)",
         "clinical_focus": "Test step-down quotidiano su scalino 15-20 cm. Vietato correre o esercizi monopodalici se dolore >=2/10 o cedimento attivo.",
         "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; Vitamina D3 + Acido Folico/Metilfolato invernale fino a prelievo 03/02/2027)",
         "pending_actions": [
-            "Acquisire log giornaliero Sab 12 Dic (dolore step-down 0-10, stato giving-way, core 10' + ANKLE-PRO)",
-            "Verificare sblocco test rientro corsa Martedi 15 Dicembre (max 30' piano @ 5:10\"-5:25\"/km)"
+            "Dom 13 Dic: riposo totale gambe (VIETATA montagna/sterrati) + calore dolce serale 20-25' su inguine sx",
+            "Lun 14 Dic: RIPIEGO_ANCA + UPPER 1 (no GYM-A1), rivalutare step-down per possibile sblocco Mar 15 Dic"
         ]
     },
     "clinical_gate": {
-        "status": "PHASE_0_STOP_RUN",
-        "left_hip_stepdown_pain": 3,
+        "status": "PHASE_0_STOP_RUN_LEVEL_2",
+        "left_hip_stepdown_pain": 4,
         "giving_way_active": true,
         "run_unlocked": false,
         "gyma1_unlocked": false,
