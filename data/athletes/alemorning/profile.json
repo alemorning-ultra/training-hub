@@ -3,16 +3,21 @@
     "personal_info": {
         "name": "AleMorning",
         "category": "Master SM45",
-        "club": "Trail & Ultra Team"
+        "club": "Trail & Ultra Team",
+        "age": 45,
+        "race_target_weight_kg": 65,
+        "morning_caffeine_habit": "1 moka da 3 tazze al mattino (~200 mg) dopo core; zero caffeina nel resto della giornata"
     },
     "personal_bests": {
-        "10k": "~3:45/km (sub 37'30\")",
-        "half_marathon": "~1h23' alto (~3:58\"/km)",
+        "6k_cross": "22'40\" (3:47\"/km — Gen 2026)",
+        "10k_road": "37'18\" (3:44\"/km — Set 2026)",
+        "half_marathon": "1h23'xx\" (PB Dic 2025, piena integrita; 1h28'55\" Nov 2026 con anche infiammate)",
         "trail": [
-            "Esperienze in gare Mountain/Trail Running",
-            "Ultra Trail 50km (3500m D+)",
-            "Trail 40km (2000m D+)",
-            "Trail 20-22km (1000m D+)"
+            "Ultra Trail 52 km (2.450 m D+ — Campionati Europei Off-Road, Giu 2026)",
+            "Ultra Trail 50 km (3.500 m D+ — 9h15'12\", Set 2026)",
+            "Sky Marathon 42 km (2.300 m D+ — 5h34'12\", Mag 2026)",
+            "Trail 40 km (2.000 m D+ — 4h26'19\", Feb 2026)",
+            "Trail 21-23 km (780-1.000 m D+ — 1h59'-2h23')"
         ]
     },
     "clinical_and_hematology": {
@@ -45,6 +50,20 @@
                 "title": "Sovraccarico miofasciale periarticolare anca/ileopsoas sx",
                 "status": "active",
                 "notes": "Esito post-gara maratona locale (06/12/2026). Ecografia 09/12/2026 negativa per lesioni strutturali, versamenti, borsiti o tendinopatie. Sintomo attivo: cedimento funzionale (giving way) allo step-down."
+            }
+        ],
+        "injury_history_and_load_triggers": [
+            {
+                "date": "2026-03-07",
+                "event": "DNF al 65° km della 100K del Marganai dopo 9h15' (mentre era 4° assoluto)",
+                "diagnosis": "Lesione polpaccio + infiammazione bandelletta ileotibiale (ITB) e anche",
+                "root_cause": "3 gare trail molto tirate a podio nelle 4 settimane precedenti (40 km + 2.000 D+ l'8 Feb, 32 km + 1.800 D+ il 22 Feb, 23 km + 780 D+ l'1 Mar) senza adeguato tapering eccentrico"
+            },
+            {
+                "date": "2026-12-06",
+                "event": "Sovraccarico miofasciale bilaterale anche / ileopsoas sx",
+                "diagnosis": "Ecografia 09/12/2026 negativa per lesioni strutturali; cedimento funzionale (giving way) allo step-down",
+                "root_cause": "Alta densita gare autunnali (5 gare in 22 gg a Settembre tra cui 10 km a 3:44\"/km il giorno dopo urban trail e 50 km + 3.500 D+ 7 gg dopo) + mezza maratona corsa a Novembre con infiammazione gia attiva"
             }
         ]
     },
