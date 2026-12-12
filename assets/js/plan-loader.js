@@ -39,26 +39,18 @@ function ParseItalianDayRowDate(date_label, week_header) {
     return new Date(year_num, month_idx, day_num);
 }
 
-function GetExerciseAnchorId(ex_name, routine_idx) {
-    const low = ex_name.toLowerCase();
-    if (low.indexOf("upper 1") !== -1 && low.indexOf("1. rematore") !== -1) {
-        return "ex-upper-1";
+function GetExerciseAnchorId(ex_obj, seen_groups) {
+    if (ex_obj && ex_obj.row_group && !seen_groups[ex_obj.row_group]) {
+        seen_groups[ex_obj.row_group] = true;
+        return "ex-" + ex_obj.row_group;
     }
-    if (low.indexOf("upper 2") !== -1 && low.indexOf("1. distensioni") !== -1) {
-        return "ex-upper-2";
-    }
-    if (low.indexOf("core") !== -1 && low.indexOf("1. crunch") !== -1) {
-        return "ex-core-10";
-    }
-    if (low.indexOf("ankle-pro") !== -1 && low.indexOf("1. peroneal") !== -1) {
-        return "ex-ankle-pro";
-    }
-    if (low.indexOf("mob-10") !== -1 && low.indexOf("1. 90/90") !== -1) {
-        return "ex-mob-10";
-    }
-    if (low.indexOf("wall sit") !== -1) {
-        return "ex-gym-b2";
-    }
+    const low = (ex_obj && ex_obj.name ? ex_obj.name : "").toLowerCase();
+    if (low.indexOf("upper 1") !== -1 && low.indexOf("1. rematore") !== -1) return "ex-upper-1";
+    if (low.indexOf("upper 2") !== -1 && low.indexOf("1. distensioni") !== -1) return "ex-upper-2";
+    if (low.indexOf("core") !== -1 && low.indexOf("1. crunch") !== -1) return "ex-core-10";
+    if (low.indexOf("ankle-pro") !== -1 && low.indexOf("1. peroneal") !== -1) return "ex-ankle-pro";
+    if (low.indexOf("mob-10") !== -1 && low.indexOf("1. 90/90") !== -1) return "ex-mob-10";
+    if (low.indexOf("wall sit") !== -1) return "ex-gym-b2";
     return "";
 }
 
@@ -83,7 +75,7 @@ function FormatCategoryBadges(raw_text) {
     if (!raw_text || raw_text === "—" || raw_text === "&mdash;" || raw_text === "-") {
         return "&mdash;";
     }
-    const tokens = raw_text.split("+");
+    const tokens = raw_text.split(/\+(?![^()]*\))/);
     let badges_html = '<div class="tag-list">';
     for (let idx = 0; idx < tokens.length; idx++) {
         const label = tokens[idx].trim();
@@ -103,6 +95,12 @@ function FormatCategoryBadges(raw_text) {
         } else if (upper_label.indexOf("GYM-B2") !== -1) {
             badge_cls = "badge-gym";
             target_href = "#routine-2";
+        } else if (upper_label.indexOf("RIPIEGO ANCA") !== -1) {
+            badge_cls = "badge-mob";
+            target_href = "#ex-ripiego-anca";
+        } else if (upper_label.indexOf("RIPIEGO") !== -1) {
+            badge_cls = "badge-mob";
+            target_href = "#routine-5";
         } else if (upper_label.indexOf("ANKLE") !== -1) {
             badge_cls = "badge-ankle";
             target_href = "#ex-ankle-pro";
@@ -110,7 +108,7 @@ function FormatCategoryBadges(raw_text) {
             badge_cls = "badge-mob";
             target_href = "#ex-mob-10";
         } else if (upper_label.indexOf("CORE") !== -1) {
-            badge_cls = "badge-mob";
+            badge_cls = "badge-core";
             target_href = "#ex-core-10";
         } else if (upper_label.indexOf("UPPER") !== -1) {
             badge_cls = "badge-upper";
@@ -123,7 +121,23 @@ function FormatCategoryBadges(raw_text) {
             badge_cls = "badge-gym";
         }
 
-        badges_html += '<a href="' + target_href + '" class="plan-badge ' + badge_cls + '">' + label + "</a>";
+        if (label.indexOf("RIPIEGO_") !== -1) {
+            const parts = label.split(/(RIPIEGO_[A-Z0-9_]+)/g);
+            let pill = '<span class="plan-badge plan-badge-compound ' + badge_cls + '">';
+            for (let p = 0; p < parts.length; p++) {
+                const seg = parts[p];
+                if (!seg) continue;
+                if (seg.indexOf("RIPIEGO_") === 0) {
+                    const slug = seg.toLowerCase().replace(/_/g, "-");
+                    pill += '<a href="#ex-' + slug + '" class="badge-sub-link">' + seg + "</a>";
+                } else {
+                    pill += '<a href="' + target_href + '" class="badge-main-link">' + seg + "</a>";
+                }
+            }
+            badges_html += pill + "</span>";
+        } else {
+            badges_html += '<a href="' + target_href + '" class="plan-badge ' + badge_cls + '">' + label + "</a>";
+        }
     }
     badges_html += "</div>";
     return badges_html;
@@ -319,6 +333,7 @@ function RenderStrengthSection(strength_data) {
         (strength_data.intro ? '<p style="margin:0 0 8px 0; font-size:8.5pt;">' + strength_data.intro + "</p>" : "");
 
     const routines = strength_data.routines || [];
+    const seen_groups = {};
     for (let r_idx = 0; r_idx < routines.length; r_idx++) {
         const routine = routines[r_idx];
         let rows_html = "";
@@ -326,7 +341,7 @@ function RenderStrengthSection(strength_data) {
             const ex = routine.exercises[e_idx];
             const yt_attr = ex.yt_id ? ' data-yt="' + ex.yt_id + '" data-start="' + (ex.yt_start || 0) + '"' : "";
             const grp_cls = ex.row_group ? ' class="row-group-' + ex.row_group + '"' : "";
-            const ex_anchor = GetExerciseAnchorId(ex.name, r_idx);
+            const ex_anchor = GetExerciseAnchorId(ex, seen_groups);
             const id_attr = ex_anchor ? ' id="' + ex_anchor + '"' : "";
             rows_html +=
                 "<tr" + id_attr + grp_cls + ">" +
@@ -536,7 +551,7 @@ function HighlightSelectedExerciseGroup() {
         prev_active[i].classList.remove("active-target-group", "active-target-first");
     }
     const current_hash = window.location.hash;
-    if (!current_hash || (current_hash.indexOf("#ex-upper-") !== 0 && current_hash !== "#ex-mob-10")) {
+    if (!current_hash || current_hash.indexOf("#ex-") !== 0) {
         return;
     }
     const target_row = document.querySelector(current_hash);
@@ -544,9 +559,14 @@ function HighlightSelectedExerciseGroup() {
         return;
     }
     target_row.classList.add("active-target-group", "active-target-first");
-    const next_row = target_row.nextElementSibling;
-    if (next_row && next_row.tagName === "TR") {
-        next_row.classList.add("active-target-group");
+    const group_slug = current_hash.replace("#ex-", "");
+    const group_rows = document.querySelectorAll("tr.row-group-" + group_slug);
+    if (group_rows.length > 0) {
+        for (let g = 0; g < group_rows.length; g++) {
+            group_rows[g].classList.add("active-target-group");
+        }
+    } else if (target_row.nextElementSibling && target_row.nextElementSibling.tagName === "TR") {
+        target_row.nextElementSibling.classList.add("active-target-group");
     }
 }
 

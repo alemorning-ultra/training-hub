@@ -269,6 +269,11 @@ a.yt-btn:hover {
     color: #ffffff;
     border: 1px solid #166534;
 }
+.badge-core {
+    background-color: #facc15;
+    color: #1e293b;
+    border: 1px solid #eab308;
+}
 .badge-mob {
     background-color: #7e22ce;
     color: #ffffff;
@@ -500,3 +505,24 @@ tr.active-target-first td:first-child::after {
     vertical-align: middle;
 }
 tr.row-group-mob td { background-color: #faf5ff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Pillola condizionale composta e sotto-link protocolli di ripiego */
+.plan-badge-compound {
+    display: inline-block;
+    line-height: 1.35;
+    white-space: normal;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.plan-badge-compound .badge-main-link {
+    color: inherit;
+    text-decoration: none;
+}
+.plan-badge-compound .badge-sub-link {
+    background-color: #7c3aed;
+    color: #ffffff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    text-decoration: underline;
+    font-weight: 700;
+}
