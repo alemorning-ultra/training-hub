@@ -1,4 +1,4 @@
-﻿{
+{
     "athlete_id": "nome-cognome-slug",
     "personal_info": {
         "name": "Nome Cognome (o Alias)",
@@ -36,8 +36,14 @@
         ]
     },
     "gear_rotation": [
-        { "model": "Scarpa Strada 1", "role": "Strada: Z2 e lavori quotidiani" },
-        { "model": "Scarpa Trail 1", "role": "Trail: lunghi e gara" }
+        {
+            "model": "Scarpa Strada 1",
+            "role": "Strada: Z2 e lavori quotidiani"
+        },
+        {
+            "model": "Scarpa Trail 1",
+            "role": "Trail: lunghi e gara"
+        }
     ],
     "supplements": {
         "keep": [],
@@ -58,7 +64,21 @@
             "status": "active",
             "protocol_summary": "Descrizione sintetica protocollo",
             "goal_summary": "Obiettivo cronometrico o tecnico",
-            "file_path": "plan.html?athlete=nome-cognome-slug&year=2027&race=slug-gara-o-ciclo"
+            "file_path": "plan.html?athlete=nome-cognome-slug&year=2027&race=slug-gara-o-ciclo",
+            "coaching_profile": {
+                "style": "assertive",
+                "sycophancy_mode": false,
+                "strict_gates": true
+            }
         }
-    ]
+    ],
+    "clinical_gate": {
+        "status": "ACTIVE_CLEAR",
+        "left_hip_stepdown_pain": 0,
+        "giving_way_active": false,
+        "run_unlocked": true,
+        "gyma1_unlocked": true,
+        "gymb1_unlocked": true,
+        "recovery_deadline": null
+    }
 }

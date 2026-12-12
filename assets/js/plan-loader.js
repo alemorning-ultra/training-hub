@@ -41,36 +41,23 @@ function ParseItalianDayRowDate(date_label, week_header) {
 
 function GetExerciseAnchorId(ex_name, routine_idx) {
     const low = ex_name.toLowerCase();
-    if (routine_idx === 3) {
-        if (low.indexOf("ankle-pro: peroneal") !== -1) {
-            return "ex-ankle-pro";
-        }
-        if (low.indexOf("mob-10") !== -1 && low.indexOf("mobilit") !== -1) {
-            return "ex-mob-10";
-        }
-        if (low.indexOf("wall sit") !== -1) {
-            return "ex-gym-b2";
-        }
+    if (low.indexOf("upper 1") !== -1 && low.indexOf("1. rematore") !== -1) {
+        return "ex-upper-1";
     }
-    if (routine_idx === 4) {
-        if (low.indexOf("(petto) — 1.") !== -1) {
-            return "ex-upper-petto";
-        }
-        if (low.indexOf("(dorso) — 1.") !== -1) {
-            return "ex-upper-dorso";
-        }
-        if (low.indexOf("(spalle) — 1.") !== -1) {
-            return "ex-upper-spalle";
-        }
-        if (low.indexOf("(bicipiti) — 1.") !== -1) {
-            return "ex-upper-bicipiti";
-        }
-        if (low.indexOf("(tricipiti) — 1.") !== -1) {
-            return "ex-upper-tricipiti";
-        }
-        if (low.indexOf("(postura) — 1.") !== -1) {
-            return "ex-upper-postura";
-        }
+    if (low.indexOf("upper 2") !== -1 && low.indexOf("1. distensioni") !== -1) {
+        return "ex-upper-2";
+    }
+    if (low.indexOf("core") !== -1 && low.indexOf("1. crunch") !== -1) {
+        return "ex-core-10";
+    }
+    if (low.indexOf("ankle-pro") !== -1 && low.indexOf("1. peroneal") !== -1) {
+        return "ex-ankle-pro";
+    }
+    if (low.indexOf("mob-10") !== -1 && low.indexOf("1. 90/90") !== -1) {
+        return "ex-mob-10";
+    }
+    if (low.indexOf("wall sit") !== -1) {
+        return "ex-gym-b2";
     }
     return "";
 }
@@ -110,37 +97,27 @@ function FormatCategoryBadges(raw_text) {
         if (upper_label.indexOf("GYM-A1") !== -1) {
             badge_cls = "badge-gym";
             target_href = "#routine-0";
-        } else if (upper_label.indexOf("GYM-A2") !== -1) {
-            badge_cls = "badge-gym";
-            target_href = "#routine-1";
         } else if (upper_label.indexOf("GYM-B1") !== -1) {
             badge_cls = "badge-gym";
-            target_href = "#routine-2";
+            target_href = "#routine-1";
         } else if (upper_label.indexOf("GYM-B2") !== -1) {
             badge_cls = "badge-gym";
-            target_href = "#ex-gym-b2";
+            target_href = "#routine-2";
         } else if (upper_label.indexOf("ANKLE") !== -1) {
             badge_cls = "badge-ankle";
             target_href = "#ex-ankle-pro";
         } else if (upper_label.indexOf("MOB") !== -1) {
             badge_cls = "badge-mob";
             target_href = "#ex-mob-10";
+        } else if (upper_label.indexOf("CORE") !== -1) {
+            badge_cls = "badge-mob";
+            target_href = "#ex-core-10";
         } else if (upper_label.indexOf("UPPER") !== -1) {
             badge_cls = "badge-upper";
-            if (upper_label.indexOf("PETTO") !== -1) {
-                target_href = "#ex-upper-petto";
-            } else if (upper_label.indexOf("DORSO") !== -1) {
-                target_href = "#ex-upper-dorso";
-            } else if (upper_label.indexOf("SPALLE") !== -1) {
-                target_href = "#ex-upper-spalle";
-            } else if (upper_label.indexOf("BICIPITI") !== -1) {
-                target_href = "#ex-upper-bicipiti";
-            } else if (upper_label.indexOf("TRICIPITI") !== -1) {
-                target_href = "#ex-upper-tricipiti";
-            } else if (upper_label.indexOf("POSTURA") !== -1) {
-                target_href = "#ex-upper-postura";
+            if (upper_label.indexOf("UPPER 2") !== -1) {
+                target_href = "#ex-upper-2";
             } else {
-                target_href = "#routine-4";
+                target_href = "#ex-upper-1";
             }
         } else if (upper_label.indexOf("GYM") !== -1) {
             badge_cls = "badge-gym";
@@ -476,18 +453,14 @@ function DetectTodayStrengthAnchor(schedule_data) {
                 const mob_txt = (day.mobility || "").toUpperCase();
 
                 if (gym_txt.indexOf("GYM-A1") !== -1) return "#routine-0";
-                if (gym_txt.indexOf("GYM-A2") !== -1) return "#routine-1";
-                if (gym_txt.indexOf("GYM-B1") !== -1) return "#routine-2";
-                if (gym_txt.indexOf("GYM-B2") !== -1) return "#ex-gym-b2";
+                if (gym_txt.indexOf("GYM-B1") !== -1) return "#routine-1";
+                if (gym_txt.indexOf("GYM-B2") !== -1) return "#routine-2";
                 if (gym_txt.indexOf("ANKLE") !== -1) return "#ex-ankle-pro";
 
-                if (mob_txt.indexOf("PETTO") !== -1) return "#ex-upper-petto";
-                if (mob_txt.indexOf("DORSO") !== -1) return "#ex-upper-dorso";
-                if (mob_txt.indexOf("SPALLE") !== -1) return "#ex-upper-spalle";
-                if (mob_txt.indexOf("BICIPITI") !== -1) return "#ex-upper-bicipiti";
-                if (mob_txt.indexOf("TRICIPITI") !== -1) return "#ex-upper-tricipiti";
-                if (mob_txt.indexOf("POSTURA") !== -1) return "#ex-upper-postura";
+                if (mob_txt.indexOf("UPPER 2") !== -1) return "#ex-upper-2";
+                if (mob_txt.indexOf("UPPER 1") !== -1) return "#ex-upper-1";
                 if (mob_txt.indexOf("MOB") !== -1) return "#ex-mob-10";
+                if (mob_txt.indexOf("CORE") !== -1) return "#ex-core-10";
 
                 return "#section-strength";
             }
