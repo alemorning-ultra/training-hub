@@ -1,0 +1,19 @@
+{
+    "athlete_id": "alemorning",
+    "races": [
+        {
+            "race_id": "2026-12-06-road-marathon",
+            "date": "2026-12-06",
+            "discipline": "road",
+            "role": "pacer",
+            "distance_km": 42.2,
+            "elevation_d_plus": 150,
+            "effort_index": 82,
+            "duration_min_band": "195-205",
+            "percentile_rank": 15,
+            "days_since_prev_race": null,
+            "post_race_outcome": "left_hip_ilio_psoas_overload",
+            "coach_verdict_retrospective": "excessive_eccentric_load_post_race"
+        }
+    ]
+}

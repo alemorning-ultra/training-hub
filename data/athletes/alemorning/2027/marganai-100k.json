@@ -1,19 +1,49 @@
 {
     "meta": {
         "title": "MASTER PLAN INTEGRATO — 100K DEL MARGANAI (6 MARZO 2027)",
-        "subtitle": "Programmazione Clinica, Fisioterapica, Atletica & Nutrizionale | Aggiornamento 9 Dicembre 2026",
-        "start_date": "2026-12-09",
+        "subtitle": "Atleta: AleMorning (SM45) | 100 km, 5.000 m D+, Start ore 15:30 | Revisione v7 (11 Dicembre 2026)",
+        "start_date": "2026-12-12",
         "end_date": "2027-03-06",
-        "plan_type": "race"
+        "plan_type": "race",
+        "coaching_profile": {
+            "style": "assertive",
+            "sycophancy_mode": false,
+            "strict_gates": true,
+            "daily_check": {
+                "enabled": true,
+                "gate_mode": "clinical_rehab",
+                "check_triggers": [
+                    "functional_test_pain_score",
+                    "joint_instability_flag",
+                    "preventive_routine_compliance"
+                ],
+                "warning_signals": [
+                    "pain_score_ge_2",
+                    "joint_giving_way_active",
+                    "sharp_pinch_during_activity"
+                ],
+                "escalation_policy": "block_or_downgrade_before_progression",
+                "downgrade_protocol": [
+                    "level_1: replace_impact_with_z1_zero_load",
+                    "level_2: total_lower_body_rest_48h_plus_heat",
+                    "level_3: shift_race_goal_if_deadline_exceeded"
+                ]
+            },
+            "enforce_invariant_directives": true
+        }
     },
     "clinical": {
-        "section_title": "1. Quadro Clinico, Diagnostico & Profilo Prestazionale",
+        "section_title": "1. Quadro Clinico Attuale & Protocollo di Rientro \"A Vista\"",
         "blocks": [
             {
-                "title": "Referto Ecografico 9 Dicembre 2026 — Ecografia Muscolotendinea",
-                "content": "Indagine eseguita in studio comparativo controlaterale. Bilateralmente non si documentano versamenti articolari coxo-femorali né ispessimenti della capsula articolare. Regolare spessore ed ecostruttura dei tendini del medio e piccolo gluteo in sede inserzionale trocanterica, senza evidenza di alterazioni tendinosiche o calcificazioni. Non distensione fluida delle borse peritrocanteriche né segni di tendinopatia della bandelletta ileotibiale. Regolare rappresentazione del tendine dell'ileopsoas, in assenza di distensione della relativa borsa. Non alterazioni ecostrutturali dei ventri muscolari esplorabili né raccolte fluide nei tessuti molli periarticolari.",
+                "title": "Stato Clinico & Diagnostico (11 Dicembre 2026)",
+                "content": "Esito pacer maratona locale (6 Dicembre 2026) con dolore acuto post-gara. Ecografia muscolotendinea del 9 Dicembre negativa per lesioni strutturali, versamenti articolari, borsiti o tendinopatie: quadro compatibile con sovraccarico miofasciale periarticolare anca/ileopsoas sx. Controllo ematico dell'11 Dicembre regolare.",
                 "sub_items": [
-                    "<em>Inquadramento funzionale:</em> Escluse lesioni strutturali, borsiti, versamenti e tendinopatie. Sovraccarico funzionale miofasciale periarticolare dell'anca/bacino da accumulo stagionale. Con i 5 giorni residui di scarico gambe (9–13 Dicembre) e calore dolce serale (no ghiaccio, no foam roller aggressivo), lunedì 14 Dicembre parte la riattivazione graduale."
+                    "<strong>Sintomo attivo:</strong> cedimento funzionale (giving way) per fitta acuta all'anca/inguine sx allo step-down.",
+                    "<strong>Test Step-Down Quotidiano:</strong> eseguire ogni mattina un singolo test lento su scalino basso (15-20 cm). Finche persiste la fitta o il minimo cedimento (dolore &ge;2/10), e <strong>VIETATO</strong> correre, fare salite/discese, rulli o esercizi monopodalici (Bulgarian Split Squat, Step-Up, GYM-B1).",
+                    "<strong>Rulli (Alternativa Sicura):</strong> consentiti 25-30' in Z1 agilita pura (90-95 RPM, resistenza minima, mai in piedi) <strong>solo con step-down &le;1/10</strong>. Sospendere immediatamente se compare pizzicotto all'inguine sx al punto morto superiore.",
+                    "<strong>Rientro Corsa (Fase 0):</strong> stop totale corsa fino a Lunedi 14 Dicembre incluso. Ripartenza attivabile non prima di Martedi 15 Dicembre solo con step-down a 0-1/10: max 30' (~5,5-6 km) su asfalto perfettamente piatto a 5:10\"-5:25\"/km, cadenza +5-7%, appoggio su \"due binari paralleli\".",
+                    "<strong>Finestra Limite Guarigione:</strong> rientro ideale entro 16-17 Dicembre (piano intatto). Limite massimo per obiettivo prestazionale (15h30'-16h45'): <strong>21-23 Dicembre 2026</strong>. Oltre il 28 Dic - 4 Gen: cancellare Super Combo Trail e passare a modalita Finisher (17h30'-18h30')."
                 ]
             },
             {
@@ -21,52 +51,46 @@
                 "content": "Controllo ematico dell'11 Dicembre 2026 superato con esito regolare: nessuna controindicazione alla ripresa del programma di carico.",
                 "sub_items": [
                     "<strong>Regola 1:</strong> Stop Ferrograd preventivo confermato (riserve marziali ampiamente nella norma).",
-                    "<strong>Regola 2 (Finestra Epcidina):</strong> Pasti ricchi di ferro (Manzo Mer/Sab, Tonno Ven, Hamburger veg Mar/Ven) a &ge;3–4h dalla fine di corse lunghe/intense.",
-                    "<strong>Regola 3 (Caffè):</strong> Sempre a &ge;90' dai pasti con ferro (spostato a metà mattina Mar/Gio/Ven; mai a fine pasto).",
-                    "<strong>Nota Inverno:</strong> Valutare con il medico eventuale supporto invernale per micronutrienti ai margini inferiori."
+                    "<strong>Regola 2 (Finestra Epcidina):</strong> Pasti ricchi di ferro (Manzo Mer/Sab, Tonno Ven, Hamburger veg Mar/Ven) a &ge;3-4h post-corsa.",
+                    "<strong>Regola 3 (Caffe):</strong> Sempre a &ge;90' dai pasti con ferro (mai a fine pasto).",
+                    "<strong>Integrazione Invernale:</strong> Vitamina D3 oleosa ai pasti con grassi + Acido Folico / L-Metilfolato singolo (senza B12) al mattino lontano dal caffe."
                 ]
-            },
-            {
-                "title": "Profilo Prestazionale & Motore Aerobico",
-                "content": "Atleta Master con motore aerobico sviluppato sia sul veloce (~3:45/km sui 10 km, ~1h23' alto in Mezza Maratona) sia sull'endurance tecnico e dislivello importante (gare trail da 20 a 50+ km con D+ elevato).",
-                "sub_items": []
             }
         ],
         "alert_box": {
-            "title": "SCHEDA RAPIDA ACCETTAZIONE LABORATORIO — PROSSIMO PRELIEVO MERCOLEDÌ 3 FEBBRAIO 2027 (ORE 7:30–8:00)",
+            "title": "PROSSIMO PRELIEVO CONTROLLO — MERCOLEDÌ 3 FEBBRAIO 2027 (ORE 7:30)",
             "items": [
-                "<strong>Assetto Ferro &amp; Infiammazione:</strong> Emocromo completo con formula &bull; Ferritina &bull; Sideremia &bull; Transferrina &bull; PCR (Proteina C Reattiva)",
-                "<strong>Vitamine, Muscolo, Rene &amp; Elettroliti:</strong> Vitamina D (25-OH) &bull; Vitamina B12 &bull; Folati &bull; CPK &bull; Transaminasi (AST/ALT) &bull; Creatinina &bull; Sodio &bull; Potassio &bull; Magnesio",
-                "<strong>Promemoria pre-prelievo:</strong> Scarico muscolare 36–48h prima, digiuno da 8–10 ore, 1–2 bicchieri d'acqua naturale al risveglio (niente caffè né colazione prima del prelievo)."
+                "<strong>Pannello Ematico:</strong> Emocromo completo &bull; Ferritina &bull; Sideremia &bull; Transferrina &bull; PCR &bull; Vitamina D (25-OH) &bull; Vitamina B12 &bull; Folati &bull; CPK &bull; AST/ALT &bull; Creatinina &bull; Sodio &bull; Potassio &bull; Magnesio.",
+                "<strong>Preparazione:</strong> Scarico muscolare 48h prima (Lun 1 e Mar 2 Feb), digiuno da 8-10 ore, solo acqua naturale al risveglio."
             ]
         }
     },
     "protocol": {
-        "section_title": "2. Filosofia \"Zero Massacro\", Logistica Piano/Sentieri, Scarpe & Integratori",
+        "section_title": "2. Architettura Settimanale, Logistica, Scarpe & Nutrizione",
         "rows": [
             {
-                "area": "Ritmi & Gestione Gare",
-                "details": "<strong>Z1 (Rigenerante):</strong> 5:00\"-5:20\"/km &bull; <strong>Z2 (Aerobico Base):</strong> 4:40\"-4:55\"/km (mai &lt; 4:35\"/km nei lenti) &bull; <strong>Medio:</strong> 4:20\"-4:30\"/km &bull; <strong>Tetto Qualità:</strong> 4:10\"-4:18\"/km (nessun lavoro sotto 4:10\"/km per proteggere anca/psoas). Nessuna gara obbligatoria fino al 6 marzo: eventuali gare di avvicinamento solo su valutazione congiunta tra metà gennaio e il 14 febbraio (stop assoluto alle gare nelle ultime 3 settimane)."
+                "area": "Logistica Infrasettimanale",
+                "details": "<strong>Lun-Ven:</strong> Corsa esclusivamente su asfalto piatto o sterrato bianco pianeggiante per impegni lavorativi. <strong>Salite su Asfalto:</strong> utilizzabili (solo ad anca guarita) per salite in spinta o power hiking svelto; discese sempre controllate a passi cortissimi senza frenare sui talloni. <strong>Sabato:</strong> Trail specifico su sentiero."
             },
             {
-                "area": "Logistica & Nodo 65° Km",
-                "details": "<strong>Lun–Ven (Percorsi pianeggianti / Lungomare / Parco):</strong> volume aerobico e qualità in piano fino al picco controllato di 75–82 km/sett. con cadenza +5–7%, appoggio su \"due binari paralleli\" e bacino in bolla. <strong>Sab–Dom (Sentieri):</strong> dislivello specifico, discese a passi cortissimi senza frenare sui talloni e uso attivo dei bastoncini (-15/20% carico sullo psoas)."
+                "area": "Ritmi & Volume Picco",
+                "details": "Motore aerobico veloce gia sviluppato (10k ~3:45\"/km, Mezza ~1h23'). <strong>Picco volume:</strong> 70-74 km/sett. (ciclo 2:1). <strong>Ritmi:</strong> Z1 5:00\"-5:20\"/km | Z2 4:40\"-4:55\"/km | Medio 4:20\"-4:30\"/km | <strong>Tetto Qualita:</strong> mai sotto 4:15\"/km per proteggere l'ileopsoas."
             },
             {
-                "area": "Scarpiera (Avampiede Largo)",
-                "details": "<strong>Strada/Pista:</strong> <em>Saucony Azura</em> (rientro Sett. 3–4 + Lungomare) &bull; <em>NB Rebel v5</em> (Z2 e sterrato bianco pianeggiante) &bull; <em>Adidas Hyperboost Run</em> (volume piano/ondulato da Sett. 5) &bull; <em>Endorphin Pro 4</em> (vietate fino a metà Febbraio).<br><strong>Trail (Rotazione Anti-Usura):</strong> <em>Asics Trabuco Max 5</em> (rientro Sett. 2–4 + lunghi corribili Sett. 5, 7) &bull; <em>Asics Trabuco 14</em> (misto/collinare Sett. 6, 8, 12) &bull; <em>La Sportiva Prodigio Max</em> (lunghissimi volume Sett. 9–10) &bull; <em>La Sportiva Prodigio Pro</em> (test specifici Sett. 8, 11 + GARA MARGANAI) &bull; <em>Hoka Stinson 8</em> (solo pietraie estreme)."
+                "area": "Eccezioni & Super Combo Trail",
+                "details": "<strong>Finestra gare:</strong> Solo 10 Gen - 14 Feb 2027 (max 1-2 gare; strada vincolata a 4:20\"-4:30\"/km). <strong>Super Combo Trail (6-7 Feb):</strong> Sab 6 Feb (18 km, 1.000 D+, ore 14:00) + Dom 7 Feb (30 km, 1.100 D+, ore 09:00). Sabato freno a mano tirato in discesa e power hiking con bastoncini in salita; Domenica 30 km ritmo gara e test 60-75g CHO/h. Sab 13 Feb lungo ridotto a 28-30 km (3h30'-3h45')."
             },
             {
-                "area": "Integrazione Mirata",
-                "details": "<strong>TENERE:</strong> Enervit Salt Caps &bull; <strong>TENERE:</strong> Omega-3 Fish Oil (quotidiano, sospendibile nei giorni di orata) &bull; <strong>MIRATA:</strong> Vitamina C (mai vicino alla corsa; solo ai pasti con ferro/ossalati Mar/Ven al posto di ½ limone se dà acidità) &bull; <strong>MIRATA (Inverno):</strong> Vitamina D3 (colecalciferolo in perle/gocce oleose: ai pasti con grassi + Omega-3; su Amazon.it cercare <em>\"Vitamina D3 softgel/gocce\"</em>, es. IBSA, Swisse, WeightWorld, Gloryfeel) + Acido Folico / L-Metilfolato (singolo senza B12: a colazione o metà mattina con acqua lontano dal caffè; su Amazon.it cercare <em>\"Acido Folico\"</em> o <em>\"Metilfolato\"</em>, es. WeightWorld, Bandini Pharma, Jamieson, LongLife Folic; controllare etichetta senza B12) &bull; <strong>OPZIONALE:</strong> Ashwagandha (solo picchi Gen–Feb se cala il sonno) &bull; <strong>TAGLIARE:</strong> EAA, Vit. B Complex, NAC 600, Spirulina."
+                "area": "Regole Salti & Semaforo Clinico",
+                "details": "<strong>Mai recuperare comprimendo i giorni successivi:</strong> 1) Lungo Sabato salta: spostare a Domenica cancellando recupero attivo (Lunedi riposo corsa). 2) Qualita/Collinare salta: se salta Mar spostare a Gio; se salta Gio archiviare (mai qualita Ven pre-lungo). 3) Rigeneranti Mer/Dom: sacrificabili a zero impatto.<br><strong>Semaforo Clinico (0-10):</strong> <em>0-1/10</em> (sparisce in 5-10'): OK | <em>2-3/10</em> (percepibile): rallentare in Z1, zero salite/discese, accorciare | <em>&ge;4/10 o cedimento:</em> <strong>STOP immediato</strong> + 48h scarico gambe e calore dolce serale."
             },
             {
-                "area": "Obiettivi 100K Marganai",
-                "details": "<strong>Partenza Sab 6 Mar 2027 ore 15:30 (100 km, 5.000 D+, notte fino al ~90° km):</strong> <strong>Target Principale:</strong> 15h30'–16h45' (Top 10 ass. / Podio SM45) &bull; <strong>Scenario Ottimale:</strong> 14h30'–15h30' (Top 5–7 ass.) &bull; <strong>Difensivo/Finisher:</strong> 17h00'–18h30' (ampio margine su cancelli 38/62/77 km e limite 25h)."
+                "area": "Rotazione Scarpe",
+                "details": "<strong>Strada/Piano:</strong> <em>NB Rebel v5</em> (rientro, Z1/Z2, sterrato bianco) | <em>Adidas Hyperboost Run</em> (volume piano/ondulato e salite asfalto) | <em>Saucony Azura</em> (qualita in piano) | <em>Endorphin Pro 4</em> (<strong>VIETATE fino al 15 Feb</strong>; solo richiami 16 e 23 Feb).<br><strong>Trail:</strong> <em>Asics Trabuco Max 5</em> (rientro e lunghi corribili) | <em>Asics Trabuco 14</em> (misto e rifinitura 27 Feb) | <em>La Sportiva Prodigio Max</em> (lunghissimi &gt;3h30' e Super Combo Trail) | <em>La Sportiva Prodigio Pro</em> (test notte 30 Gen, 20 Feb e GARA MARGANAI) | <em>Hoka Stinson 8</em> (pietraie estreme)."
             },
             {
-                "area": "Margine di Manovra",
-                "details": "<strong>Regola Base (Mai raddoppiare o comprimere):</strong> un allenamento saltato si archivia, non si recupera comprimendo i giorni successivi. <strong>1) Lungo Sabato (Priorità #1):</strong> se salta, spostarlo a Domenica cancellando la rigenerante (Lunedì riposo corsa). <strong>2) Medio/Collinare (Priorità #2):</strong> accorciare del 20–30% mantenendo i ritmi, oppure trasformare in 45' facili Z2 (mai spostare lavori di ritmo a Gio/Ven pre-lungo). <strong>3) Rigeneranti Mer/Dom (Priorità #3):</strong> sacrificabili a zero impatto. <strong>4) GYM saltata:</strong> mai recuperare Ven/Sab pre-lungo; usare versione Express 12' (2 serie dei primi 2 esercizi) o solo <code>ANKLE-PRO</code> (5') la sera.<br><strong>Stop Prolungato (3–7 giorni):</strong> <em>3–4 gg:</em> riprendere dal giorno corrente riducendo il primo lungo del 25–30% e correndo i primi 2 gg solo in Z1/Z2. <em>5–7 gg (febbre/virus):</em> attendere 24–48h senza febbre, poi 1 settimana di transizione (40–50' facili a giorni alterni, zero qualità/dislivello).<br><strong>Semaforo Clinico Anca/Bacino (0–10):</strong> <em>0–1/10</em> (sparisce dopo 5–10' risc.): ok | <em>2–3/10</em> (percepibile ma passo fluido): rallentare in Z1, evitare salite/discese ripide e accorciare | <em>&ge;4/10 o altera l'appoggio:</em> <strong>STOP immediato</strong> + 48h scarico gambe e calore dolce serale."
+                "area": "Nutrizione & Gara",
+                "details": "<strong>Nessun taglio calorico per stop &le;10 gg:</strong> mantenere Tabella A piena (~2.200-2.500 kcal) per evitare risvegli notturni da fame. Oltre 10-12 gg di stop: ridurre solo colazione/pranzo lasciando intatta la cena. Ferro a &ge;3-4h post-corsa; caffe a &ge;90' dal ferro. <strong>Gara 100K (Sab 6 Mar ore 15:30):</strong> Target 15h30'-16h45' (Ottimale 14h30'-15h30'), 60-75g CHO/h + 500-800 mg Na/h."
             }
         ]
     },
@@ -74,7 +98,7 @@
         "section_title": "3. Piani Alimentari Periodizzati",
         "tables": [
             {
-                "title": "Tabella A — Piano Alimentare Base (Settimane 1–5, Sett. 8 & Sett. 11–12 | ~2.200–2.500 kcal, 115–130 g pro)",
+                "title": "Tabella A — Piano Alimentare Base (Pre-Rientro, Sett. 1-4, Sett. 6, Sett. 10-11 & Lun-Mer Sett. 12 | ~2.200-2.500 kcal)",
                 "days": [
                     {
                         "day": "Lunedì",
@@ -131,7 +155,7 @@
                 ]
             },
             {
-                "title": "Tabella B — Piano Carico Ultra 100K (Settimane 6–7 & Sett. 9–10 | ~2.800–3.200 kcal + Intra-Corsa)",
+                "title": "Tabella B — Piano Carico Ultra 100K (Sett. 5 & Sett. 7-9 | ~2.800-3.200 kcal + Intra-Corsa)",
                 "days": [
                     {
                         "day": "Lunedì",
@@ -192,7 +216,7 @@
                 ]
             },
             {
-                "title": "Tabella C — Protocollo Carbo-Load (Ultimi 2 Giorni Pre-Gara — Settimana 13 Race Week)",
+                "title": "Tabella C — Protocollo Carbo-Load (Ultimi 2 Giorni Pre-Gara — Settimana 12 Race Week)",
                 "type": "card",
                 "intro": "<strong>Applicazione:</strong> Giovedì 4 Marzo e Venerdì 5 Marzo 2027 (Sabato 6 Marzo giorno gara) — dopo Tabella A da Lunedì a Mercoledì.",
                 "items": [
@@ -205,424 +229,378 @@
         ]
     },
     "strength": {
-        "section_title": "4. Schede Dettagliate Forza Gambe, Upper Home Gym, Caviglie & Mobilità (Con Carichi & Video)",
-        "intro": "",
+        "section_title": "4. Schede Palestra Home Gym, Upper Body, Core Quotidiano & Mobilità",
+        "intro": "<strong>Architettura Carico Forza:</strong> Upper Body ridotto a 2 sedute/settimana (Lun e Ven). Forza eccentrica gambe (GYM-B1) al Mercoledi (72h prima del trail del sabato). Core Mattutino (10'): tutti i giorni al risveglio senza flessione d'anca.",
         "routines": [
             {
-                "title": "GYM-A1 — Forza Funzionale, Glutei & Stabilità Bacino (30')",
+                "title": "A. GYM-A1 — Forza Funzionale Gambe, Glutei & Stabilità Bacino (Lunedì | 30' — SOLO con Step-Down ≤1/10)",
                 "exercises": [
                     {
                         "name": "1. Bulgarian Split Squat",
                         "dose": "3 &times; 8/lato (rec. 90\")",
-                        "load": "Sett. 2–3: Corpo libero o 1 man. 6–8 kg<br>Sett. 4–10: 2 man. 8–12 kg (16–24 kg tot)",
-                        "cues": "Busto leggermente inclinato avanti, ginocchio allineato al 2° dito, spinta dal tallone.",
+                        "load": "Sett. 1-2: Corpo libero<br>Sett. 3-9: 2 Manubri 8-12 kg/lato (16-24 kg tot)",
+                        "cues": "Busto leggermente inclinato, ginocchio in linea col 2&deg; dito, spinta dal tallone.",
                         "yt_id": "lG3MsPmEQQk"
                     },
                     {
-                        "name": "2. RDL Standard con Bilanciere",
-                        "dose": "3 &times; 8–10 (rec. 75\")",
-                        "load": "Sett. 2–3: 25–30 kg totali (discesa 3\")<br>Sett. 4–10: 35–45 kg totali",
-                        "cues": "Piedi larghezza bacino, bilanciere incollato a cosce/tibie, schiena piatta, ginocchia sbloccate.",
+                        "name": "2. Stacco Rumeno (RDL)",
+                        "dose": "3 &times; 8-10 (rec. 75\")",
+                        "load": "Bilanciere 25-30 kg (Sett. 1-2) &rarr; 35-45 kg tot (Sett. 3-9)",
+                        "cues": "Discesa controllata in 3\", bilanciere radente alle tibie, schiena neutra.",
                         "yt_id": "SprLC_YiyBU"
                     },
                     {
-                        "name": "3. Step-Up Alto sul Box (40–45 cm)",
+                        "name": "3. Step-Up Alto su Box",
                         "dose": "3 &times; 10/lato (rec. 60\")",
-                        "load": "Sett. 2–3: Corpo libero<br>Sett. 4–10: 2 man. 6–10 kg o Bilanciere 15–25 kg",
-                        "cues": "Salita esplosiva senza slancio dal piede a terra, discesa lenta in 3\".",
+                        "load": "Box Pliometrico 40-45 cm + 2 Manubri 6-10 kg/lato (o Bilanciere 15-25 kg)",
+                        "cues": "Salita esplosiva senza spinta del piede a terra, discesa lenta in 3\".",
                         "yt_id": "FpsmRejT3aE"
                     },
                     {
                         "name": "4. Copenhagen Plank",
-                        "dose": "3 &times; 20–30\"/lato (rec. 45\")",
-                        "load": "Sett. 2–4: Leva corta (ginocchio su panca)<br>Sett. 5–10: Leva lunga (caviglia su panca)",
-                        "cues": "Bacino sollevato e allineato (\"in bolla\"). Stabilizzazione profonda anca e catena mediale.",
+                        "dose": "3 &times; 20-30\"/lato (rec. 45\")",
+                        "load": "Panca piana (leva corta ginocchio Sett. 1-3; leva lunga caviglia Sett. 4-9)",
+                        "cues": "Bacino allineato (\"in bolla\"), zero rotazione lombare.",
                         "yt_id": "5paDavNMjGM"
                     }
                 ]
             },
             {
-                "title": "GYM-A2 — Core Anti-Rotazione & Catena Posteriore (20')",
+                "title": "B. GYM-B1 — Eccentrica Quadricipiti & Protezione Discesa (Mercoledì | 20' — SOLO con Step-Down 0/10)",
                 "exercises": [
                     {
-                        "name": "1. Single-Leg Hip Thrust",
-                        "dose": "3 &times; 10/lato (rec. 60\")",
-                        "load": "Sett. 2–4: Corpo libero (pausa 2\" in alto)<br>Sett. 5–7: Bilanciere 20–30 kg con pad",
-                        "cues": "Scapole su panca, spinta dal tallone, zero compenso lombare.",
-                        "yt_id": "7oTGbkGVzsA"
-                    },
-                    {
-                        "name": "2. Pallof Press (Elastico/Cavo)",
-                        "dose": "3 &times; 12/lato (rec. 45\")",
-                        "load": "Elastico medio (10–15 kg) o Cavo 7,5–12,5 kg",
-                        "cues": "Resistenza alla rotazione del busto, fondamentale per discese tecniche con zaino/bastoncini.",
-                        "yt_id": "TqOm-pcr6aM"
-                    },
-                    {
-                        "name": "3. Bird-Dog con Pausa",
-                        "dose": "3 &times; 10/lato (rec. 30\")",
-                        "load": "Corpo libero (o cavigliera/polsiera 1–2 kg da Sett. 5)",
-                        "cues": "Estensione braccio/gamba opposti con tenuta isometrica di 3\" senza inarcare la zona lombare.",
-                        "yt_id": "wh2spJeDDQs"
-                    },
-                    {
-                        "name": "4. Side Plank + Hip Abduction",
-                        "dose": "3 &times; 10/lato (rec. 45\")",
-                        "load": "Sett. 2–5: Corpo libero<br>Sett. 6–7: Mini-band leggera sopra ginocchia",
-                        "cues": "Plank laterale con sollevamento controllato della gamba superiore per rinforzo medio gluteo.",
-                        "yt_id": "mzM1YEfSUxE"
-                    }
-                ]
-            },
-            {
-                "title": "GYM-B1 — Eccentrica Quadricipiti & Protezione Discesa (20')",
-                "exercises": [
-                    {
-                        "name": "1. Spanish Squat (Cinghia)",
-                        "dose": "3 &times; 10 (tempo 4-1-1)",
-                        "load": "Sett. 2–3: Corpo libero<br>Sett. 4–10: Goblet con KB/manubrio 10–16 kg",
-                        "cues": "Discesa lenta in 4\" con tibia verticale; scarica il tendine rotuleo e potenzia il quadricipite.",
+                        "name": "1. Spanish Squat con Elastico",
+                        "dose": "3 &times; 10 (2 serie Sett. 1, 7) (rec. 60\")",
+                        "load": "Elastico forte ancorato + Goblet Manubrio 10-16 kg (da Sett. 3)",
+                        "cues": "Tempo 4-1-1: discesa lenta 4\" con tibia verticale, isometria 1\".",
                         "yt_id": "BLE5zFXKFPI"
                     },
                     {
                         "name": "2. Eccentric Step-Down Box",
-                        "dose": "3 &times; 8/lato (rec. 60\")",
-                        "load": "Sett. 2–4: Corpo libero (box 30–40 cm)<br>Sett. 5–10: 2 man. 6–8 kg o Bilanciere 15–20 kg",
-                        "cues": "Discesa controllata in 4\", tocco leggero del tallone a terra e risalita; frena la discesa trail.",
+                        "dose": "3 &times; 8/lato (2 serie Sett. 1, 7) (rec. 60\")",
+                        "load": "Box Pliometrico 30-40 cm + 2 Manubri 6-8 kg/lato (o Bilanciere 15-20 kg)",
+                        "cues": "Discesa frenata in 4\", tocco leggero del tallone a terra e risalita.",
                         "yt_id": "vmmQt_TgQzM"
                     },
                     {
-                        "name": "3. Eccentric Heel Drop (Gradino)",
+                        "name": "3. Eccentric Heel Drop",
                         "dose": "3 &times; 12/lato (rec. 45\")",
-                        "load": "Sett. 2–4: Corpo libero<br>Sett. 5–10: 1 manubrio 8–12 kg",
-                        "cues": "Salita con due piedi, discesa lenta in 4\" su un piede solo a ginocchio teso (gastrocnemio).",
+                        "load": "Box Plio / Gradino + 1 Manubrio 8-12 kg",
+                        "cues": "Salita a due piedi, discesa lenta in 4\" su un piede solo a ginocchio teso.",
                         "yt_id": "voogAkkVDbA"
                     }
                 ]
             },
             {
-                "title": "GYM-B2 (Isometria), ANKLE-PRO (Caviglie Mer/Ven) & MOB-10 (4 sere Sett. 2–4 | Mar/Gio Sett. 5+)",
+                "title": "C. GYM-B2 — Isometria Analgesica & Tendinea (Lunedì Settimane di Scarico e Tapering | 20')",
                 "exercises": [
                     {
-                        "name": "GYM-B2: Wall Sit Monopodalico",
+                        "name": "1. Wall Sit Monopodalico",
                         "dose": "4 &times; 30\"/lato (rec. 45\")",
-                        "load": "Corpo libero (disco 5–8 kg da Sett. 6)",
-                        "cues": "Angolo ginocchio ~110–120° (non 90° profondo), effetto analgesico e rinforzo tendineo.",
+                        "load": "Parete + disco/manubrio 5-8 kg sulle cosce (da Sett. 6)",
+                        "cues": "Angolo ginocchio ~110-120&deg; (non 90&deg; profondo).",
                         "yt_id": "mD6nhdYbCh0"
                     },
                     {
-                        "name": "GYM-B2: Bent-Knee Calf Raise",
+                        "name": "2. Bent-Knee Calf Raise",
                         "dose": "3 &times; 15 (rec. 45\")",
-                        "load": "Corpo libero al muro o 10–15 kg da seduto",
-                        "cues": "Ginocchio piegato a 90° per isolare il muscolo soleo.",
+                        "load": "Panca (da seduto) con Manubri 10-15 kg sulle ginocchia",
+                        "cues": "Ginocchio flesso a 90&deg; per isolare il soleo.",
                         "yt_id": "h-hSEPw6AMk"
                     },
                     {
-                        "name": "GYM-B2: Tibialis Wall Raise",
+                        "name": "3. Tibialis Wall Raise",
                         "dose": "3 &times; 15 (rec. 30\")",
-                        "load": "Corpo libero (talloni a 30 cm dal muro)",
-                        "cues": "Schiena al muro, sollevare le punte dei piedi. Previene periostite in discesa.",
+                        "load": "Corpo libero (schiena al muro, talloni a 30 cm)",
+                        "cues": "Sollevare al massimo le punte dei piedi; previene periostite.",
                         "yt_id": "RUoM2zM9a4A"
-                    },
-                    {
-                        "name": "ANKLE-PRO: Peroneal Eversion",
-                        "dose": "3 &times; 15/lato",
-                        "load": "Banda elastica media/forte (10–15 kg)",
-                        "cues": "Elastico attorno all'avampiede, spinta verso l'esterno (eversione) per bloccare l'inversione.",
-                        "yt_id": "QbjlBP2UV6M"
-                    },
-                    {
-                        "name": "ANKLE-PRO: Calf Raise + Pallina",
-                        "dose": "3 &times; 12/lato",
-                        "load": "Gradino + pallina morbida (o calzino)",
-                        "cues": "Stringere la pallina tra i talloni attiva il tibiale posteriore ed evita cedimenti laterali.",
-                        "yt_id": "MBDsHgvLC9A"
-                    },
-                    {
-                        "name": "ANKLE-PRO: Lateral Hop & Stick",
-                        "dose": "3 &times; 6 salti/lato",
-                        "load": "Corpo libero (poi tappetino piegato/cuscino)",
-                        "cues": "Balzo laterale su un piede, atterraggio silenzioso e blocco stabile della caviglia per 2\".",
-                        "yt_id": "doJmPLrnKP4"
-                    },
-                    {
-                        "name": "MOB-10 — 1. Mobilità Anca (90/90 Hip Switch + Couch Stretch)",
-                        "dose": "10' (respirazione lenta, tensione 4–5/10)",
-                        "load": "Tappetino / Cuscino sotto il ginocchio",
-                        "cues": "Decomprime ileopsoas e rotatori dell'anca dopo la corsa; mai forzare il fine corsa.",
-                        "yt_id": "t4_124468-0",
-                        "row_group": "mob"
-                    },
-                    {
-                        "name": "MOB-10 — 2. Dorsiflessione Caviglia (Knee-to-Wall)",
-                        "dose": "2' (2 &times; 10/lato)",
-                        "load": "Corpo libero al muro",
-                        "cues": "Spingere il ginocchio verso il muro senza sollevare il tallone; migliora l'escursione in salita e discesa.",
-                        "yt_id": "IikP_teeLkI",
-                        "row_group": "mob"
                     }
                 ]
             },
             {
-                "title": "UPPER-TONE (Home Gym) — Tono & Postura (6 Serie/Gruppo | ~10–12' | RIR 2)",
+                "title": "D1. UPPER BODY HOME GYM (2 Sedute/Sett.: UPPER 1 Lunedì 25' | UPPER 2 Venerdì 25' | RIR 2)",
                 "exercises": [
                     {
-                        "name": "Lunedì (Petto) — 1. Distensioni su Panca",
-                        "dose": "3 &times; 10–12 (rec. 60\")",
-                        "load": "Panca piana/inclinata: Bilanciere 40–50 kg (o Manubri 16–20 kg/lato)",
-                        "cues": "Spinta anteriore a inizio settimana: scapole addotte, RIR 2 (no cedimento).",
-                        "yt_id": "VmB1G1K7v94",
-                        "row_group": "day-1"
-                    },
-                    {
-                        "name": "Lunedì (Petto) — 2. Croci su Panca con Manubri",
-                        "dose": "3 &times; 12 (rec. 45\")",
-                        "load": "Panca piana: Manubri 10–12 kg/lato (o Push-Up con elastico medio)",
-                        "cues": "Apertura controllata senza forzare l'articolazione della spalla, mantiene pieno il pettorale.",
-                        "yt_id": "eozdVDA78K0",
-                        "row_group": "day-1"
-                    },
-                    {
-                        "name": "Martedì (Dorso) — 1. Trazioni alla Sbarra",
-                        "dose": "3 &times; 8–10 (rec. 60\")",
-                        "load": "Sbarra trazioni: Corpo libero (+ eventuale disco 5 kg da Sett. 5 | elastico se serve)",
-                        "cues": "Antagonista diretto del petto: attiva gran dorsale e potenzia la spinta dei bastoncini.",
-                        "yt_id": "eGo4IYlbE5g",
-                        "row_group": "day-2"
-                    },
-                    {
-                        "name": "Martedì (Dorso) — 2. Rematore Bilanciere / Manubri",
-                        "dose": "3 &times; 10–12 (rec. 60\")",
-                        "load": "Bilanciere lungo 35–45 kg (o Manubrio 16–20 kg su panca inclinabile)",
-                        "cues": "Schiena neutra, tirata verso i fianchi stringendo le scapole; sostiene la postura con lo zaino.",
+                        "name": "UPPER 1 (Lun) — 1. Rematore Bilanciere / Manubrio",
+                        "dose": "3 &times; 10-12 (rec. 60\")",
+                        "load": "Bilanciere 35-45 kg (o Manubrio 16-20 kg su panca)",
+                        "cues": "Postura zaino, schiena neutra.",
                         "yt_id": "9efgcAjQe7E",
-                        "row_group": "day-2"
+                        "row_group": "day-1"
                     },
                     {
-                        "name": "Mercoledì (Spalle) — 1. Military Press / Lento Avanti",
-                        "dose": "3 &times; 10–12 (rec. 60\")",
-                        "load": "Bilanciere lungo 24–30 kg (o Manubri 10–14 kg/lato da seduto su panca)",
-                        "cues": "A 48h dal petto: spinta verticale controllata senza inarcare la zona lombare.",
+                        "name": "UPPER 1 (Lun) — 2. Military Press / Lento Avanti",
+                        "dose": "3 &times; 10-12 (rec. 60\")",
+                        "load": "Bilanciere 24-30 kg (o Manubri 10-14 kg/lato seduto su panca)",
+                        "cues": "Deltoidi e stabilita core senza inarcare.",
                         "yt_id": "2yjwXTZQDDI",
-                        "row_group": "day-3"
+                        "row_group": "day-1"
                     },
                     {
-                        "name": "Mercoledì (Spalle) — 2. Alzate Laterali (+ Face Pull)",
-                        "dose": "3 &times; 12–15 (rec. 45\")",
-                        "load": "Manubri leggeri 6–8 kg/lato + Elastico medio (2 serie Face Pull)",
-                        "cues": "Rotondità deltoidi e protezione di spalle/trapezio dagli spallacci dello zaino idrico.",
+                        "name": "UPPER 1 (Lun) — 3a. Alzate Laterali",
+                        "dose": "3 &times; 12-15 (rec. 45\")",
+                        "load": "Manubri 6-8 kg/lato",
+                        "cues": "Deltoide laterale e protezione spallacci zaino.",
                         "yt_id": "3VcKaXpzqRo",
-                        "row_group": "day-3"
+                        "row_group": "day-1"
                     },
                     {
-                        "name": "Giovedì (Bicipiti) — 1. Curl con Bilanciere Sagomato (EZ)",
-                        "dose": "3 &times; 10–12 (rec. 45\")",
-                        "load": "Bilanciere sagomato (EZ): 22–28 kg totali (bilanciere incluso)",
-                        "cues": "A 48h dal dorso (bicipiti freschi, tricipiti a riposo): gomiti fermi ai fianchi, zero slancio.",
-                        "yt_id": "kwG2ipFRgfo",
-                        "row_group": "day-4"
+                        "name": "UPPER 1 (Lun) — 3b. Face Pull con Elastico",
+                        "dose": "2 &times; 15 (rec. 45\")",
+                        "load": "Elastico medio ancorato",
+                        "cues": "Deltoide posteriore ed extrarotazione scapolare.",
+                        "yt_id": "",
+                        "row_group": "day-1"
                     },
                     {
-                        "name": "Giovedì (Bicipiti) — 2. Hammer Curl (Presa Martello)",
-                        "dose": "3 &times; 12/lato (rec. 45\")",
-                        "load": "Manubri 10–12 kg/lato (in piedi o su panca inclinabile)",
-                        "cues": "La presa neutra allena anche brachioradiale e avambracci per impugnare saldamente i bastoncini.",
-                        "yt_id": "zC3nLlEvin4",
-                        "row_group": "day-4"
+                        "name": "UPPER 1 (Lun) — 4. Y-T-W Prono su Panca Inclinata",
+                        "dose": "2 &times; 10/lettera (rec. 30\")",
+                        "load": "Panca inclinabile + Manubri 2-4 kg/lato",
+                        "cues": "Trapezio inferiore, cuffia rotatori, decompressione scapolare.",
+                        "yt_id": "rep-qVOkqgk",
+                        "row_group": "day-1"
                     },
                     {
-                        "name": "Venerdì (Tricipiti) — 1. French Press su Panca (EZ)",
-                        "dose": "3 &times; 10–12 (rec. 45\")",
-                        "load": "Bilanciere sagomato (EZ) su panca: 20–26 kg totali (bilanciere incluso)",
-                        "cues": "A 48h dalle spalle: il bilanciere sagomato tutela i polsi, gomiti stretti e controllati.",
+                        "name": "UPPER 2 (Ven) — 1. Distensioni su Panca Piana/Incl.",
+                        "dose": "3 &times; 10-12 (rec. 60\")",
+                        "load": "Bilanciere 40-50 kg (o Manubri 16-20 kg/lato)",
+                        "cues": "Scapole addotte, RIR 2.",
+                        "yt_id": "VmB1G1K7v94",
+                        "row_group": "day-5"
+                    },
+                    {
+                        "name": "UPPER 2 (Ven) — 2. Croci su Panca con Manubri",
+                        "dose": "3 &times; 12 (rec. 45\")",
+                        "load": "Panca piana + Manubri 10-12 kg/lato (o Push-Up con elastico)",
+                        "cues": "Apertura controllata pettorale.",
+                        "yt_id": "eozdVDA78K0",
+                        "row_group": "day-5"
+                    },
+                    {
+                        "name": "UPPER 2 (Ven) — 3. French Press / Estensioni Tric.",
+                        "dose": "3 &times; 10-12 (rec. 45\")",
+                        "load": "Bilanciere 20-26 kg su panca (o Manubrio 12-16 kg / Elastico)",
+                        "cues": "Potenziamento spinta bastoncini.",
                         "yt_id": "d_KZxkY_0cM",
                         "row_group": "day-5"
                     },
                     {
-                        "name": "Venerdì (Tricipiti) — 2. Estensioni Sopra Testa / Pushdown",
-                        "dose": "3 &times; 12–15 (rec. 45\")",
-                        "load": "1 Manubrio 12–16 kg sopra la testa (o Elastico forte alla sbarra)",
-                        "cues": "Motore principale nella fase finale di spinta con i bastoncini prima del lungo trail.",
-                        "yt_id": "YbX7Wd8jQ-Q",
+                        "name": "UPPER 2 (Ven) — 4. Hammer Curl (Presa Martello)",
+                        "dose": "3 &times; 12/lato (rec. 45\")",
+                        "load": "Manubri 10-12 kg/lato",
+                        "cues": "Bicipiti e avambracci per presa bastoncini.",
+                        "yt_id": "zC3nLlEvin4",
                         "row_group": "day-5"
+                    }
+                ]
+            },
+            {
+                "title": "D2. CORE MATTUTINO (10' Tutti i Giorni), ANKLE-PRO (Mer & Ven 10') & MOB-10 (Mar & Gio 12')",
+                "exercises": [
+                    {
+                        "name": "CORE (10' Tutti i giorni) — 1. Crunch Classico Corto",
+                        "dose": "3 &times; 15-20",
+                        "load": "Corpo libero (piedi a terra, zero flessione anca)",
+                        "cues": "Sollevare solo le scapole; NO sit-up/leg raise.",
+                        "yt_id": "",
+                        "row_group": "day-2"
                     },
                     {
-                        "name": "Sabato (Postura) — 1. Y-T-W Prono su Panca Inclinata",
-                        "dose": "2 &times; 10/lettera (rec. 30\")",
-                        "load": "Panca inclinabile + Manubri leggeri 2–4 kg/lato",
-                        "cues": "Decomprime scapole e cuffia dei rotatori dopo il lungo con zaino e bastoncini.",
-                        "yt_id": "rep-qVOkqgk",
-                        "row_group": "day-6"
+                        "name": "CORE (10' Tutti i giorni) — 2. Dead Bug Lento",
+                        "dose": "3 &times; 8/lato",
+                        "load": "Corpo libero",
+                        "cues": "Estendere gamba sx solo se dolore 0/10.",
+                        "yt_id": "",
+                        "row_group": "day-2"
                     },
                     {
-                        "name": "Sabato (Postura) — 2. Scrollate (Shrug) con Manubri",
-                        "dose": "2 &times; 12 (rec. 30\", ~6' post-lungo)",
-                        "load": "Manubri 16–20 kg/lato",
-                        "cues": "Elevazione controllata delle spalle con pausa 1\" in alto per rilassare il trapezio superiore.",
-                        "yt_id": "cJRVVxmytaM",
-                        "row_group": "day-6"
+                        "name": "CORE (10' Tutti i giorni) — 3. Plank Frontale & Side Plank",
+                        "dose": "Plank 2 &times; 30-40\" + Side Plank 2 &times; 25\"/lato",
+                        "load": "Corpo libero su tappetino",
+                        "cues": "Bacino neutro, stabilizzazione profonda.",
+                        "yt_id": "",
+                        "row_group": "day-2"
+                    },
+                    {
+                        "name": "ANKLE-PRO (Mer & Ven) — 1. Peroneal Eversion",
+                        "dose": "3 &times; 15/lato",
+                        "load": "Elastico 10-15 kg",
+                        "cues": "Eversione controllata contro resistenza elastica.",
+                        "yt_id": "QbjlBP2UV6M",
+                        "row_group": "day-3"
+                    },
+                    {
+                        "name": "ANKLE-PRO (Mer & Ven) — 2. Calf Raise + Pallina",
+                        "dose": "3 &times; 12/lato",
+                        "load": "Pallina morbida tra i talloni",
+                        "cues": "Attivazione tibiale posteriore e stabilita caviglia.",
+                        "yt_id": "MBDsHgvLC9A",
+                        "row_group": "day-3"
+                    },
+                    {
+                        "name": "ANKLE-PRO (Mer & Ven) — 3. Lateral Hop & Stick",
+                        "dose": "3 &times; 6 salti/lato",
+                        "load": "Corpo libero (blocco 2\")",
+                        "cues": "Atterraggio silenzioso e blocco stabile monopodalico.",
+                        "yt_id": "doJmPLrnKP4",
+                        "row_group": "day-3"
+                    },
+                    {
+                        "name": "MOB-10 (Mar & Gio) — 1. 90/90 Hip Switch + Couch Stretch",
+                        "dose": "10' (tensione max 4-5/10)",
+                        "load": "Cuscino sotto ginocchio",
+                        "cues": "Decompressione dolce anca/ileopsoas; mai forzare fine corsa.",
+                        "yt_id": "t4_124468-0",
+                        "row_group": "mob"
+                    },
+                    {
+                        "name": "MOB-10 (Mar & Gio) — 2. Knee-to-Wall Caviglia",
+                        "dose": "2' (2 &times; 10/lato)",
+                        "load": "Corpo libero al muro",
+                        "cues": "Dorsiflessione caviglia senza sollevare il tallone.",
+                        "yt_id": "IikP_teeLkI",
+                        "row_group": "mob"
                     }
                 ]
             }
         ]
     },
     "schedule": {
-        "section_title": "5. Piano Giorno per Giorno — \"Zero Massacro Reale\" (9 Dicembre 2026 — 6 Marzo 2027)",
-        "intro": "<strong>Struttura del Piano Rivisto:</strong> Ciclo 2:1 (2 settimane carico + 1 scarico), picco massimo 75–82 km/sett., zero back-to-back trail distruttivi (domenica post-lungo max 35–55' piano rigenerante), <strong>2 sedute GYM gambe/sett.</strong> (Lun GYM-A1 + Gio GYM-B1; GYM-A2 core/anti-rotazione Venerdì leggero o scarico), <strong>ANKLE-PRO</strong> 2 volte/sett. (Mer + Ven) e <strong>MOB-10 + Caviglie (12')</strong> 4 sere in Sett. 2–4, poi 2 sere mirate (Mar/Gio) da Sett. 5. <strong>Ritmi:</strong> Z1 5:00\"-5:20\"/km | Z2 4:40\"-4:55\"/km | Medio 4:20\"-4:30\"/km | Tetto Qualità 4:12\"-4:18\"/km (mai &lt;4:10\"/km).",
+        "section_title": "5. Piano Giorno per Giorno (12 Dicembre 2026 — 6 Marzo 2027)",
+        "intro": "<strong>Architettura Settimanale v7:</strong> Ciclo 2:1, picco 70-74 km/sett., GYM-A1 Lun (step-down &le;1/10), GYM-B1 Mer (step-down 0/10), UPPER 1 Lun + UPPER 2 Ven, CORE 10' ogni mattina senza flessione d'anca, ANKLE-PRO Mer/Ven, MOB-10 Mar/Gio. <strong>Ritmi:</strong> Z1 5:00\"-5:20\"/km | Z2 4:40\"-4:55\"/km | Medio 4:20\"-4:30\"/km | Tetto Qualita: mai sotto 4:15\"/km.",
         "weeks": [
             {
-                "header": "SETTIMANA 1 (9–13 Dic 2026) — SCARICO MIOFASCIALE & CONTROLLO EMATICO",
+                "header": "PRE-RIENTRO (12–13 Dicembre 2026) — SCARICO MIOFASCIALE & TEST STEP-DOWN",
                 "diet_tag": "Tabella A",
                 "days": [
                     {
-                        "date": "Mer 9 Dic",
-                        "run": "Scarico completo gambe (NO corsa, NO rulli). Calore dolce serale.",
-                        "shoe": "",
-                        "gym": "—",
-                        "mobility": "—"
-                    },
-                    {
-                        "date": "Gio 10 Dic",
-                        "run": "Scarico completo gambe (pre-prelievo 36–48h). Calore dolce serale.",
-                        "shoe": "",
-                        "gym": "—",
-                        "mobility": "—"
-                    },
-                    {
-                        "date": "Ven 11 Dic",
-                        "run": "ORE 7:30 PRELIEVO. Pomeriggio: riposo o 30' camminata blanda.",
-                        "shoe": "",
-                        "gym": "—",
-                        "mobility": "—"
-                    },
-                    {
                         "date": "Sab 12 Dic",
-                        "run": "Test mobilità / 25' rulli agilità pura 5:15\"-5:25\"/km eq. (solo se fastidio &le;1/10).",
+                        "run": "<strong>VIETATO CORRERE.</strong> Test step-down al risveglio. Se step-down &le;1/10: 25' rulli agilita pura Z1 (90-95 RPM, resistenza minima, stop se pizzicotto inguine sx). Se &ge;2/10: riposo totale.",
                         "shoe": "",
                         "gym": "ANKLE-PRO (leggero)",
-                        "mobility": "—"
+                        "mobility": "Core 10' + Calore sera"
                     },
                     {
                         "date": "Dom 13 Dic",
-                        "run": "35' (~6,5 km) corsa facile test su piano morbido 5:05\"-5:20\"/km",
-                        "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "run": "<strong>VIETATO CORRERE.</strong> Test step-down al risveglio. Se step-down &le;1/10: 30' rulli agilita pura Z1 (90-95 RPM) o camminata blanda. Se &ge;2/10: riposo totale.",
+                        "shoe": "",
+                        "gym": "&mdash;",
+                        "mobility": "Core 10' + Calore sera"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 2 (14–20 Dic 2026) — FASE 1: RIATTIVAZIONE GRADUALE (~45 km | 700 m D+)",
+                "header": "SETTIMANA 1 (14–20 Dic 2026) — FASE 1: RIATTIVAZIONE GRADUALE \"A VISTA\" (~35–38 km | 500 m D+)",
                 "diet_tag": "Tabella A",
                 "days": [
                     {
                         "date": "Lun 14 Dic",
-                        "run": "Riposo corsa (o 30' rulli agilità)",
+                        "run": "<strong>VIETATO CORRERE.</strong> Test step-down al risveglio: se &le;1/10, 30' rulli agilita Z1.",
                         "shoe": "",
-                        "gym": "GYM-A1 (carico base)",
-                        "mobility": "Upper (Petto) + MOB-10"
+                        "gym": "GYM-A1 (corpo libero, SOLO se step-down <=1/10; altrimenti ponte glutei + plank)",
+                        "mobility": "Upper 1 + Core 10'"
                     },
                     {
                         "date": "Mar 15 Dic",
-                        "run": "9 km corsa facile 4:45\"-4:55\"/km (Lungomare/Piano, cadenza +5%) + 4 allunghi 80m",
+                        "run": "<strong>TEST RIENTRO CORSA</strong> (solo se step-down 0-1/10): 30' (~5,5-6 km) corsa facile su asfalto piatto 5:10\"-5:25\"/km (cadenza +5-7%). Se step-down &ge;2/10: 30' rulli Z1.",
                         "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "Upper (Dorso) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 16 Dic",
-                        "run": "7 km corsa rigenerante 5:05\"-5:20\"/km (Parco / Sterrato)",
+                        "run": "6 km corsa rigenerante 5:05\"-5:20\"/km (Sterrato bianco / Piano)",
                         "shoe": "NB Rebel v5",
-                        "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle) + MOB-10"
+                        "gym": "GYM-B1 (2 serie, SOLO se step-down 0/10) + ANKLE-PRO",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 17 Dic",
-                        "run": "9 km collinare leggero passo facile 4:50\"-5:05\"/km eq. (200 m D+)",
+                        "run": "8 km collinare leggero asfalto 4:50\"-5:05\"/km eq. (150-200 m D+, discesa passi corti) [In piano se ancora fastidio]",
                         "shoe": "NB Rebel v5",
-                        "gym": "GYM-B1 (carico base, anca ≤1–2/10)",
-                        "mobility": "Upper (Bicipiti) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 18 Dic",
                         "run": "Riposo corsa",
                         "shoe": "",
-                        "gym": "GYM-A2 (solo core/anti-rot.) + ANKLE-PRO",
-                        "mobility": "Upper (Tricipiti)"
+                        "gym": "ANKLE-PRO",
+                        "mobility": "Upper 2 + Core 10'"
                     },
                     {
                         "date": "Sab 19 Dic",
-                        "run": "Lungo Trail facile: 1h30' (~13 km, 500 m D+) sforzo conversazionale",
+                        "run": "Lungo Trail facile: 1h15'-1h30' (~11-13 km, 350-400 m D+) sforzo conversazionale [Asfalto/sterrato piano se step-down &ge;2/10]",
                         "shoe": "Asics Trabuco Max 5",
-                        "gym": "—",
-                        "mobility": "Upper (Postura)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Dom 20 Dic",
-                        "run": "Recupero attivo: 40' (~7,5 km) corsa facile piano 5:00\"-5:20\"/km",
+                        "run": "Recupero attivo: 35' (~6,5 km) corsa facile piano 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 3 (21–27 Dic 2026) — FASE 1: CONSOLIDAMENTO AEROBICO (~50,5 km | 1.000 m D+)",
+                "header": "SETTIMANA 2 (21–27 Dic 2026) — FASE 1: CONSOLIDAMENTO AEROBICO (~48 km | 900 m D+)",
                 "diet_tag": "Tabella A",
                 "days": [
                     {
                         "date": "Lun 21 Dic",
-                        "run": "Riposo corsa (o 35' rulli agilità)",
+                        "run": "Riposo corsa (o 35' rulli agilita)",
                         "shoe": "",
-                        "gym": "GYM-A1 (carico base, anca ≤1–2/10)",
-                        "mobility": "Upper (Petto) + MOB-10"
+                        "gym": "GYM-A1 (carico base)",
+                        "mobility": "Upper 1 + Core 10'"
                     },
                     {
                         "date": "Mar 22 Dic",
-                        "run": "Qualità controllata (Lungomare): 3 km risc + 4&times;1000m @ 4:14\"-4:18\"/km (rec 2' jog) + 2 km def",
+                        "run": "Qualita controllata (Piano): 3 km risc + 4&times;1000m @ 4:15\"-4:20\"/km (rec 2' jog) + 2 km def",
                         "shoe": "Saucony Azura",
-                        "gym": "—",
-                        "mobility": "Upper (Dorso) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 23 Dic",
-                        "run": "8 km corsa rigenerante 5:00\"-5:20\"/km (Parco / Sterrato)",
+                        "run": "8 km corsa rigenerante 5:00\"-5:20\"/km (Sterrato bianco / Piano)",
                         "shoe": "NB Rebel v5",
-                        "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle) + MOB-10"
+                        "gym": "GYM-B1 + ANKLE-PRO",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 24 Dic",
-                        "run": "10 km collinare passo facile 4:45\"-5:00\"/km eq. (300 m D+)",
+                        "run": "10 km collinare asfalto passo facile 4:45\"-5:00\"/km eq. (300 m D+)",
                         "shoe": "Saucony Azura",
-                        "gym": "GYM-B1 (carico base, anca ≤1–2/10)",
-                        "mobility": "Upper (Bicipiti) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 25 Dic",
                         "run": "Riposo corsa (Natale)",
                         "shoe": "",
-                        "gym": "—",
-                        "mobility": "MOB-10"
+                        "gym": "ANKLE-PRO (opz.)",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Sab 26 Dic",
-                        "run": "Lungo Trail: 2h00' (~17 km, 700 m D+) sforzo facile + test gel",
+                        "run": "Lungo Trail: 2h00' (~16 km, 600 m D+) sforzo facile + test 60g CHO/ora",
                         "shoe": "Asics Trabuco Max 5",
-                        "gym": "—",
-                        "mobility": "Upper (Tricipiti + Postura)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Dom 27 Dic",
-                        "run": "Recupero attivo: 45' (~8,5 km) sterrato bianco pianeggiante 4:55\"-5:15\"/km",
+                        "run": "Recupero attivo: 40' (~7,5 km) sterrato bianco pianeggiante 5:00\"-5:15\"/km",
                         "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 4 (28 Dic 2026 — 3 Gen 2027) — SCARICO PROGRAMMATO 2:1 (~36 km | 600 m D+)",
+                "header": "SETTIMANA 3 (28 Dic 2026 — 3 Gen 2027) — SCARICO PROGRAMMATO 2:1 (~34 km | 500 m D+)",
                 "diet_tag": "Tabella A",
                 "days": [
                     {
@@ -630,164 +608,164 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "GYM-B2 (isometria)",
-                        "mobility": "Upper (Petto) + MOB-10"
+                        "mobility": "Upper 1 + Core 10'"
                     },
                     {
                         "date": "Mar 29 Dic",
                         "run": "8 km corsa facile Z2 4:45\"-4:55\"/km + 4 allunghi sciolti",
                         "shoe": "Saucony Azura",
-                        "gym": "—",
-                        "mobility": "Upper (Dorso) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 30 Dic",
                         "run": "7 km corsa rigenerante 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle) + MOB-10"
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 31 Dic",
-                        "run": "9 km collinare facile 4:50\"-5:05\"/km eq. (200 m D+)",
+                        "run": "8 km collinare facile asfalto 4:50\"-5:05\"/km eq. (200 m D+)",
                         "shoe": "Saucony Azura",
-                        "gym": "GYM-A2 (solo core)",
-                        "mobility": "Upper (Bicipiti) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 1 Gen",
                         "run": "Riposo corsa (Capodanno)",
                         "shoe": "",
-                        "gym": "—",
-                        "mobility": "MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Sab 2 Gen",
-                        "run": "Trail leggero: 1h20' (~12 km, 400 m D+) sforzo facile + bastoncini",
+                        "run": "Trail leggero: 1h20' (~11 km, 300 m D+) sforzo facile + bastoncini",
                         "shoe": "Asics Trabuco Max 5",
-                        "gym": "—",
-                        "mobility": "Upper (Tricipiti + Postura)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Dom 3 Gen",
-                        "run": "Riposo completo (o 30' rulli agilità molto blanda)",
+                        "run": "Riposo completo (o 30' rulli agilita molto blanda)",
                         "shoe": "",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 5 (4–10 Gen 2027) — FASE 2: COSTRUZIONE VOLUME 1 (~61 km | 1.600 m D+)",
+                "header": "SETTIMANA 4 (4–10 Gen 2027) — FASE 2: COSTRUZIONE VOLUME 1 (~56 km | 1.400 m D+)",
                 "diet_tag": "Tabella A",
                 "days": [
                     {
                         "date": "Lun 4 Gen",
-                        "run": "Riposo corsa (o 35' rulli agilità)",
+                        "run": "Riposo corsa (o 35' rulli agilita)",
                         "shoe": "",
                         "gym": "GYM-A1",
-                        "mobility": "Upper (Petto)"
+                        "mobility": "Upper 1 + Core 10'"
                     },
                     {
                         "date": "Mar 5 Gen",
-                        "run": "Medio Strada (Lungomare): 3 km risc + 5 km @ 4:22\"-4:30\"/km + 2 km def",
+                        "run": "Medio Strada (Piano): 3 km risc + 5 km @ 4:22\"-4:30\"/km + 2 km def",
                         "shoe": "Adidas Hyperboost Run",
-                        "gym": "—",
-                        "mobility": "Upper (Dorso) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 6 Gen",
                         "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
-                        "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle)"
+                        "gym": "GYM-B1 + ANKLE-PRO",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 7 Gen",
-                        "run": "11 km salite controllate: 3 km risc + 4&times;800m salita 6–8% (sforzo Medio) + def (400 m D+)",
+                        "run": "10 km Salite/Power Hiking (Asfalto): 3 km risc + 4&times;6' salita passo svelto con bastoncini + def (400 m D+)",
                         "shoe": "Adidas Hyperboost Run",
-                        "gym": "GYM-B1",
-                        "mobility": "Upper (Bicipiti) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 8 Gen",
                         "run": "Riposo corsa",
                         "shoe": "",
-                        "gym": "GYM-A2 (solo core) + ANKLE-PRO",
-                        "mobility": "Upper (Tricipiti)"
+                        "gym": "ANKLE-PRO",
+                        "mobility": "Upper 2 + Core 10'"
                     },
                     {
                         "date": "Sab 9 Gen",
-                        "run": "Lungo Trail: 2h45' (~23 km, 1.200 m D+) + uso attivo bastoncini",
+                        "run": "Lungo Trail: 2h45' (~21 km, 1.000 m D+) + uso attivo bastoncini",
                         "shoe": "Asics Trabuco Max 5",
-                        "gym": "—",
-                        "mobility": "Upper (Postura)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Dom 10 Gen",
-                        "run": "Recupero attivo: 50' (~9 km) corsa facile piano/sterrato 4:55\"-5:15\"/km",
+                        "run": "Recupero attivo: 45' (~8,5 km) corsa facile piano/sterrato 5:00\"-5:15\"/km",
                         "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 6 (11–17 Gen 2027) — FASE 2: COSTRUZIONE VOLUME 2 (~69 km | 2.100 m D+)",
+                "header": "SETTIMANA 5 (11–17 Gen 2027) — FASE 2: COSTRUZIONE VOLUME 2 (~64 km | 1.900 m D+)",
                 "diet_tag": "Tabella B",
                 "days": [
                     {
                         "date": "Lun 11 Gen",
-                        "run": "Riposo corsa (o 35' rulli agilità)",
+                        "run": "Riposo corsa (o 35' rulli agilita)",
                         "shoe": "",
                         "gym": "GYM-A1",
-                        "mobility": "Upper (Petto)"
+                        "mobility": "Upper 1 + Core 10'"
                     },
                     {
                         "date": "Mar 12 Gen",
-                        "run": "Medio Progressivo (Lungomare): 3 km risc + 6 km @ 4:20\"-4:30\"/km + 2 km def",
+                        "run": "10 km corsa facile Z2 4:45\"-4:55\"/km + 5 allunghi sciolti (Piano)",
                         "shoe": "Adidas Hyperboost Run",
-                        "gym": "—",
-                        "mobility": "Upper (Dorso) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 13 Gen",
-                        "run": "9 km corsa rigenerante 5:00\"-5:20\"/km",
+                        "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
-                        "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle)"
+                        "gym": "GYM-B1 + ANKLE-PRO",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 14 Gen",
-                        "run": "12 km collinare passo facile-medio 4:40\"-4:55\"/km eq. (500 m D+)",
+                        "run": "12 km collinare asfalto passo facile-medio 4:40\"-4:55\"/km eq. (450 m D+)",
                         "shoe": "Adidas Hyperboost Run",
-                        "gym": "GYM-B1",
-                        "mobility": "Upper (Bicipiti) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 15 Gen",
                         "run": "Riposo corsa (scarico pre-lungo)",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Tricipiti)"
+                        "mobility": "Upper 2 + Core 10'"
                     },
                     {
                         "date": "Sab 16 Gen",
-                        "run": "Lungo Trail: 3h15' (~27 km, 1.600 m D+) test 65g CHO/ora",
+                        "run": "Lungo Trail: 3h15' (~25 km, 1.450 m D+) test 65g CHO/ora",
                         "shoe": "Asics Trabuco 14",
-                        "gym": "—",
-                        "mobility": "Upper (Postura)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Dom 17 Gen",
-                        "run": "Recupero attivo: 55' (~10 km) corsa facile piano 4:55\"-5:15\"/km",
+                        "run": "Recupero attivo: 50' (~9 km) corsa facile piano 5:00\"-5:15\"/km",
                         "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 7 (18–24 Gen 2027) — SCARICO PROGRAMMATO 2:1 (~46 km | 900 m D+)",
+                "header": "SETTIMANA 6 (18–24 Gen 2027) — SCARICO PROGRAMMATO 2:1 (~42 km | 800 m D+)",
                 "diet_tag": "Tabella A",
                 "days": [
                     {
@@ -795,219 +773,219 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "GYM-B2 (isometria)",
-                        "mobility": "Upper (Petto)"
+                        "mobility": "Upper 1 + Core 10'"
                     },
                     {
                         "date": "Mar 19 Gen",
-                        "run": "9 km corsa facile 4:45\"-4:55\"/km + 5 allunghi sciolti",
+                        "run": "Richiamo brillantezza (Piano): 3 km risc + 4&times;1000m @ 4:15\"-4:18\"/km (rec 2') + 2 km def",
                         "shoe": "Saucony Azura",
-                        "gym": "—",
-                        "mobility": "Upper (Dorso) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 20 Gen",
                         "run": "7 km corsa rigenerante 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle)"
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 21 Gen",
-                        "run": "10 km collinare facile 4:50\"-5:05\"/km eq. (300 m D+)",
+                        "run": "9 km collinare facile asfalto 4:50\"-5:05\"/km eq. (250 m D+)",
                         "shoe": "Adidas Hyperboost Run",
-                        "gym": "GYM-A2 (solo core)",
-                        "mobility": "Upper (Bicipiti) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 22 Gen",
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Tricipiti)"
+                        "mobility": "Upper 2 + Core 10'"
                     },
                     {
                         "date": "Sab 23 Gen",
-                        "run": "Trail rigenerante: 1h35' (~14 km, 600 m D+) sforzo conversazionale",
+                        "run": "Trail rigenerante: 1h30' (~12 km, 550 m D+) sforzo conversazionale",
                         "shoe": "Asics Trabuco Max 5",
-                        "gym": "—",
-                        "mobility": "Upper (Postura)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Dom 24 Gen",
-                        "run": "Recupero attivo: 35' (~6 km) corsa rigenerante piano 5:05\"-5:20\"/km",
+                        "run": "Riposo completo (o 35' corsa facile piano 5:05\"-5:20\"/km)",
                         "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 8 (25–31 Gen 2027) — FASE 3: PICCO SPECIFICO 1 (~75 km | 2.600 m D+)",
+                "header": "SETTIMANA 7 (25–31 Gen 2027) — FASE 3: PICCO SPECIFICO 1 — NOTTE & TECNICO (~68 km | 2.400 m D+)",
                 "diet_tag": "Tabella B",
                 "days": [
                     {
                         "date": "Lun 25 Gen",
-                        "run": "Riposo corsa (o 35' rulli agilità)",
+                        "run": "Riposo corsa (o 35' rulli agilita)",
                         "shoe": "",
                         "gym": "GYM-A1",
-                        "mobility": "Upper (Petto)"
+                        "mobility": "Upper 1 + Core 10'"
                     },
                     {
                         "date": "Mar 26 Gen",
-                        "run": "Medio Strada (Lungomare): 3 km risc + 7 km @ 4:20\"-4:28\"/km + 2 km def",
+                        "run": "Medio Strada (Piano): 3 km risc + 6 km @ 4:20\"-4:28\"/km + 2 km def",
                         "shoe": "Adidas Hyperboost Run",
-                        "gym": "—",
-                        "mobility": "Upper (Dorso) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 27 Gen",
-                        "run": "9 km corsa rigenerante 5:00\"-5:20\"/km",
+                        "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
-                        "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle)"
+                        "gym": "GYM-B1 (2 serie) + ANKLE-PRO",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 28 Gen",
-                        "run": "13 km Salite Lunghe: 2&times;12' salita continua sforzo Medio + discesa passi corti (700 m D+)",
-                        "shoe": "Asics Trabuco 14",
-                        "gym": "GYM-B1",
-                        "mobility": "Upper (Bicipiti) + MOB-10"
+                        "run": "12 km Salite Lunghe (Asfalto): 2&times;12' salita continua (600 m D+) + discesa passi corti",
+                        "shoe": "Adidas Hyperboost Run",
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 29 Gen",
-                        "run": "Riposo corsa (scarico pre-lungo)",
+                        "run": "Riposo corsa (scarico pre-lungo notturno)",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Tricipiti)"
+                        "mobility": "Upper 2 + Core 10'"
                     },
                     {
                         "date": "Sab 30 Gen",
-                        "run": "Lungo Trail Specifico (Partenza ore 16:30): 3h45' (~31 km, 1.900 m D+) test passaggio giorno-notte con frontale",
+                        "run": "Lungo Trail Notturno (Start ore 16:30): 3h45' (~28 km, 1.800 m D+) test passaggio giorno-notte con frontale",
                         "shoe": "La Sportiva Prodigio Pro",
-                        "gym": "—",
-                        "mobility": "Upper (Postura)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Dom 31 Gen",
-                        "run": "Recupero attivo: 55' (~10 km) corsa facile piano 4:55\"-5:15\"/km",
+                        "run": "Recupero attivo: 45' (~8 km) corsa facile piano 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 9 (1°–7 Feb 2027) — FASE 3: PICCO SPECIFICO 2 & ESAMI EMATICI (~69 km | 2.900 m D+)",
+                "header": "SETTIMANA 8 (1–7 Feb 2027) — PICCO MASSIMALE: ESAMI EMATICI & SUPER COMBO TRAIL (~74 km | 2.600 m D+)",
                 "diet_tag": "Tabella B",
                 "days": [
                     {
                         "date": "Lun 1 Feb",
                         "run": "Riposo corsa (scarico muscolare 48h pre-esami)",
                         "shoe": "",
-                        "gym": "ANKLE-PRO (no sovraccarico CPK)",
-                        "mobility": "Upper (Petto)"
+                        "gym": "ANKLE-PRO (no CPK)",
+                        "mobility": "Upper 1 + Core 10'"
                     },
                     {
                         "date": "Mar 2 Feb",
                         "run": "Riposo completo gambe (scarico muscolare 24h pre-esami)",
                         "shoe": "",
-                        "gym": "—",
-                        "mobility": "Upper (Dorso) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 3 Feb",
                         "run": "<strong>PRELIEVO CONTROLLO FEBBRAIO (ore 7:30).</strong> Pom: 10 km corsa facile Z2 4:45\"-4:55\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle)"
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 4 Feb",
-                        "run": "13 km collinare mosso passo facile-medio 4:38\"-4:52\"/km eq. (600 m D+)",
+                        "run": "10 km collinare facile asfalto 4:45\"-4:55\"/km eq. (400 m D+) [Niente GYM-B1 pre-gara]",
                         "shoe": "Adidas Hyperboost Run",
-                        "gym": "GYM-B1",
-                        "mobility": "Upper (Bicipiti) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 5 Feb",
-                        "run": "Riposo corsa (scarico pre-lungo)",
+                        "run": "Riposo corsa + Test Carbo-Load Tabella C",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Tricipiti)"
+                        "mobility": "Upper 2 + Core 10'"
                     },
                     {
                         "date": "Sab 6 Feb",
-                        "run": "Lungo Trail: 4h30' (~37 km, 2.300 m D+) + power hiking controllato in salita e bastoncini",
+                        "run": "<strong>GARA TAPPA 1 — SUPER COMBO TRAIL (ore 14:00):</strong> 18 km, 1.000 m D+. Freno a mano in discesa, power hiking con bastoncini in salita",
                         "shoe": "La Sportiva Prodigio Max",
-                        "gym": "—",
-                        "mobility": "Upper (Postura)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Dom 7 Feb",
-                        "run": "Recupero attivo: 50' (~9 km) corsa facile piano 5:00\"-5:20\"/km",
-                        "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "run": "<strong>GARA TAPPA 2 — SUPER COMBO TRAIL (ore 09:00):</strong> 30 km, 1.100 m D+. Ritmo gara Marganai + test 60-75g CHO/h",
+                        "shoe": "La Sportiva Prodigio Max",
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 10 (8–14 Feb 2027) — FASE 3: PICCO CHIAVE MARGANAI (~81–83 km | 2.900 m D+)",
+                "header": "SETTIMANA 9 (8–14 Feb 2027) — FASE 3: CONSOLIDAMENTO SPECIFICO (~62 km | 2.000 m D+)",
                 "diet_tag": "Tabella B",
                 "days": [
                     {
                         "date": "Lun 8 Feb",
-                        "run": "Riposo corsa (o 35' rulli agilità)",
+                        "run": "Riposo corsa (recupero post-Combo Trail)",
                         "shoe": "",
-                        "gym": "GYM-A1",
-                        "mobility": "Upper (Petto)"
+                        "gym": "GYM-B2 (isometria)",
+                        "mobility": "Upper 1 + Core 10'"
                     },
                     {
                         "date": "Mar 9 Feb",
-                        "run": "Richiamo brillantezza (Lungomare): 3 km risc + 4&times;1000m @ 4:14\"-4:18\"/km (rec 90\") + 2 km def",
+                        "run": "Richiamo brillantezza (Piano): 3 km risc + 4&times;800m @ 4:15\"-4:18\"/km (rec 90\") + 2 km def",
                         "shoe": "Adidas Hyperboost Run",
-                        "gym": "—",
-                        "mobility": "Upper (Dorso) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 10 Feb",
-                        "run": "9 km corsa rigenerante 5:00\"-5:20\"/km",
+                        "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle)"
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 11 Feb",
-                        "run": "11 km collinare facile 4:45\"-4:55\"/km eq. (400 m D+)",
+                        "run": "10 km collinare facile asfalto 4:45\"-4:55\"/km eq. (350 m D+)",
                         "shoe": "Adidas Hyperboost Run",
-                        "gym": "GYM-B2 (isometria)",
-                        "mobility": "Upper (Bicipiti) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 12 Feb",
-                        "run": "Riposo corsa (preparazione lunghissimo chiave)",
+                        "run": "Riposo corsa (scarico pre-lungo)",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Tricipiti)"
+                        "mobility": "Upper 2 + Core 10'"
                     },
                     {
                         "date": "Sab 13 Feb",
-                        "run": "<strong>LUNGHISSIMO CHIAVE MARGANAI (Durata Specifica):</strong> 5h30'–6h00' (~42–44 km, 2.500 m D+ con tratti di power hiking in salita) full test materiale &amp; nutrizione",
+                        "run": "Lungo Trail Specifico: 3h30'-3h45' (~28-30 km, 1.600 m D+) full test materiale &amp; bastoncini",
                         "shoe": "La Sportiva Prodigio Max",
-                        "gym": "—",
-                        "mobility": "Upper (Postura)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Dom 14 Feb",
-                        "run": "Recupero attivo: 35–40' rulli agilità pura (oppure max 35' corsa facile piano 5:10\"-5:20\"/km solo se gambe sciolte)",
+                        "run": "Recupero attivo: 45' (~8 km) corsa facile piano 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 11 (15–21 Feb 2027) — FASE 4: TAPERING 1 (-30% VOLUME | ~57 km | 1.500 m D+)",
+                "header": "SETTIMANA 10 (15–21 Feb 2027) — FASE 4: TAPERING 1 (-30% VOLUME | ~48 km | 1.300 m D+)",
                 "diet_tag": "Tabella A",
                 "warning": "Stop assoluto a gare di avvicinamento da questa settimana fino al 6 Marzo.",
                 "days": [
@@ -1015,55 +993,55 @@
                         "date": "Lun 15 Feb",
                         "run": "Riposo corsa",
                         "shoe": "",
-                        "gym": "GYM-A1 (-35% carico)",
-                        "mobility": "Upper (Petto - 2 serie)"
+                        "gym": "GYM-A1 (-40% carico)",
+                        "mobility": "Upper 1 (2 serie) + Core 10'"
                     },
                     {
                         "date": "Mar 16 Feb",
-                        "run": "Medio breve (Lungomare): 3 km risc + 5 km @ 4:22\"-4:28\"/km + 2 km def",
+                        "run": "Medio breve (Piano): 3 km risc + 5 km @ 4:22\"-4:28\"/km + 2 km def",
                         "shoe": "Endorphin Pro 4 / Azura",
-                        "gym": "—",
-                        "mobility": "Upper (Dorso - 2 serie) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 17 Feb",
                         "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle - 2 serie)"
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 18 Feb",
-                        "run": "10 km collinare facile 4:45\"-4:55\"/km eq. (400 m D+)",
+                        "run": "9 km collinare facile asfalto 4:45\"-4:55\"/km eq. (350 m D+)",
                         "shoe": "Adidas Hyperboost Run",
-                        "gym": "GYM-B1 (-35% carico)",
-                        "mobility": "Upper (Bicipiti - 2 serie) + MOB-10"
+                        "gym": "GYM-B2 (leggero)",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 19 Feb",
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Tricipiti - 2 serie)"
+                        "mobility": "Upper 2 (2 serie) + Core 10'"
                     },
                     {
                         "date": "Sab 20 Feb",
-                        "run": "Ultimo Lungo Trail: 2h30' (~21 km, 1.100 m D+) sforzo facile",
+                        "run": "Ultimo Lungo Trail: 2h30' (~20 km, 950 m D+) sforzo facile",
                         "shoe": "La Sportiva Prodigio Pro",
-                        "gym": "—",
-                        "mobility": "Upper (Postura - 2 serie)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Dom 21 Feb",
-                        "run": "Recupero attivo: 45' (~8 km) corsa facile piano 5:00\"-5:15\"/km",
+                        "run": "Recupero attivo: 40' (~7,5 km) corsa facile piano 5:05\"-5:15\"/km",
                         "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 12 (22–28 Feb 2027) — FASE 4: TAPERING 2 (-50% VOLUME | ~44 km | 850 m D+)",
+                "header": "SETTIMANA 11 (22–28 Feb 2027) — FASE 4: TAPERING 2 (-50% VOLUME | ~36 km | 600 m D+)",
                 "diet_tag": "Tabella A",
                 "days": [
                     {
@@ -1071,101 +1049,123 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Petto - 2 serie)"
+                        "mobility": "Upper 1 leggero + Core 10'"
                     },
                     {
                         "date": "Mar 23 Feb",
-                        "run": "Richiamo neuromuscolare (Lungomare): 3 km risc + 4&times;800m @ 4:12\"-4:16\"/km (rec 2') + 2 km def",
+                        "run": "Richiamo neuromuscolare (Piano): 3 km risc + 4&times;600m @ 4:15\"/km (rec 2') + 2 km def",
                         "shoe": "Endorphin Pro 4 / Azura",
-                        "gym": "—",
-                        "mobility": "Upper (Dorso - 2 serie) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 24 Feb",
-                        "run": "7 km corsa rigenerante 5:05\"-5:20\"/km",
+                        "run": "6 km corsa rigenerante 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Spalle - 2 serie)"
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 25 Feb",
-                        "run": "9 km collinare facile 4:45\"-4:55\"/km eq. (300 m D+)",
+                        "run": "8 km collinare facile asfalto 4:45\"-4:55\"/km eq. (200 m D+) — Stop pesi gambe fino a gara",
                         "shoe": "Saucony Azura",
-                        "gym": "GYM-B2 (isometria) (-35% carico)",
-                        "mobility": "Upper (Bicipiti - 2 serie) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 26 Feb",
                         "run": "Riposo corsa",
                         "shoe": "",
-                        "gym": "ANKLE-PRO",
-                        "mobility": "Upper (Tricipiti - 2 serie)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Sab 27 Feb",
-                        "run": "Trail Rifinitura: 1h30' (~13 km, 550 m D+) sciolto",
+                        "run": "Trail Rifinitura: 1h15' (~11 km, 400 m D+) sciolto",
                         "shoe": "Asics Trabuco 14",
-                        "gym": "—",
-                        "mobility": "Upper (Postura - 2 serie)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Dom 28 Feb",
-                        "run": "Recupero attivo: 40' (~7,5 km) corsa facile piano 5:00\"-5:15\"/km",
+                        "run": "Recupero attivo: 35' (~6,5 km) corsa facile piano 5:05\"-5:15\"/km",
                         "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     }
                 ]
             },
             {
-                "header": "SETTIMANA 13 (1–6 Mar 2027) — RACE WEEK: 100K DEL MARGANAI",
-                "diet_tag": "Lun–Mer Tabella A | Gio–Ven Tabella C Carbo-Load",
+                "header": "SETTIMANA 12 (1–6 Mar 2027) — RACE WEEK: 100K DEL MARGANAI",
+                "diet_tag": "Lun–Mer Tabella A | Gio–Ven Tabella C",
                 "days": [
                     {
                         "date": "Lun 1 Mar",
                         "run": "Riposo corsa + controllo materiale obbligatorio",
                         "shoe": "",
-                        "gym": "—",
-                        "mobility": "Upper leggero (Petto)"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Mar 2 Mar",
-                        "run": "7 km corsa facile 4:45\"-4:55\"/km + 4 allunghi 100m",
+                        "run": "6 km corsa facile 4:45\"-4:55\"/km + 4 allunghi 100m",
                         "shoe": "Saucony Azura",
-                        "gym": "—",
-                        "mobility": "Upper leggero (Dorso) + MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Mer 3 Mar",
                         "run": "5 km corsa rigenerante 5:05\"-5:20\"/km + inizio carico glicogeno",
                         "shoe": "NB Rebel v5",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Gio 4 Mar",
                         "run": "Riposo corsa + idratazione/carbo-load (Tabella C)",
                         "shoe": "",
-                        "gym": "—",
-                        "mobility": "MOB-10"
+                        "gym": "&mdash;",
+                        "mobility": "MOB-10 + Core 10'"
                     },
                     {
                         "date": "Ven 5 Mar",
-                        "run": "25' (~4,5 km) sgambata pre-gara 5:05\"-5:20\"/km + 3 allunghi + ritiro pettorale (Tabella C | Notte chiave: puntare a 8–9h di sonno)",
+                        "run": "20' (~4 km) sgambata pre-gara 5:05\"-5:20\"/km + 3 allunghi + ritiro pettorale (Tabella C | Puntare a 8-9h di sonno)",
                         "shoe": "",
-                        "gym": "—",
-                        "mobility": "—"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10'"
                     },
                     {
                         "date": "Sab 6 Mar",
-                        "run": "<strong>GARA: 100K DEL MARGANAI (Partenza ore 15:30)</strong> — Power nap 45' ore 12:00, pasto pre-gara ore 13:00 | Target 15h30'–16h45' (Ottimale 14h30'–15h30'), 65–80g CHO/h, 500–800mg Na/h",
+                        "run": "<strong>GARA: 100K DEL MARGANAI (Partenza ore 15:30)</strong> — Power nap 45' ore 12:00, pasto pre-gara ore 13:00 | Target 15h30'-16h45' (Ottimale 14h30'-15h30'), 60-75g CHO/h, 500-800mg Na/h",
                         "shoe": "La Sportiva Prodigio Pro",
-                        "gym": "—",
-                        "mobility": "—",
+                        "gym": "&mdash;",
+                        "mobility": "&mdash;",
                         "is_race_day": true
                     }
                 ]
             }
         ]
-    }
+    },
+    "daily_logs": [
+        {
+            "date": "2026-12-12",
+            "gate_status": "PHASE_0_STOP_RUN",
+            "biometrics": {
+                "pain_score": null,
+                "giving_way": null,
+                "rpe": null,
+                "resting_hr": null,
+                "sleep_quality_1_5": null
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": false
+            },
+            "coach_decision": "pending",
+            "notes": ""
+        }
+    ]
 }

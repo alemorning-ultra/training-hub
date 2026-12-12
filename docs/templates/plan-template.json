@@ -1,10 +1,34 @@
-﻿{
+{
     "meta": {
         "title": "PIANO DI PREPARAZIONE - NOME GARA O CICLO",
         "subtitle": "Programmazione Atletica, Forza & Nutrizione",
         "start_date": "2027-01-01",
         "end_date": "2027-06-30",
-        "plan_type": "race"
+        "plan_type": "race",
+        "coaching_profile": {
+            "style": "assertive",
+            "sycophancy_mode": false,
+            "strict_gates": true,
+            "daily_check": {
+                "enabled": true,
+                "gate_mode": "performance_overload",
+                "check_triggers": [
+                    "rpe_mismatch",
+                    "hr_pace_decoupling",
+                    "sleep_recovery_score"
+                ],
+                "warning_signals": [
+                    "hr_drift_gt_5pct",
+                    "rpe_mismatch_2_points"
+                ],
+                "escalation_policy": "block_or_downgrade_before_progression",
+                "downgrade_protocol": [
+                    "level_1: cut_quality_to_z2",
+                    "level_2: drop_secondary_session"
+                ]
+            },
+            "enforce_invariant_directives": true
+        }
     },
     "protocol": {
         "section_title": "1. Linee Guida Operative, Ritmi & Scarpe",
@@ -62,5 +86,6 @@
                 ]
             }
         ]
-    }
+    },
+    "daily_logs": []
 }

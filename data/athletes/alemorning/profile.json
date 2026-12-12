@@ -42,70 +42,70 @@
         ],
         "conditions": [
             {
-                "title": "Sovraccarico funzionale miofasciale periarticolare anca/bacino",
+                "title": "Sovraccarico miofasciale periarticolare anca/ileopsoas sx",
                 "status": "active",
-                "notes": "Sovraccarico funzionale miofasciale periarticolare anca/bacino (Ecografia 09/12/2026: escluse lesioni strutturali)"
+                "notes": "Esito post-gara maratona locale (06/12/2026). Ecografia 09/12/2026 negativa per lesioni strutturali, versamenti, borsiti o tendinopatie. Sintomo attivo: cedimento funzionale (giving way) allo step-down."
             }
         ]
     },
     "training_rules": {
         "paces": {
             "z1": "5:00\"-5:20\"/km",
-            "z2": "4:40\"-4:55\"/km (mai < 4:35\"/km)",
+            "z2": "4:40\"-4:55\"/km",
             "medio": "4:20\"-4:30\"/km",
-            "quality_ceiling": "4:12\"-4:18\"/km (mai < 4:10\"/km)"
+            "quality_ceiling": "mai sotto 4:15\"/km"
         },
         "weekly_constraints": {
-            "running_days": 5,
-            "gym_leg_days": "2 (Lun GYM-A1 + Gio GYM-B1)",
-            "ankle_pro_days": "2 (Lun + Gio)",
-            "mobility_days": "4 sere (Lun-Gio: MOB-10 + Caviglie 12')",
-            "sunday": "Solo corsa (ZERO GYM, ZERO Upper, ZERO MOB-10)"
+            "peak_volume_km": "70-74 (ciclo 2:1)",
+            "gym_leg_days": "2 (Lun GYM-A1 step-down <=1/10 + Mer GYM-B1 step-down 0/10)",
+            "upper_body_days": "2 (Lun UPPER 1 + Ven UPPER 2)",
+            "core_daily": "10' ogni mattina al risveglio (zero flessione d'anca)",
+            "ankle_pro_days": "2 (Mer + Ven)",
+            "mobility_days": "2 (Mar + Gio: MOB-10)"
         },
         "fallback_rules": [
-            "Mai raddoppiare o comprimere gli allenamenti saltati",
-            "Lungo Sabato (Priorità #1): se salta, spostare a Domenica cancellando la rigenerante (Lunedì riposo corsa)",
-            "Medio/Collinare (Priorità #2): accorciare 20-30% o 45' facili Z2",
-            "Rigeneranti Mer/Dom (Priorità #3): sacrificabili a zero impatto",
-            "GYM saltata: mai recuperare Ven/Sab pre-lungo; usare Express 12' o ANKLE-PRO 5' la sera"
+            "Mai recuperare comprimendo i giorni successivi",
+            "Lungo Sabato salta: spostare a Domenica cancellando recupero attivo (Lunedi riposo corsa)",
+            "Qualita/Collinare salta: se salta Mar spostare a Gio; se salta Gio archiviare (mai qualita Ven pre-lungo)",
+            "Rigeneranti Mer/Dom: sacrificabili a zero impatto"
         ]
     },
     "gear_rotation": [
         {
-            "model": "Saucony Azura",
-            "role": "Strada: rientro Sett. 3-4 + Lungomare"
-        },
-        {
             "model": "NB Rebel v5",
-            "role": "Strada: Z2 e sterrato bianco pianeggiante"
+            "role": "Strada/Piano: rientro, Z1/Z2, sterrato bianco pianeggiante"
         },
         {
             "model": "Adidas Hyperboost Run",
-            "role": "Strada: volume piano/ondulato da Sett. 5"
+            "role": "Strada: volume piano/ondulato e salite asfalto"
+        },
+        {
+            "model": "Saucony Azura",
+            "role": "Strada: qualita in piano"
         },
         {
             "model": "Saucony Endorphin Pro 4",
-            "role": "Strada: vietate fino a metà Febbraio"
+            "role": "Strada: VIETATE fino al 15 Febbraio; solo richiami 16 e 23 Febbraio"
         },
         {
             "model": "Asics Trabuco Max 5",
-            "role": "Trail: rientro Sett. 2-4 + lunghi corribili Sett. 5, 7"
+            "role": "Trail: rientro e lunghi corribili"
         },
         {
             "model": "Asics Trabuco 14",
-            "role": "Trail: misto/collinare Sett. 6, 8, 12"
+            "role": "Trail: misto e rifinitura 27 Febbraio"
         },
         {
             "model": "La Sportiva Prodigio Max",
-            "role": "Trail: lunghissimi volume Sett. 9-10"
+            "role": "Trail: lunghissimi >3h30' e Super Combo Trail"
         },
         {
             "model": "La Sportiva Prodigio Pro",
-            "role": "Trail: test specifici Sett. 8, 11 + Gara 100K Marganai"
+            "role": "Trail: test notte 30 Gen, 20 Feb e GARA 100K MARGANAI"
         },
         {
             "model": "Hoka Stinson 8",
-            "role": "Trail: solo pietraie estreme"
+            "role": "Trail: pietraie estreme"
         }
     ],
     "supplements": {
@@ -138,21 +138,36 @@
             "elevation_d_plus": 5000,
             "status": "active",
             "file_path": "plan.html?athlete=alemorning&year=2027&race=marganai-100k",
-            "start_date": "2026-12-09",
+            "start_date": "2026-12-12",
             "end_date": "2027-03-06",
             "plan_type": "race",
-            "protocol_summary": "Ciclo 2:1 \"Zero Massacro Reale\"",
-            "goal_summary": "15h30'–16h45' (Ottimale 14h30'–15h30')"
+            "protocol_summary": "Ciclo 2:1 Periodizzato (Picco 70-74 km)",
+            "goal_summary": "15h30'–16h45' (Ottimale 14h30'–15h30')",
+            "coaching_profile": {
+                "style": "assertive",
+                "sycophancy_mode": false,
+                "strict_gates": true
+            }
         }
     ],
     "current_status": {
-        "last_updated": "2026-12-11",
-        "current_phase": "Settimana 1 (Scarico miofasciale 9-13 Dic 2026) -> Ripartenza Settimana 2 Lun 14 Dic",
-        "clinical_focus": "Monitoraggio dolore lato sinistro anca/bacino (soglia stop >= 2/10; test rulli Sab 12 Dic solo se <= 1/10)",
-        "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; avviata Vitamina D3 + Acido Folico/Metilfolato invernale fino a controllo 03/02/2027)",
+        "last_updated": "2026-12-12",
+        "current_phase": "Pre-Rientro PHASE_0_STOP_RUN (Stop corsa fino a Lun 14 Dic incluso -> Test rientro Mar 15 Dic solo se step-down <=1/10)",
+        "clinical_focus": "Test step-down quotidiano su scalino 15-20 cm. Vietato correre o esercizi monopodalici se dolore >=2/10 o cedimento attivo.",
+        "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; Vitamina D3 + Acido Folico/Metilfolato invernale fino a prelievo 03/02/2027)",
         "pending_actions": [
-            "Valutare risposta lato sinistro nel weekend 12-13 Dicembre",
-            "Confermare avvio Settimana 2 (Riattivazione Graduale) Lun 14 Dicembre"
+            "Acquisire log giornaliero Sab 12 Dic (dolore step-down 0-10, stato giving-way, core 10' + ANKLE-PRO)",
+            "Verificare sblocco test rientro corsa Martedi 15 Dicembre (max 30' piano @ 5:10\"-5:25\"/km)"
         ]
+    },
+    "clinical_gate": {
+        "status": "PHASE_0_STOP_RUN",
+        "left_hip_stepdown_pain": 3,
+        "giving_way_active": true,
+        "run_unlocked": false,
+        "gyma1_unlocked": false,
+        "gymb1_unlocked": false,
+        "recovery_deadline": "2026-12-23",
+        "coaching_mode": "STRICT_CLINICAL_GUARD"
     }
 }
