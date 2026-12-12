@@ -70,7 +70,7 @@
         "rows": [
             {
                 "area": "Logistica Infrasettimanale",
-                "details": "<strong>Lun-Ven:</strong> Corsa esclusivamente su asfalto piatto o sterrato bianco pianeggiante per impegni lavorativi. <strong>Salite su Asfalto:</strong> utilizzabili (solo ad anca guarita) per salite in spinta o power hiking svelto; discese sempre controllate a passi cortissimi senza frenare sui talloni. <strong>Sabato:</strong> Trail specifico su sentiero."
+                "details": "<strong>Lun-Ven:</strong> Corsa esclusivamente su asfalto piatto o sterrato bianco pianeggiante per impegni lavorativi. <strong>Salite su Asfalto:</strong> utilizzabili (solo ad anca guarita) per salite in spinta o power hiking svelto; discese sempre controllate a passi cortissimi senza frenare sui talloni. <strong>Sabato:</strong> Trail specifico su sentiero. <strong>Test Frontale al Buio:</strong> usare la lampada frontale di gara nelle uscite serali infrasettimanali non illuminate per adattamento visivo/propriocettivo e test autonomia batterie."
             },
             {
                 "area": "Ritmi & Volume Picco",
@@ -90,7 +90,7 @@
             },
             {
                 "area": "Nutrizione & Gara",
-                "details": "<strong>Nessun taglio calorico per stop &le;10 gg:</strong> mantenere Tabella A piena (~2.200-2.500 kcal) per evitare risvegli notturni da fame. Oltre 10-12 gg di stop: ridurre solo colazione/pranzo lasciando intatta la cena. Ferro a &ge;3-4h post-corsa; caffe a &ge;90' dal ferro. <strong>Gara 100K (Sab 6 Mar ore 15:30):</strong> Target 15h30'-16h45' (Ottimale 14h30'-15h30'), 60-75g CHO/h + 500-800 mg Na/h."
+                "details": "<strong>Nessun taglio calorico per stop &le;10 gg:</strong> mantenere Tabella A piena (~2.200-2.500 kcal) per evitare risvegli notturni da fame. Oltre 10-12 gg di stop: ridurre solo colazione/pranzo lasciando intatta la cena. Ferro a &ge;3-4h post-corsa; caffe a &ge;90' dal ferro. <strong>Gara 100K (Sab 6 Mar ore 15:30):</strong> Target 15h30'-16h45' (Ottimale 14h30'-15h30'), 60-75g CHO/h + 500-800 mg Na/h. <strong>Protocollo Notte & Caffeina (Abitudine Moka 3 mattutina):</strong> Lun 1 - Ven 5 Mar scendere a 1 tazzina (~60-80 mg) entro le 09:00. Sab 6 Mar: ore 08:30 moka da 3 abituale, ore 11:30 pasto glucidico, ore 12:15-13:00 power nap 45', ore 13:30 spuntino, ore 15:30 start. Zero caffeina fino alle 21:30; in gara 3 dosi da 100 mg (tot. 300 mg) alle ore 22:30, 01:30 e 04:00 sempre dopo un gel e con acqua (test 100 mg nel lungo notturno del 30 Gen)."
             }
         ]
     },
@@ -695,7 +695,7 @@
                     },
                     {
                         "date": "Sab 9 Gen",
-                        "run": "Lungo Trail: 2h45' (~21 km, 1.000 m D+) + uso attivo bastoncini",
+                        "run": "Lungo Trail: 2h45' (~21 km, 1.000 m D+) + uso attivo bastoncini + gut training 60-75g CHO/ora",
                         "shoe": "Asics Trabuco Max 5",
                         "gym": "&mdash;",
                         "mobility": "Core 10'"
@@ -860,7 +860,7 @@
                     },
                     {
                         "date": "Sab 30 Gen",
-                        "run": "Lungo Trail Notturno (Start ore 16:30): 3h45' (~28 km, 1.800 m D+) test passaggio giorno-notte con frontale",
+                        "run": "Lungo Trail Notturno (Start ore 16:30): 3h45' (~28 km, 1.800 m D+) test passaggio giorno-notte con frontale + gut training 60-75g CHO/ora + test 100mg caffeina alle 19:00",
                         "shoe": "La Sportiva Prodigio Pro",
                         "gym": "&mdash;",
                         "mobility": "Core 10'"
@@ -970,7 +970,7 @@
                     },
                     {
                         "date": "Sab 13 Feb",
-                        "run": "Lungo Trail Specifico: 3h30'-3h45' (~28-30 km, 1.600 m D+) full test materiale &amp; bastoncini",
+                        "run": "Lungo Trail Specifico: 3h30'-3h45' (~28-30 km, 1.600 m D+) full test materiale &amp; bastoncini + gut training 60-75g CHO/ora",
                         "shoe": "La Sportiva Prodigio Max",
                         "gym": "&mdash;",
                         "mobility": "Core 10'"
@@ -1026,7 +1026,7 @@
                     },
                     {
                         "date": "Sab 20 Feb",
-                        "run": "Ultimo Lungo Trail: 2h30' (~20 km, 950 m D+) sforzo facile",
+                        "run": "Ultimo Lungo Trail: 2h30' (~20 km, 950 m D+) sforzo facile + gut training 60-75g CHO/ora",
                         "shoe": "La Sportiva Prodigio Pro",
                         "gym": "&mdash;",
                         "mobility": "Core 10'"
@@ -1136,7 +1136,7 @@
                     },
                     {
                         "date": "Sab 6 Mar",
-                        "run": "<strong>GARA: 100K DEL MARGANAI (Partenza ore 15:30)</strong> — Power nap 45' ore 12:00, pasto pre-gara ore 13:00 | Target 15h30'-16h45' (Ottimale 14h30'-15h30'), 60-75g CHO/h, 500-800mg Na/h",
+                        "run": "<strong>GARA: 100K DEL MARGANAI (Partenza ore 15:30)</strong> — Ore 08:30 colazione + moka da 3, ore 11:30 pasto pre-gara, ore 12:15-13:00 power nap 45' | Target 15h30'-16h45' (Ottimale 14h30'-15h30'), 60-75g CHO/h, 500-800mg Na/h, caffeina 3x100mg (22:30 / 01:30 / 04:00)",
                         "shoe": "La Sportiva Prodigio Pro",
                         "gym": "&mdash;",
                         "mobility": "&mdash;",
