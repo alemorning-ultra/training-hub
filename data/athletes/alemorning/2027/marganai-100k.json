@@ -371,7 +371,7 @@
                         "dose": "2 &times; 10/lettera (rec. 30\")",
                         "load": "Panca inclinabile + Manubri 2-4 kg/lato",
                         "cues": "Trapezio inferiore, cuffia rotatori, decompressione scapolare.",
-                        "yt_id": "",
+                        "yt_id": "3wgOMSF9LG8",
                         "row_group": "day-1",
                         "yt_for": "UPPER 1 (Lun) — 4. Y-T-W Prono su Panca Inclinata"
                     },
@@ -380,7 +380,7 @@
                         "dose": "3 &times; 10-12 (rec. 60\")",
                         "load": "Bilanciere 40-50 kg (o Manubri 16-20 kg/lato)",
                         "cues": "Scapole addotte, RIR 2.",
-                        "yt_id": "",
+                        "yt_id": "Pf1aB2iYuec",
                         "row_group": "day-5",
                         "yt_for": "UPPER 2 (Ven) — 1. Distensioni su Panca Piana/Incl."
                     },
@@ -466,7 +466,7 @@
                         "dose": "3 &times; 6 salti/lato",
                         "load": "Corpo libero (blocco 2\")",
                         "cues": "Atterraggio silenzioso e blocco stabile monopodalico.",
-                        "yt_id": "",
+                        "yt_id": "jR2z8pnYqrg",
                         "row_group": "day-3",
                         "yt_for": "ANKLE-PRO (Mer & Ven) — 3. Lateral Hop & Stick"
                     },
@@ -475,7 +475,7 @@
                         "dose": "10' (tensione max 4-5/10)",
                         "load": "Cuscino sotto ginocchio",
                         "cues": "Decompressione dolce anca/ileopsoas; mai forzare fine corsa.",
-                        "yt_id": "",
+                        "yt_id": "y_6i7nGHAio",
                         "row_group": "mob",
                         "yt_for": "MOB-10 (Mar & Gio) — 1. 90/90 Hip Switch + Couch Stretch"
                     },
@@ -484,7 +484,7 @@
                         "dose": "2' (2 &times; 10/lato)",
                         "load": "Corpo libero al muro",
                         "cues": "Dorsiflessione caviglia senza sollevare il tallone.",
-                        "yt_id": "",
+                        "yt_id": "OmJ6vNfZwYQ",
                         "row_group": "mob",
                         "yt_for": "MOB-10 (Mar & Gio) — 2. Knee-to-Wall Caviglia"
                     }
@@ -503,12 +503,21 @@
                         "row_group": "ripiego-anca"
                     },
                     {
-                        "name": "RIPIEGO ANCA — 2. Plank Frontale & Side Plank (Scarico)",
-                        "dose": "Plank 2 &times; 30-40\" + Side Plank 2 &times; 25\"/lato",
+                        "name": "RIPIEGO ANCA — 2. Plank Frontale",
+                        "dose": "2 &times; 30-40\" (rec. 30\")",
                         "load": "Corpo libero su tappetino",
-                        "cues": "Bacino neutro, stabilizzazione profonda senza flessione attiva d'anca.",
+                        "cues": "Bacino neutro, retroversione leggera, stabilizzazione profonda senza flessione attiva d'anca.",
+                        "yt_id": "_uBAvfZobXw",
+                        "yt_for": "RIPIEGO ANCA — 2. Plank Frontale",
+                        "row_group": "ripiego-anca"
+                    },
+                    {
+                        "name": "RIPIEGO ANCA — 3. Side Plank",
+                        "dose": "2 &times; 25\"/lato (rec. 30\")",
+                        "load": "Corpo libero su tappetino (gomito sotto spalla)",
+                        "cues": "Allineamento spalle-bacino-caviglie, attivazione medio gluteo e obliqui senza tensione inguinale.",
                         "yt_id": "WhQyR_5nuhQ",
-                        "yt_for": "RIPIEGO ANCA — 2. Plank Frontale & Side Plank (Scarico)",
+                        "yt_for": "RIPIEGO ANCA — 3. Side Plank",
                         "row_group": "ripiego-anca"
                     }
                 ]

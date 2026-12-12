@@ -1,15 +1,13 @@
 import json, os, re, sys, urllib.request, urllib.parse
 
-def FindVerifiedShortId(exercise_name):
-    clean = exercise_name.split("â€”")[-1].split("/")[0]
-    clean = re.sub(r"^\d+[a-z]?\.\s*", "", clean, flags=re.I).strip()
-    q = urllib.parse.quote(clean + " form")
+def QueryYtShort(query_text):
+    q = urllib.parse.quote(query_text, safe="")
     search_url = "https://www." + "youtube" + ".com/results?search_query=" + q + "&sp=EgIYAQ%3D%3D"
     req = urllib.request.Request(search_url, headers={"User-Agent": "Mozilla/5.0"})
     html = urllib.request.urlopen(req, timeout=8).read().decode("utf-8", errors="ignore")
     candidates = list(dict.fromkeys(re.findall(r'"videoId":"([a-zA-Z0-9_-]{11})"', html)))
 
-    for vid in candidates[:12]:
+    for vid in candidates[:25]:
         try:
             oe_url = "https://www." + "youtube" + ".com/oembed?url=https://www." + "youtube" + ".com/shorts/" + vid + "&format=json"
             oe_req = urllib.request.Request(oe_url, headers={"User-Agent": "Mozilla/5.0"})
@@ -19,6 +17,19 @@ def FindVerifiedShortId(exercise_name):
                     return vid
         except Exception:
             continue
+    return ""
+
+def FindVerifiedShortId(exercise_name):
+    clean = exercise_name.split("—")[-1].split("–")[-1].split("/")[0].split("+")[0]
+    clean = re.sub(r"^\d+[a-z]?\.\s*", "", clean, flags=re.I)
+    clean = re.sub(r"\([^)]*\)", "", clean).replace("&", " ").strip()
+    words = [w for w in clean.split() if w.lower() not in {"su", "con", "e", "di", "a", "in", "per"}]
+    short_core = " ".join(words[:3]) if len(words) > 3 else " ".join(words)
+
+    for attempt in [clean + " exercise", short_core + " exercise", short_core + " shorts", " ".join(words[:2]) + " workout"]:
+        vid = QueryYtShort(attempt.strip())
+        if vid:
+            return vid
     return ""
 
 def SyncPlanFile(json_path):
@@ -45,6 +56,5 @@ def SyncPlanFile(json_path):
     return changed
 
 if __name__ == "__main__":
-    os.makedirs("scripts", exist_ok=True)
     for target in sys.argv[1:]:
         SyncPlanFile(target)
