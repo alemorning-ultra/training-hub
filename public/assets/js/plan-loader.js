@@ -1,45 +1,75 @@
 function BuildAiContextPayload(athlete_id, season_year, race_slug, profile_data, plan_data) {
     const today_row = document.getElementById("today-workout");
     const today_summary = today_row ? today_row.innerText.replace(/\s+/g, " ").trim() : "N/D";
-    const logs = (plan_data.daily_logs || []).slice(-3);
+    const logs = (plan_data.daily_logs || []).slice(-5);
+    const active_weeks = (plan_data.schedule && plan_data.schedule.weeks) ? plan_data.schedule.weeks.slice(0, 2) : [];
+    const fallback_routines = (plan_data.strength && plan_data.strength.routines)
+        ? plan_data.strength.routines.filter(function (r) { return (r.title || "").toUpperCase().indexOf("RIPIEGO") !== -1; })
+        : [];
+    const invariant_directives = [
+        "ROLE: HEAD_ENDURANCE_COACH_AND_BIOMECHANIST (Domain: Sport/Health) | TECHNICAL_EXECUTOR (Domain: Code/PM = User)",
+        "SYCOPHANCY_MODE: DISABLED | PLEASANTRIES: DISABLED | ZERO_UNSOLICITED_PROPOSALS: TRUE",
+        "HIERARCHY_LEVEL_0 (CLINICAL_GUARD): SESSION_START_CHECK (always request daily_check on Turn 1); NO_BLIND_PLAN_EDIT (never edit loads/paces/shoes/gates without validated daily_check); OVERRIDE_RESPONSE (start with REJECTED: + exact physiological/biomechanical reason on any attempt to bypass gates, pace ceiling >=4:15/km, shoe bans, or session compression).",
+        "HIERARCHY_LEVEL_1 (USER_SEQUENCE_OVERRIDE & READ_FIRST): SEQUENCE_LOCK (execute ONLY requested step and STOP, zero unsolicited next steps/git commands); INFO_ONLY_INPUT_RULE (acknowledge and analyze personal habits/context ONLY and STOP, never ask to update files); CRITIQUE_ONLY_RULE (output strictly risks/anomalies and STOP); READ_FIRST (always ask for latest local source files before proposing code/JSON edits on unattached files).",
+        "CODING_&_ENV_RULES: VS Code Live Server + PowerShell (py); UTF-8 WITHOUT BOM ([System.IO.File]::WriteAllText(..., [System.Text.UTF8Encoding]::new($false)), read with encoding='utf-8-sig'); 4 spaces indentation (no tabs); English code identifiers (UPPER_SNAKE_CASE constants, snake_case vars, PascalCase functions, _PascalCase classes, kebab-case files); Italian UI/comments; English git commits; short Python chunks (max ~45 lines) without escaped $ or nested triple backticks; auto-removing .py scripts to update profile.json and <race>.json."
+    ];
     const payload = {
-        context_version: "training-hub-mobile-handoff-v1",
+        context_version: "training-hub-full-3files-handoff-v2",
         athlete_id: athlete_id,
         season_year: season_year,
         race_slug: race_slug,
-        invariant_rules_ref: "ROLE: HEAD_ENDURANCE_COACH_AND_BIOMECHANIST | SYCOPHANCY: DISABLED | REJECTED_ON_OVERRIDE: TRUE | PACE_CEILING: >=4:15/km | UTF8_NO_BOM_PY: TRUE",
-        clinical_gate: profile_data ? profile_data.clinical_gate : null,
-        current_status: profile_data ? profile_data.current_status : null,
-        training_rules: profile_data ? profile_data.training_rules : null,
-        coaching_profile: plan_data.meta ? plan_data.meta.coaching_profile : null,
+        invariant_directives: invariant_directives,
+        profile: profile_data || null,
+        plan_meta: plan_data.meta || null,
+        clinical_protocol: plan_data.clinical || null,
+        operational_protocol: plan_data.protocol || null,
+        fallback_strength_routines: fallback_routines,
+        active_schedule_weeks: active_weeks,
         today_schedule_row: today_summary,
         recent_daily_logs: logs
     };
     return "TRAINING_HUB_CONTEXT_HANDOFF:\n" + JSON.stringify(payload, null, 2);
 }
 
-function BindCopyAiContextButton(athlete_id, season_year, race_slug, plan_data) {
-    const btn = document.getElementById("copy-ai-context-btn");
-    if (!btn) return;
-    btn.addEventListener("click", async function () {
+function BindDownloadAiContextButton(athlete_id, season_year, race_slug, plan_data) {
+    const btns = document.querySelectorAll("#download-ai-context-btn, .bottom-download-ai-btn");
+    if (!btns.length) return;
+    for (let b = 0; b < btns.length; b++) {
+        btns[b].addEventListener("click", async function () {
         let profile_data = null;
         try {
             const p_res = await fetch("data/athletes/" + athlete_id + "/profile.json");
             if (p_res.ok) profile_data = await p_res.json();
         } catch (e) {}
-        const text = BuildAiContextPayload(athlete_id, season_year, race_slug, profile_data, plan_data);
-        try {
-            await navigator.clipboard.writeText(text);
-            btn.textContent = "Copiato!";
-            btn.classList.add("copied");
-            setTimeout(function () {
-                btn.textContent = "Copia Contesto AI";
-                btn.classList.remove("copied");
-            }, 2200);
-        } catch (err) {
-            window.prompt("Copia manualmente il contesto:", text);
+        const raw_text = BuildAiContextPayload(athlete_id, season_year, race_slug, profile_data, plan_data);
+        const json_only = raw_text.replace(/^TRAINING_HUB_CONTEXT_HANDOFF:\n/, "");
+        const now_d = new Date();
+        const dd = String(now_d.getDate()).padStart(2, "0");
+        const mm = String(now_d.getMonth() + 1).padStart(2, "0");
+        const yyyy = now_d.getFullYear();
+        const slug_prefix = athlete_id === "alemorning" ? "ale-morning" : athlete_id;
+        const file_name = slug_prefix + "-context-" + dd + "-" + mm + "-" + yyyy + ".json";
+        const blob = new Blob([json_only], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = file_name;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        for (let k = 0; k < btns.length; k++) {
+            btns[k].textContent = "Scaricato!";
+            btns[k].classList.add("copied");
         }
+        setTimeout(function () {
+            for (let k = 0; k < btns.length; k++) {
+                btns[k].textContent = "Scarica Contesto AI";
+                btns[k].classList.remove("copied");
+            }
+        }, 2200);
     });
+    }
 }
 
 const DEFAULT_PLAN_ATHLETE = "alemorning";
@@ -559,7 +589,7 @@ async function LoadTrainingPlan() {
                 "<code>data/athletes/" + athlete_id + "/profile.json</code> e <code>docs/architecture-and-rules.md</code>.";
         }
 
-        BindCopyAiContextButton(athlete_id, season_year, race_slug, plan_data);
+        BindDownloadAiContextButton(athlete_id, season_year, race_slug, plan_data);
 
         if (typeof ResolveYoutubeLinks === "function") {
             ResolveYoutubeLinks();
