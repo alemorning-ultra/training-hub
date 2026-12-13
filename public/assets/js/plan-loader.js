@@ -114,10 +114,6 @@ function ParseItalianDayRowDate(date_label, week_header) {
 }
 
 function GetExerciseAnchorId(ex_obj, seen_groups) {
-    if (ex_obj && ex_obj.row_group && !seen_groups[ex_obj.row_group]) {
-        seen_groups[ex_obj.row_group] = true;
-        return "ex-" + ex_obj.row_group;
-    }
     const low = (ex_obj && ex_obj.name ? ex_obj.name : "").toLowerCase();
     if (low.indexOf("upper 1") !== -1 && low.indexOf("1. rematore") !== -1) return "ex-upper-1";
     if (low.indexOf("upper 2") !== -1 && low.indexOf("1. distensioni") !== -1) return "ex-upper-2";
@@ -125,6 +121,10 @@ function GetExerciseAnchorId(ex_obj, seen_groups) {
     if (low.indexOf("ankle-pro") !== -1 && low.indexOf("1. peroneal") !== -1) return "ex-ankle-pro";
     if (low.indexOf("mob-10") !== -1 && low.indexOf("1. 90/90") !== -1) return "ex-mob-10";
     if (low.indexOf("wall sit") !== -1) return "ex-gym-b2";
+    if (ex_obj && ex_obj.row_group && !seen_groups[ex_obj.row_group]) {
+        seen_groups[ex_obj.row_group] = true;
+        return "ex-" + ex_obj.row_group;
+    }
     return "";
 }
 
@@ -627,7 +627,22 @@ function HighlightSelectedExerciseGroup() {
         prev_active[i].classList.remove("active-target-group", "active-target-first");
     }
     const current_hash = window.location.hash;
-    if (!current_hash || current_hash.indexOf("#ex-") !== 0) {
+    if (!current_hash) {
+        return;
+    }
+    if (current_hash.indexOf("#routine-") === 0) {
+        const heading_el = document.querySelector(current_hash);
+        const tbl_el = heading_el ? heading_el.nextElementSibling : null;
+        const tbody_rows = tbl_el ? tbl_el.querySelectorAll("tbody tr") : [];
+        for (let r = 0; r < tbody_rows.length; r++) {
+            tbody_rows[r].classList.add("active-target-group");
+            if (r === 0) {
+                tbody_rows[r].classList.add("active-target-first");
+            }
+        }
+        return;
+    }
+    if (current_hash.indexOf("#ex-") !== 0) {
         return;
     }
     const target_row = document.querySelector(current_hash);
@@ -635,8 +650,14 @@ function HighlightSelectedExerciseGroup() {
         return;
     }
     target_row.classList.add("active-target-group", "active-target-first");
-    const group_slug = current_hash.replace("#ex-", "");
-    const group_rows = document.querySelectorAll("tr.row-group-" + group_slug);
+    let row_group_cls = "";
+    for (let c = 0; c < target_row.classList.length; c++) {
+        if (target_row.classList[c].indexOf("row-group-") === 0) {
+            row_group_cls = target_row.classList[c];
+            break;
+        }
+    }
+    const group_rows = row_group_cls ? document.querySelectorAll("tr." + row_group_cls) : [];
     if (group_rows.length > 0) {
         for (let g = 0; g < group_rows.length; g++) {
             group_rows[g].classList.add("active-target-group");

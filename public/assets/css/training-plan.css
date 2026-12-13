@@ -474,18 +474,7 @@ h3:target {
     border-left: 6px solid #c2410c !important;
     box-shadow: 0 0 0 2px #c2410c;
 }
-h3:target::after {
-    content: "SELEZIONATO";
-    display: inline-block;
-    background: #c2410c;
-    color: #ffffff;
-    font-size: 7pt;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 3px;
-    margin-left: 8px;
-    vertical-align: middle;
-}
+
 tr:target,
 tr.active-target-group {
     outline: 2px solid #c2410c !important;

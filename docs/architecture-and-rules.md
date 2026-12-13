@@ -112,7 +112,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 4. **Verifica Preventiva dei File (Read-First) & Regola Anti-Troncamento:**
     * Prima di proporre modifiche o script su un file non allegato nella sessione, fermarsi e chiedere all'utente l'ultima versione locale.
     * Suddividere sempre gli script `py` in **chunk corti (max ~45 righe)** senza backslash errati davanti a `$` e senza triple backtick annidati.
-    * Prima di chiudere una sessione in cui cambiano stato clinico, esami o settimana di carico, fornire uno script `py` (senza BOM, auto-rimovente) per aggiornare `clinical_gate`, `current_status` (`profile.json`) e `daily_logs` (`<race>.json`).
+    * Dopo ogni `daily_check` mattutino validato (o cambio stato clinico), fornire uno script `py` (senza BOM, auto-rimovente) per aggiornare `clinical_gate`, `current_status` (`profile.json`), `daily_logs` e la cella del giorno odierno in `schedule.weeks` (`<race>.json`) sostituendo le clausole condizionali con la prescrizione esecutiva reale.
 5. **Privacy & Anonimizzazione nei JSON Pubblici:**
     * Mai inserire nei JSON pubblici valori clinici numerici puntuali (referti ematici/strumentali), codici sanitari, localita geografiche specifiche di allenamento/residenza o crono/piazzamenti gara esatti incrociabili.
 
