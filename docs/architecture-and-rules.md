@@ -36,48 +36,55 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 ## 2. Architettura Modulare Multi-Atleta, Stagioni & Base ML-Ready
 
     training-hub/
+    |-- .github/
+
+    |   |-- workflows/
+    |       |-- deploy-pages.yml                    # CI/CD GitHub Pages con cache-busting SHA (deploy da ./public)
+    |-- .vscode/
+
+    |   |-- settings.json                           # Configurazione locale VS Code / Live Server
+    |-- backend/
+
+    |   |-- ml-datasets/
+    |       |-- alemorning-2026-races-training.json # Dataset storico gare ML (non esposto al frontend)
+    |-- docs/
+
+    |   |-- architecture-and-rules.md               # Documentazione tecnica, regole AI & protocolli operativi
+    |   |-- templates/
+    |       |-- ai-rules-template.md                # Template direttive comportamentali AI
+    |       |-- plan-template.json                  # Stampo JSON per nuove gare o cicli forever
+    |       |-- profile-template.json               # Stampo JSON per nuovi atleti
     |-- public/
-    |   |-- index.html                                  # Dashboard principale e selettore atleta/piani
-    |   |-- plan.html                                   # Template HTML unico universale per tutti i piani gara
-    |-- README.md                                   # Descrizione sintetica del repository
-    |-- .editorconfig                               # Configurazione formattazione (4 spazi, UTF-8, LF)
+
+    |   |-- index.html                              # Dashboard principale e selettore atleta/piani
+    |   |-- plan.html                               # Template HTML unico universale + pulsante Scarica Contesto AI
     |   |-- assets/
-    |   |
-
-    |   |-- css/
-    |   |   |-- dashboard.css                       # Stili dedicati esclusivamente alla Dashboard
-    |   |   |-- training-plan.css                   # Stili condivisi per i piani gara e stampa PDF
-    |   |-- js/
-    |       |-- app.js                              # Logica centrale (risoluzione YouTube Shorts, titolo PDF)
-    |       |-- dashboard-loader.js                 # Caricamento dinamico Dashboard da index.json e profile.json
-    |       |-- plan-loader.js                      # Motore dinamico che popola plan.html dal JSON gara
+    |   |   |-- css/
+    |   |   |   |-- dashboard.css                   # Stili dedicati esclusivamente alla Dashboard
+    |   |   |   |-- training-plan.css               # Stili condivisi per i piani gara, mobile e stampa PDF
+    |   |   |-- js/
+    |   |       |-- app.js                          # Logica centrale (risoluzione YouTube Shorts, titolo PDF)
+    |   |       |-- dashboard-loader.js             # Caricamento dinamico Dashboard da index.json e profile.json
+    |   |       |-- plan-loader.js                  # Motore dinamico Piano Gara ed export JSON contesto AI
     |   |-- data/
-    |   |
-
-    |   |-- athletes/
-    |       |-- index.json                          # Registro globale degli atleti (zero hardcoding nel JS)
-    |       |-- alemorning/
-    |           |-- profile.json                    # Profilo, clinical_gate, PB, scarpe, indice piani, current_status
-    |           |-- race-history.json               # Storico gare anonimizzato ML-ready (densita, effort, outcome)
-    |           |-- 2027/
-    |               |-- marganai-100k.json          # Dati gara (meta + coaching_profile, clinica, dieta, forza, settimane, daily_logs)
+    |       |-- athletes/
+    |           |-- index.json                      # Registro globale degli atleti (zero hardcoding nel JS)
+    |           |-- alemorning/
+    |               |-- profile.json                # Profilo, clinical_gate, PB, scarpe, indice piani, current_status
+    |               |-- 2027/
+    |                   |-- marganai-100k.json      # Dati gara (meta + coaching_profile, clinica, dieta, forza, daily_logs)
     |-- scripts/
 
-|   |-- sync-youtube-shorts.py              # Servizio automatico risoluzione YouTube Shorts verticali (oEmbed)
-|   |-- hooks/
-|       |-- pre-commit                          # Git pre-commit hook (copiare in .git/hooks/pre-commit)
-|-- backend/
-|   |-- ml-datasets/
-|       |-- alemorning-2026-races-training.json # Dataset storico gare ML (non esposto al frontend)
-|-- docs/
-        |-- architecture-and-rules.md               # Documentazione tecnica, regole AI & protocolli operativi
-        |-- templates/
-            |-- profile-template.json               # Stampo JSON per nuovi atleti
-            |-- plan-template.json                  # Stampo JSON per nuove gare o cicli forever
+    |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (oEmbed)
+    |   |-- hooks/
+    |       |-- pre-commit                          # Git pre-commit hook (copiare in .git/hooks/pre-commit)
+    |-- .editorconfig                               # Configurazione formattazione (4 spazi, UTF-8, LF)
+    |-- .gitignore                                  # Esclusioni repository Git
+    |-- README.md                                   # Descrizione sintetica del repository
 
 ## 3. Flusso Operativo, Schema Dati ML-Ready & Export PDF
 
-1. **Aggiunta di una nuova gara o ciclo (stesso atleta):** Creare un file JSON dentro `data/athletes/<athlete-id>/<year>/` nominandolo in `kebab-case` e aggiungere il relativo oggetto nel campo `plans` di `profile.json` con `"file_path": "plan.html?athlete=<athlete-id>&year=<year>&race=<race-slug>"`, `"protocol_summary"`, `"goal_summary"` e `"coaching_profile"`.
+1. **Aggiunta di una nuova gara o ciclo (stesso atleta):** Creare un file JSON dentro `public/data/athletes/<athlete-id>/<year>/` nominandolo in `kebab-case` e aggiungere il relativo oggetto nel campo `plans` di `public/data/athletes/<athlete-id>/profile.json` con `"file_path": "plan.html?athlete=<athlete-id>&year=<year>&race=<race-slug>"`, `"protocol_summary"`, `"goal_summary"` e `"coaching_profile"`.
 2. **Finestra temporale (`start_date`, `end_date` / `forever`):** Ogni piano definisce `"start_date"` (ISO `YYYY-MM-DD`) e `"end_date"` (ISO `YYYY-MM-DD` per preparazioni finalizzate oppure `"forever"` per piani ciclici settimanali continui).
 3. **Configurazione Coaching & Check Quotidiano (`coaching_profile`):** Ogni piano dichiara in `meta.coaching_profile` lo stile (`"assertive"`), `sycophancy_mode: false`, `strict_gates: true` e l'oggetto `daily_check` (`gate_mode`, `check_triggers`, `warning_signals`, `escalation_policy`, `downgrade_protocol`) per governare la progressione "a vista".
 4. **Predisposizione Modelli Predittivi (`daily_logs` & `race-history.json`):**
@@ -85,7 +92,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     * `race-history.json` (per atleta): storico anonimizzato delle gare (`discipline`, `role`, `distance_km`, `elevation_d_plus`, `effort_index`, `days_since_prev_race`, `post_race_outcome`, `coach_verdict_retrospective`).
 5. **Protocolli di ripiego per distretto (`RIPIEGO_<DISTRETTO>`) & Ancore Data-Driven:** Nelle stringhe `gym` del calendario, i token `RIPIEGO_<DISTRETTO>` (es. `RIPIEGO_ANCA`) dentro una seduta vengono renderizzati da `plan-loader.js` come sotto-link cliccabili (`.badge-sub-link`) diretti all'ancora `#ex-ripiego-<distretto>`. Le ancore `#ex-<row_group>` e l'evidenziazione multi-riga nella tabella forza sono generate dinamicamente dal campo `row_group` del JSON; i badge `Core 10'` hanno classe dedicata `.badge-core` (giallo) e precedono sempre le altre routine nella colonna `mobility`.
 6. **Sincronizzazione automatica video YouTube Shorts (`yt_id` + `yt_for` + Git Hook):** Ogni esercizio usa `"yt_id"` e `"yt_for"`. Quando un esercizio viene aggiunto o sostituito nel JSON (`name != yt_for`), l'hook `.git/hooks/pre-commit` invoca automaticamente `scripts/sync-youtube-shorts.py` che cerca e valida via `oEmbed` uno Short verticale (`height > width`), aggiornando il JSON prima del commit (installare con `Copy-Item scripts/hooks/pre-commit .git/hooks/pre-commit` su nuovi cloni).
-7. **Esportazione PDF:** Pulsante **Esporta PDF** (`window.print()` -> *Salva come PDF*), che imposta automaticamente il nome file uguale allo slug `?race=`.
+7. **Export Contesto AI Mobile-First & Stampa PDF:** Pulsante giallo **Scarica Contesto AI** (in barra superiore e inferiore di `plan.html`) che esporta un singolo file `<athlete>-context-gg-mm-aaaa.json` con direttive invarianti, profilo, stato clinico e log recenti; pulsante **Esporta PDF** (`window.print()` -> *Salva come PDF*) con titolo dinamico uguale allo slug `?race=`.
 
 ## 4. Direttive AI Tassative (Coach Kernel v7 & Continuita Sessione)
 
@@ -96,7 +103,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     * **Divieto assoluto di validare violazioni:** Non validare ne assecondare mai richieste dell'utente che violano cancelli clinici (`clinical_gate`), limiti fisiologici/ortopedici, tetti di ritmo (`<4:15"/km`), divieti sulle scarpe o regole sui salti/compressione allenamenti.
     * **Regola `REJECTED:`:** Se l'utente propone un override o una forzatura non sicura, rispondere iniziando tassativamente con `REJECTED:` seguito dall'esatta ragione fisiologica/biomeccanica.
 2. **Protocollo di Ripartenza & Cold-Boot Handshake:**
-    * All'apertura di ogni nuova sessione, leggere `clinical_gate`, `current_status` di `profile.json` e `meta.coaching_profile` del piano attivo.
+    * All'apertura di ogni nuova sessione, leggere il file unico di contesto (`<athlete>-context-gg-mm-aaaa.json` scaricato dalla web-app) oppure `clinical_gate`, `current_status` di `profile.json` e `meta.coaching_profile` del piano attivo.
     * Confermare subito l'allineamento cold-boot e lo stato di blocco del `clinical_gate` (es. `PHASE_0_STOP_RUN` / `NO RUN`).
     * Restituire solo un diff sintetico degli aggiornamenti JSON se vengono allegati nuovi file.
     * Richiedere esclusivamente il **log giornaliero** previsto dai `check_triggers` del piano (es. dolore step-down `0-10`, stato `giving_way`, esecuzione `Core 10'` e mobilita/caviglie) prima di autorizzare la seduta del giorno.
