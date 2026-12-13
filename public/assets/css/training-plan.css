@@ -526,3 +526,23 @@ tr.row-group-mob td { background-color: #faf5ff !important; -webkit-print-color-
     text-decoration: underline;
     font-weight: 700;
 }
+
+/* Pulsante Copia Contesto AI allineato a destra nella barra navigazione */
+.mobile-jump-bar {
+    align-items: center;
+}
+.jump-pill.jump-copy-ai {
+    margin-left: auto;
+    background: #14362b;
+    color: #ffffff;
+    border-color: #14362b;
+    cursor: pointer;
+    font-family: inherit;
+}
+.jump-pill.jump-copy-ai:hover {
+    background: #1f4e3d;
+}
+.jump-pill.jump-copy-ai.copied {
+    background: #15803d;
+    border-color: #15803d;
+}

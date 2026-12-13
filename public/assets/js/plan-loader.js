@@ -1,3 +1,47 @@
+function BuildAiContextPayload(athlete_id, season_year, race_slug, profile_data, plan_data) {
+    const today_row = document.getElementById("today-workout");
+    const today_summary = today_row ? today_row.innerText.replace(/\s+/g, " ").trim() : "N/D";
+    const logs = (plan_data.daily_logs || []).slice(-3);
+    const payload = {
+        context_version: "training-hub-mobile-handoff-v1",
+        athlete_id: athlete_id,
+        season_year: season_year,
+        race_slug: race_slug,
+        invariant_rules_ref: "ROLE: HEAD_ENDURANCE_COACH_AND_BIOMECHANIST | SYCOPHANCY: DISABLED | REJECTED_ON_OVERRIDE: TRUE | PACE_CEILING: >=4:15/km | UTF8_NO_BOM_PY: TRUE",
+        clinical_gate: profile_data ? profile_data.clinical_gate : null,
+        current_status: profile_data ? profile_data.current_status : null,
+        training_rules: profile_data ? profile_data.training_rules : null,
+        coaching_profile: plan_data.meta ? plan_data.meta.coaching_profile : null,
+        today_schedule_row: today_summary,
+        recent_daily_logs: logs
+    };
+    return "TRAINING_HUB_CONTEXT_HANDOFF:\n" + JSON.stringify(payload, null, 2);
+}
+
+function BindCopyAiContextButton(athlete_id, season_year, race_slug, plan_data) {
+    const btn = document.getElementById("copy-ai-context-btn");
+    if (!btn) return;
+    btn.addEventListener("click", async function () {
+        let profile_data = null;
+        try {
+            const p_res = await fetch("data/athletes/" + athlete_id + "/profile.json");
+            if (p_res.ok) profile_data = await p_res.json();
+        } catch (e) {}
+        const text = BuildAiContextPayload(athlete_id, season_year, race_slug, profile_data, plan_data);
+        try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = "Copiato!";
+            btn.classList.add("copied");
+            setTimeout(function () {
+                btn.textContent = "Copia Contesto AI";
+                btn.classList.remove("copied");
+            }, 2200);
+        } catch (err) {
+            window.prompt("Copia manualmente il contesto:", text);
+        }
+    });
+}
+
 const DEFAULT_PLAN_ATHLETE = "alemorning";
 const DEFAULT_PLAN_YEAR = "2027";
 const DEFAULT_PLAN_RACE = "marganai-100k";
@@ -514,6 +558,8 @@ async function LoadTrainingPlan() {
                 "<strong>Architettura Dati &amp; Documentazione:</strong> Profilo atleta e regole operative centralizzati in " +
                 "<code>data/athletes/" + athlete_id + "/profile.json</code> e <code>docs/architecture-and-rules.md</code>.";
         }
+
+        BindCopyAiContextButton(athlete_id, season_year, race_slug, plan_data);
 
         if (typeof ResolveYoutubeLinks === "function") {
             ResolveYoutubeLinks();

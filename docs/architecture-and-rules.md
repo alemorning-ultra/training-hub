@@ -36,11 +36,13 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 ## 2. Architettura Modulare Multi-Atleta, Stagioni & Base ML-Ready
 
     training-hub/
-    |-- index.html                                  # Dashboard principale e selettore atleta/piani
-    |-- plan.html                                   # Template HTML unico universale per tutti i piani gara
+    |-- public/
+    |   |-- index.html                                  # Dashboard principale e selettore atleta/piani
+    |   |-- plan.html                                   # Template HTML unico universale per tutti i piani gara
     |-- README.md                                   # Descrizione sintetica del repository
     |-- .editorconfig                               # Configurazione formattazione (4 spazi, UTF-8, LF)
-    |-- assets/
+    |   |-- assets/
+    |   |
 
     |   |-- css/
     |   |   |-- dashboard.css                       # Stili dedicati esclusivamente alla Dashboard
@@ -49,7 +51,8 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |       |-- app.js                              # Logica centrale (risoluzione YouTube Shorts, titolo PDF)
     |       |-- dashboard-loader.js                 # Caricamento dinamico Dashboard da index.json e profile.json
     |       |-- plan-loader.js                      # Motore dinamico che popola plan.html dal JSON gara
-    |-- data/
+    |   |-- data/
+    |   |
 
     |   |-- athletes/
     |       |-- index.json                          # Registro globale degli atleti (zero hardcoding nel JS)

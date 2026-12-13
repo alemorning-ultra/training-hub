@@ -16,11 +16,13 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
 ## Struttura del Repository
 
     training-hub/
-    |-- index.html                          # Dashboard principale e selettore atleta/stagione
-    |-- plan.html                           # Template universale per i piani di preparazione
+    |-- public/
+    |   |-- index.html                          # Dashboard principale e selettore atleta/stagione
+    |   |-- plan.html                           # Template universale per i piani di preparazione
     |-- README.md                           # Documentazione generale del progetto
     |-- .editorconfig                       # Standard formattazione (4 spazi, UTF-8 senza BOM, LF)
-    |-- assets/
+    |   |-- assets/
+    |   |
 
     |   |-- css/
     |   |   |-- dashboard.css               # Stili dedicati alla Dashboard
@@ -29,7 +31,8 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |       |-- app.js                      # Risoluzione link video e titolo dinamico PDF
     |       |-- dashboard-loader.js         # Motore dinamico Dashboard
     |       |-- plan-loader.js              # Motore dinamico Piano Gara e ancoraggi interni
-    |-- data/
+    |   |-- data/
+    |   |
 
     |   |-- athletes/
     |       |-- index.json                  # Registro atleti
@@ -46,7 +49,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
 
 ## Avvio Locale (Test)
 
-Avviare un server HTTP statico dalla root del repository (es. con Python) con il comando: `py -m http.server 8000` e aprire nel browser `http://localhost:8000/index.html`.
+Avviare un server HTTP statico dalla root del repository (es. con Python) con il comando: `py -m http.server 8000 --directory public` e aprire nel browser `http://localhost:8000/index.html`.
 
 ## Documentazione Tecnica
 
