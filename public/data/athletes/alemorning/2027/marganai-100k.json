@@ -561,21 +561,30 @@
                         "row_group": "ripiego-upper-1"
                     },
                     {
-                        "name": "RIPIEGO UPPER 2 — 1. Push-Up su Panca / Pavimento (Alt. Distensioni Panca)",
+                        "name": "RIPIEGO UPPER 2 — 1. Push-Up su Panca / Pavimento",
                         "dose": "3 x 12-15 (rec. 60\")",
                         "load": "Panca piana (mani sul bordo) o Tappetino (con eventuale loop band sulla schiena)",
                         "cues": "Setup: mani leggermente più larghe delle spalle, core e glutei contratti senza cedimento lombare. Scendi controllato al petto e spingi.",
                         "yt_id": "c-lBErfxszs",
-                        "yt_for": "RIPIEGO UPPER 2 — 1. Push-Up su Panca / Pavimento (Alt. Distensioni Panca)",
+                        "yt_for": "RIPIEGO UPPER 2 — 1. Push-Up su Panca / Pavimento",
                         "row_group": "ripiego-upper-2"
                     },
                     {
-                        "name": "RIPIEGO UPPER 2 — 2. Curl con Bilanciere EZ (Alt. Hammer Curl)",
+                        "name": "RIPIEGO UPPER 2 — 2. French Press con Bilanciere EZ",
+                        "dose": "3 x 10-12 (rec. 45\")",
+                        "load": "Panca piana + Bilanciere EZ (curvo) 20-26 kg",
+                        "cues": "Setup: supino su panca, impugna il bilanciere EZ sulla presa interna angolata, braccia verticali. Fletti solo i gomiti verso la fronte ed estendi.",
+                        "yt_id": "hG9FS0XVqFo",
+                        "yt_for": "RIPIEGO UPPER 2 — 2. French Press con Bilanciere EZ",
+                        "row_group": "ripiego-upper-2"
+                    },
+                    {
+                        "name": "RIPIEGO UPPER 2 — 3. Curl con Bilanciere EZ",
                         "dose": "3 x 10-12 (rec. 45\")",
                         "load": "Bilanciere EZ (curvo) 16-22 kg (seduto su panca o in piedi)",
                         "cues": "Setup: impugna il bilanciere EZ sulla presa angolata, gomiti bloccati lungo i fianchi. Fletti senza oscillare con la schiena e scendi in 2\".",
                         "yt_id": "PBHUZ8WpJOA",
-                        "yt_for": "RIPIEGO UPPER 2 — 2. Curl con Bilanciere EZ (Alt. Hammer Curl)",
+                        "yt_for": "RIPIEGO UPPER 2 — 3. Curl con Bilanciere EZ",
                         "row_group": "ripiego-upper-2"
                     }
                 ]

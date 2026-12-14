@@ -116,7 +116,7 @@ function ParseItalianDayRowDate(date_label, week_header) {
 
 function GetExerciseAnchorId(ex_obj, seen_groups) {
     const low = (ex_obj && ex_obj.name ? ex_obj.name : "").toLowerCase();
-    if (low.indexOf("upper 1") !== -1 && low.indexOf("1. rematore") !== -1) return "ex-upper-1";
+    if (low.indexOf("ripiego") === -1 && low.indexOf("upper 1") !== -1 && low.indexOf("1. rematore") !== -1) return "ex-upper-1";
     if (low.indexOf("upper 2") !== -1 && low.indexOf("1. distensioni") !== -1) return "ex-upper-2";
     if (low.indexOf("core") !== -1 && low.indexOf("1. crunch") !== -1) return "ex-core-10";
     if (low.indexOf("ankle-pro") !== -1 && low.indexOf("1. peroneal") !== -1) return "ex-ankle-pro";
