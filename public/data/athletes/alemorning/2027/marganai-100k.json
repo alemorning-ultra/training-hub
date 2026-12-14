@@ -565,7 +565,7 @@
                     },
                     {
                         "date": "Mar 15 Dic",
-                        "run": "<strong>TEST RIENTRO CORSA SOSPESO (Level 2):</strong> Riposo gambe se step-down >=2/10 (max 30' asfalto piatto @ 5:10\"-5:25\"/km solo se <=1/10)",
+                        "run": "<strong>TEST RIENTRO CORSA (SOSPESO):</strong> 30' asfalto piatto @ 5:10\"-5:25\"/km (riposo totale gambe se step-down >=2/10)",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
                         "mobility": "Core 10' + MOB-10"
