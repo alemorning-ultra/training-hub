@@ -242,33 +242,33 @@
                     {
                         "name": "1. Bulgarian Split Squat",
                         "dose": "3 &times; 8/lato (rec. 90\")",
-                        "load": "Sett. 1-2: Corpo libero<br>Sett. 3-9: 2 Manubri 8-12 kg/lato (16-24 kg tot)",
-                        "cues": "Busto leggermente inclinato, ginocchio in linea col 2&deg; dito, spinta dal tallone.",
+                        "load": "Sett. 1-2: Corpo libero | Sett. 3-9: 2 Manubri 8-12 kg/lato (o Kettlebell modulabile al petto)",
+                        "cues": "Setup: dorso del piede posteriore sulla panca (o step aerobico). Scendi verticale spingendo dal tallone anteriore, ginocchio in linea col 2° dito.",
                         "yt_id": "or1frhkjBDc",
                         "yt_for": "1. Bulgarian Split Squat"
                     },
                     {
                         "name": "2. Stacco Rumeno (RDL)",
                         "dose": "3 &times; 8-10 (rec. 75\")",
-                        "load": "Bilanciere 25-30 kg (Sett. 1-2) &rarr; 35-45 kg tot (Sett. 3-9)",
-                        "cues": "Discesa controllata in 3\", bilanciere radente alle tibie, schiena neutra.",
-                        "yt_id": "jKJR3k6X7OA",
+                        "load": "Bilanciere dritto dal rack 25-30 kg -> 35-45 kg (o 2 Manubri / Kettlebell modulabile)",
+                        "cues": "Setup: stacca il bilanciere dal rack a larghezza spalle. Ginocchia sbloccate, porta indietro il bacino con schiena neutra e bilanciere rasente a cosce/tibie in 3\".",
+                        "yt_id": "SprLC_YiyBU",
                         "yt_for": "2. Stacco Rumeno (RDL)"
                     },
                     {
                         "name": "3. Step-Up Alto su Box",
                         "dose": "3 &times; 10/lato (rec. 60\")",
-                        "load": "Box Pliometrico 40-45 cm + 2 Manubri 6-10 kg/lato (o Bilanciere 15-25 kg)",
-                        "cues": "Salita esplosiva senza spinta del piede a terra, discesa lenta in 3\".",
-                        "yt_id": "8q9LVgN2RD4",
+                        "load": "Box Pliometrico 40-45 cm + 2 Manubri 6-10 kg/lato (usa step aerobico al massimo finché non monti il box)",
+                        "cues": "Setup: tutta la pianta del piede sul box. Sposta il peso in avanti e sali senza slancio col piede a terra; discesa lenta in 3\".",
+                        "yt_id": "OqUdthG2VZM",
                         "yt_for": "3. Step-Up Alto su Box"
                     },
                     {
                         "name": "4. Copenhagen Plank",
                         "dose": "3 &times; 20-30\"/lato (rec. 45\")",
-                        "load": "Panca piana (leva corta ginocchio Sett. 1-3; leva lunga caviglia Sett. 4-9)",
-                        "cues": "Bacino allineato (\"in bolla\"), zero rotazione lombare.",
-                        "yt_id": "DJk2fmMiUCk",
+                        "load": "Panca piana + Tappetino (leva corta al ginocchio Sett. 1-3; leva lunga alla caviglia Sett. 4-9)",
+                        "cues": "Setup: sul fianco accanto alla panca, gomito sotto spalla, interno ginocchio/caviglia sulla panca. Solleva il bacino allineato senza ruotare.",
+                        "yt_id": "R6uOeRNUwLI",
                         "yt_for": "4. Copenhagen Plank"
                     }
                 ]
@@ -279,25 +279,25 @@
                     {
                         "name": "1. Spanish Squat con Elastico",
                         "dose": "3 &times; 10 (2 serie Sett. 1, 7) (rec. 60\")",
-                        "load": "Elastico forte ancorato + Goblet Manubrio 10-16 kg (da Sett. 3)",
-                        "cues": "Tempo 4-1-1: discesa lenta 4\" con tibia verticale, isometria 1\".",
-                        "yt_id": "a-CZ0P9i2do",
+                        "load": "Loop band spessa ancorata SOLO alla barra trazioni fissata a muro (se basse non arrivano, usa Goblet Squat Kettlebell in Ripiego)",
+                        "cues": "Setup: fissa la loop band alla sbarra a muro (mai a pali mobili), infilala dietro le ginocchia, arretra finché è tesa. Scendi in 4\" con tibie verticali, fermo 1\".",
+                        "yt_id": "A9W57azlGhk",
                         "yt_for": "1. Spanish Squat con Elastico"
                     },
                     {
                         "name": "2. Eccentric Step-Down Box",
                         "dose": "3 &times; 8/lato (2 serie Sett. 1, 7) (rec. 60\")",
-                        "load": "Box Pliometrico 30-40 cm + 2 Manubri 6-8 kg/lato (o Bilanciere 15-20 kg)",
-                        "cues": "Discesa frenata in 4\", tocco leggero del tallone a terra e risalita.",
-                        "yt_id": "Ey2H3-zmzSk",
+                        "load": "Box Pliometrico 30-40 cm o Step aerobico alto + 2 Manubri 6-8 kg/lato (o Kettlebell al petto)",
+                        "cues": "Setup: su un piede sul bordo del box, bacino in bolla. Piega il ginocchio scendendo in 4\" fino a sfiorare terra col tallone opposto, poi risali.",
+                        "yt_id": "FAZpljV-n9w",
                         "yt_for": "2. Eccentric Step-Down Box"
                     },
                     {
                         "name": "3. Eccentric Heel Drop",
                         "dose": "3 &times; 12/lato (rec. 45\")",
-                        "load": "Box Plio / Gradino + 1 Manubrio 8-12 kg",
-                        "cues": "Salita a due piedi, discesa lenta in 4\" su un piede solo a ginocchio teso.",
-                        "yt_id": "B_m4DQPN-Rg",
+                        "load": "Step aerobico (o bordo Box Plio) accanto al muro/rack per leggero equilibrio + 1 Manubrio o Kettlebell 8-12 kg",
+                        "cues": "Setup: avampiedi sul bordo dello step, una mano sfiora il muro per equilibrio. Sali con due piedi, stacca un piede e scendi in 4\" a ginocchio teso.",
+                        "yt_id": "LF3fb_-LAFI",
                         "yt_for": "3. Eccentric Heel Drop"
                     }
                 ]
@@ -308,25 +308,25 @@
                     {
                         "name": "1. Wall Sit Monopodalico",
                         "dose": "4 &times; 30\"/lato (rec. 45\")",
-                        "load": "Parete + disco/manubrio 5-8 kg sulle cosce (da Sett. 6)",
-                        "cues": "Angolo ginocchio ~110-120&deg; (non 90&deg; profondo).",
-                        "yt_id": "30ksF0CHufk",
+                        "load": "Parete libera + 1 Disco o Kettlebell 5-8 kg sulla coscia portante (da Sett. 6)",
+                        "cues": "Setup: schiena piatta al muro, ginocchio a ~110-120° (non 90°), sposta leggermente il piede portante al centro e solleva l'altro piede.",
+                        "yt_id": "qmI4O44Idzs",
                         "yt_for": "1. Wall Sit Monopodalico"
                     },
                     {
                         "name": "2. Bent-Knee Calf Raise",
                         "dose": "3 &times; 15 (rec. 45\")",
-                        "load": "Panca (da seduto) con Manubri 10-15 kg sulle ginocchia",
-                        "cues": "Ginocchio flesso a 90&deg; per isolare il soleo.",
-                        "yt_id": "uQAIX2jrvYY",
+                        "load": "Panca piana + Step/Dischi sotto avampiedi + Manubri/Dischi 10-15 kg sulle ginocchia",
+                        "cues": "Setup: seduto sulla panca con ginocchia a 90° per isolare il soleo, avampiedi rialzati e pesi sopra le ginocchia. Spingi al massimo sulle punte.",
+                        "yt_id": "Zog2A0-SmMU",
                         "yt_for": "2. Bent-Knee Calf Raise"
                     },
                     {
                         "name": "3. Tibialis Wall Raise",
                         "dose": "3 &times; 15 (rec. 30\")",
-                        "load": "Corpo libero (schiena al muro, talloni a 30 cm)",
-                        "cues": "Sollevare al massimo le punte dei piedi; previene periostite.",
-                        "yt_id": "pQcvW08rnAk",
+                        "load": "Parete libera (corpo libero)",
+                        "cues": "Setup: glutei e schiena al muro, talloni a 30-40 cm dalla parete e ginocchia tese. Solleva al massimo le punte dei piedi senza staccare i talloni.",
+                        "yt_id": "blH9X986nT8",
                         "yt_for": "3. Tibialis Wall Raise"
                     }
                 ]
@@ -337,81 +337,81 @@
                     {
                         "name": "UPPER 1 (Lun) — 1. Rematore Bilanciere / Manubrio",
                         "dose": "3 &times; 10-12 (rec. 60\")",
-                        "load": "Bilanciere 35-45 kg (o Manubrio 16-20 kg su panca)",
-                        "cues": "Postura zaino, schiena neutra.",
-                        "yt_id": "fkoFTmEdIXU",
+                        "load": "Panca piana + 1 Manubrio componibile 16-20 kg (o Kettlebell modulabile)",
+                        "cues": "Setup: ginocchio e mano dello stesso lato sulla panca per scaricare anca e lombari, schiena piatta. Tira il peso verso l'anca chiudendo la scapola.",
+                        "yt_id": "BXnZ4UXVL_c",
                         "row_group": "day-1",
                         "yt_for": "UPPER 1 (Lun) — 1. Rematore Bilanciere / Manubrio"
                     },
                     {
                         "name": "UPPER 1 (Lun) — 2. Military Press / Lento Avanti",
                         "dose": "3 &times; 10-12 (rec. 60\")",
-                        "load": "Bilanciere 24-30 kg (o Manubri 10-14 kg/lato seduto su panca)",
-                        "cues": "Deltoidi e stabilita core senza inarcare.",
-                        "yt_id": "afy28KAZM2I",
+                        "load": "Panca con schienale a 80-85° + 2 Manubri 10-14 kg/lato (esecuzione da seduto)",
+                        "cues": "Setup: seduto con schiena aderente allo schienale e piedi saldi a terra. Spingi i manubri sopra la testa senza inarcare i lombari.",
+                        "yt_id": "2D0TyoHv_EY",
                         "row_group": "day-1",
                         "yt_for": "UPPER 1 (Lun) — 2. Military Press / Lento Avanti"
                     },
                     {
                         "name": "UPPER 1 (Lun) — 3a. Alzate Laterali",
                         "dose": "3 &times; 12-15 (rec. 45\")",
-                        "load": "Manubri 6-8 kg/lato",
-                        "cues": "Deltoide laterale e protezione spallacci zaino.",
-                        "yt_id": "jUaqG4wou2k",
+                        "load": "Panca piana + 2 Manubri 6-8 kg/lato (esecuzione da seduto)",
+                        "cues": "Setup: seduto sul bordo della panca con busto eretto e gomiti leggermente flessi. Solleva i manubri lateralmente fino alle spalle.",
+                        "yt_id": "ayhkwYrSY9E",
                         "row_group": "day-1",
                         "yt_for": "UPPER 1 (Lun) — 3a. Alzate Laterali"
                     },
                     {
-                        "name": "UPPER 1 (Lun) — 3b. Face Pull con Elastico",
+                        "name": "UPPER 1 (Lun) — 3b. Alzate Posteriori su Panca Inclinata (Alt. Face Pull)",
                         "dose": "2 &times; 15 (rec. 45\")",
-                        "load": "Elastico medio ancorato",
-                        "cues": "Deltoide posteriore ed extrarotazione scapolare.",
-                        "yt_id": "bcaNXuEKPCI",
+                        "load": "Panca inclinabile a 35-45° + 2 Manubri o dischi 4-6 kg/lato (nessun ancoraggio a pali necessario)",
+                        "cues": "Setup: prono con petto sullo schienale inclinato, gomiti leggermente flessi. Apri le braccia lateralmente ruotando i mignoli verso l'esterno.",
+                        "yt_id": "cXlSUlur-9s",
                         "row_group": "day-1",
-                        "yt_for": "UPPER 1 (Lun) — 3b. Face Pull con Elastico"
+                        "yt_for": "UPPER 1 (Lun) — 3b. Alzate Posteriori su Panca Inclinata (Alt. Face Pull)"
                     },
                     {
                         "name": "UPPER 1 (Lun) — 4. Y-T-W Prono su Panca Inclinata",
                         "dose": "2 &times; 10/lettera (rec. 30\")",
-                        "load": "Panca inclinabile + Manubri 2-4 kg/lato",
-                        "cues": "Trapezio inferiore, cuffia rotatori, decompressione scapolare.",
-                        "yt_id": "3wgOMSF9LG8",
+                        "load": "Panca inclinabile a 35-45° + 2 Manubri leggeri o dischi da 2-4 kg/lato",
+                        "cues": "Setup: prono con petto sullo schienale inclinato. Solleva le braccia disegnando prima una Y (pollici in alto), poi T e infine W.",
+                        "yt_id": "w-EnJ-5BFZU",
                         "row_group": "day-1",
                         "yt_for": "UPPER 1 (Lun) — 4. Y-T-W Prono su Panca Inclinata"
                     },
                     {
                         "name": "UPPER 2 (Ven) — 1. Distensioni su Panca Piana/Incl.",
                         "dose": "3 &times; 10-12 (rec. 60\")",
-                        "load": "Bilanciere 40-50 kg (o Manubri 16-20 kg/lato)",
-                        "cues": "Scapole addotte, RIR 2.",
-                        "yt_id": "Pf1aB2iYuec",
+                        "load": "Panca nel rack + Bilanciere dritto 40-50 kg (oppure 2 Manubri 16-20 kg/lato)",
+                        "cues": "Setup: regola gli appoggi del rack per staccare in sicurezza. Scapole addotte sulla panca, piedi a terra, scendi al petto e spingi (RIR 2).",
+                        "yt_id": "PTzUJkPrrDw",
                         "row_group": "day-5",
                         "yt_for": "UPPER 2 (Ven) — 1. Distensioni su Panca Piana/Incl."
                     },
                     {
                         "name": "UPPER 2 (Ven) — 2. Croci su Panca con Manubri",
                         "dose": "3 &times; 12 (rec. 45\")",
-                        "load": "Panca piana + Manubri 10-12 kg/lato (o Push-Up con elastico)",
-                        "cues": "Apertura controllata pettorale.",
-                        "yt_id": "tymPr7qj0Fs",
+                        "load": "Panca piana + 2 Manubri 10-12 kg/lato",
+                        "cues": "Setup: supino su panca, palmi uno verso l'altro e gomiti leggermente flessi e bloccati. Apri ad arco fino all'altezza del busto e richiudi.",
+                        "yt_id": "atcyT99YDeI",
                         "row_group": "day-5",
                         "yt_for": "UPPER 2 (Ven) — 2. Croci su Panca con Manubri"
                     },
                     {
                         "name": "UPPER 2 (Ven) — 3. French Press / Estensioni Tric.",
                         "dose": "3 &times; 10-12 (rec. 45\")",
-                        "load": "Bilanciere 20-26 kg su panca (o Manubrio 12-16 kg / Elastico)",
-                        "cues": "Potenziamento spinta bastoncini.",
-                        "yt_id": "HypQVUGTF6o",
+                        "load": "Panca piana + Bilanciere EZ (curvo sul rack) 20-26 kg",
+                        "cues": "Setup: supino su panca, impugna il bilanciere EZ sulla presa interna angolata, braccia verticali. Fletti solo i gomiti verso la fronte ed estendi.",
+                        "yt_id": "hG9FS0XVqFo",
                         "row_group": "day-5",
                         "yt_for": "UPPER 2 (Ven) — 3. French Press / Estensioni Tric."
                     },
                     {
                         "name": "UPPER 2 (Ven) — 4. Hammer Curl (Presa Martello)",
                         "dose": "3 &times; 12/lato (rec. 45\")",
-                        "load": "Manubri 10-12 kg/lato",
-                        "cues": "Bicipiti e avambracci per presa bastoncini.",
-                        "yt_id": "YC9QZiti-40",
+                        "load": "2 Manubri componibili 10-12 kg/lato (seduto su panca o in piedi)",
+                        "cues": "Setup: presa neutra (palmi verso le cosce, pollici avanti come sui bastoncini). Fletti i gomiti mantenendo i polsi dritti e fermi.",
+                        "yt_id": "6qmFOofPmP0",
                         "row_group": "day-5",
                         "yt_for": "UPPER 2 (Ven) — 4. Hammer Curl (Presa Martello)"
                     }
@@ -423,44 +423,44 @@
                     {
                         "name": "CORE (10' Tutti i giorni) — 1. Crunch Classico Corto",
                         "dose": "3 &times; 15-20",
-                        "load": "Corpo libero (piedi a terra, zero flessione anca)",
-                        "cues": "Sollevare solo le scapole; NO sit-up/leg raise.",
-                        "yt_id": "PkzgZxrf0Qs",
+                        "load": "Tappetino (corpo libero, piedi a terra, zero flessione anca)",
+                        "cues": "Setup: supino con ginocchia piegate e piante a terra. Solleva solo testa e scapole contraendo l'addome; mai sit-up o leg raise.",
+                        "yt_id": "lbdizyszocI",
                         "row_group": "day-2",
                         "yt_for": "CORE (10' Tutti i giorni) — 1. Crunch Classico Corto"
                     },
                     {
                         "name": "CORE (10' Tutti i giorni) — 2. Dead Bug Lento",
                         "dose": "3 &times; 8/lato",
-                        "load": "Corpo libero",
-                        "cues": "Estendere gamba sx solo se dolore 0/10.",
-                        "yt_id": "P6gJAj6qKZI",
+                        "load": "Tappetino (corpo libero)",
+                        "cues": "Setup: supino, lombari schiacciati a terra, braccia verticali e ginocchia a 90°. Distendi braccio e gamba opposti (gamba sx solo a 0/10).",
+                        "yt_id": "8dJi4F-bvF4",
                         "row_group": "day-2",
                         "yt_for": "CORE (10' Tutti i giorni) — 2. Dead Bug Lento"
                     },
                     {
                         "name": "CORE (10' Tutti i giorni) — 3. Plank Frontale & Side Plank",
                         "dose": "Plank 2 &times; 30-40\" + Side Plank 2 &times; 25\"/lato",
-                        "load": "Corpo libero su tappetino",
-                        "cues": "Bacino neutro, stabilizzazione profonda.",
-                        "yt_id": "JM7HRRU8-jk",
+                        "load": "Tappetino (corpo libero)",
+                        "cues": "Setup: gomiti sotto spalle, retroversione bacino e glutei contratti; nel Side Plank corpo allineato su un fianco.",
+                        "yt_id": "WWPpxTrE0Uk",
                         "row_group": "day-2",
                         "yt_for": "CORE (10' Tutti i giorni) — 3. Plank Frontale & Side Plank"
                     },
                     {
                         "name": "ANKLE-PRO (Mer & Ven) — 1. Peroneal Eversion",
                         "dose": "3 &times; 15/lato",
-                        "load": "Elastico 10-15 kg",
-                        "cues": "Eversione controllata contro resistenza elastica.",
-                        "yt_id": "LJZP2E4ZYfE",
+                        "load": "Loop band leggera/media bloccata sotto l'altro piede (zero pali necessari)",
+                        "cues": "Setup: seduto con gambe distese, fissa un capo dell'elastico sotto la pianta del piede fermo e l'altro sull'avampiede che lavora; ruota il piede verso l'esterno.",
+                        "yt_id": "wxoG5DRj_wU",
                         "row_group": "day-3",
                         "yt_for": "ANKLE-PRO (Mer & Ven) — 1. Peroneal Eversion"
                     },
                     {
                         "name": "ANKLE-PRO (Mer & Ven) — 2. Calf Raise + Pallina",
                         "dose": "3 &times; 12/lato",
-                        "load": "Pallina morbida tra i talloni",
-                        "cues": "Attivazione tibiale posteriore e stabilita caviglia.",
+                        "load": "Pallina morbida / da tennis tra i talloni + appoggio leggero al muro",
+                        "cues": "Setup: a piedi nudi vicino al muro, stringi la pallina tra i talloni e sali sulle punte mantenendo costante la pressione.",
                         "yt_id": "JB83Y4d_J7g",
                         "row_group": "day-3",
                         "yt_for": "ANKLE-PRO (Mer & Ven) — 2. Calf Raise + Pallina"
@@ -468,8 +468,8 @@
                     {
                         "name": "ANKLE-PRO (Mer & Ven) — 3. Lateral Hop & Stick",
                         "dose": "3 &times; 6 salti/lato",
-                        "load": "Corpo libero (blocco 2\")",
-                        "cues": "Atterraggio silenzioso e blocco stabile monopodalico.",
+                        "load": "Pavimento libero / Tappetino (corpo libero, blocco 2\")",
+                        "cues": "Setup: su un piede solo, piccolo balzo laterale, atterra morbido sull'avampiede e blocca l'equilibrio per 2\".",
                         "yt_id": "jR2z8pnYqrg",
                         "row_group": "day-3",
                         "yt_for": "ANKLE-PRO (Mer & Ven) — 3. Lateral Hop & Stick"
@@ -477,18 +477,18 @@
                     {
                         "name": "MOB-10 (Mar & Gio) — 1. 90/90 Hip Switch + Couch Stretch",
                         "dose": "10' (tensione max 4-5/10)",
-                        "load": "Cuscino sotto ginocchio",
-                        "cues": "Decompressione dolce anca/ileopsoas; mai forzare fine corsa.",
-                        "yt_id": "y_6i7nGHAio",
+                        "load": "Tappetino + Panca piana (o parete) per Couch Stretch",
+                        "cues": "Setup: seduto a terra con ginocchia a 90°, ruota dolcemente le ginocchia; poi dorso piede posteriore su panca/parete (tensione max 4-5/10).",
+                        "yt_id": "R8k8bxQL5dU",
                         "row_group": "mob",
                         "yt_for": "MOB-10 (Mar & Gio) — 1. 90/90 Hip Switch + Couch Stretch"
                     },
                     {
                         "name": "MOB-10 (Mar & Gio) — 2. Knee-to-Wall Caviglia",
                         "dose": "2' (2 &times; 10/lato)",
-                        "load": "Corpo libero al muro",
-                        "cues": "Dorsiflessione caviglia senza sollevare il tallone.",
-                        "yt_id": "OmJ6vNfZwYQ",
+                        "load": "Parete libera",
+                        "cues": "Setup: piede a 8-10 cm dal muro, spingi il ginocchio avanti fino a toccare la parete senza sollevare il tallone.",
+                        "yt_id": "YCKhLjR6ZPw",
                         "row_group": "mob",
                         "yt_for": "MOB-10 (Mar & Gio) — 2. Knee-to-Wall Caviglia"
                     }
@@ -523,6 +523,60 @@
                         "yt_id": "WhQyR_5nuhQ",
                         "yt_for": "RIPIEGO ANCA — 3. Side Plank",
                         "row_group": "ripiego-anca"
+                    },
+                    {
+                        "name": "RIPIEGO UPPER 1 — 1. Rematore con Kettlebell su Panca",
+                        "dose": "3 x 10-12/lato (rec. 60\")",
+                        "load": "Panca piana + Kettlebell modulabile 16-20 kg (o Manubrio)",
+                        "cues": "Setup: ginocchio e mano dello stesso lato sulla panca, schiena piatta, zero carico su anca sx. Tira verso l'anca chiudendo la scapola.",
+                        "yt_id": "BXnZ4UXVL_c",
+                        "yt_for": "RIPIEGO UPPER 1 — 1. Rematore con Kettlebell su Panca",
+                        "row_group": "ripiego-upper-1"
+                    },
+                    {
+                        "name": "RIPIEGO UPPER 1 — 2. Lento Avanti Seduto su Panca",
+                        "dose": "3 x 10 (rec. 60\")",
+                        "load": "Panca con schienale a 80-85° + 2 Manubri 10-14 kg/lato",
+                        "cues": "Setup: seduto con schiena ben aderente allo schienale e piedi saldi a terra senza spingere con le gambe.",
+                        "yt_id": "2D0TyoHv_EY",
+                        "yt_for": "RIPIEGO UPPER 1 — 2. Lento Avanti Seduto su Panca",
+                        "row_group": "ripiego-upper-1"
+                    },
+                    {
+                        "name": "RIPIEGO UPPER 1 — 3. Alzate Laterali Seduto su Panca",
+                        "dose": "3 x 12-15 (rec. 45\")",
+                        "load": "Panca piana + 2 Manubri 6-8 kg/lato",
+                        "cues": "Setup: seduto sul bordo della panca con busto eretto, gomiti leggermente flessi, solleva fino all'altezza spalle.",
+                        "yt_id": "ayhkwYrSY9E",
+                        "yt_for": "RIPIEGO UPPER 1 — 3. Alzate Laterali Seduto su Panca",
+                        "row_group": "ripiego-upper-1"
+                    },
+                    {
+                        "name": "RIPIEGO UPPER 1 — 4. Band Pull-Apart Libero",
+                        "dose": "3 x 15 (rec. 45\")",
+                        "load": "Loop band leggera tenuta tra le mani (zero ancoraggi a pali)",
+                        "cues": "Setup: seduto su panca, impugna l'elastico davanti al petto a braccia tese. Apri portando l'elastico allo sterno e chiudendo le scapole.",
+                        "yt_id": "rIGehFvk8AE",
+                        "yt_for": "RIPIEGO UPPER 1 — 4. Band Pull-Apart Libero",
+                        "row_group": "ripiego-upper-1"
+                    },
+                    {
+                        "name": "RIPIEGO UPPER 2 — 1. Push-Up su Panca / Pavimento (Alt. Distensioni Panca)",
+                        "dose": "3 x 12-15 (rec. 60\")",
+                        "load": "Panca piana (mani sul bordo) o Tappetino (con eventuale loop band sulla schiena)",
+                        "cues": "Setup: mani leggermente più larghe delle spalle, core e glutei contratti senza cedimento lombare. Scendi controllato al petto e spingi.",
+                        "yt_id": "c-lBErfxszs",
+                        "yt_for": "RIPIEGO UPPER 2 — 1. Push-Up su Panca / Pavimento (Alt. Distensioni Panca)",
+                        "row_group": "ripiego-upper-2"
+                    },
+                    {
+                        "name": "RIPIEGO UPPER 2 — 2. Curl con Bilanciere EZ (Alt. Hammer Curl)",
+                        "dose": "3 x 10-12 (rec. 45\")",
+                        "load": "Bilanciere EZ (curvo) 16-22 kg (seduto su panca o in piedi)",
+                        "cues": "Setup: impugna il bilanciere EZ sulla presa angolata, gomiti bloccati lungo i fianchi. Fletti senza oscillare con la schiena e scendi in 2\".",
+                        "yt_id": "PBHUZ8WpJOA",
+                        "yt_for": "RIPIEGO UPPER 2 — 2. Curl con Bilanciere EZ (Alt. Hammer Curl)",
+                        "row_group": "ripiego-upper-2"
                     }
                 ]
             }
@@ -560,8 +614,8 @@
                         "date": "Lun 14 Dic",
                         "run": "<strong>STOP TOTALE ARTI INFERIORI (Level 2 — Step-down 7/10 + cedimento):</strong> Riposo assoluto gambe (vietati rulli, GYM-A1 e RIPIEGO_ANCA)",
                         "shoe": "",
-                        "gym": "&mdash;",
-                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + Upper 1 (seduto/panca) + Calore sera"
+                        "gym": "—",
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + RIPIEGO_UPPER_1 + Calore sera"
                     },
                     {
                         "date": "Mar 15 Dic",
@@ -574,7 +628,7 @@
                         "date": "Mer 16 Dic",
                         "run": "6 km corsa rigenerante 5:05\"-5:20\"/km (Sterrato bianco / Piano)",
                         "shoe": "NB Rebel v5",
-                        "gym": "GYM-B1 (2 serie o RIPIEGO_ANCA se step-down >=1/10) + ANKLE-PRO",
+                        "gym": "GYM-B1 + ANKLE-PRO",
                         "mobility": "Core 10'"
                     },
                     {

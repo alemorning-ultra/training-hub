@@ -34,3 +34,4 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Technical/domain flaws blocked
     * **Files & Modules:** `kebab-case`
 6. **Git Commits:** All commit messages must be written strictly in **English** (`feat:`, `fix:`, `docs:`, `refactor:`).
 7. **Privacy by Design:** Never commit sensitive personal identifiers, exact private locations, or raw confidential records in public repositories.
+- DAY_BY_DAY_FALLBACK_SWAP (keep future schedule rows strictly on clean standard labels; swap standard -> RIPIEGO_ANCA / RIPIEGO_UPPER_1 / RIPIEGO_UPPER_2 ONLY on today's row during daily_check; keep Section E ordered RIPIEGO ANCA -> RIPIEGO UPPER 1 -> RIPIEGO UPPER 2).

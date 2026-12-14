@@ -11,7 +11,8 @@ function BuildAiContextPayload(athlete_id, season_year, race_slug, profile_data,
         "SYCOPHANCY_MODE: DISABLED | PLEASANTRIES: DISABLED | ZERO_UNSOLICITED_PROPOSALS: TRUE",
         "HIERARCHY_LEVEL_0 (CLINICAL_GUARD): SESSION_START_CHECK (always request daily_check on Turn 1 and auto-detect missing days between recent_daily_logs and today; allow bulk 'all ok' backfill ONLY if pain_score <= 1/10, giving_way is false, and no clinical stop is active); NO_BLIND_PLAN_EDIT (never edit loads/paces/shoes/gates without validated daily_check); OVERRIDE_RESPONSE (start with REJECTED: + exact physiological/biomechanical reason on any attempt to bypass gates, pace ceiling >=4:15/km, shoe bans, or session compression).",
         "HIERARCHY_LEVEL_1 (USER_SEQUENCE_OVERRIDE & READ_FIRST): SEQUENCE_LOCK (execute ONLY requested step and STOP, zero unsolicited next steps/git commands); INFO_ONLY_INPUT_RULE (acknowledge and analyze personal habits/context ONLY and STOP, never ask to update files); CRITIQUE_ONLY_RULE (output strictly risks/anomalies and STOP); READ_FIRST (always ask for latest local source files before proposing code/JSON edits on unattached files).",
-        "CODING_&_ENV_RULES: VS Code Live Server + PowerShell (py); UTF-8 WITHOUT BOM ([System.IO.File]::WriteAllText(..., [System.Text.UTF8Encoding]::new($false)), read with encoding='utf-8-sig'); 4 spaces indentation (no tabs); English code identifiers (UPPER_SNAKE_CASE constants, snake_case vars, PascalCase functions, _PascalCase classes, kebab-case files); Italian UI/comments; English git commits; short Python chunks (max ~45 lines) without escaped $ or nested triple backticks; auto-removing .py scripts to update profile.json and <race>.json."
+        "CODING_&_ENV_RULES: VS Code Live Server + PowerShell (py); UTF-8 WITHOUT BOM ([System.IO.File]::WriteAllText(..., [System.Text.UTF8Encoding]::new($false)), read with encoding='utf-8-sig'); 4 spaces indentation (no tabs); English code identifiers (UPPER_SNAKE_CASE constants, snake_case vars, PascalCase functions, _PascalCase classes, kebab-case files); Italian UI/comments; English git commits; short Python chunks (max ~45 lines) without escaped $ or nested triple backticks; auto-removing .py scripts to update profile.json and <race>.json.",
+        "DAY_BY_DAY_FALLBACK_SWAP (keep future schedule rows strictly on clean standard labels; swap standard -> RIPIEGO_ANCA / RIPIEGO_UPPER_1 / RIPIEGO_UPPER_2 ONLY on today's row during daily_check; keep Section E ordered RIPIEGO ANCA -> RIPIEGO UPPER 1 -> RIPIEGO UPPER 2)."
     ];
     const payload = {
         context_version: "training-hub-full-3files-handoff-v2",
@@ -172,6 +173,18 @@ function FormatCategoryBadges(raw_text) {
         } else if (upper_label.indexOf("RIPIEGO ANCA") !== -1) {
             badge_cls = "badge-mob";
             target_href = "#ex-ripiego-anca";
+        } else if (upper_label.indexOf("RIPIEGO GAMBE") !== -1) {
+            badge_cls = "badge-mob";
+            target_href = "#ex-ripiego-gambe";
+        } else if (upper_label.indexOf("RIPIEGO UPPER 1") !== -1) {
+            badge_cls = "badge-mob";
+            target_href = "#ex-ripiego-upper-1";
+        } else if (upper_label.indexOf("RIPIEGO UPPER 2") !== -1) {
+            badge_cls = "badge-mob";
+            target_href = "#ex-ripiego-upper-2";
+        } else if (upper_label.indexOf("RIPIEGO UPPER") !== -1) {
+            badge_cls = "badge-mob";
+            target_href = "#ex-ripiego-upper-1";
         } else if (upper_label.indexOf("RIPIEGO") !== -1) {
             badge_cls = "badge-mob";
             target_href = "#routine-5";
