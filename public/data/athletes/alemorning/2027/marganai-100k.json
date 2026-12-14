@@ -1243,12 +1243,12 @@
             "load_actual": {
                 "run_km": 0,
                 "elevation_d_plus": 0,
-                "cross_training_min": 0,
+                "cross_training_min": 130,
                 "strength_done": false,
                 "core_mobility_done": true
             },
             "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
-            "notes": "Sonno 7h41m (score 84, profondo 1h52m). Camminata mattutina fluida senza dolore inguine sx, lieve presenza ITB dx. Fitta acuta 7/10 in flessione/extrarotazione laterale anca sx (zona trocantere/TFL) attenuata mantenendo posizione. Step-down completato senza appoggio (giving_way: false) con fitta iniziale 7/10 in prima discesa. Core 10' eseguito senza problemi."
+            "notes": "Sonno 7h41m (score 84, profondo 1h52m). Nonostante il divieto, svolti 11 km complessivi di cammino (8 km mattutini senza dolore + 3 km serali con insorgenza di stanchezza alle anche). Fitta acuta 7/10 in flessione/extrarotazione laterale anca sx (zona trocantere/TFL). Step-down completato senza appoggio (giving_way: false) con fitta iniziale 7/10. Core 10' eseguito."
         },
         {
             "date": "2026-12-14",
