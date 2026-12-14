@@ -558,14 +558,14 @@
                 "days": [
                     {
                         "date": "Lun 14 Dic",
-                        "run": "30' rulli agilita pura Z1 90-95 RPM (riposo totale se step-down >=2/10)",
+                        "run": "<strong>STOP TOTALE ARTI INFERIORI (Level 2 — Step-down 7/10 + cedimento):</strong> Riposo assoluto gambe (vietati rulli, GYM-A1 e RIPIEGO_ANCA)",
                         "shoe": "",
-                        "gym": "GYM-A1 (corpo libero o RIPIEGO_ANCA se step-down >=2/10)",
-                        "mobility": "Core 10' + Upper 1"
+                        "gym": "&mdash;",
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + Upper 1 (seduto/panca) + Calore sera"
                     },
                     {
                         "date": "Mar 15 Dic",
-                        "run": "<strong>TEST RIENTRO CORSA:</strong> 30' (~5,5-6 km) asfalto piatto @ 5:10\"-5:25\"/km (30' rulli Z1 se step-down >=2/10)",
+                        "run": "<strong>TEST RIENTRO CORSA SOSPESO (Level 2):</strong> Riposo gambe se step-down >=2/10 (max 30' asfalto piatto @ 5:10\"-5:25\"/km solo se <=1/10)",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
                         "mobility": "Core 10' + MOB-10"
@@ -1249,6 +1249,26 @@
             },
             "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
             "notes": "Sonno 7h41m (score 84, profondo 1h52m). Camminata mattutina fluida senza dolore inguine sx, lieve presenza ITB dx. Fitta acuta 7/10 in flessione/extrarotazione laterale anca sx (zona trocantere/TFL) attenuata mantenendo posizione. Step-down completato senza appoggio (giving_way: false) con fitta iniziale 7/10 in prima discesa. Core 10' eseguito senza problemi."
+        },
+        {
+            "date": "2026-12-14",
+            "gate_status": "PHASE_0_STOP_RUN_LEVEL_2",
+            "biometrics": {
+                "pain_score": 7,
+                "giving_way": true,
+                "rpe": null,
+                "resting_hr": null,
+                "sleep_quality_1_5": 2
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": false
+            },
+            "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
+            "notes": "Risveglio senza dolore al cammino, ma step-down mattutino 7/10 con cedimento (giving_way: true) e riaccensione indolenzimenti. Sonno 8h10m di scarsa qualita post consumo elevato di birra la sera precedente. Blocco totale arti inferiori confermato su Lun 14 e Mar 15 Dic; calore dolce serale e stop alcolici."
         }
     ]
 }
