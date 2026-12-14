@@ -94,6 +94,8 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 6. **Sincronizzazione automatica video YouTube Shorts (`yt_id` + `yt_for` + Git Hook):** Ogni esercizio usa `"yt_id"` e `"yt_for"`. Quando un esercizio viene aggiunto o rinominato (`name != yt_for`), `.git/hooks/pre-commit` invoca `scripts/sync-youtube-shorts.py` che deduce l'attrezzo da `load`, esclude titoli con cavi/macchine, usa opzionalmente `YOUTUBE_API_KEY` (con fallback scraping + verifica `oEmbed` verticale `height > width`) e preserva l'ID esistente se la ricerca fallisce (installare hook con `Copy-Item scripts/hooks/pre-commit .git/hooks/pre-commit`).
 7. **Export Contesto AI Mobile-First & Stampa PDF:** Pulsante giallo **Scarica Contesto AI** (in barra superiore e inferiore di `plan.html`) che esporta un singolo file `<athlete>-context-gg-mm-aaaa.json` con direttive invarianti, profilo, stato clinico e log recenti; pulsante **Esporta PDF** (`window.print()` -> *Salva come PDF*) con titolo dinamico uguale allo slug `?race=`.
 
+8. **Standard Esecuzione Esercizi Unilaterali (`UNILATERAL_ALTERNATING_RULE`):** In tutte le schede forza e prevenzione, gli esercizi monolaterali si eseguono alternando i due lati ad ogni serie (Lato A -> micro-pausa -> Lato B -> recupero completo; vietato completare tutte le serie su un singolo lato). Micro-pausa tra i lati: **15-20"** per gambe pesanti/eccentriche; **0-10"** (cambio tecnico) per Upper Body, Core e Caviglie. Negli arti inferiori iniziare sempre dal lato infortunato (sinistro) pareggiando le ripetizioni pulite sul controlaterale.
+
 ## 4. Direttive AI Tassative (Coach Kernel v7 & Continuita Sessione)
 
 1. **Identita e Tono (`PERSONA_KERNEL`):**
