@@ -1,3 +1,22 @@
+window.OnRaceSearchChange = function OnRaceSearchChange() {
+    const inp = document.getElementById("race-search-input");
+    const btn = document.getElementById("clear-race-search-btn");
+    if (btn && inp) btn.style.display = inp.value.length > 0 ? "flex" : "none";
+    const yr_el = document.getElementById("year-select");
+    if (typeof window.RenderRacesHistoryTable === "function") {
+        window.RenderRacesHistoryTable(yr_el ? yr_el.value : "all");
+    }
+};
+
+window.ClearRaceSearch = function ClearRaceSearch() {
+    const inp = document.getElementById("race-search-input");
+    if (inp) {
+        inp.value = "";
+        inp.focus();
+    }
+    window.OnRaceSearchChange();
+};
+
 function ComputeFallbackPace(time_str, km_val) {
     if (!time_str || !km_val || Number(km_val) <= 0) return null;
     const p = String(time_str).split(":").map(Number);

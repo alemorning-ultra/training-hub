@@ -43,7 +43,7 @@
 
     <div id="races-history-panel" style="display:none;">
         <div id="races-kpi-bar" class="stats-bar" style="margin-bottom:12px;"></div>
-        <div class="search-bar-wrap"><input type="search" id="race-search-input" class="search-race-input" oninput="RenderRacesHistoryTable(document.getElementById('year-select').value)" placeholder="&#128269; Cerca gara per nome (es. Marganai, Uta, 10k)..."></div>
+        <div class="search-bar-wrap"><input type="text" id="race-search-input" class="search-race-input" oninput="OnRaceSearchChange()" placeholder="&#128269; Cerca gara per nome (es. Marganai, Uta, 10k)..."><button type="button" id="clear-race-search-btn" class="clear-search-btn" onclick="ClearRaceSearch()" aria-label="Cancella ricerca">&#10005;</button></div>
         <details class="race-form-box">
             <summary>+ Registra Nuova Gara Terminata (Aggiorna Dataset ML)</summary>
             <form id="new-race-form" class="race-form-grid">
@@ -103,6 +103,6 @@
     Training Hub &bull; Architettura Modulare Multi-Atleta
 </footer>
 
-<script src="assets/js/dashboard-loader.js?v=20261215"></script>
+<script src="assets/js/dashboard-loader.js?v=20261215b"></script>
 </body>
 </html>

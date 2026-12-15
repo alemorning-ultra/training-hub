@@ -285,3 +285,27 @@ footer {
 .search-bar-wrap { margin-bottom: 12px; }
 .search-bar-wrap .search-race-input { width: 100%; box-sizing: border-box; padding: 9px 14px; font-size: 0.86rem; }
 .dns-badge { display: inline-block; background: #64748b; color: #fff; font-weight: 700; font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; }
+
+.search-bar-wrap { position: relative; margin-bottom: 12px; }
+.search-bar-wrap .search-race-input { width: 100%; box-sizing: border-box; padding: 9px 38px 9px 14px; font-size: 0.86rem; }
+.clear-search-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+.clear-search-btn:hover { background: #cbd5e1; color: #0f172a; }
