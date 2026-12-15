@@ -247,6 +247,7 @@ function RenderRacesHistoryTable(selected_year) {
     }).slice().reverse();
 
     const run_filtered = filtered.filter(function (r) { return r.effort_type !== "dns"; });
+    const dns_cnt = filtered.filter(function (r) { return r.effort_type === "dns"; }).length;
     const prizes_cnt = run_filtered.filter(function (r) { return r.podium_prize; }).length;
     const dnf_cnt = run_filtered.filter(function (r) { return r.effort_type === "dnf"; }).length;
     const tot_km = run_filtered.reduce(function (acc, r) { return acc + (Number(r.actual_km) || 0); }, 0);
@@ -256,6 +257,7 @@ function RenderRacesHistoryTable(selected_year) {
             '<div class="stat-pill"><span>Gare Disputate</span><strong>' + run_filtered.length + '</strong></div>' +
             '<div class="stat-pill" style="border-left-color:#f59e0b;"><span>Premiazioni / Podi &#127942;</span><strong>' + prizes_cnt + '</strong></div>' +
             '<div class="stat-pill" style="border-left-color:#dc2626;"><span>Ritiri (DNF)</span><strong>' + dnf_cnt + '</strong></div>' +
+            '<div class="stat-pill" style="border-left-color:#64748b;"><span>Non Partito (DNS)</span><strong>' + dns_cnt + '</strong></div>' +
             '<div class="stat-pill"><span>Distanza &amp; D+ Gara</span><strong>' + tot_km.toFixed(1) + ' km &bull; ' + tot_dplus.toLocaleString("it-IT") + ' m D+</strong></div>';
     }
 
@@ -311,6 +313,12 @@ function BindHistoryControls() {
     const prizes_btn = document.getElementById("toggle-prizes-only-btn");
     const panel = document.getElementById("races-history-panel");
     const form = document.getElementById("new-race-form");
+    const search_inp = document.getElementById("race-search-input");
+    if (search_inp) {
+        const onSearch = function () { RenderRacesHistoryTable(document.getElementById("year-select").value); };
+        search_inp.addEventListener("input", onSearch);
+        search_inp.addEventListener("search", onSearch);
+    }
     if (toggle_btn && panel) {
         toggle_btn.addEventListener("click", function () {
             const is_open = panel.style.display !== "none";
