@@ -128,16 +128,33 @@ body {
 }
 
 #races-kpi-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: table;
+    table-layout: auto;
+    width: calc(100% + 20px);
+    margin-left: -10px;
+    border-spacing: 10px 0;
 }
 
 #races-kpi-bar .stat-pill {
-    flex: 1 1 auto;
+    display: table-cell;
     text-align: center;
     white-space: nowrap;
-    padding: 10px 16px;
+    padding: 10px 14px;
+    vertical-align: middle;
+}
+
+@media (max-width: 760px) {
+    #races-kpi-bar {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        margin-left: 0;
+        gap: 10px;
+    }
+    #races-kpi-bar .stat-pill {
+        display: block;
+        flex: 1 1 auto;
+    }
 }
 
 .section-title {
