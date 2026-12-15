@@ -1,3 +1,13 @@
+function ComputeFallbackPace(time_str, km_val) {
+    if (!time_str || !km_val || Number(km_val) <= 0) return null;
+    const p = String(time_str).split(":").map(Number);
+    if (p.some(isNaN)) return null;
+    const sec = p.length === 3 ? (p[0] * 3600 + p[1] * 60 + p[2]) : (p.length === 2 ? (p[0] * 60 + p[1]) : 0);
+    if (!sec) return null;
+    const spk = Math.round(sec / Number(km_val));
+    return Math.floor(spk / 60) + ":" + String(spk % 60).padStart(2, "0");
+}
+
 function BuildPrizeBadgeHtml(pos_num, label_suffix) {
     let cls = "prize-other";
     let icon = "&#127941;";
@@ -279,7 +289,8 @@ function RenderRacesHistoryTable(selected_year) {
         }
 
         const dist_txt = (r.actual_km ? r.actual_km + " km" : "N/D") + (r.elevation_d_plus_m ? " &bull; " + r.elevation_d_plus_m + " m D+" : "");
-        const time_txt = (r.best_time_str || "N/D") + (r.avg_pace ? " (" + r.avg_pace + "/km)" : "");
+        const eff_pace = r.avg_pace || (r.effort_type !== "dnf" ? ComputeFallbackPace(r.best_time_str, r.actual_km) : null);
+        const time_txt = (r.best_time_str || "N/D") + (eff_pace ? " (" + eff_pace + "/km)" : "");
         tr.innerHTML =
             "<td><strong>" + FormatItalianDate(r.date) + "</strong></td>" +
             "<td><strong>" + r.race_name + "</strong></td>" +
