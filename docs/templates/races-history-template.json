@@ -28,7 +28,14 @@
                 "races_last_14d": 0,
                 "races_last_30d": 0
             },
-            "clinical_context": ""
+            "clinical_context": "",
+            "incomplete_core_data": true,
+            "incomplete_secondary_data": false,
+            "missing_fields": [
+                "pos_overall",
+                "pos_category",
+                "avg_hr_bpm"
+            ]
         }
     ]
 }

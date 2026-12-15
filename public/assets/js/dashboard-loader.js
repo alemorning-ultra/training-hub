@@ -1,3 +1,25 @@
+function ComputeDataCompleteness(rec) {
+    const eff = rec.effort_type;
+    const missing = [];
+    let core_missing = false;
+    if (eff !== "dnf" && eff !== "dns" && eff !== "non_competitive") {
+        ["actual_km", "best_time_str", "avg_pace", "pos_overall"].forEach(function (k) {
+            if (rec[k] === null || rec[k] === undefined || rec[k] === "") { missing.push(k); core_missing = true; }
+        });
+        ["pos_category", "elevation_d_plus_m", "avg_hr_bpm"].forEach(function (k) {
+            if (rec[k] === null || rec[k] === undefined || rec[k] === "") { missing.push(k); }
+        });
+    } else if (eff === "dnf" || eff === "non_competitive") {
+        ["actual_km", "best_time_str", "elevation_d_plus_m", "avg_hr_bpm"].forEach(function (k) {
+            if (rec[k] === null || rec[k] === undefined || rec[k] === "") { missing.push(k); }
+        });
+    }
+    rec.incomplete_core_data = core_missing;
+    rec.incomplete_secondary_data = !core_missing && missing.length > 0;
+    rec.missing_fields = missing;
+    return rec;
+}
+
 function CleanRaceTitle(raw_name) {
     if (!raw_name) return "";
     return String(raw_name)
@@ -397,8 +419,8 @@ function BindHistoryControls() {
                 avg_hr_bpm: null,
                 raced_with_active_pain: document.getElementById("rf-pain").checked,
                 clinical_context: document.getElementById("rf-note").value.trim(),
-                incomplete_data: !(document.getElementById("rf-km").value && document.getElementById("rf-time").value.trim()) && document.getElementById("rf-effort").value !== "dnf" && document.getElementById("rf-effort").value !== "dns"
             };
+            ComputeDataCompleteness(new_rec);
             current_races_payload.races.push(new_rec);
             current_races_payload.races.sort(function (a, b) { return a.date.localeCompare(b.date); });
             current_races_payload.total_races = current_races_payload.races.length;
