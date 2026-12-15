@@ -1,7 +1,7 @@
 {
     "schema_version": "training-hub-ml-races-v1",
     "athlete_id": "alemorning",
-    "total_races": 115,
+    "total_races": 116,
     "prized_races": 41,
     "races": [
         {
@@ -2780,9 +2780,34 @@
             "incomplete_data": false
         },
         {
+            "date": "2026-10-24",
+            "season": "Anno 2025-26",
+            "race_name": "Urban Trail di Castelsardo",
+            "effort_type": "non_competitive",
+            "outcome_category": "completed",
+            "pos_overall": null,
+            "pos_category": null,
+            "podium_prize": false,
+            "actual_km": 9.72,
+            "elevation_d_plus_m": 458,
+            "best_time_str": "1:43:22",
+            "avg_pace": "10:38",
+            "avg_hr_bpm": null,
+            "raced_with_active_pain": false,
+            "clinical_context": "Servizio scopa ufficiale Urban Trail di Castelsardo.",
+            "prize_scope": null,
+            "race_series_slug": "castelsardo-trail-urban",
+            "incomplete_data": false,
+            "rolling_load": {
+                "days_since_prev_race": 6,
+                "races_last_14d": 1,
+                "races_last_30d": 3
+            }
+        },
+        {
             "date": "2026-10-25",
             "season": "Anno 2025-26",
-            "race_name": "Trail di Castelsardo Urban+longtrail",
+            "race_name": "Trail di Castelsardo",
             "effort_type": "dnf",
             "outcome_category": "hip_iliopsoas_flareup",
             "pos_overall": null,
@@ -2790,18 +2815,18 @@
             "podium_prize": false,
             "actual_km": 11.34,
             "elevation_d_plus_m": 692,
-            "best_time_str": "01:43:22",
+            "best_time_str": "1:43:59",
             "avg_pace": "9:10",
             "avg_hr_bpm": null,
             "raced_with_active_pain": true,
-            "clinical_context": "Riacutizzazione anca/ileopsoas sx attiva da Oliena + servizio scopa sera prima + caduta in discesa.",
+            "clinical_context": "Ritiro (DNF) nel Long Trail il giorno dopo il servizio scopa nell'Urban Trail; periodo di stanchezza.",
             "rolling_load": {
-                "days_since_prev_race": 7,
-                "races_last_14d": 1,
-                "races_last_30d": 3
+                "days_since_prev_race": 1,
+                "races_last_14d": 2,
+                "races_last_30d": 4
             },
             "prize_scope": null,
-            "race_series_slug": "castelsardo-longtrail-trail-urban",
+            "race_series_slug": "castelsardo-trail",
             "incomplete_data": false
         },
         {
@@ -2823,7 +2848,7 @@
             "rolling_load": {
                 "days_since_prev_race": 14,
                 "races_last_14d": 1,
-                "races_last_30d": 2
+                "races_last_30d": 3
             },
             "prize_scope": "category",
             "race_series_slug": "corri-molentargius",
@@ -2848,7 +2873,7 @@
             "rolling_load": {
                 "days_since_prev_race": 14,
                 "races_last_14d": 1,
-                "races_last_30d": 2
+                "races_last_30d": 3
             },
             "prize_scope": null,
             "race_series_slug": "uta",
