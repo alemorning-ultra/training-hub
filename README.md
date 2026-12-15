@@ -19,43 +19,43 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |-- .github/
 
     |   |-- workflows/
-    |       |-- deploy-pages.yml
+    |       |-- deploy-pages.yml                    # CI/CD GitHub Pages con cache-busting SHA (deploy da ./public)
     |-- docs/
 
-    |   |-- architecture-and-rules.md
+    |   |-- architecture-and-rules.md               # Documentazione tecnica, regole AI & protocolli operativi
     |   |-- templates/
-    |       |-- ai-rules-template.md
-    |       |-- plan-template.json
-    |       |-- profile-template.json
+    |       |-- ai-rules-template.md                # Template direttive comportamentali AI
+    |       |-- plan-template.json                  # Stampo JSON per nuove gare o cicli forever
+    |       |-- profile-template.json               # Stampo JSON per nuovi atleti
     |-- public/
 
-    |   |-- index.html
-    |   |-- plan.html
+    |   |-- index.html                              # Dashboard multi-atleta, piani, storico gare & medagliere
+    |   |-- plan.html                               # Vista piano giornaliero/settimanale, export AI & PDF
     |   |-- assets/
     |   |   |-- css/
-    |   |   |   |-- dashboard.css
-    |   |   |   |-- training-plan.css
+    |   |   |   |-- dashboard.css                   # Stili dashboard, card KPI, tabella gare & badge medaglie
+    |   |   |   |-- training-plan.css               # Stili vista piano allenamento & impaginazione stampa A4
     |   |   |-- js/
-    |   |       |-- app.js
-    |   |       |-- dashboard-loader.js
-    |   |       |-- fit-workout-encoder.js
-    |   |       |-- plan-loader.js
+    |   |       |-- app.js                          # Logica interattiva vista piano, modali routine & filtri
+    |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
+    |   |       |-- fit-workout-encoder.js          # Generatore binario file Garmin .FIT per allenamenti strutturati
+    |   |       |-- plan-loader.js                  # Motore rendering piano JSON & export singolo contesto AI
     |   |-- data/
     |       |-- athletes/
-    |           |-- index.json
+    |           |-- index.json                      # Registro anagrafico atleti attivi nella piattaforma
     |           |-- <athlete-id>/
-    |               |-- profile.json
-    |               |-- races-history.json
+    |               |-- profile.json                # Profilo atleta, zone fisiologiche, PB & elenco piani
+    |               |-- races-history.json          # Single source of truth storico gare (zero PII) & dataset ML
     |               |-- <year>/
-    |                   |-- <race-slug>.json
+    |                   |-- <race-slug>.json        # Piano dettagliato di preparazione gara o ciclo continuo
     |-- scripts/
 
-    |   |-- sync-youtube-shorts.py
+    |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (oEmbed)
     |   |-- hooks/
-    |       |-- pre-commit
-    |-- .editorconfig
-    |-- .gitignore
-    |-- README.md
+    |       |-- pre-commit                          # Git pre-commit hook (copiare in .git/hooks/pre-commit)
+    |-- .editorconfig                               # Standard formattazione (4 spazi, UTF-8, LF)
+    |-- .gitignore                                  # Esclusioni repository Git
+    |-- README.md                                   # Documentazione generale del progetto
 
 ## Avvio Locale (Test)
 
