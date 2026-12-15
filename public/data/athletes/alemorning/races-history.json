@@ -1,7 +1,7 @@
 {
     "schema_version": "training-hub-ml-races-v1",
     "athlete_id": "alemorning",
-    "total_races": 116,
+    "total_races": 115,
     "prized_races": 41,
     "races": [
         {
@@ -85,12 +85,12 @@
             "race_name": "Gran Fondo del Sulcis 25k",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
-            "pos_category": null,
+            "pos_overall": 35,
+            "pos_category": 11,
             "podium_prize": false,
             "actual_km": 24.97,
             "elevation_d_plus_m": null,
-            "best_time_str": "1:59:20",
+            "best_time_str": "1:59:15",
             "avg_pace": "4:47",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
@@ -205,31 +205,6 @@
             "incomplete_data": false
         },
         {
-            "date": "2023-05-10",
-            "season": "Anno 2022-23",
-            "race_name": "Elighes Uttiosos Spring Trail 16k",
-            "effort_type": "competitive_max",
-            "outcome_category": "completed",
-            "pos_overall": 28,
-            "pos_category": null,
-            "podium_prize": false,
-            "actual_km": 16.0,
-            "elevation_d_plus_m": null,
-            "best_time_str": null,
-            "avg_pace": null,
-            "avg_hr_bpm": null,
-            "raced_with_active_pain": false,
-            "clinical_context": "",
-            "rolling_load": {
-                "days_since_prev_race": 3,
-                "races_last_14d": 1,
-                "races_last_30d": 3
-            },
-            "prize_scope": null,
-            "race_series_slug": "elighes-spring-trail-uttiosos",
-            "incomplete_data": true
-        },
-        {
             "date": "2023-05-21",
             "season": "Anno 2022-23",
             "race_name": "Cagliari Joint Run 10k",
@@ -246,12 +221,37 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 11,
-                "races_last_14d": 2,
-                "races_last_30d": 3
+                "days_since_prev_race": 14,
+                "races_last_14d": 1,
+                "races_last_30d": 2
             },
             "prize_scope": null,
             "race_series_slug": "cagliari-joint-run",
+            "incomplete_data": false
+        },
+        {
+            "date": "2023-05-28",
+            "season": "Anno 2022-23",
+            "race_name": "Elighes Uttiosos Spring Trail 16k",
+            "effort_type": "competitive_max",
+            "outcome_category": "completed",
+            "pos_overall": 29,
+            "pos_category": 2,
+            "podium_prize": false,
+            "actual_km": 15.92,
+            "elevation_d_plus_m": 1201,
+            "best_time_str": "2:04:55",
+            "avg_pace": "7:51",
+            "avg_hr_bpm": 146,
+            "raced_with_active_pain": false,
+            "clinical_context": "",
+            "rolling_load": {
+                "days_since_prev_race": 7,
+                "races_last_14d": 1,
+                "races_last_30d": 2
+            },
+            "prize_scope": null,
+            "race_series_slug": "elighes-spring-trail-uttiosos",
             "incomplete_data": false
         },
         {
@@ -271,8 +271,8 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 12,
-                "races_last_14d": 1,
+                "days_since_prev_race": 5,
+                "races_last_14d": 2,
                 "races_last_30d": 3
             },
             "prize_scope": null,
@@ -298,7 +298,7 @@
             "rolling_load": {
                 "days_since_prev_race": 22,
                 "races_last_14d": 0,
-                "races_last_30d": 1
+                "races_last_30d": 2
             },
             "prize_scope": "category",
             "race_series_slug": "capu-mannu-running-trail",
@@ -364,9 +364,9 @@
             "pos_category": null,
             "podium_prize": false,
             "actual_km": 6.61,
-            "elevation_d_plus_m": null,
-            "best_time_str": null,
-            "avg_pace": null,
+            "elevation_d_plus_m": 124,
+            "best_time_str": "25:47",
+            "avg_pace": "3:54",
             "avg_hr_bpm": 163,
             "raced_with_active_pain": false,
             "clinical_context": "",
@@ -377,7 +377,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "quartu-qurri",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
             "date": "2023-09-16",
@@ -460,13 +460,13 @@
             "race_name": "Oliena Sky Trail Supramonte",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": 7,
+            "pos_overall": 21,
             "pos_category": null,
             "podium_prize": false,
-            "actual_km": null,
-            "elevation_d_plus_m": null,
-            "best_time_str": null,
-            "avg_pace": null,
+            "actual_km": 17.0,
+            "elevation_d_plus_m": 1200,
+            "best_time_str": "2:31:51",
+            "avg_pace": "8:56",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "",
@@ -477,7 +477,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "oliena-sky-supramonte-trail",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
             "date": "2023-10-29",
@@ -514,9 +514,9 @@
             "pos_category": null,
             "podium_prize": false,
             "actual_km": 11.93,
-            "elevation_d_plus_m": null,
-            "best_time_str": null,
-            "avg_pace": null,
+            "elevation_d_plus_m": 54,
+            "best_time_str": "47:39",
+            "avg_pace": "4:00",
             "avg_hr_bpm": 167,
             "raced_with_active_pain": false,
             "clinical_context": "",
@@ -527,7 +527,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "corri-molentargius",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
             "date": "2023-11-12",
@@ -610,13 +610,13 @@
             "race_name": "Trail la Maddalena 22k",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
+            "pos_overall": 12,
             "pos_category": null,
             "podium_prize": false,
             "actual_km": 20.93,
             "elevation_d_plus_m": 700,
-            "best_time_str": "2:49:50",
-            "avg_pace": "8:07",
+            "best_time_str": "2:50:28",
+            "avg_pace": "8:09",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "",
@@ -815,8 +815,8 @@
             "podium_prize": false,
             "actual_km": 10.0,
             "elevation_d_plus_m": null,
-            "best_time_str": null,
-            "avg_pace": null,
+            "best_time_str": "43:14",
+            "avg_pace": "4:19",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "",
@@ -827,7 +827,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "karalis",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
             "date": "2024-05-24",
@@ -860,14 +860,14 @@
             "race_name": "Lago di Corsa Villacidro 11k",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
-            "pos_category": null,
+            "pos_overall": 148,
+            "pos_category": 26,
             "podium_prize": false,
             "actual_km": 11.52,
             "elevation_d_plus_m": null,
-            "best_time_str": "50:32",
+            "best_time_str": "50:30",
             "avg_pace": "4:23",
-            "avg_hr_bpm": null,
+            "avg_hr_bpm": 139,
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
@@ -890,8 +890,8 @@
             "podium_prize": false,
             "actual_km": 15.8,
             "elevation_d_plus_m": 267,
-            "best_time_str": null,
-            "avg_pace": null,
+            "best_time_str": "1:28:08",
+            "avg_pace": "5:35",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "",
@@ -902,7 +902,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "capo-mannu-sunset",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
             "date": "2024-07-06",
@@ -910,13 +910,13 @@
             "race_name": "Staffetta del Porto",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
-            "pos_category": null,
+            "pos_overall": 15,
+            "pos_category": 11,
             "podium_prize": false,
-            "actual_km": null,
+            "actual_km": 6.3,
             "elevation_d_plus_m": null,
-            "best_time_str": null,
-            "avg_pace": null,
+            "best_time_str": "29:18",
+            "avg_pace": "4:39",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "",
@@ -927,7 +927,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "porto-staffetta",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
             "date": "2024-08-24",
@@ -935,8 +935,8 @@
             "race_name": "Dal Mare alla Montagna",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
-            "pos_category": null,
+            "pos_overall": 107,
+            "pos_category": 18,
             "podium_prize": false,
             "actual_km": 18.0,
             "elevation_d_plus_m": null,
@@ -960,8 +960,8 @@
             "race_name": "Urban Trail 10k",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
-            "pos_category": null,
+            "pos_overall": 165,
+            "pos_category": 30,
             "podium_prize": false,
             "actual_km": 10.0,
             "elevation_d_plus_m": null,
@@ -1005,29 +1005,29 @@
             "incomplete_data": false
         },
         {
-            "date": "2024-10-07",
+            "date": "2024-10-06",
             "season": "Anno 2023-24",
             "race_name": "Mezza Maratona della Ceramica Assemini",
-            "effort_type": "competitive_max",
-            "outcome_category": "completed",
+            "effort_type": "dnf",
+            "outcome_category": "mental_saturation",
             "pos_overall": null,
             "pos_category": null,
             "podium_prize": false,
-            "actual_km": 21.1,
+            "actual_km": 10.5,
             "elevation_d_plus_m": null,
             "best_time_str": null,
             "avg_pace": null,
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Ritiro precauzionale al primo giro (10.5 km) a 7 giorni dall'XTERRA Sardegna 45k.",
             "rolling_load": {
-                "days_since_prev_race": 22,
+                "days_since_prev_race": 21,
                 "races_last_14d": 0,
                 "races_last_30d": 2
             },
             "prize_scope": null,
             "race_series_slug": "assemini-ceramica",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
             "date": "2024-10-13",
@@ -1046,7 +1046,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 6,
+                "days_since_prev_race": 7,
                 "races_last_14d": 1,
                 "races_last_30d": 2
             },
@@ -1058,7 +1058,7 @@
             "date": "2024-11-09",
             "season": "Anno 2023-24",
             "race_name": "Baggy Run 5k",
-            "effort_type": "competitive_max",
+            "effort_type": "non_competitive",
             "outcome_category": "completed",
             "pos_overall": null,
             "pos_category": null,
@@ -1069,7 +1069,7 @@
             "avg_pace": null,
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Corsa non competitiva (crono e classifica non rilevati).",
             "rolling_load": {
                 "days_since_prev_race": 27,
                 "races_last_14d": 0,
@@ -1077,7 +1077,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "baggy-run",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
             "date": "2024-11-10",
@@ -1135,13 +1135,13 @@
             "race_name": "Curri a Pirri po Santu Stevini",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": 1,
-            "pos_category": null,
+            "pos_overall": 82,
+            "pos_category": 12,
             "podium_prize": false,
             "actual_km": 9.0,
             "elevation_d_plus_m": null,
-            "best_time_str": null,
-            "avg_pace": null,
+            "best_time_str": "41:46",
+            "avg_pace": "4:38",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "",
@@ -1152,15 +1152,15 @@
             },
             "prize_scope": null,
             "race_series_slug": "curri-pirri-santu-stevini",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
-            "date": "2025-02-06",
+            "date": "2025-02-09",
             "season": "Anno 2024-25",
             "race_name": "Trail delle Miniere 50k",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
+            "pos_overall": 20,
             "pos_category": null,
             "podium_prize": false,
             "actual_km": 50.0,
@@ -1171,7 +1171,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 42,
+                "days_since_prev_race": 45,
                 "races_last_14d": 0,
                 "races_last_30d": 0
             },
@@ -1196,8 +1196,8 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 17,
-                "races_last_14d": 0,
+                "days_since_prev_race": 14,
+                "races_last_14d": 1,
                 "races_last_30d": 1
             },
             "prize_scope": null,
@@ -1223,7 +1223,7 @@
             "rolling_load": {
                 "days_since_prev_race": 14,
                 "races_last_14d": 1,
-                "races_last_30d": 1
+                "races_last_30d": 2
             },
             "prize_scope": null,
             "race_series_slug": "marganai-trail",
@@ -1260,8 +1260,8 @@
             "race_name": "Nuraghes Marathon Sardinia",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
-            "pos_category": null,
+            "pos_overall": 258,
+            "pos_category": 30,
             "podium_prize": false,
             "actual_km": 42.195,
             "elevation_d_plus_m": null,
@@ -1358,18 +1358,18 @@
             "date": "2025-05-25",
             "season": "Anno 2024-25",
             "race_name": "Giba di Corsa 10k",
-            "effort_type": "social_companion",
+            "effort_type": "non_competitive",
             "outcome_category": "completed",
             "pos_overall": null,
             "pos_category": null,
             "podium_prize": false,
             "actual_km": 10.29,
             "elevation_d_plus_m": null,
-            "best_time_str": "01:09:27",
+            "best_time_str": "1:09:23",
             "avg_pace": "6:45",
-            "avg_hr_bpm": null,
+            "avg_hr_bpm": 142,
             "raced_with_active_pain": false,
-            "clinical_context": "Corsa non competitiva in accompagnamento amica.",
+            "clinical_context": "Corsa non competitiva in accompagnamento.",
             "rolling_load": {
                 "days_since_prev_race": 1,
                 "races_last_14d": 3,
@@ -1435,7 +1435,7 @@
             "race_name": "Terralba Corre 6.6k",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
+            "pos_overall": 17,
             "pos_category": 3,
             "podium_prize": true,
             "actual_km": 6.38,
@@ -1635,13 +1635,13 @@
             "race_name": "Esterzili Trail 21k",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
-            "pos_category": null,
+            "pos_overall": 17,
+            "pos_category": 5,
             "podium_prize": false,
-            "actual_km": 21.0,
+            "actual_km": 21.3,
             "elevation_d_plus_m": null,
-            "best_time_str": null,
-            "avg_pace": null,
+            "best_time_str": "2:05:22",
+            "avg_pace": "5:53",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "",
@@ -1652,7 +1652,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "esterzili-trail",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
             "date": "2025-09-07",
@@ -1680,7 +1680,7 @@
             "incomplete_data": false
         },
         {
-            "date": "2025-09-14",
+            "date": "2025-09-13",
             "season": "Anno 2024-25",
             "race_name": "Urban Trail Cagliari 10k",
             "effort_type": "competitive_max",
@@ -1696,7 +1696,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 7,
+                "days_since_prev_race": 6,
                 "races_last_14d": 1,
                 "races_last_30d": 2
             },
@@ -1721,9 +1721,9 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 0,
-                "races_last_14d": 1,
-                "races_last_30d": 2
+                "days_since_prev_race": 1,
+                "races_last_14d": 2,
+                "races_last_30d": 3
             },
             "prize_scope": "category",
             "race_series_slug": "marrubiu-zuradili",
@@ -1772,7 +1772,7 @@
             "clinical_context": "",
             "rolling_load": {
                 "days_since_prev_race": 7,
-                "races_last_14d": 3,
+                "races_last_14d": 2,
                 "races_last_30d": 4
             },
             "prize_scope": null,
@@ -1783,18 +1783,18 @@
             "date": "2025-10-05",
             "season": "Anno 2024-25",
             "race_name": "Alghero Half Marathon",
-            "effort_type": "competitive_max",
+            "effort_type": "pacer_duty",
             "outcome_category": "completed",
             "pos_overall": 136,
             "pos_category": 24,
             "podium_prize": false,
             "actual_km": 21.1,
             "elevation_d_plus_m": null,
-            "best_time_str": "01:37:50",
+            "best_time_str": "1:37:50",
             "avg_pace": "4:38",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Pacer ufficiale Mezza Maratona di Alghero.",
             "rolling_load": {
                 "days_since_prev_race": 7,
                 "races_last_14d": 2,
@@ -1802,31 +1802,6 @@
             },
             "prize_scope": null,
             "race_series_slug": "alghero",
-            "incomplete_data": false
-        },
-        {
-            "date": "2025-10-05",
-            "season": "Anno 2024-25",
-            "race_name": "Mezza Maratona di Alghero Pacer",
-            "effort_type": "pacer_duty",
-            "outcome_category": "completed",
-            "pos_overall": null,
-            "pos_category": null,
-            "podium_prize": false,
-            "actual_km": 21.1,
-            "elevation_d_plus_m": null,
-            "best_time_str": "01:37:50",
-            "avg_pace": "4:38",
-            "avg_hr_bpm": null,
-            "raced_with_active_pain": false,
-            "clinical_context": "Servizio Pacer ufficiale.",
-            "rolling_load": {
-                "days_since_prev_race": 0,
-                "races_last_14d": 2,
-                "races_last_30d": 5
-            },
-            "prize_scope": null,
-            "race_series_slug": "alghero-pacer",
             "incomplete_data": false
         },
         {
@@ -1847,15 +1822,15 @@
             "clinical_context": "Distorsione bilaterale caviglie al km 5; stop su Monte Anaitto.",
             "rolling_load": {
                 "days_since_prev_race": 7,
-                "races_last_14d": 3,
-                "races_last_30d": 6
+                "races_last_14d": 2,
+                "races_last_30d": 5
             },
             "prize_scope": null,
             "race_series_slug": "oliena-sky-trail",
             "incomplete_data": false
         },
         {
-            "date": "2025-10-20",
+            "date": "2025-10-19",
             "season": "Anno 2024-25",
             "race_name": "Mezza Maratona di Assemini",
             "effort_type": "competitive_max",
@@ -1865,19 +1840,19 @@
             "podium_prize": false,
             "actual_km": 21.1,
             "elevation_d_plus_m": null,
-            "best_time_str": null,
-            "avg_pace": null,
+            "best_time_str": "1:43:26",
+            "avg_pace": "4:54",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 8,
-                "races_last_14d": 1,
-                "races_last_30d": 5
+                "days_since_prev_race": 7,
+                "races_last_14d": 2,
+                "races_last_30d": 4
             },
             "prize_scope": null,
             "race_series_slug": "assemini",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
             "date": "2025-10-25",
@@ -1897,9 +1872,9 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 5,
+                "days_since_prev_race": 6,
                 "races_last_14d": 2,
-                "races_last_30d": 5
+                "races_last_30d": 4
             },
             "race_series_slug": "castelsardo-trail-urban",
             "incomplete_data": false
@@ -1923,7 +1898,7 @@
             "rolling_load": {
                 "days_since_prev_race": 1,
                 "races_last_14d": 3,
-                "races_last_30d": 6
+                "races_last_30d": 5
             },
             "prize_scope": "category",
             "race_series_slug": "amicizia-castelsardo-dell-trail",
@@ -1948,14 +1923,14 @@
             "rolling_load": {
                 "days_since_prev_race": 7,
                 "races_last_14d": 3,
-                "races_last_30d": 6
+                "races_last_30d": 5
             },
             "prize_scope": "category",
             "race_series_slug": "parchi-sarroch",
             "incomplete_data": false
         },
         {
-            "date": "2025-11-09",
+            "date": "2025-11-08",
             "season": "Anno 2024-25",
             "race_name": "Corri Uri 7.6k",
             "effort_type": "competitive_max",
@@ -1971,8 +1946,8 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 7,
-                "races_last_14d": 2,
+                "days_since_prev_race": 6,
+                "races_last_14d": 3,
                 "races_last_30d": 5
             },
             "prize_scope": "category",
@@ -1996,9 +1971,9 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 0,
-                "races_last_14d": 2,
-                "races_last_30d": 5
+                "days_since_prev_race": 1,
+                "races_last_14d": 3,
+                "races_last_30d": 6
             },
             "prize_scope": "overall",
             "race_series_slug": "corre-putifigari",
@@ -2047,7 +2022,7 @@
             "clinical_context": "",
             "rolling_load": {
                 "days_since_prev_race": 7,
-                "races_last_14d": 3,
+                "races_last_14d": 2,
                 "races_last_30d": 6
             },
             "prize_scope": "overall",
@@ -2385,7 +2360,7 @@
             "race_name": "Corsa Monte Arcosu 14k",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
+            "pos_overall": 36,
             "pos_category": null,
             "podium_prize": false,
             "actual_km": 14.0,
@@ -2394,7 +2369,7 @@
             "avg_pace": null,
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Ecocorsa competitiva senza rilevamento cronometrico individuale.",
             "rolling_load": {
                 "days_since_prev_race": 27,
                 "races_last_14d": 0,
@@ -2402,7 +2377,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "arcosu-monte",
-            "incomplete_data": true
+            "incomplete_data": false
         },
         {
             "date": "2026-05-17",
@@ -2510,7 +2485,7 @@
             "race_name": "Codrongianos Corre 6k",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": null,
+            "pos_overall": 15,
             "pos_category": 6,
             "podium_prize": false,
             "actual_km": 4.53,
