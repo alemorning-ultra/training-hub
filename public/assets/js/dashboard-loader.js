@@ -372,38 +372,6 @@ function BindHistoryControls() {
             a.download = (current_races_payload.athlete_id || "athlete") + "-races-history.json";
             document.body.appendChild(a); a.click(); document.body.removeChild(a);
 
-            if (new_rec.effort_type === "competitive_max") {
-                const miss = [];
-                if (!new_rec.actual_km) miss.push("actual_km");
-                if (!new_rec.best_time_str) miss.push("best_time_str");
-                if (!new_rec.pos_overall) miss.push("pos_overall");
-                if (!new_rec.pos_category && new_rec.prize_scope !== "overall") miss.push("pos_category");
-                if (miss.length > 0) {
-                    const all_inc = [];
-                    for (let idx = 0; idx < current_races_payload.races.length; idx++) {
-                        const rx = current_races_payload.races[idx];
-                        if (rx.effort_type !== "competitive_max") continue;
-                        const mx = [];
-                        if (!rx.actual_km) mx.push("actual_km");
-                        if (!rx.best_time_str) mx.push("best_time_str");
-                        if (!rx.pos_overall) mx.push("pos_overall");
-                        if (!rx.pos_category && rx.prize_scope !== "overall") mx.push("pos_category");
-                        if (mx.length > 0) all_inc.push({ date: rx.date, race_name: rx.race_name, missing_fields: mx, status: "pending" });
-                    }
-                    const miss_payload = {
-                        schema_version: "training-hub-ml-missing-v1",
-                        athlete_id: current_races_payload.athlete_id || "athlete",
-                        last_updated: new Date().toISOString().slice(0, 10),
-                        total_incomplete_races: all_inc.length,
-                        incomplete_races: all_inc
-                    };
-                    const blob2 = new Blob([JSON.stringify(miss_payload, null, 4) + "\n"], { type: "application/json" });
-                    const a2 = document.createElement("a");
-                    a2.href = URL.createObjectURL(blob2);
-                    a2.download = (current_races_payload.athlete_id || "athlete") + "-missing-race-data.json";
-                    document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
-                }
-            }
             form.reset();
         });
     }
