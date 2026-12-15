@@ -40,28 +40,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |-- .github/
 
     |   |-- workflows/
-    |       |-- deploy-pages.yml                    # CI/CD GitHub Pages con cache-busting SHA (deploy da ./public)
-    |-- .vscode/
-
-    |   |-- settings.json                           # Configurazione locale VS Code / Live Server
-    |-- backend/
-
-    |   |-- ml-datasets/
-    |       |-- alemorning-2026-races-training.json # Dataset storico gare ML (non esposto al frontend)
-    |-- docs/
-
-    |   |-- architecture-and-rules.md               # Documentazione tecnica, regole AI & protocolli operativi
-    |   |-- templates/
-    |       |-- ai-rules-template.md                # Template direttive comportamentali AI
-    |       |-- plan-template.json                  # Stampo JSON per nuove gare o cicli forever
-    |       |-- profile-template.json               # Stampo JSON per nuovi atleti
-    |-- public/
-
-    training-hub/
-    |-- .github/
-
-    |   |-- workflows/
-    |       |-- deploy.yml
+    |       |-- deploy-pages.yml
     |-- docs/
 
     |   |-- architecture-and-rules.md
@@ -90,14 +69,14 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |               |-- races-history.json
     |               |-- <year>/
     |                   |-- <race-slug>.json
-    |-- README.md
+    |-- scripts/
 
-    |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (oEmbed)
+    |   |-- sync-youtube-shorts.py
     |   |-- hooks/
-    |       |-- pre-commit                          # Git pre-commit hook (copiare in .git/hooks/pre-commit)
-    |-- .editorconfig                               # Configurazione formattazione (4 spazi, UTF-8, LF)
-    |-- .gitignore                                  # Esclusioni repository Git
-    |-- README.md                                   # Descrizione sintetica del repository
+    |       |-- pre-commit
+    |-- .editorconfig
+    |-- .gitignore
+    |-- README.md
 
 ## 3. Flusso Operativo, Schema Dati ML-Ready & Export PDF
 
