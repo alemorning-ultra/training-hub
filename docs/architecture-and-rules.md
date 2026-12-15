@@ -41,6 +41,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 
     |   |-- workflows/
     |       |-- deploy-pages.yml                    # CI/CD GitHub Pages con cache-busting SHA (deploy da ./public)
+    |-- backend/                                    # Spazio predisposto per futuri script e modelli predittivi AI/ML
     |-- docs/
 
     |   |-- architecture-and-rules.md               # Documentazione tecnica, regole AI & protocolli operativi
@@ -48,6 +49,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |       |-- ai-rules-template.md                # Template direttive comportamentali AI
     |       |-- plan-template.json                  # Stampo JSON per nuove gare o cicli forever
     |       |-- profile-template.json               # Stampo JSON per nuovi atleti
+    |       |-- races-history-template.json         # Stampo JSON storico gare & dataset ML zero-PII
     |-- public/
 
     |   |-- index.html                              # Dashboard multi-atleta, piani, storico gare & medagliere

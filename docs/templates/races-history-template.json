@@ -1,0 +1,34 @@
+{
+    "schema_version": "training-hub-ml-races-v1",
+    "athlete_id": "<athlete-id>",
+    "privacy_status": "anonymized_zero_pii",
+    "last_updated": "YYYY-MM-DD",
+    "total_races": 0,
+    "prized_races": 0,
+    "races": [
+        {
+            "date": "YYYY-MM-DD",
+            "season": "Anno YYYY-YY",
+            "race_name": "Nome Canonico Gara 10k",
+            "race_series_slug": "nome-canonico-gara",
+            "effort_type": "competitive_max",
+            "outcome_category": "completed",
+            "pos_overall": null,
+            "pos_category": null,
+            "podium_prize": false,
+            "prize_scope": null,
+            "actual_km": 10.0,
+            "elevation_d_plus_m": 100,
+            "best_time_str": "00:40:00",
+            "avg_pace": "4:00",
+            "avg_hr_bpm": null,
+            "raced_with_active_pain": false,
+            "rolling_load": {
+                "days_since_prev_race": null,
+                "races_last_14d": 0,
+                "races_last_30d": 0
+            },
+            "clinical_context": ""
+        }
+    ]
+}
