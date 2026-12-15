@@ -309,3 +309,34 @@ footer {
     line-height: 1;
 }
 .clear-search-btn:hover { background: #cbd5e1; color: #0f172a; }
+
+.filter-actions {
+    display: flex;
+    align-items: flex-end;
+    margin-left: auto;
+}
+.btn-download-ai {
+    background: #facc15;
+    color: #1e293b;
+    border: 1px solid #eab308;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+}
+.btn-download-ai:hover {
+    background: #fde047;
+}
+@media (max-width: 768px) {
+    .filter-actions {
+        width: 100%;
+        margin-left: 0;
+    }
+    .btn-download-ai {
+        width: 100%;
+    }
+}

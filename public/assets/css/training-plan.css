@@ -65,33 +65,48 @@ body {
     }
 }
 
-.floating-nav-btn {
-    position: fixed;
-    top: 14px;
-    left: 14px;
+.plan-top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.plan-nav-btn {
+    display: inline-flex;
+    align-items: center;
     background: var(--primary);
     color: #ffffff;
     text-decoration: none;
-    padding: 9px 15px;
+    padding: 7px 14px;
     border-radius: 6px;
+    font-size: 8.6pt;
     font-weight: 700;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    z-index: 9999;
+    transition: background 0.15s ease;
 }
 
-.floating-export-btn {
-    position: fixed;
-    top: 14px;
-    right: 14px;
+.plan-nav-btn:hover {
+    background: #1f4e3d;
+}
+
+.plan-pdf-btn {
+    display: inline-flex;
+    align-items: center;
     background: var(--accent);
     color: #ffffff;
     border: none;
-    padding: 9px 15px;
+    padding: 7px 14px;
     border-radius: 6px;
+    font-size: 8.6pt;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-    z-index: 9999;
+    font-family: inherit;
+    transition: opacity 0.15s ease;
+}
+
+.plan-pdf-btn:hover {
+    opacity: 0.9;
 }
 
 .header {
@@ -352,11 +367,8 @@ tr.row-group-day-6 td { background-color: #f8fafc !important; -webkit-print-colo
         max-width: 100%;
         padding: 10px;
     }
-    .floating-nav-btn,
-    .floating-export-btn {
-        position: static;
-        display: inline-block;
-        margin: 0 6px 10px 0;
+    .plan-nav-btn,
+    .plan-pdf-btn {
         font-size: 13px;
         padding: 8px 12px;
     }
@@ -433,9 +445,12 @@ a.plan-badge:hover {
 }
 .floating-bottom-bar {
     position: fixed;
-    bottom: 12px;
-    right: 12px;
-    left: 12px;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 14px;
     display: flex;
     justify-content: flex-end;
     flex-wrap: wrap;
@@ -445,16 +460,18 @@ a.plan-badge:hover {
 }
 .back-to-schedule-btn,
 .back-to-section-btn,
-.back-to-top-btn {
+.back-to-top-btn,
+.bottom-download-ai-btn {
     pointer-events: auto;
     background: #1e293b;
     color: #ffffff;
     text-decoration: none;
     font-size: 8.2pt;
     font-weight: 700;
-    padding: 7px 11px;
+    padding: 7px 12px;
     border-radius: 20px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.4);
 }
 .back-to-section-btn {
     background: #334155;
@@ -541,7 +558,6 @@ tr.row-group-mob td { background-color: #faf5ff !important; -webkit-print-color-
 .bottom-download-ai-btn {
     background: #facc15;
     color: #1e293b;
-    border: none;
     cursor: pointer;
     font-family: inherit;
 }

@@ -311,8 +311,6 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
             }
             if (!badges.length && r.podium_prize) badges.push('<span class="prize-badge">&#127942; Premiato</span>');
             pos_html = '<div class="pos-badges-wrap">' + badges.join("") + '</div>';
-        } else if (r.effort_type === "dnf") {
-            pos_html = '<span class="dnf-badge">DNF</span>';
         } else if (r.effort_type === "pacer_duty") {
             pos_html = '<span class="badge badge-archive">Pacer</span>';
         }
@@ -331,6 +329,18 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
 }
 
 function BindHistoryControls() {
+    const dev_btn = document.getElementById("download-dev-context-btn");
+    if (dev_btn) {
+        dev_btn.addEventListener("click", async function () {
+            const ath_sel = document.getElementById("athlete-select");
+            const ath_id = ath_sel ? ath_sel.value : FALLBACK_ATHLETE_ID;
+            if (typeof ExportDevContext === "function") {
+                await ExportDevContext(ath_id);
+                dev_btn.textContent = "Scaricato!";
+                setTimeout(function () { dev_btn.textContent = "Scarica Contesto Dev"; }, 2200);
+            }
+        });
+    }
     const toggle_btn = document.getElementById("toggle-races-btn");
     const prizes_btn = document.getElementById("toggle-prizes-only-btn");
     const panel = document.getElementById("races-history-panel");
@@ -378,7 +388,8 @@ function BindHistoryControls() {
                 avg_pace: document.getElementById("rf-pace").value.trim() || null,
                 avg_hr_bpm: null,
                 raced_with_active_pain: document.getElementById("rf-pain").checked,
-                clinical_context: document.getElementById("rf-note").value.trim()
+                clinical_context: document.getElementById("rf-note").value.trim(),
+                incomplete_data: !(document.getElementById("rf-km").value && document.getElementById("rf-time").value.trim()) && document.getElementById("rf-effort").value !== "dnf" && document.getElementById("rf-effort").value !== "dns"
             };
             current_races_payload.races.push(new_rec);
             current_races_payload.races.sort(function (a, b) { return a.date.localeCompare(b.date); });

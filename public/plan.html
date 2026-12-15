@@ -7,10 +7,11 @@
     <link rel="stylesheet" href="assets/css/training-plan.css">
 </head>
 <body>
-    <a class="no-print floating-nav-btn" href="index.html">&larr; Dashboard</a>
-    <button class="no-print floating-export-btn" onclick="window.print()">Esporta PDF</button>
-
     <div class="container" id="plan-root">
+        <div class="no-print plan-top-actions">
+            <a class="plan-nav-btn" href="index.html">&larr; Dashboard</a>
+            <button type="button" class="plan-pdf-btn" onclick="window.print()">Esporta PDF</button>
+        </div>
         <div class="header">
             <h1 id="plan-title">Caricamento piano...</h1>
             <p class="sub" id="plan-subtitle"></p>
@@ -36,6 +37,7 @@
 
     <script src="assets/js/app.js"></script>
     <script src="assets/js/fit-workout-encoder.js"></script>
+    <script src="assets/js/context-exporter.js"></script>
     <script src="assets/js/plan-loader.js"></script>
     <div class="no-print floating-bottom-bar"><button type="button" class="back-to-section-btn bottom-download-ai-btn" title="Scarica file contesto aggiornato per chat AI">Scarica Contesto AI</button><a href="#today-workout" class="back-to-schedule-btn" title="Vai agli allenamenti">Allenamenti</a><a href="#section-nutrition" class="back-to-section-btn" title="Vai a Dieta">Dieta</a><a href="#" class="back-to-top-btn" title="Torna ad inizio pagina">Inizio &uarr;</a></div>
 </body>
