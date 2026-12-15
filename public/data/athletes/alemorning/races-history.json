@@ -1,7 +1,7 @@
 {
     "schema_version": "training-hub-ml-races-v1",
     "athlete_id": "alemorning",
-    "total_races": 117,
+    "total_races": 116,
     "prized_races": 41,
     "races": [
         {
@@ -2288,22 +2288,22 @@
             "date": "2026-04-19",
             "season": "Anno 2025-26",
             "race_name": "Nora Mountain Trail 42k",
-            "effort_type": "competitive_max",
-            "outcome_category": "completed",
-            "pos_overall": 19,
+            "effort_type": "dns",
+            "outcome_category": "injury_dns",
+            "pos_overall": null,
             "pos_category": null,
             "podium_prize": false,
-            "actual_km": 42.0,
+            "actual_km": null,
             "elevation_d_plus_m": null,
             "best_time_str": null,
             "avg_pace": null,
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "DNS (non partito per infortunio post-Marganai 100K Marzo 2026).",
             "rolling_load": {
-                "days_since_prev_race": 13,
-                "races_last_14d": 1,
-                "races_last_30d": 1
+                "days_since_prev_race": null,
+                "races_last_14d": 0,
+                "races_last_30d": 0
             },
             "prize_scope": null,
             "race_series_slug": "mountain-nora-trail"
@@ -2325,9 +2325,9 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 14,
-                "races_last_14d": 1,
-                "races_last_30d": 2
+                "days_since_prev_race": 27,
+                "races_last_14d": 0,
+                "races_last_30d": 1
             },
             "prize_scope": null,
             "race_series_slug": "arcosu-monte"
@@ -2351,7 +2351,7 @@
             "rolling_load": {
                 "days_since_prev_race": 14,
                 "races_last_14d": 1,
-                "races_last_30d": 2
+                "races_last_30d": 1
             },
             "prize_scope": "category",
             "race_series_slug": "pattada-trail-wild"

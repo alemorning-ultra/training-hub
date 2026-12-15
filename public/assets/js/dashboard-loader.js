@@ -246,13 +246,14 @@ function RenderRacesHistoryTable(selected_year) {
         return yr_ok && pr_ok;
     }).slice().reverse();
 
-    const prizes_cnt = filtered.filter(function (r) { return r.podium_prize; }).length;
-    const dnf_cnt = filtered.filter(function (r) { return r.effort_type === "dnf"; }).length;
-    const tot_km = filtered.reduce(function (acc, r) { return acc + (Number(r.actual_km) || 0); }, 0);
-    const tot_dplus = filtered.reduce(function (acc, r) { return acc + (Number(r.elevation_d_plus_m) || 0); }, 0);
+    const run_filtered = filtered.filter(function (r) { return r.effort_type !== "dns"; });
+    const prizes_cnt = run_filtered.filter(function (r) { return r.podium_prize; }).length;
+    const dnf_cnt = run_filtered.filter(function (r) { return r.effort_type === "dnf"; }).length;
+    const tot_km = run_filtered.reduce(function (acc, r) { return acc + (Number(r.actual_km) || 0); }, 0);
+    const tot_dplus = run_filtered.reduce(function (acc, r) { return acc + (Number(r.elevation_d_plus_m) || 0); }, 0);
     if (kpi_bar) {
         kpi_bar.innerHTML =
-            '<div class="stat-pill"><span>Gare Visualizzate</span><strong>' + filtered.length + '</strong></div>' +
+            '<div class="stat-pill"><span>Gare Disputate</span><strong>' + run_filtered.length + '</strong></div>' +
             '<div class="stat-pill" style="border-left-color:#f59e0b;"><span>Premiazioni / Podi &#127942;</span><strong>' + prizes_cnt + '</strong></div>' +
             '<div class="stat-pill" style="border-left-color:#dc2626;"><span>Ritiri (DNF)</span><strong>' + dnf_cnt + '</strong></div>' +
             '<div class="stat-pill"><span>Distanza &amp; D+ Gara</span><strong>' + tot_km.toFixed(1) + ' km &bull; ' + tot_dplus.toLocaleString("it-IT") + ' m D+</strong></div>';
@@ -266,7 +267,9 @@ function RenderRacesHistoryTable(selected_year) {
         else if (r.effort_type === "dnf") tr.className = "race-row-dnf";
 
         let pos_html = "&mdash;";
-        if (r.effort_type === "dnf") {
+        if (r.effort_type === "dns") {
+            pos_html = '<span class="dns-badge">DNS</span>';
+        } else if (r.effort_type === "dnf") {
             pos_html = '<span class="dnf-badge">DNF</span>';
         } else if (r.pos_overall || r.pos_category || r.podium_prize) {
             const badges = [];

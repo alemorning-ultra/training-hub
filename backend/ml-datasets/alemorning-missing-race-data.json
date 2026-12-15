@@ -2,7 +2,7 @@
     "schema_version": "training-hub-ml-missing-v1",
     "athlete_id": "alemorning",
     "last_updated": "2026-12-15",
-    "total_incomplete_races": 38,
+    "total_incomplete_races": 37,
     "incomplete_races": [
         {
             "date": "2023-03-26",
@@ -317,16 +317,6 @@
             "date": "2026-02-22",
             "race_name": "Limbara Trail 32k",
             "missing_fields": [
-                "pos_category"
-            ],
-            "status": "pending",
-            "source": "historical_archive_2022_2026"
-        },
-        {
-            "date": "2026-04-19",
-            "race_name": "Nora Mountain Trail 42k",
-            "missing_fields": [
-                "best_time_str",
                 "pos_category"
             ],
             "status": "pending",

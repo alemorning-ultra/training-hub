@@ -42,7 +42,8 @@
     </div>
 
     <div id="races-history-panel" style="display:none;">
-        <div id="races-kpi-bar" class="stats-bar" style="margin-bottom:14px;"></div>
+        <div id="races-kpi-bar" class="stats-bar" style="margin-bottom:12px;"></div>
+        <div class="search-bar-wrap"><input type="search" id="race-search-input" class="search-race-input" placeholder="&#128269; Cerca gara per nome (es. Marganai, Uta, 10k)..."></div>
         <details class="race-form-box">
             <summary>+ Registra Nuova Gara Terminata (Aggiorna Dataset ML)</summary>
             <form id="new-race-form" class="race-form-grid">
@@ -53,6 +54,7 @@
                     <option value="pacer_duty">Servizio Pacer / Scopa</option>
                     <option value="social_companion">Accompagnamento / Non Comp.</option>
                     <option value="dnf">Ritiro (DNF)</option>
+                    <option value="dns">Non Partito (DNS)</option>
                 </select>
                 <select id="rf-outcome">
                     <option value="completed">Completata (Finisher)</option>

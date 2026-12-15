@@ -256,3 +256,32 @@ footer {
 .prize-bronze { background: linear-gradient(135deg, #c27849, #9a5b32); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
 .prize-other { background: #1e6b52; color: #fff; }
 .prize-badge { display: inline-block; font-weight: 700; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+
+@media (max-width: 768px) {
+    .races-table thead { display: none; }
+    .races-table, .races-table tbody { display: block; width: 100%; }
+    .races-table tr {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 12px;
+        border-bottom: 1px solid #cbd5e1;
+        gap: 6px;
+    }
+    .races-table td {
+        border: none;
+        padding: 0;
+        display: block;
+    }
+    .races-table td:nth-child(1) { order: 1; font-size: 0.76rem; color: var(--muted); }
+    .races-table td:nth-child(5) { order: 2; margin-left: auto; }
+    .races-table td:nth-child(2) { order: 3; width: 100%; font-size: 0.9rem; margin: 2px 0; }
+    .races-table td:nth-child(3) { order: 4; font-size: 0.78rem; color: var(--slate); }
+    .races-table td:nth-child(4) { order: 5; font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-left: auto; }
+    .race-form-grid { grid-template-columns: 1fr; gap: 8px; }
+}
+
+.search-bar-wrap { margin-bottom: 12px; }
+.search-bar-wrap .search-race-input { width: 100%; box-sizing: border-box; padding: 9px 14px; font-size: 0.86rem; }
+.dns-badge { display: inline-block; background: #64748b; color: #fff; font-weight: 700; font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; }
