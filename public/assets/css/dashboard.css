@@ -225,3 +225,34 @@ footer {
     color: var(--muted);
     margin: 40px 0 24px 0;
 }
+
+.history-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 28px 0 14px 0; }
+.history-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-secondary, .btn-gold { border: none; border-radius: 6px; padding: 8px 14px; font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
+.btn-secondary { background: var(--primary); color: #fff; }
+.btn-secondary:hover { background: #1f4e3d; }
+.btn-gold { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+.btn-gold.active { background: #f59e0b; color: #fff; }
+.race-form-box { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; }
+.race-form-box summary { font-weight: 700; font-size: 0.86rem; color: var(--primary); cursor: pointer; }
+.race-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+.race-form-grid input, .race-form-grid select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.84rem; font-family: inherit; }
+.chk-lbl { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--slate); }
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; }
+.races-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+.races-table th { background: var(--primary); color: #fff; text-align: left; padding: 10px 12px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.4px; }
+.races-table td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+.race-row-prize { background: #fef9c3; }
+.race-row-prize td:first-child { border-left: 4px solid #f59e0b; }
+.race-row-dnf { background: #fef2f2; }
+.prize-badge { display: inline-block; background: #f59e0b; color: #fff; font-weight: 700; font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; }
+.dnf-badge { display: inline-block; background: #dc2626; color: #fff; font-weight: 700; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; }
+.race-note-sub { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+.pos-badges-wrap { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; white-space: nowrap; }
+.pos-badge-neutral { display: inline-block; background: #e2e8f0; color: #334155; font-weight: 700; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.prize-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+.prize-silver { background: linear-gradient(135deg, #94a3b8, #64748b); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+.prize-bronze { background: linear-gradient(135deg, #c27849, #9a5b32); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+.prize-other { background: #1e6b52; color: #fff; }
+.prize-badge { display: inline-block; font-weight: 700; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }

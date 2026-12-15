@@ -1,3 +1,12 @@
+function BuildPrizeBadgeHtml(pos_num, label_suffix) {
+    let cls = "prize-other";
+    let icon = "&#127941;";
+    if (pos_num === 1) { cls = "prize-gold"; icon = "&#129351;"; }
+    else if (pos_num === 2) { cls = "prize-silver"; icon = "&#129352;"; }
+    else if (pos_num === 3) { cls = "prize-bronze"; icon = "&#129353;"; }
+    return '<span class="prize-badge ' + cls + '">' + icon + ' ' + pos_num + '&deg; ' + label_suffix + '</span>';
+}
+
 const ATHLETES_INDEX_PATH = "data/athletes/index.json";
 const FALLBACK_ATHLETE_ID = "alemorning";
 const DEFAULT_SEASON_YEAR = "all";
@@ -61,6 +70,11 @@ function PopulateYearSelector(plans_list) {
     for (let index = 0; index < plans_list.length; index++) {
         if (plans_list[index].season_year) {
             years_set.add(String(plans_list[index].season_year));
+        }
+    }
+    if (current_races_payload && Array.isArray(current_races_payload.races)) {
+        for (let r = 0; r < current_races_payload.races.length; r++) {
+            if (current_races_payload.races[r].date) years_set.add(current_races_payload.races[r].date.slice(0, 4));
         }
     }
 
@@ -160,9 +174,11 @@ async function LoadAthleteProfile(athlete_id) {
                 " (" + current_profile_data.personal_info.club + ")";
         }
 
+        await LoadRacesHistory(athlete_id);
         PopulateYearSelector(current_profile_data.plans || []);
         RenderQuickStatsBar(current_profile_data);
         RenderPlansGrid(current_profile_data.plans || [], DEFAULT_SEASON_YEAR);
+        RenderRacesHistoryTable(DEFAULT_SEASON_YEAR);
     } catch (error) {
         const grid_container = document.getElementById("plans-grid");
         if (grid_container) {
@@ -173,6 +189,7 @@ async function LoadAthleteProfile(athlete_id) {
 }
 
 window.addEventListener("DOMContentLoaded", async function () {
+    BindHistoryControls();
     const initial_athlete_id = await PopulateAthleteSelector();
     await LoadAthleteProfile(initial_athlete_id);
 
@@ -188,7 +205,179 @@ window.addEventListener("DOMContentLoaded", async function () {
         year_select.addEventListener("change", function (event) {
             if (current_profile_data) {
                 RenderPlansGrid(current_profile_data.plans || [], event.target.value);
+                RenderRacesHistoryTable(event.target.value);
             }
         });
     }
 });
+
+
+let current_races_payload = null;
+let show_prizes_only = false;
+
+async function LoadRacesHistory(athlete_id) {
+    try {
+        const res = await fetch("data/athletes/" + athlete_id + "/races-history.json");
+        if (!res.ok) { current_races_payload = { athlete_id: athlete_id, races: [] }; return; }
+        current_races_payload = await res.json();
+    } catch (e) {
+        current_races_payload = { athlete_id: athlete_id, races: [] };
+    }
+}
+
+function RenderRacesHistoryTable(selected_year) {
+    const tbody = document.getElementById("races-tbody");
+    const kpi_bar = document.getElementById("races-kpi-bar");
+    if (!tbody || !current_races_payload) return;
+    const all_races = current_races_payload.races || [];
+    const filtered = all_races.filter(function (r) {
+        const yr_ok = selected_year === "all" || (r.date && r.date.startsWith(String(selected_year)));
+        const pr_ok = !show_prizes_only || Boolean(r.podium_prize);
+        return yr_ok && pr_ok;
+    }).slice().reverse();
+
+    const prizes_cnt = filtered.filter(function (r) { return r.podium_prize; }).length;
+    const dnf_cnt = filtered.filter(function (r) { return r.effort_type === "dnf"; }).length;
+    const tot_km = filtered.reduce(function (acc, r) { return acc + (Number(r.actual_km) || 0); }, 0);
+    const tot_dplus = filtered.reduce(function (acc, r) { return acc + (Number(r.elevation_d_plus_m) || 0); }, 0);
+    if (kpi_bar) {
+        kpi_bar.innerHTML =
+            '<div class="stat-pill"><span>Gare Visualizzate</span><strong>' + filtered.length + '</strong></div>' +
+            '<div class="stat-pill" style="border-left-color:#f59e0b;"><span>Premiazioni / Podi &#127942;</span><strong>' + prizes_cnt + '</strong></div>' +
+            '<div class="stat-pill" style="border-left-color:#dc2626;"><span>Ritiri (DNF)</span><strong>' + dnf_cnt + '</strong></div>' +
+            '<div class="stat-pill"><span>Distanza &amp; D+ Gara</span><strong>' + tot_km.toFixed(1) + ' km &bull; ' + tot_dplus.toLocaleString("it-IT") + ' m D+</strong></div>';
+    }
+
+    tbody.innerHTML = "";
+    for (let i = 0; i < filtered.length; i++) {
+        const r = filtered[i];
+        const tr = document.createElement("tr");
+        if (r.podium_prize) tr.className = "race-row-prize";
+        else if (r.effort_type === "dnf") tr.className = "race-row-dnf";
+
+        let pos_html = "&mdash;";
+        if (r.pos_overall || r.pos_category || r.podium_prize) {
+            const badges = [];
+            const is_ov_prize = r.podium_prize && r.prize_scope === "overall";
+            const is_cat_prize = r.podium_prize && r.prize_scope === "category";
+            if (r.pos_overall) {
+                badges.push(is_ov_prize
+                    ? BuildPrizeBadgeHtml(r.pos_overall, "Ass.")
+                    : '<span class="pos-badge-neutral">' + r.pos_overall + '&deg; Ass.</span>');
+            }
+            if (r.pos_category) {
+                badges.push(is_cat_prize
+                    ? BuildPrizeBadgeHtml(r.pos_category, "Cat.")
+                    : '<span class="pos-badge-neutral">' + r.pos_category + '&deg; Cat.</span>');
+            }
+            if (!badges.length && r.podium_prize) badges.push('<span class="prize-badge">&#127942; Premiato</span>');
+            pos_html = '<div class="pos-badges-wrap">' + badges.join("") + '</div>';
+        } else if (r.effort_type === "dnf") {
+            pos_html = '<span class="dnf-badge">DNF</span>';
+        } else if (r.effort_type === "pacer_duty") {
+            pos_html = '<span class="badge badge-archive">Pacer</span>';
+        }
+
+        const dist_txt = (r.actual_km ? r.actual_km + " km" : "N/D") + (r.elevation_d_plus_m ? " &bull; " + r.elevation_d_plus_m + " m D+" : "");
+        const time_txt = (r.best_time_str || "N/D") + (r.avg_pace ? " (" + r.avg_pace + "/km)" : "");
+        tr.innerHTML =
+            "<td><strong>" + FormatItalianDate(r.date) + "</strong></td>" +
+            "<td><strong>" + r.race_name + "</strong></td>" +
+            "<td>" + dist_txt + "</td>" +
+            "<td>" + time_txt + "</td>" +
+            "<td>" + pos_html + "</td>";
+        tbody.appendChild(tr);
+    }
+}
+
+function BindHistoryControls() {
+    const toggle_btn = document.getElementById("toggle-races-btn");
+    const prizes_btn = document.getElementById("toggle-prizes-only-btn");
+    const panel = document.getElementById("races-history-panel");
+    const form = document.getElementById("new-race-form");
+    if (toggle_btn && panel) {
+        toggle_btn.addEventListener("click", function () {
+            const is_open = panel.style.display !== "none";
+            panel.style.display = is_open ? "none" : "block";
+            toggle_btn.textContent = is_open ? "Mostra Storico Gare" : "Nascondi Storico Gare";
+            if (prizes_btn) prizes_btn.style.display = is_open ? "none" : "inline-block";
+            if (!is_open) RenderRacesHistoryTable(document.getElementById("year-select").value);
+        });
+    }
+    if (prizes_btn) {
+        prizes_btn.addEventListener("click", function () {
+            show_prizes_only = !show_prizes_only;
+            prizes_btn.classList.toggle("active", show_prizes_only);
+            RenderRacesHistoryTable(document.getElementById("year-select").value);
+        });
+    }
+    if (form) {
+        form.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            if (!current_races_payload) return;
+            const d_val = document.getElementById("rf-date").value;
+            const new_rec = {
+                date: d_val,
+                season: "Anno " + d_val.slice(0, 4),
+                race_name: document.getElementById("rf-name").value.trim(),
+                effort_type: document.getElementById("rf-effort").value,
+                outcome_category: document.getElementById("rf-outcome").value,
+                pos_overall: parseInt(document.getElementById("rf-pos-all").value, 10) || null,
+                pos_category: parseInt(document.getElementById("rf-pos-cat").value, 10) || null,
+                prize_scope: document.getElementById("rf-prize-scope").value === "none" ? null : document.getElementById("rf-prize-scope").value,
+                podium_prize: document.getElementById("rf-prize-scope").value !== "none",
+                actual_km: parseFloat(document.getElementById("rf-km").value) || null,
+                elevation_d_plus_m: parseInt(document.getElementById("rf-dplus").value, 10) || null,
+                best_time_str: document.getElementById("rf-time").value.trim() || null,
+                avg_pace: document.getElementById("rf-pace").value.trim() || null,
+                avg_hr_bpm: null,
+                raced_with_active_pain: document.getElementById("rf-pain").checked,
+                clinical_context: document.getElementById("rf-note").value.trim()
+            };
+            current_races_payload.races.push(new_rec);
+            current_races_payload.races.sort(function (a, b) { return a.date.localeCompare(b.date); });
+            current_races_payload.total_races = current_races_payload.races.length;
+            current_races_payload.prized_races = current_races_payload.races.filter(function (x) { return x.podium_prize; }).length;
+            RenderRacesHistoryTable(document.getElementById("year-select").value);
+            const blob = new Blob([JSON.stringify(current_races_payload, null, 4) + "\n"], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = (current_races_payload.athlete_id || "athlete") + "-races-history.json";
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+
+            if (new_rec.effort_type === "competitive_max") {
+                const miss = [];
+                if (!new_rec.actual_km) miss.push("actual_km");
+                if (!new_rec.best_time_str) miss.push("best_time_str");
+                if (!new_rec.pos_overall) miss.push("pos_overall");
+                if (!new_rec.pos_category && new_rec.prize_scope !== "overall") miss.push("pos_category");
+                if (miss.length > 0) {
+                    const all_inc = [];
+                    for (let idx = 0; idx < current_races_payload.races.length; idx++) {
+                        const rx = current_races_payload.races[idx];
+                        if (rx.effort_type !== "competitive_max") continue;
+                        const mx = [];
+                        if (!rx.actual_km) mx.push("actual_km");
+                        if (!rx.best_time_str) mx.push("best_time_str");
+                        if (!rx.pos_overall) mx.push("pos_overall");
+                        if (!rx.pos_category && rx.prize_scope !== "overall") mx.push("pos_category");
+                        if (mx.length > 0) all_inc.push({ date: rx.date, race_name: rx.race_name, missing_fields: mx, status: "pending" });
+                    }
+                    const miss_payload = {
+                        schema_version: "training-hub-ml-missing-v1",
+                        athlete_id: current_races_payload.athlete_id || "athlete",
+                        last_updated: new Date().toISOString().slice(0, 10),
+                        total_incomplete_races: all_inc.length,
+                        incomplete_races: all_inc
+                    };
+                    const blob2 = new Blob([JSON.stringify(miss_payload, null, 4) + "\n"], { type: "application/json" });
+                    const a2 = document.createElement("a");
+                    a2.href = URL.createObjectURL(blob2);
+                    a2.download = (current_races_payload.athlete_id || "athlete") + "-missing-race-data.json";
+                    document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
+                }
+            }
+            form.reset();
+        });
+    }
+}
