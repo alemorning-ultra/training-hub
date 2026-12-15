@@ -82,7 +82,7 @@
         {
             "date": "2023-03-26",
             "season": "Anno 2022-23",
-            "race_name": "Gran Fondo del Sulcis 25k",
+            "race_name": "Gran Fondo del Sulcis",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 35,
@@ -107,7 +107,7 @@
         {
             "date": "2023-04-02",
             "season": "Anno 2022-23",
-            "race_name": "Cagliari Vivicittà 10k",
+            "race_name": "Cagliari Vivicittà",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 21,
@@ -132,7 +132,7 @@
         {
             "date": "2023-04-16",
             "season": "Anno 2022-23",
-            "race_name": "Trail della Sella 22k",
+            "race_name": "Trail della Sella",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 9,
@@ -207,7 +207,7 @@
         {
             "date": "2023-05-21",
             "season": "Anno 2022-23",
-            "race_name": "Cagliari Joint Run 10k",
+            "race_name": "Cagliari Joint Run",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 69,
@@ -232,7 +232,7 @@
         {
             "date": "2023-05-28",
             "season": "Anno 2022-23",
-            "race_name": "Elighes Uttiosos Spring Trail 16k",
+            "race_name": "Elighes Uttiosos Spring Trail",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 29,
@@ -282,7 +282,7 @@
         {
             "date": "2023-06-24",
             "season": "Anno 2022-23",
-            "race_name": "Capu Mannu Trail Running 15k",
+            "race_name": "Capu Mannu Trail Running",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 15,
@@ -307,7 +307,7 @@
         {
             "date": "2023-07-02",
             "season": "Anno 2022-23",
-            "race_name": "Esterzili in Corsa 10k",
+            "race_name": "Esterzili in Corsa",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 16,
@@ -332,7 +332,7 @@
         {
             "date": "2023-08-19",
             "season": "Anno 2022-23",
-            "race_name": "Villanova dal Mare alla Montagna 18k",
+            "race_name": "Villanova dal Mare alla Montagna",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 157,
@@ -357,7 +357,7 @@
         {
             "date": "2023-09-10",
             "season": "Anno 2022-23",
-            "race_name": "Qurri Quartu 7k",
+            "race_name": "Qurri Quartu",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 13,
@@ -407,7 +407,7 @@
         {
             "date": "2023-09-24",
             "season": "Anno 2022-23",
-            "race_name": "Trail delle Miniere Iglesias 28k",
+            "race_name": "Trail delle Miniere Iglesias",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 5,
@@ -426,7 +426,7 @@
                 "races_last_30d": 2
             },
             "prize_scope": "overall",
-            "race_series_slug": "iglesias-miniere-trail",
+            "race_series_slug": "miniere-trail",
             "incomplete_data": false
         },
         {
@@ -476,13 +476,13 @@
                 "races_last_30d": 4
             },
             "prize_scope": null,
-            "race_series_slug": "oliena-sky-supramonte-trail",
+            "race_series_slug": "oliena-sky-trail",
             "incomplete_data": false
         },
         {
             "date": "2023-10-29",
             "season": "Anno 2022-23",
-            "race_name": "Miners Trail 30k",
+            "race_name": "Miners Trail",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 8,
@@ -507,7 +507,7 @@
         {
             "date": "2023-11-05",
             "season": "Anno 2022-23",
-            "race_name": "Corri Molentargius 12k",
+            "race_name": "Corri Molentargius",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 16,
@@ -557,7 +557,7 @@
         {
             "date": "2023-11-19",
             "season": "Anno 2022-23",
-            "race_name": "Maratonina Città di Uta 21k",
+            "race_name": "Maratonina Città di Uta",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 39,
@@ -607,7 +607,7 @@
         {
             "date": "2023-12-10",
             "season": "Anno 2022-23",
-            "race_name": "Trail la Maddalena 22k",
+            "race_name": "Trail la Maddalena",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 12,
@@ -632,7 +632,7 @@
         {
             "date": "2024-02-11",
             "season": "Anno 2023-24",
-            "race_name": "Trail delle Miniere 46k",
+            "race_name": "Trail delle Miniere",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 11,
@@ -682,7 +682,7 @@
         {
             "date": "2024-02-25",
             "season": "Anno 2023-24",
-            "race_name": "Trail di Capoterra 35k",
+            "race_name": "Trail di Capoterra",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 10,
@@ -707,7 +707,7 @@
         {
             "date": "2024-03-17",
             "season": "Anno 2023-24",
-            "race_name": "Trail del Marganai 95k",
+            "race_name": "Trail del Marganai",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 23,
@@ -732,7 +732,7 @@
         {
             "date": "2024-04-13",
             "season": "Anno 2023-24",
-            "race_name": "Trail del Fluminese 64k",
+            "race_name": "Trail del Fluminese",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 9,
@@ -757,14 +757,14 @@
         {
             "date": "2024-04-21",
             "season": "Anno 2023-24",
-            "race_name": "Villacidro Skyrace 21k",
+            "race_name": "Villacidro Skyrace",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 45,
             "pos_category": 10,
             "podium_prize": false,
             "actual_km": 21.0,
-            "elevation_d_plus_m": null,
+            "elevation_d_plus_m": 1500,
             "best_time_str": "03:30:07",
             "avg_pace": "10:00",
             "avg_hr_bpm": null,
@@ -782,7 +782,7 @@
         {
             "date": "2024-05-02",
             "season": "Anno 2023-24",
-            "race_name": "Trail Castelsardo 25k",
+            "race_name": "Trail Castelsardo",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 11,
@@ -832,7 +832,7 @@
         {
             "date": "2024-05-24",
             "season": "Anno 2023-24",
-            "race_name": "Ellighes Uttiosos 26k",
+            "race_name": "Ellighes Uttiosos",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 26,
@@ -857,7 +857,7 @@
         {
             "date": "2024-06-02",
             "season": "Anno 2023-24",
-            "race_name": "Lago di Corsa Villacidro 11k",
+            "race_name": "Lago di Corsa Villacidro",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 148,
@@ -882,7 +882,7 @@
         {
             "date": "2024-06-29",
             "season": "Anno 2023-24",
-            "race_name": "Capo Mannu Sunset 16k",
+            "race_name": "Capo Mannu Sunset",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 25,
@@ -951,13 +951,13 @@
                 "races_last_30d": 0
             },
             "prize_scope": null,
-            "race_series_slug": "mare-montagna",
+            "race_series_slug": "mare-montagna-villanova",
             "incomplete_data": false
         },
         {
             "date": "2024-09-07",
             "season": "Anno 2023-24",
-            "race_name": "Urban Trail 10k",
+            "race_name": "Urban Trail",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 165,
@@ -976,13 +976,13 @@
                 "races_last_30d": 1
             },
             "prize_scope": null,
-            "race_series_slug": "trail-urban",
+            "race_series_slug": "cagliari-trail-urban",
             "incomplete_data": false
         },
         {
             "date": "2024-09-15",
             "season": "Anno 2023-24",
-            "race_name": "Trail di San Benedetto 32k",
+            "race_name": "Trail di San Benedetto",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 21,
@@ -1026,20 +1026,20 @@
                 "races_last_30d": 2
             },
             "prize_scope": null,
-            "race_series_slug": "assemini-ceramica",
+            "race_series_slug": "assemini-mezza",
             "incomplete_data": false
         },
         {
             "date": "2024-10-13",
             "season": "Anno 2023-24",
-            "race_name": "XTERRA Sardegna 45k",
+            "race_name": "XTERRA Sardegna",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 2,
             "pos_category": null,
             "podium_prize": true,
             "actual_km": 45.0,
-            "elevation_d_plus_m": null,
+            "elevation_d_plus_m": 1800,
             "best_time_str": "06:17:19",
             "avg_pace": "8:23",
             "avg_hr_bpm": null,
@@ -1057,7 +1057,7 @@
         {
             "date": "2024-11-09",
             "season": "Anno 2023-24",
-            "race_name": "Baggy Run 5k",
+            "race_name": "Baggy Run",
             "effort_type": "non_competitive",
             "outcome_category": "completed",
             "pos_overall": null,
@@ -1082,7 +1082,7 @@
         {
             "date": "2024-11-10",
             "season": "Anno 2023-24",
-            "race_name": "Nureci Corre 17k",
+            "race_name": "Nureci Corre",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": null,
@@ -1107,7 +1107,7 @@
         {
             "date": "2024-12-01",
             "season": "Anno 2023-24",
-            "race_name": "Cagliari Respira 21k",
+            "race_name": "Cagliari Respira",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 536,
@@ -1157,7 +1157,7 @@
         {
             "date": "2025-02-09",
             "season": "Anno 2024-25",
-            "race_name": "Trail delle Miniere 50k",
+            "race_name": "Trail delle Miniere",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 20,
@@ -1182,14 +1182,14 @@
         {
             "date": "2025-02-23",
             "season": "Anno 2024-25",
-            "race_name": "Correndo a is Cioffus Ix Trail di Capoterra 35k",
+            "race_name": "Correndo a is Cioffus Ix Trail di Capoterra",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 23,
             "pos_category": 11,
             "podium_prize": false,
             "actual_km": 35.0,
-            "elevation_d_plus_m": null,
+            "elevation_d_plus_m": 1500,
             "best_time_str": "04:39:36",
             "avg_pace": "7:59",
             "avg_hr_bpm": null,
@@ -1207,7 +1207,7 @@
         {
             "date": "2025-03-08",
             "season": "Anno 2024-25",
-            "race_name": "Trail del Marganai 100k",
+            "race_name": "Trail del Marganai",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 37,
@@ -1307,14 +1307,14 @@
         {
             "date": "2025-05-18",
             "season": "Anno 2024-25",
-            "race_name": "Pattada Wild Trail 24k",
+            "race_name": "Pattada Wild Trail",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 37,
             "pos_category": 10,
             "podium_prize": false,
             "actual_km": 24.0,
-            "elevation_d_plus_m": null,
+            "elevation_d_plus_m": 1350,
             "best_time_str": "4:17:48",
             "avg_pace": "10:44",
             "avg_hr_bpm": null,
@@ -1332,7 +1332,7 @@
         {
             "date": "2025-05-24",
             "season": "Anno 2024-25",
-            "race_name": "Happyrun Molentargius 6k",
+            "race_name": "Happyrun Molentargius",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 14,
@@ -1357,7 +1357,7 @@
         {
             "date": "2025-05-25",
             "season": "Anno 2024-25",
-            "race_name": "Giba di Corsa 10k",
+            "race_name": "Giba di Corsa",
             "effort_type": "non_competitive",
             "outcome_category": "completed",
             "pos_overall": null,
@@ -1432,7 +1432,7 @@
         {
             "date": "2025-06-14",
             "season": "Anno 2024-25",
-            "race_name": "Terralba Corre 6.6k",
+            "race_name": "Terralba Corre",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 17,
@@ -1457,7 +1457,7 @@
         {
             "date": "2025-06-15",
             "season": "Anno 2024-25",
-            "race_name": "Muliniadi 5k",
+            "race_name": "Muliniadi",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 11,
@@ -1482,7 +1482,7 @@
         {
             "date": "2025-06-21",
             "season": "Anno 2024-25",
-            "race_name": "Pabillonis 7k",
+            "race_name": "Pabillonis",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 40,
@@ -1507,7 +1507,7 @@
         {
             "date": "2025-07-05",
             "season": "Anno 2024-25",
-            "race_name": "Villanova Monteleone 18k",
+            "race_name": "Villanova Monteleone",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 134,
@@ -1532,7 +1532,7 @@
         {
             "date": "2025-07-13",
             "season": "Anno 2024-25",
-            "race_name": "Codrongianos Corre 6k",
+            "race_name": "Codrongianos Corre",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 9,
@@ -1582,7 +1582,7 @@
         {
             "date": "2025-08-03",
             "season": "Anno 2024-25",
-            "race_name": "Vigne e Cultura Sant’antonio di Santadi (arbus) 6k",
+            "race_name": "Vigne e Cultura Sant’antonio di Santadi (arbus)",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 6,
@@ -1607,7 +1607,7 @@
         {
             "date": "2025-08-10",
             "season": "Anno 2024-25",
-            "race_name": "Corri Limbara 6k",
+            "race_name": "Corri Limbara",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 25,
@@ -1632,7 +1632,7 @@
         {
             "date": "2025-08-17",
             "season": "Anno 2024-25",
-            "race_name": "Esterzili Trail 21k",
+            "race_name": "Esterzili Trail",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 17,
@@ -1657,7 +1657,7 @@
         {
             "date": "2025-09-06",
             "season": "Anno 2024-25",
-            "race_name": "Marcialonga Terralbese 13k",
+            "race_name": "Marcialonga Terralbese",
             "effort_type": "competitive_max",
             "outcome_category": "viral_gi_distress",
             "pos_overall": 87,
@@ -1682,7 +1682,7 @@
         {
             "date": "2025-09-13",
             "season": "Anno 2024-25",
-            "race_name": "Urban Trail Cagliari 10k",
+            "race_name": "Urban Trail Cagliari",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 14,
@@ -1707,7 +1707,7 @@
         {
             "date": "2025-09-14",
             "season": "Anno 2024-25",
-            "race_name": "Zuradili in Corsa Marrubiu 9k",
+            "race_name": "Zuradili in Corsa Marrubiu",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 9,
@@ -1732,7 +1732,7 @@
         {
             "date": "2025-09-21",
             "season": "Anno 2024-25",
-            "race_name": "Trail di San Benedetto 30k",
+            "race_name": "Trail di San Benedetto",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 1,
@@ -1757,7 +1757,7 @@
         {
             "date": "2025-09-28",
             "season": "Anno 2024-25",
-            "race_name": "Trofeo della Laguna Elmas 10k",
+            "race_name": "Trofeo della Laguna Elmas",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 29,
@@ -1807,7 +1807,7 @@
         {
             "date": "2025-10-12",
             "season": "Anno 2024-25",
-            "race_name": "Oliena Sky Trail 50k",
+            "race_name": "Oliena Sky Trail",
             "effort_type": "dnf",
             "outcome_category": "ankle_sprain",
             "pos_overall": null,
@@ -1851,7 +1851,7 @@
                 "races_last_30d": 4
             },
             "prize_scope": null,
-            "race_series_slug": "assemini",
+            "race_series_slug": "assemini-mezza",
             "incomplete_data": false
         },
         {
@@ -1882,7 +1882,7 @@
         {
             "date": "2025-10-26",
             "season": "Anno 2024-25",
-            "race_name": "Trail dell'Amicizia Castelsardo 25k",
+            "race_name": "Trail dell'Amicizia Castelsardo",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 5,
@@ -1907,7 +1907,7 @@
         {
             "date": "2025-11-02",
             "season": "Anno 2024-25",
-            "race_name": "Corsa dei 3 Parchi Sarroch 11k",
+            "race_name": "Corsa dei 3 Parchi Sarroch",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 7,
@@ -1932,7 +1932,7 @@
         {
             "date": "2025-11-08",
             "season": "Anno 2024-25",
-            "race_name": "Corri Uri 7.6k",
+            "race_name": "Corri Uri",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 9,
@@ -1957,7 +1957,7 @@
         {
             "date": "2025-11-09",
             "season": "Anno 2024-25",
-            "race_name": "Putifigari Corre 7.5k",
+            "race_name": "Putifigari Corre",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 2,
@@ -1982,7 +1982,7 @@
         {
             "date": "2025-11-16",
             "season": "Anno 2024-25",
-            "race_name": "Guilcerace Ghilarza 11k",
+            "race_name": "Guilcerace Ghilarza",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 5,
@@ -2007,7 +2007,7 @@
         {
             "date": "2025-11-23",
             "season": "Anno 2024-25",
-            "race_name": "Nureci Corre 17k",
+            "race_name": "Nureci Corre",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 3,
@@ -2032,7 +2032,7 @@
         {
             "date": "2025-11-30",
             "season": "Anno 2024-25",
-            "race_name": "Trail de is Cuccureddus 25k",
+            "race_name": "Trail de is Cuccureddus",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 10,
@@ -2057,7 +2057,7 @@
         {
             "date": "2025-12-07",
             "season": "Anno 2024-25",
-            "race_name": "Cagliari Respira 21k",
+            "race_name": "Cagliari Respira",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 42,
@@ -2082,7 +2082,7 @@
         {
             "date": "2025-12-13",
             "season": "Anno 2024-25",
-            "race_name": "Urban Trail la Maddalena 12k",
+            "race_name": "Urban Trail la Maddalena",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 4,
@@ -2107,7 +2107,7 @@
         {
             "date": "2025-12-21",
             "season": "Anno 2024-25",
-            "race_name": "Giancarlo Corre con Noi 9.3k",
+            "race_name": "Giancarlo Corre con Noi",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 13,
@@ -2132,7 +2132,7 @@
         {
             "date": "2025-12-26",
             "season": "Anno 2024-25",
-            "race_name": "Curri a Pirri po Santu Stevini 9k",
+            "race_name": "Curri a Pirri po Santu Stevini",
             "effort_type": "dnf",
             "outcome_category": "mental_saturation",
             "pos_overall": null,
@@ -2157,7 +2157,7 @@
         {
             "date": "2026-01-11",
             "season": "Anno 2025-26",
-            "race_name": "Cross Città di Cagliari 6k",
+            "race_name": "Cross Città di Cagliari",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 10,
@@ -2182,7 +2182,7 @@
         {
             "date": "2026-01-18",
             "season": "Anno 2025-26",
-            "race_name": "Cross Pabillonis 6k",
+            "race_name": "Cross Pabillonis",
             "effort_type": "dnf",
             "outcome_category": "ankle_sprain",
             "pos_overall": null,
@@ -2207,7 +2207,7 @@
         {
             "date": "2026-02-08",
             "season": "Anno 2025-26",
-            "race_name": "Trail delle Miniere 40k",
+            "race_name": "Trail delle Miniere",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 3,
@@ -2232,7 +2232,7 @@
         {
             "date": "2026-02-22",
             "season": "Anno 2025-26",
-            "race_name": "Limbara Trail 32k",
+            "race_name": "Limbara Trail",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 100,
@@ -2257,7 +2257,7 @@
         {
             "date": "2026-03-01",
             "season": "Anno 2025-26",
-            "race_name": "Villasimius Nature Trail 23k",
+            "race_name": "Villasimius Nature Trail",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 3,
@@ -2282,7 +2282,7 @@
         {
             "date": "2026-03-14",
             "season": "Anno 2025-26",
-            "race_name": "Trail del Marganai 100k",
+            "race_name": "Trail del Marganai",
             "effort_type": "dnf",
             "outcome_category": "muscular_tendon_injury",
             "pos_overall": null,
@@ -2332,7 +2332,7 @@
         {
             "date": "2026-04-19",
             "season": "Anno 2025-26",
-            "race_name": "Nora Mountain Trail 42k",
+            "race_name": "Nora Mountain Trail",
             "effort_type": "dns",
             "outcome_category": "injury_dns",
             "pos_overall": null,
@@ -2357,7 +2357,7 @@
         {
             "date": "2026-05-03",
             "season": "Anno 2025-26",
-            "race_name": "Corsa Monte Arcosu 14k",
+            "race_name": "Corsa Monte Arcosu",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 36,
@@ -2382,7 +2382,7 @@
         {
             "date": "2026-05-17",
             "season": "Anno 2025-26",
-            "race_name": "Pattada Wild Trail 42k",
+            "race_name": "Pattada Wild Trail",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 10,
@@ -2407,7 +2407,7 @@
         {
             "date": "2026-06-02",
             "season": "Anno 2025-26",
-            "race_name": "Lago di Corsa Villacidro 11k",
+            "race_name": "Lago di Corsa Villacidro",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 185,
@@ -2432,7 +2432,7 @@
         {
             "date": "2026-06-07",
             "season": "Anno 2025-26",
-            "race_name": "European Athletics Off Road 52k",
+            "race_name": "European Athletics Off Road",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 24,
@@ -2457,7 +2457,7 @@
         {
             "date": "2026-06-28",
             "season": "Anno 2025-26",
-            "race_name": "Trail Capo Mannu 16k",
+            "race_name": "Trail Capo Mannu",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 7,
@@ -2482,7 +2482,7 @@
         {
             "date": "2026-07-19",
             "season": "Anno 2025-26",
-            "race_name": "Codrongianos Corre 6k",
+            "race_name": "Codrongianos Corre",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 15,
@@ -2507,7 +2507,7 @@
         {
             "date": "2026-08-07",
             "season": "Anno 2025-26",
-            "race_name": "Torre delle Stelle Corre 6k",
+            "race_name": "Torre delle Stelle Corre",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 12,
@@ -2532,7 +2532,7 @@
         {
             "date": "2026-08-09",
             "season": "Anno 2025-26",
-            "race_name": "Corri Limbara 6k",
+            "race_name": "Corri Limbara",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 11,
@@ -2557,7 +2557,7 @@
         {
             "date": "2026-08-23",
             "season": "Anno 2025-26",
-            "race_name": "Villanova Monteleone 18k",
+            "race_name": "Villanova Monteleone",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 14,
@@ -2582,7 +2582,7 @@
         {
             "date": "2026-08-29",
             "season": "Anno 2025-26",
-            "race_name": "Trofeo Atletica Pabillonis 6k",
+            "race_name": "Trofeo Atletica Pabillonis",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 16,
@@ -2607,7 +2607,7 @@
         {
             "date": "2026-09-06",
             "season": "Anno 2025-26",
-            "race_name": "Trail di San Benedetto 20k",
+            "race_name": "Trail di San Benedetto",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 2,
@@ -2632,7 +2632,7 @@
         {
             "date": "2026-09-12",
             "season": "Anno 2025-26",
-            "race_name": "Urban Trail Cagliari 10k",
+            "race_name": "Urban Trail Cagliari",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 12,
@@ -2657,7 +2657,7 @@
         {
             "date": "2026-09-13",
             "season": "Anno 2025-26",
-            "race_name": "Trofeo della Laguna Elmas 10k",
+            "race_name": "Trofeo della Laguna Elmas",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 17,
@@ -2682,7 +2682,7 @@
         {
             "date": "2026-09-20",
             "season": "Anno 2025-26",
-            "race_name": "Laconi Deep Run 15k",
+            "race_name": "Laconi Deep Run",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 5,
@@ -2707,7 +2707,7 @@
         {
             "date": "2026-09-26",
             "season": "Anno 2025-26",
-            "race_name": "Oliena Sky Trail 50k",
+            "race_name": "Oliena Sky Trail",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 7,
@@ -2732,7 +2732,7 @@
         {
             "date": "2026-10-04",
             "season": "Anno 2025-26",
-            "race_name": "Trail de is Cuccureddus 15k",
+            "race_name": "Trail de is Cuccureddus",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 56,
@@ -2757,7 +2757,7 @@
         {
             "date": "2026-10-18",
             "season": "Anno 2025-26",
-            "race_name": "Sassari Osilo 14k",
+            "race_name": "Sassari Osilo",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 37,
@@ -2807,7 +2807,7 @@
         {
             "date": "2026-11-08",
             "season": "Anno 2025-26",
-            "race_name": "Corri Molentargius 12k",
+            "race_name": "Corri Molentargius",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 25,
@@ -2857,7 +2857,7 @@
         {
             "date": "2026-12-06",
             "season": "Anno 2025-26",
-            "race_name": "Cagliari Respira 21k",
+            "race_name": "Cagliari Respira",
             "effort_type": "pacer_duty",
             "outcome_category": "completed",
             "pos_overall": 327,

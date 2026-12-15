@@ -320,7 +320,7 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
         const time_txt = (r.best_time_str || "N/D") + (eff_pace ? " (" + eff_pace + "/km)" : "");
         tr.innerHTML =
             "<td><strong>" + FormatItalianDate(r.date) + "</strong></td>" +
-            "<td><strong>" + r.race_name + "</strong></td>" +
+            "<td><strong>" + CleanRaceTitle(r.race_name) + "</strong></td>" +
             "<td>" + dist_txt + "</td>" +
             "<td>" + time_txt + "</td>" +
             "<td>" + pos_html + "</td>";
@@ -375,7 +375,7 @@ function BindHistoryControls() {
             const new_rec = {
                 date: d_val,
                 season: "Anno " + d_val.slice(0, 4),
-                race_name: document.getElementById("rf-name").value.trim(),
+                race_name: CleanRaceTitle(document.getElementById("rf-name").value.trim()),
                 effort_type: document.getElementById("rf-effort").value,
                 outcome_category: document.getElementById("rf-outcome").value,
                 pos_overall: parseInt(document.getElementById("rf-pos-all").value, 10) || null,
