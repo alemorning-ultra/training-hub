@@ -236,7 +236,7 @@
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 29,
-            "pos_category": 2,
+            "pos_category": null,
             "podium_prize": false,
             "actual_km": 15.92,
             "elevation_d_plus_m": 1201,
@@ -1205,23 +1205,23 @@
             "incomplete_data": false
         },
         {
-            "date": "2025-03-09",
+            "date": "2025-03-08",
             "season": "Anno 2024-25",
             "race_name": "Trail del Marganai 100k",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": 8,
-            "pos_category": 3,
+            "pos_overall": 37,
+            "pos_category": null,
             "podium_prize": false,
             "actual_km": 103.1,
-            "elevation_d_plus_m": 4678,
-            "best_time_str": "21:45:00",
-            "avg_pace": "12:39",
+            "elevation_d_plus_m": 5000,
+            "best_time_str": "21:58:35",
+            "avg_pace": "12:47",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "Finisher 100K integrale (corsa piu' lunga).",
             "rolling_load": {
-                "days_since_prev_race": 14,
+                "days_since_prev_race": 13,
                 "races_last_14d": 1,
                 "races_last_30d": 2
             },
@@ -1246,7 +1246,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "Ritiro al km 10.5 per crollo ferritina/emoglobina post-Marganai 100K.",
             "rolling_load": {
-                "days_since_prev_race": 28,
+                "days_since_prev_race": 29,
                 "races_last_14d": 0,
                 "races_last_30d": 1
             },
