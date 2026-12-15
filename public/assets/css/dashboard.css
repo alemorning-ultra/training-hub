@@ -134,10 +134,10 @@ body {
 }
 
 #races-kpi-bar .stat-pill {
-    flex: 0 1 auto;
+    flex: 1 1 auto;
     text-align: center;
     white-space: nowrap;
-    padding: 10px 18px;
+    padding: 10px 16px;
 }
 
 .section-title {
