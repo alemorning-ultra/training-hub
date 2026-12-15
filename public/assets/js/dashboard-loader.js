@@ -266,7 +266,9 @@ function RenderRacesHistoryTable(selected_year) {
         else if (r.effort_type === "dnf") tr.className = "race-row-dnf";
 
         let pos_html = "&mdash;";
-        if (r.pos_overall || r.pos_category || r.podium_prize) {
+        if (r.effort_type === "dnf") {
+            pos_html = '<span class="dnf-badge">DNF</span>';
+        } else if (r.pos_overall || r.pos_category || r.podium_prize) {
             const badges = [];
             const is_ov_prize = r.podium_prize && r.prize_scope === "overall";
             const is_cat_prize = r.podium_prize && r.prize_scope === "category";
