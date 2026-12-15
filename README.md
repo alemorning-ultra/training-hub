@@ -70,3 +70,7 @@ Avviare un server HTTP statico dalla root del repository (es. con Python) con il
 ## Documentazione Tecnica
 
 Per convenzioni di naming, standard di formattazione, protocolli AI e gestione dei cancelli clinici consultare `docs/architecture-and-rules.md`.
+
+## Storico Gare Multi-Atleta, Medagliere & Dataset ML
+* **Single Source of Truth:** Ogni atleta dispone del proprio file pseudonimizzato `public/data/athletes/<athlete-id>/races-history.json` (`training-hub-ml-races-v1`, zero PII).
+* **Dashboard & Filtri:** La dashboard (`public/index.html`) consente di filtrare le gare per atleta, stagione, ricerca testuale e premiazioni (`Oro 🥇`, `Argento 🥈`, `Bronzo 🥉`), oltre a registrare nuove gare con calcolo automatico del carico cumulativo (`rolling_load`).
