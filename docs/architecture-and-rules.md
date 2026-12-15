@@ -57,25 +57,40 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |       |-- profile-template.json               # Stampo JSON per nuovi atleti
     |-- public/
 
-    |   |-- index.html                              # Dashboard principale e selettore atleta/piani
-    |   |-- plan.html                               # Template HTML unico universale + pulsante Scarica Contesto AI
+    training-hub/
+    |-- .github/
+
+    |   |-- workflows/
+    |       |-- deploy.yml
+    |-- docs/
+
+    |   |-- architecture-and-rules.md
+    |   |-- templates/
+    |       |-- ai-rules-template.md
+    |       |-- plan-template.json
+    |       |-- profile-template.json
+    |-- public/
+
+    |   |-- index.html
+    |   |-- plan.html
     |   |-- assets/
     |   |   |-- css/
-    |   |   |   |-- dashboard.css                   # Stili dedicati esclusivamente alla Dashboard
-    |   |   |   |-- training-plan.css               # Stili condivisi per i piani gara, mobile e stampa PDF
+    |   |   |   |-- dashboard.css
+    |   |   |   |-- training-plan.css
     |   |   |-- js/
-    |   |       |-- app.js                          # Logica centrale (risoluzione YouTube Shorts, titolo PDF)
-    |   |       |-- dashboard-loader.js             # Caricamento dinamico Dashboard da index.json e profile.json
-    |   |       |-- fit-workout-encoder.js          # Compilatore binario Garmin FIT v2.0 + ZIP Store (zero dipendenze)
-    |   |       |-- plan-loader.js                  # Motore dinamico Piano Gara, formatter workout_spec ed export AI
+    |   |       |-- app.js
+    |   |       |-- dashboard-loader.js
+    |   |       |-- fit-workout-encoder.js
+    |   |       |-- plan-loader.js
     |   |-- data/
     |       |-- athletes/
-    |           |-- index.json                      # Registro globale degli atleti (zero hardcoding nel JS)
-    |           |-- alemorning/
-    |               |-- profile.json                # Profilo, clinical_gate, PB, scarpe, indice piani, current_status
-    |               |-- 2027/
-    |                   |-- marganai-100k.json      # Dati gara (meta + coaching_profile, clinica, dieta, forza, daily_logs)
-    |-- scripts/
+    |           |-- index.json
+    |           |-- <athlete-id>/
+    |               |-- profile.json
+    |               |-- races-history.json
+    |               |-- <year>/
+    |                   |-- <race-slug>.json
+    |-- README.md
 
     |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (oEmbed)
     |   |-- hooks/

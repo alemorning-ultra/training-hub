@@ -36,25 +36,40 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |       |-- profile-template.json       # Template JSON profilo atleta
     |-- public/
 
-    |   |-- index.html                      # Dashboard principale e selettore atleta/stagione
-    |   |-- plan.html                       # Template universale piani di preparazione + Scarica Contesto AI
+    training-hub/
+    |-- .github/
+
+    |   |-- workflows/
+    |       |-- deploy.yml
+    |-- docs/
+
+    |   |-- architecture-and-rules.md
+    |   |-- templates/
+    |       |-- ai-rules-template.md
+    |       |-- plan-template.json
+    |       |-- profile-template.json
+    |-- public/
+
+    |   |-- index.html
+    |   |-- plan.html
     |   |-- assets/
     |   |   |-- css/
-    |   |   |   |-- dashboard.css           # Stili dedicati alla Dashboard
-    |   |   |   |-- training-plan.css       # Stili per i piani gara, UI mobile e stampa A4
+    |   |   |   |-- dashboard.css
+    |   |   |   |-- training-plan.css
     |   |   |-- js/
-    |   |       |-- app.js                  # Risoluzione link video YouTube Shorts e titolo dinamico PDF
-    |   |       |-- dashboard-loader.js     # Motore dinamico Dashboard
-    |   |       |-- fit-workout-encoder.js  # Compilatore binario Garmin FIT (Fenix 8) + ZIP client-side
-    |   |       |-- plan-loader.js          # Motore dinamico Piano Gara, ancore ed export contesto AI
+    |   |       |-- app.js
+    |   |       |-- dashboard-loader.js
+    |   |       |-- fit-workout-encoder.js
+    |   |       |-- plan-loader.js
     |   |-- data/
     |       |-- athletes/
-    |           |-- index.json              # Registro globale degli atleti
+    |           |-- index.json
     |           |-- <athlete-id>/
-    |               |-- profile.json        # Profilo, clinical_gate, regole, rotazione scarpe, piani
+    |               |-- profile.json
+    |               |-- races-history.json
     |               |-- <year>/
-    |                   |-- <race-slug>.json # Dati completi del piano, tabelle alimentari, forza, daily_logs
-    |-- scripts/
+    |                   |-- <race-slug>.json
+    |-- README.md
 
     |   |-- sync-youtube-shorts.py          # Servizio automatico risoluzione YouTube Shorts verticali (oEmbed)
     |   |-- hooks/
