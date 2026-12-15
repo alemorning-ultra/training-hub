@@ -2027,7 +2027,7 @@
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 42,
-            "pos_category": null,
+            "pos_category": 8,
             "podium_prize": false,
             "actual_km": 21.22,
             "elevation_d_plus_m": 100,
