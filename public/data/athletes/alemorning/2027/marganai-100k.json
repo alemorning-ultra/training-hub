@@ -609,7 +609,7 @@
                     },
                     {
                         "date": "Dom 13 Dic",
-                        "run": "<strong>STOP TOTALE ARTI INFERIORI (Level 2 — Step-down 7/10):</strong> Riposo gambe (vietati rulli, passeggiate e stretching 90/90)",
+                        "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "&mdash;",
                         "mobility": "Core 10' (solo Crunch corto + Plank frontale)",
@@ -623,18 +623,18 @@
                 "days": [
                     {
                         "date": "Lun 14 Dic",
-                        "run": "<strong>STOP TOTALE ARTI INFERIORI (Level 2 — Step-down 7/10 + cedimento):</strong> Riposo assoluto gambe (vietati rulli, GYM-A1 e RIPIEGO_ANCA)",
+                        "run": "Riposo corsa",
                         "shoe": "",
-                        "gym": "—",
+                        "gym": "&mdash;",
                         "mobility": "Core 10' (solo Crunch corto + Plank frontale) + RIPIEGO_UPPER_1 + Calore sera",
                         "iso_date": "2026-12-14"
                     },
                     {
                         "date": "Mar 15 Dic",
-                        "run": "<strong>STOP TOTALE ARTI INFERIORI (Level 2 — Step-down 7/10 + cedimento):</strong> Riposo assoluto gambe (test corsa cancellato; vietati rulli e RIPIEGO_ANCA)",
+                        "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' (solo Crunch corto + Plank frontale a 0/10 — vietato MOB-10) + Calore sera",
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
                         "iso_date": "2026-12-15"
                     },
                     {
@@ -856,7 +856,7 @@
                     },
                     {
                         "date": "Ven 25 Dic",
-                        "run": "Riposo corsa (Natale)",
+                        "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO (opz.)",
                         "mobility": "Core 10' + Upper 2",
@@ -997,7 +997,7 @@
                     },
                     {
                         "date": "Ven 1 Gen",
-                        "run": "Riposo corsa (Capodanno)",
+                        "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "&mdash;",
                         "mobility": "Core 10' + Upper 2",

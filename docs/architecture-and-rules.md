@@ -100,6 +100,18 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 
 9. **Esportazione Allenamenti Binari Garmin FIT (`fit-workout-encoder.js` & `workout_spec`):** Ogni sessione di corsa attiva in `<race>.json` definisce `iso_date` e `workout_spec` (Single Source of Truth per UI HTML e file `.fit`). L'header settimanale espone `↓ .FIT Settimana` (pacchetto `.zip` Store senza dipendenze esterne, escludendo solo i giorni già commutati in `STOP TOTALE`) e ogni riga espone `↓ .fit` per singolo allenamento/rimodulazione (`[MOD]`), con naming `S<nn>-<Giorno> <Titolo>` e `Pace Ceiling Guard` (`>= 4:15"/km`).
 
+10. **Vocabolario Canonico delle Celle Calendario (`CANONICAL_SCHEDULE_LABELS`):** Ogni aggiornamento quotidiano su `<race>.json` deve usare esclusivamente stringhe canoniche identiche al carattere (zero note parentetiche variabili o elenchi di divieti):
+    * **Colonna `run`:**
+        * *Stop Corsa (qualsiasi livello senza rulli):* `Riposo corsa` (con `shoe: ""`; i dettagli clinici restano solo in `daily_logs`).
+        * *Stop Level 1:* `<strong>STOP CORSA (Level 1 — Step-down <X>/10):</strong> 25-30' rulli agilita pura Z1 90-95 RPM` (con `shoe: ""`).
+        * *Rimodulazione Corsa:* aggiornare `workout_spec` con `"variant_tag": "MOD"` e `"label": "<Tipo Seduta> (Rimodulata)"` (renderizzato automaticamente da `plan-loader.js` e disponibile per download `.fit`).
+        * *Riposo Standard:* `Riposo corsa` (oppure `Riposo corsa (o 35' rulli agilita)`).
+    * **Colonna `gym`:** `&mdash;` (se nessuna attivita), `GYM-A1`, `GYM-B1`, `GYM-B2`, `ANKLE-PRO`, `GYM-B1 + ANKLE-PRO`, oppure `RIPIEGO_ANCA` (solo su `OGGI`).
+    * **Colonna `mobility` (ordine fisso `Core` -> `Upper` -> `Mob` -> `Calore`, solo prescrizioni attive):**
+        * *Core:* `Core 10'` (standard) oppure `Core 10' (solo Crunch corto + Plank frontale)` (durante stop gambe/anca).
+        * *Upper:* `Upper 1` / `Upper 2` (standard) oppure `RIPIEGO_UPPER_1` / `RIPIEGO_UPPER_2` (solo su `OGGI` durante stop gambe).
+        * *Mob & Terapia:* `MOB-10`, `Calore sera`.
+
 ## 4. Direttive AI Tassative (Coach Kernel v7 & Continuita Sessione)
 
 1. **Identita e Tono (`PERSONA_KERNEL`):**

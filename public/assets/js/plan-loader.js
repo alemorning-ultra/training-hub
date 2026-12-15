@@ -272,12 +272,12 @@ function FormatCategoryBadges(raw_text) {
         } else if (upper_label.indexOf("ANKLE") !== -1) {
             badge_cls = "badge-ankle";
             target_href = "#ex-ankle-pro";
-        } else if (upper_label.indexOf("MOB") !== -1) {
-            badge_cls = "badge-mob";
-            target_href = "#ex-mob-10";
         } else if (upper_label.indexOf("CORE") !== -1) {
             badge_cls = "badge-core";
             target_href = "#ex-core-10";
+        } else if (upper_label.indexOf("MOB") !== -1) {
+            badge_cls = "badge-mob";
+            target_href = "#ex-mob-10";
         } else if (upper_label.indexOf("UPPER") !== -1) {
             badge_cls = "badge-upper";
             if (upper_label.indexOf("UPPER 2") !== -1) {
