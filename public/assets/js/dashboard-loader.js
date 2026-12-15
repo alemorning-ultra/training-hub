@@ -235,15 +235,18 @@ async function LoadRacesHistory(athlete_id) {
     }
 }
 
-function RenderRacesHistoryTable(selected_year) {
+window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year) {
     const tbody = document.getElementById("races-tbody");
     const kpi_bar = document.getElementById("races-kpi-bar");
     if (!tbody || !current_races_payload) return;
     const all_races = current_races_payload.races || [];
+    const q_el = document.getElementById("race-search-input");
+    const q_txt = q_el ? q_el.value.trim().toLowerCase() : "";
     const filtered = all_races.filter(function (r) {
         const yr_ok = selected_year === "all" || (r.date && r.date.startsWith(String(selected_year)));
         const pr_ok = !show_prizes_only || Boolean(r.podium_prize);
-        return yr_ok && pr_ok;
+        const q_ok = !q_txt || (r.race_name && r.race_name.toLowerCase().includes(q_txt)) || (r.race_series_slug && r.race_series_slug.includes(q_txt));
+        return yr_ok && pr_ok && q_ok;
     }).slice().reverse();
 
     const run_filtered = filtered.filter(function (r) { return r.effort_type !== "dns"; });
