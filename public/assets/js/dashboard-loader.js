@@ -1,3 +1,11 @@
+function CleanRaceTitle(raw_name) {
+    if (!raw_name) return "";
+    return String(raw_name)
+        .replace(/\s*\b\d+(?:[.,]\d+)?\s*(?:km|k)\b/gi, "")
+        .replace(/\s{2,}/g, " ")
+        .replace(/^[\s\-??]+|[\s\-??]+$/g, "");
+}
+
 window.OnRaceSearchChange = function OnRaceSearchChange() {
     const inp = document.getElementById("race-search-input");
     const btn = document.getElementById("clear-race-search-btn");
