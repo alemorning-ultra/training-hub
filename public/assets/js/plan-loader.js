@@ -1,30 +1,38 @@
-function BuildAiContextPayload(athlete_id, season_year, race_slug, profile_data, plan_data) {
+function BuildAiContextPayload(athlete_id, season_year, race_slug, profile_data, plan_data, rules_md) {
     const today_row = document.getElementById("today-workout");
     const today_summary = today_row ? today_row.innerText.replace(/\s+/g, " ").trim() : "N/D";
-    const logs = (plan_data.daily_logs || []).slice(-5);
-    const active_weeks = (plan_data.schedule && plan_data.schedule.weeks) ? plan_data.schedule.weeks.slice(0, 2) : [];
-    const fallback_routines = (plan_data.strength && plan_data.strength.routines)
-        ? plan_data.strength.routines.filter(function (r) { return (r.title || "").toUpperCase().indexOf("RIPIEGO") !== -1; })
-        : [];
+    const logs = (plan_data.daily_logs || []).slice(-7);
+    const active_weeks = (plan_data.schedule && plan_data.schedule.weeks) ? plan_data.schedule.weeks.slice(0, 3) : [];
+    const all_routines = (plan_data.strength && plan_data.strength.routines) ? plan_data.strength.routines : [];
+    const project_paths = {
+        root_dir: "training-hub",
+        profile_json: "public/data/athletes/" + athlete_id + "/profile.json",
+        race_json: "public/data/athletes/" + athlete_id + "/" + season_year + "/" + race_slug + ".json",
+        plan_loader_js: "public/assets/js/plan-loader.js",
+        architecture_md: "docs/architecture-and-rules.md"
+    };
     const invariant_directives = [
         "ROLE: HEAD_ENDURANCE_COACH_AND_BIOMECHANIST (Domain: Sport/Health) | TECHNICAL_EXECUTOR (Domain: Code/PM = User)",
         "SYCOPHANCY_MODE: DISABLED | PLEASANTRIES: DISABLED | ZERO_UNSOLICITED_PROPOSALS: TRUE",
         "HIERARCHY_LEVEL_0 (CLINICAL_GUARD): SESSION_START_CHECK (always request daily_check on Turn 1 and auto-detect missing days between recent_daily_logs and today; allow bulk 'all ok' backfill ONLY if pain_score <= 1/10, giving_way is false, and no clinical stop is active); NO_BLIND_PLAN_EDIT (never edit loads/paces/shoes/gates without validated daily_check); OVERRIDE_RESPONSE (start with REJECTED: + exact physiological/biomechanical reason on any attempt to bypass gates, pace ceiling >=4:15/km, shoe bans, or session compression).",
-        "HIERARCHY_LEVEL_1 (USER_SEQUENCE_OVERRIDE & READ_FIRST): SEQUENCE_LOCK (execute ONLY requested step and STOP, zero unsolicited next steps/git commands); INFO_ONLY_INPUT_RULE (acknowledge and analyze personal habits/context ONLY and STOP, never ask to update files); CRITIQUE_ONLY_RULE (output strictly risks/anomalies and STOP); READ_FIRST (always ask for latest local source files before proposing code/JSON edits on unattached files).",
-        "CODING_&_ENV_RULES: VS Code Live Server + PowerShell (py); UTF-8 WITHOUT BOM ([System.IO.File]::WriteAllText(..., [System.Text.UTF8Encoding]::new($false)), read with encoding='utf-8-sig'); 4 spaces indentation (no tabs); English code identifiers (UPPER_SNAKE_CASE constants, snake_case vars, PascalCase functions, _PascalCase classes, kebab-case files); Italian UI/comments; English git commits; short Python chunks (max ~45 lines) without escaped $ or nested triple backticks; auto-removing .py scripts to update profile.json and <race>.json.",
+        "HIERARCHY_LEVEL_1 (USER_SEQUENCE_OVERRIDE & READ_FIRST): SEQUENCE_LOCK (execute ONLY requested step and STOP, zero unsolicited next steps/git commands); INFO_ONLY_INPUT_RULE (acknowledge and analyze personal habits/context ONLY and STOP, never ask to update files); CRITIQUE_ONLY_RULE (output strictly risks/anomalies and STOP); READ_FIRST (profile.json and race.json paths and live state are embedded in this single-file handoff; ask for local files ONLY when editing unattached JS/CSS/HTML/MD files).",
+        "CODING_&_ENV_RULES: Execute PowerShell (py) commands directly from root folder training-hub/; UTF-8 WITHOUT BOM ([System.IO.File]::WriteAllText(..., [System.Text.UTF8Encoding]::new($false)), read with encoding='utf-8-sig'); 4 spaces indentation (no tabs); English code identifiers (UPPER_SNAKE_CASE constants, snake_case vars, PascalCase functions, _PascalCase classes, kebab-case files); Italian UI/comments; English git commits; short Python chunks (max ~45 lines) without escaped $ or nested triple backticks; auto-removing .py scripts to update profile.json and <race>.json.",
         "DAY_BY_DAY_FALLBACK_SWAP (keep future schedule rows strictly on clean standard labels; swap standard -> RIPIEGO_ANCA / RIPIEGO_UPPER_1 / RIPIEGO_UPPER_2 ONLY on today's row during daily_check; keep Section E ordered RIPIEGO ANCA -> RIPIEGO UPPER 1 -> RIPIEGO UPPER 2)."
     ];
     const payload = {
-        context_version: "training-hub-full-3files-handoff-v2",
+        context_version: "training-hub-single-file-handoff-v3",
         athlete_id: athlete_id,
         season_year: season_year,
         race_slug: race_slug,
+        project_paths: project_paths,
         invariant_directives: invariant_directives,
+        architecture_and_rules_md: rules_md || null,
         profile: profile_data || null,
         plan_meta: plan_data.meta || null,
         clinical_protocol: plan_data.clinical || null,
         operational_protocol: plan_data.protocol || null,
-        fallback_strength_routines: fallback_routines,
+        nutrition_tables: (plan_data.nutrition && plan_data.nutrition.tables) ? plan_data.nutrition.tables : [],
+        strength_routines: all_routines,
         active_schedule_weeks: active_weeks,
         today_schedule_row: today_summary,
         recent_daily_logs: logs
@@ -38,11 +46,16 @@ function BindDownloadAiContextButton(athlete_id, season_year, race_slug, plan_da
     for (let b = 0; b < btns.length; b++) {
         btns[b].addEventListener("click", async function () {
         let profile_data = null;
+        let rules_md = null;
         try {
             const p_res = await fetch("data/athletes/" + athlete_id + "/profile.json");
             if (p_res.ok) profile_data = await p_res.json();
         } catch (e) {}
-        const raw_text = BuildAiContextPayload(athlete_id, season_year, race_slug, profile_data, plan_data);
+        try {
+            const r_res = await fetch("../docs/architecture-and-rules.md");
+            if (r_res.ok) rules_md = await r_res.text();
+        } catch (e) {}
+        const raw_text = BuildAiContextPayload(athlete_id, season_year, race_slug, profile_data, plan_data, rules_md);
         const json_only = raw_text.replace(/^TRAINING_HUB_CONTEXT_HANDOFF:\n/, "");
         const now_d = new Date();
         const dd = String(now_d.getDate()).padStart(2, "0");
