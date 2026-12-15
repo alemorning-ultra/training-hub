@@ -710,13 +710,13 @@
             "race_name": "Trail del Marganai 95k",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": 22,
+            "pos_overall": 23,
             "pos_category": null,
             "podium_prize": false,
             "actual_km": 95.0,
             "elevation_d_plus_m": 4500,
-            "best_time_str": "17:34:00",
-            "avg_pace": "11:06",
+            "best_time_str": "17:21:05",
+            "avg_pace": "10:58",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "",
@@ -1305,7 +1305,7 @@
             "incomplete_data": false
         },
         {
-            "date": "2025-05-19",
+            "date": "2025-05-18",
             "season": "Anno 2024-25",
             "race_name": "Pattada Wild Trail 24k",
             "effort_type": "competitive_max",
@@ -1321,7 +1321,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 8,
+                "days_since_prev_race": 7,
                 "races_last_14d": 1,
                 "races_last_30d": 1
             },
@@ -1346,7 +1346,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 5,
+                "days_since_prev_race": 6,
                 "races_last_14d": 2,
                 "races_last_30d": 2
             },
@@ -1422,7 +1422,7 @@
             "clinical_context": "",
             "rolling_load": {
                 "days_since_prev_race": 1,
-                "races_last_14d": 4,
+                "races_last_14d": 3,
                 "races_last_30d": 5
             },
             "prize_scope": null,
@@ -2180,7 +2180,7 @@
             "incomplete_data": false
         },
         {
-            "date": "2026-01-19",
+            "date": "2026-01-18",
             "season": "Anno 2025-26",
             "race_name": "Cross Pabillonis 6k",
             "effort_type": "dnf",
@@ -2196,7 +2196,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "Scavigliata al km 1.95; stop immediato per tutelare preparazione 100K.",
             "rolling_load": {
-                "days_since_prev_race": 8,
+                "days_since_prev_race": 7,
                 "races_last_14d": 1,
                 "races_last_30d": 3
             },
@@ -2221,7 +2221,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 20,
+                "days_since_prev_race": 21,
                 "races_last_14d": 0,
                 "races_last_30d": 2
             },
@@ -2430,7 +2430,7 @@
             "incomplete_data": false
         },
         {
-            "date": "2026-06-08",
+            "date": "2026-06-07",
             "season": "Anno 2025-26",
             "race_name": "European Athletics Off Road 52k",
             "effort_type": "competitive_max",
@@ -2446,7 +2446,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 6,
+                "days_since_prev_race": 5,
                 "races_last_14d": 1,
                 "races_last_30d": 2
             },
@@ -2471,7 +2471,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 20,
+                "days_since_prev_race": 21,
                 "races_last_14d": 0,
                 "races_last_30d": 2
             },
