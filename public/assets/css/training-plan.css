@@ -553,3 +553,55 @@ tr.row-group-mob td { background-color: #faf5ff !important; -webkit-print-color-
     background: #15803d;
     color: #ffffff;
 }
+
+/* Pulsanti Export Garmin .FIT (Settimanale e Singolo Giorno) */
+.week-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.fit-week-btn {
+    background: #0284c7;
+    color: #ffffff;
+    border: 1px solid #7dd3fc;
+    border-radius: 5px;
+    padding: 4px 11px;
+    font-size: 8pt;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.fit-week-btn:hover:not(:disabled) {
+    background: #0369a1;
+}
+.fit-week-btn:disabled {
+    background: #334155;
+    color: #fbbf24;
+    border: 1px solid #fbbf24;
+    cursor: not-allowed;
+    opacity: 0.95;
+}
+.fit-day-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: 8px;
+    background: #0284c7;
+    color: #ffffff;
+    border: 1px solid #0369a1;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 7.8pt;
+    font-weight: 700;
+    cursor: pointer;
+    vertical-align: middle;
+    font-family: inherit;
+    line-height: 1.2;
+}
+.fit-day-btn:hover {
+    background: #0369a1;
+}

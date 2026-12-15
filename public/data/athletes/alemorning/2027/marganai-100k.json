@@ -604,14 +604,16 @@
                         "run": "25' rulli agilita pura Z1 90-95 RPM (riposo totale se step-down >=2/10)",
                         "shoe": "",
                         "gym": "ANKLE-PRO (leggero)",
-                        "mobility": "Core 10' + Calore sera"
+                        "mobility": "Core 10' + Calore sera",
+                        "iso_date": "2026-12-12"
                     },
                     {
                         "date": "Dom 13 Dic",
                         "run": "<strong>STOP TOTALE ARTI INFERIORI (Level 2 — Step-down 7/10):</strong> Riposo gambe (vietati rulli, passeggiate e stretching 90/90)",
                         "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' (solo Crunch corto + Plank frontale)"
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale)",
+                        "iso_date": "2026-12-13"
                     }
                 ]
             },
@@ -624,49 +626,118 @@
                         "run": "<strong>STOP TOTALE ARTI INFERIORI (Level 2 — Step-down 7/10 + cedimento):</strong> Riposo assoluto gambe (vietati rulli, GYM-A1 e RIPIEGO_ANCA)",
                         "shoe": "",
                         "gym": "—",
-                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + RIPIEGO_UPPER_1 + Calore sera"
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + RIPIEGO_UPPER_1 + Calore sera",
+                        "iso_date": "2026-12-14"
                     },
                     {
                         "date": "Mar 15 Dic",
                         "run": "<strong>STOP TOTALE ARTI INFERIORI (Level 2 — Step-down 7/10 + cedimento):</strong> Riposo assoluto gambe (test corsa cancellato; vietati rulli e RIPIEGO_ANCA)",
                         "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' (solo Crunch corto + Plank frontale a 0/10 — vietato MOB-10) + Calore sera"
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale a 0/10 — vietato MOB-10) + Calore sera",
+                        "iso_date": "2026-12-15"
                     },
                     {
                         "date": "Mer 16 Dic",
                         "run": "6 km corsa rigenerante 5:05\"-5:20\"/km (Sterrato bianco / Piano)",
                         "shoe": "NB Rebel v5",
                         "gym": "GYM-B1 + ANKLE-PRO",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2026-12-16",
+                        "workout_spec": {
+                            "title": "S01-Mer 6km corsa rigene",
+                            "label": "Corsa rigenerante",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "6km",
+                                    "duration_type": "distance",
+                                    "duration_m": 6000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:05",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": "(Sterrato bianco / Piano)"
+                        }
                     },
                     {
                         "date": "Gio 17 Dic",
                         "run": "8 km collinare leggero asfalto 4:50\"-5:05\"/km eq., 150-200 m D+ (in piano se step-down >=2/10)",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2026-12-17",
+                        "workout_spec": {
+                            "title": "S01-Gio 8 km collinare leg",
+                            "label": "",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "8 km collinare leg",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "8 km collinare leggero asfalto 4:50\"-5:05\"/km eq., 150-200 m D+ (in piano se step-down >=2/10)"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Ven 18 Dic",
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10' + Upper 2"
+                        "mobility": "Core 10' + Upper 2",
+                        "iso_date": "2026-12-18"
                     },
                     {
                         "date": "Sab 19 Dic",
                         "run": "Lungo Trail facile: 1h15'-1h30' (~11-13 km, 350-400 m D+) (asfalto/sterrato piano se step-down >=2/10)",
                         "shoe": "Asics Trabuco Max 5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2026-12-19",
+                        "workout_spec": {
+                            "title": "S01-Sab Lungo Trail facile",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "Lungo Trail facile",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "Lungo Trail facile: 1h15'-1h30' (~11-13 km, 350-400 m D+) (asfalto/sterrato piano se step-down >=2/10)"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Dom 20 Dic",
                         "run": "Recupero attivo: 35' (~6,5 km) corsa facile piano 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2026-12-20",
+                        "workout_spec": {
+                            "title": "S01-Dom Rec 35min",
+                            "label": "Recupero attivo",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "35m Facile",
+                                    "duration_type": "time",
+                                    "duration_sec": 2100,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:05",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": "(~6,5 km) corsa facile piano"
+                        }
                     }
                 ]
             },
@@ -679,49 +750,164 @@
                         "run": "Riposo corsa (o 35' rulli agilita)",
                         "shoe": "",
                         "gym": "GYM-A1",
-                        "mobility": "Core 10' + Upper 1"
+                        "mobility": "Core 10' + Upper 1",
+                        "iso_date": "2026-12-21"
                     },
                     {
                         "date": "Mar 22 Dic",
                         "run": "Qualita controllata (Piano): 3 km risc + 4&times;1000m @ 4:15\"-4:20\"/km (rec 2' jog) + 2 km def",
                         "shoe": "Saucony Azura",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2026-12-22",
+                        "workout_spec": {
+                            "title": "S02-Mar Qualita 4x1000",
+                            "label": "Qualita controllata (Piano)",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "warmup",
+                                    "name": "Risc",
+                                    "duration_type": "distance",
+                                    "duration_m": 3000,
+                                    "target_type": "open",
+                                    "ui_suffix": "risc"
+                                },
+                                {
+                                    "type": "repeat",
+                                    "repeat_count": 4,
+                                    "steps": [
+                                        {
+                                            "type": "active",
+                                            "name": "1000m",
+                                            "duration_type": "distance",
+                                            "duration_m": 1000,
+                                            "target_type": "pace",
+                                            "pace_min_km": "4:15",
+                                            "pace_max_km": "4:20"
+                                        },
+                                        {
+                                            "type": "rest",
+                                            "name": "Rec",
+                                            "duration_type": "time",
+                                            "duration_sec": 120,
+                                            "target_type": "open",
+                                            "ui_suffix": "jog"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "cooldown",
+                                    "name": "Def",
+                                    "duration_type": "distance",
+                                    "duration_m": 2000,
+                                    "target_type": "open",
+                                    "ui_suffix": "def"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Mer 23 Dic",
                         "run": "8 km corsa rigenerante 5:00\"-5:20\"/km (Sterrato bianco / Piano)",
                         "shoe": "NB Rebel v5",
                         "gym": "GYM-B1 + ANKLE-PRO",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2026-12-23",
+                        "workout_spec": {
+                            "title": "S02-Mer 8km corsa rigene",
+                            "label": "Corsa rigenerante",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "8km",
+                                    "duration_type": "distance",
+                                    "duration_m": 8000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:00",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": "(Sterrato bianco / Piano)"
+                        }
                     },
                     {
                         "date": "Gio 24 Dic",
                         "run": "10 km collinare asfalto passo facile 4:45\"-5:00\"/km eq. (300 m D+)",
                         "shoe": "Saucony Azura",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2026-12-24",
+                        "workout_spec": {
+                            "title": "S02-Gio 10 km collinare as",
+                            "label": "",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "10 km collinare as",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "10 km collinare asfalto passo facile 4:45\"-5:00\"/km eq. (300 m D+)"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Ven 25 Dic",
                         "run": "Riposo corsa (Natale)",
                         "shoe": "",
                         "gym": "ANKLE-PRO (opz.)",
-                        "mobility": "Core 10' + Upper 2"
+                        "mobility": "Core 10' + Upper 2",
+                        "iso_date": "2026-12-25"
                     },
                     {
                         "date": "Sab 26 Dic",
                         "run": "Lungo Trail: 2h00' (~16 km, 600 m D+) sforzo facile + test 60g CHO/ora",
                         "shoe": "Asics Trabuco Max 5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2026-12-26",
+                        "workout_spec": {
+                            "title": "S02-Sab Lungo Trail",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "Lungo Trail",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "Lungo Trail: 2h00' (~16 km, 600 m D+) sforzo facile + test 60g CHO/ora"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Dom 27 Dic",
                         "run": "Recupero attivo: 40' (~7,5 km) sterrato bianco pianeggiante 5:00\"-5:15\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2026-12-27",
+                        "workout_spec": {
+                            "title": "S02-Dom Rec 40min",
+                            "label": "Recupero attivo",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "40m Facile",
+                                    "duration_type": "time",
+                                    "duration_sec": 2400,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:00",
+                                    "pace_max_km": "5:15"
+                                }
+                            ],
+                            "notes": "(~7,5 km) sterrato bianco pianeggiante"
+                        }
                     }
                 ]
             },
@@ -734,49 +920,118 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "GYM-B2",
-                        "mobility": "Core 10' + Upper 1"
+                        "mobility": "Core 10' + Upper 1",
+                        "iso_date": "2026-12-28"
                     },
                     {
                         "date": "Mar 29 Dic",
                         "run": "8 km corsa facile Z2 4:45\"-4:55\"/km + 4 allunghi sciolti",
                         "shoe": "Saucony Azura",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2026-12-29",
+                        "workout_spec": {
+                            "title": "S03-Mar 8km corsa facile",
+                            "label": "Corsa facile z2",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "8km",
+                                    "duration_type": "distance",
+                                    "duration_m": 8000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "4:45",
+                                    "pace_max_km": "4:55"
+                                }
+                            ],
+                            "notes": "+ 4 allunghi sciolti"
+                        }
                     },
                     {
                         "date": "Mer 30 Dic",
                         "run": "7 km corsa rigenerante 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2026-12-30",
+                        "workout_spec": {
+                            "title": "S03-Mer 7km corsa rigene",
+                            "label": "Corsa rigenerante",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "7km",
+                                    "duration_type": "distance",
+                                    "duration_m": 7000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:05",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": ""
+                        }
                     },
                     {
                         "date": "Gio 31 Dic",
                         "run": "8 km collinare facile asfalto 4:50\"-5:05\"/km eq. (200 m D+)",
                         "shoe": "Saucony Azura",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2026-12-31",
+                        "workout_spec": {
+                            "title": "S03-Gio 8 km collinare fac",
+                            "label": "",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "8 km collinare fac",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "8 km collinare facile asfalto 4:50\"-5:05\"/km eq. (200 m D+)"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Ven 1 Gen",
                         "run": "Riposo corsa (Capodanno)",
                         "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + Upper 2"
+                        "mobility": "Core 10' + Upper 2",
+                        "iso_date": "2027-01-01"
                     },
                     {
                         "date": "Sab 2 Gen",
                         "run": "Trail leggero: 1h20' (~11 km, 300 m D+) sforzo facile + bastoncini",
                         "shoe": "Asics Trabuco Max 5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-02",
+                        "workout_spec": {
+                            "title": "S03-Sab Trail leggero",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "Trail leggero",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "Trail leggero: 1h20' (~11 km, 300 m D+) sforzo facile + bastoncini"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Dom 3 Gen",
                         "run": "Riposo completo (o 30' rulli agilita molto blanda)",
                         "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-03"
                     }
                 ]
             },
@@ -789,49 +1044,150 @@
                         "run": "Riposo corsa (o 35' rulli agilita)",
                         "shoe": "",
                         "gym": "GYM-A1",
-                        "mobility": "Core 10' + Upper 1"
+                        "mobility": "Core 10' + Upper 1",
+                        "iso_date": "2027-01-04"
                     },
                     {
                         "date": "Mar 5 Gen",
                         "run": "Medio Strada (Piano): 3 km risc + 5 km @ 4:22\"-4:30\"/km + 2 km def",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-01-05",
+                        "workout_spec": {
+                            "title": "S04-Mar Medio 5km",
+                            "label": "Medio Strada (Piano)",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "warmup",
+                                    "name": "Risc",
+                                    "duration_type": "distance",
+                                    "duration_m": 3000,
+                                    "target_type": "open",
+                                    "ui_suffix": "risc"
+                                },
+                                {
+                                    "type": "active",
+                                    "name": "Medio 5k",
+                                    "duration_type": "distance",
+                                    "duration_m": 5000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "4:22",
+                                    "pace_max_km": "4:30"
+                                },
+                                {
+                                    "type": "cooldown",
+                                    "name": "Def",
+                                    "duration_type": "distance",
+                                    "duration_m": 2000,
+                                    "target_type": "open",
+                                    "ui_suffix": "def"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Mer 6 Gen",
                         "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "GYM-B1 + ANKLE-PRO",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-06",
+                        "workout_spec": {
+                            "title": "S04-Mer 8km corsa rigene",
+                            "label": "Corsa rigenerante",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "8km",
+                                    "duration_type": "distance",
+                                    "duration_m": 8000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:00",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": ""
+                        }
                     },
                     {
                         "date": "Gio 7 Gen",
                         "run": "10 km Salite/Power Hiking (Asfalto): 3 km risc + 4&times;6' salita passo svelto con bastoncini + def (400 m D+)",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-01-07",
+                        "workout_spec": {
+                            "title": "S04-Gio 10 km Salite/Power",
+                            "label": "",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "10 km Salite/Power",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "10 km Salite/Power Hiking (Asfalto): 3 km risc + 4x6' salita passo svelto con bastoncini + def (400 m D+)"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Ven 8 Gen",
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10' + Upper 2"
+                        "mobility": "Core 10' + Upper 2",
+                        "iso_date": "2027-01-08"
                     },
                     {
                         "date": "Sab 9 Gen",
                         "run": "Lungo Trail: 2h45' (~21 km, 1.000 m D+) + uso attivo bastoncini + gut training 60-75g CHO/ora",
                         "shoe": "Asics Trabuco Max 5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-09",
+                        "workout_spec": {
+                            "title": "S04-Sab Lungo Trail",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "Lungo Trail",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "Lungo Trail: 2h45' (~21 km, 1.000 m D+) + uso attivo bastoncini + gut training 60-75g CHO/ora"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Dom 10 Gen",
                         "run": "Recupero attivo: 45' (~8,5 km) corsa facile piano/sterrato 5:00\"-5:15\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-10",
+                        "workout_spec": {
+                            "title": "S04-Dom Rec 45min",
+                            "label": "Recupero attivo",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "45m Facile",
+                                    "duration_type": "time",
+                                    "duration_sec": 2700,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:00",
+                                    "pace_max_km": "5:15"
+                                }
+                            ],
+                            "notes": "(~8,5 km) corsa facile piano/sterrato"
+                        }
                     }
                 ]
             },
@@ -844,49 +1200,135 @@
                         "run": "Riposo corsa (o 35' rulli agilita)",
                         "shoe": "",
                         "gym": "GYM-A1",
-                        "mobility": "Core 10' + Upper 1"
+                        "mobility": "Core 10' + Upper 1",
+                        "iso_date": "2027-01-11"
                     },
                     {
                         "date": "Mar 12 Gen",
                         "run": "10 km corsa facile Z2 4:45\"-4:55\"/km + 5 allunghi sciolti (Piano)",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-01-12",
+                        "workout_spec": {
+                            "title": "S05-Mar 10km corsa facile",
+                            "label": "Corsa facile z2",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "10km",
+                                    "duration_type": "distance",
+                                    "duration_m": 10000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "4:45",
+                                    "pace_max_km": "4:55"
+                                }
+                            ],
+                            "notes": "+ 5 allunghi sciolti (Piano)"
+                        }
                     },
                     {
                         "date": "Mer 13 Gen",
                         "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "GYM-B1 + ANKLE-PRO",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-13",
+                        "workout_spec": {
+                            "title": "S05-Mer 8km corsa rigene",
+                            "label": "Corsa rigenerante",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "8km",
+                                    "duration_type": "distance",
+                                    "duration_m": 8000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:00",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": ""
+                        }
                     },
                     {
                         "date": "Gio 14 Gen",
                         "run": "12 km collinare asfalto passo facile-medio 4:40\"-4:55\"/km eq. (450 m D+)",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-01-14",
+                        "workout_spec": {
+                            "title": "S05-Gio 12 km collinare as",
+                            "label": "",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "12 km collinare as",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "12 km collinare asfalto passo facile-medio 4:40\"-4:55\"/km eq. (450 m D+)"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Ven 15 Gen",
                         "run": "Riposo corsa (scarico pre-lungo)",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10' + Upper 2"
+                        "mobility": "Core 10' + Upper 2",
+                        "iso_date": "2027-01-15"
                     },
                     {
                         "date": "Sab 16 Gen",
                         "run": "Lungo Trail: 3h15' (~25 km, 1.450 m D+) test 65g CHO/ora",
                         "shoe": "Asics Trabuco 14",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-16",
+                        "workout_spec": {
+                            "title": "S05-Sab Lungo Trail",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "Lungo Trail",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "Lungo Trail: 3h15' (~25 km, 1.450 m D+) test 65g CHO/ora"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Dom 17 Gen",
                         "run": "Recupero attivo: 50' (~9 km) corsa facile piano 5:00\"-5:15\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-17",
+                        "workout_spec": {
+                            "title": "S05-Dom Rec 50min",
+                            "label": "Recupero attivo",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "50m Facile",
+                                    "duration_type": "time",
+                                    "duration_sec": 3000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:00",
+                                    "pace_max_km": "5:15"
+                                }
+                            ],
+                            "notes": "(~9 km) corsa facile piano"
+                        }
                     }
                 ]
             },
@@ -899,49 +1341,147 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "GYM-B2",
-                        "mobility": "Core 10' + Upper 1"
+                        "mobility": "Core 10' + Upper 1",
+                        "iso_date": "2027-01-18"
                     },
                     {
                         "date": "Mar 19 Gen",
                         "run": "Richiamo brillantezza (Piano): 3 km risc + 4&times;1000m @ 4:15\"-4:18\"/km (rec 2') + 2 km def",
                         "shoe": "Saucony Azura",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-01-19",
+                        "workout_spec": {
+                            "title": "S06-Mar Qualita 4x1000",
+                            "label": "Qualita controllata (Piano)",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "warmup",
+                                    "name": "Risc",
+                                    "duration_type": "distance",
+                                    "duration_m": 3000,
+                                    "target_type": "open",
+                                    "ui_suffix": "risc"
+                                },
+                                {
+                                    "type": "repeat",
+                                    "repeat_count": 4,
+                                    "steps": [
+                                        {
+                                            "type": "active",
+                                            "name": "1000m",
+                                            "duration_type": "distance",
+                                            "duration_m": 1000,
+                                            "target_type": "pace",
+                                            "pace_min_km": "4:15",
+                                            "pace_max_km": "4:20"
+                                        },
+                                        {
+                                            "type": "rest",
+                                            "name": "Rec",
+                                            "duration_type": "time",
+                                            "duration_sec": 120,
+                                            "target_type": "open",
+                                            "ui_suffix": "jog"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "cooldown",
+                                    "name": "Def",
+                                    "duration_type": "distance",
+                                    "duration_m": 2000,
+                                    "target_type": "open",
+                                    "ui_suffix": "def"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Mer 20 Gen",
                         "run": "7 km corsa rigenerante 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-20",
+                        "workout_spec": {
+                            "title": "S06-Mer 7km corsa rigene",
+                            "label": "Corsa rigenerante",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "7km",
+                                    "duration_type": "distance",
+                                    "duration_m": 7000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:05",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": ""
+                        }
                     },
                     {
                         "date": "Gio 21 Gen",
                         "run": "9 km collinare facile asfalto 4:50\"-5:05\"/km eq. (250 m D+)",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-01-21",
+                        "workout_spec": {
+                            "title": "S06-Gio 9 km collinare fac",
+                            "label": "",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "9 km collinare fac",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "9 km collinare facile asfalto 4:50\"-5:05\"/km eq. (250 m D+)"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Ven 22 Gen",
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10' + Upper 2"
+                        "mobility": "Core 10' + Upper 2",
+                        "iso_date": "2027-01-22"
                     },
                     {
                         "date": "Sab 23 Gen",
                         "run": "Trail rigenerante: 1h30' (~12 km, 550 m D+) sforzo conversazionale",
                         "shoe": "Asics Trabuco Max 5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-23",
+                        "workout_spec": {
+                            "title": "S06-Sab Trail rigenerante",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "Trail rigenerante",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "Trail rigenerante: 1h30' (~12 km, 550 m D+) sforzo conversazionale"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Dom 24 Gen",
                         "run": "Riposo completo (o 35' corsa facile piano 5:05\"-5:20\"/km)",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-24"
                     }
                 ]
             },
@@ -954,49 +1494,150 @@
                         "run": "Riposo corsa (o 35' rulli agilita)",
                         "shoe": "",
                         "gym": "GYM-A1",
-                        "mobility": "Core 10' + Upper 1"
+                        "mobility": "Core 10' + Upper 1",
+                        "iso_date": "2027-01-25"
                     },
                     {
                         "date": "Mar 26 Gen",
                         "run": "Medio Strada (Piano): 3 km risc + 6 km @ 4:20\"-4:28\"/km + 2 km def",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-01-26",
+                        "workout_spec": {
+                            "title": "S07-Mar Medio 6km",
+                            "label": "Medio Strada (Piano)",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "warmup",
+                                    "name": "Risc",
+                                    "duration_type": "distance",
+                                    "duration_m": 3000,
+                                    "target_type": "open",
+                                    "ui_suffix": "risc"
+                                },
+                                {
+                                    "type": "active",
+                                    "name": "Medio 6k",
+                                    "duration_type": "distance",
+                                    "duration_m": 6000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "4:20",
+                                    "pace_max_km": "4:28"
+                                },
+                                {
+                                    "type": "cooldown",
+                                    "name": "Def",
+                                    "duration_type": "distance",
+                                    "duration_m": 2000,
+                                    "target_type": "open",
+                                    "ui_suffix": "def"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Mer 27 Gen",
                         "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "GYM-B1 (2 serie) + ANKLE-PRO",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-27",
+                        "workout_spec": {
+                            "title": "S07-Mer 8km corsa rigene",
+                            "label": "Corsa rigenerante",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "8km",
+                                    "duration_type": "distance",
+                                    "duration_m": 8000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:00",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": ""
+                        }
                     },
                     {
                         "date": "Gio 28 Gen",
                         "run": "12 km Salite Lunghe (Asfalto): 2&times;12' salita continua (600 m D+) + discesa passi corti",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-01-28",
+                        "workout_spec": {
+                            "title": "S07-Gio 12 km Salite Lungh",
+                            "label": "",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "12 km Salite Lungh",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "12 km Salite Lunghe (Asfalto): 2x12' salita continua (600 m D+) + discesa passi corti"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Ven 29 Gen",
                         "run": "Riposo corsa (scarico pre-lungo notturno)",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10' + Upper 2"
+                        "mobility": "Core 10' + Upper 2",
+                        "iso_date": "2027-01-29"
                     },
                     {
                         "date": "Sab 30 Gen",
                         "run": "Lungo Trail Notturno (Start ore 16:30): 3h45' (~28 km, 1.800 m D+) test passaggio giorno-notte con frontale + gut training 60-75g CHO/ora + test 100mg caffeina alle 19:00",
                         "shoe": "La Sportiva Prodigio Pro",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-30",
+                        "workout_spec": {
+                            "title": "S07-Sab Lungo Trail Nottur",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "Lungo Trail Nottur",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "Lungo Trail Notturno (Start ore 16:30): 3h45' (~28 km, 1.800 m D+) test passaggio giorno-notte con frontale + gut training 60-75g CHO/ora + test 100mg caffeina alle 19:00"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Dom 31 Gen",
                         "run": "Recupero attivo: 45' (~8 km) corsa facile piano 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-01-31",
+                        "workout_spec": {
+                            "title": "S07-Dom Rec 45min",
+                            "label": "Recupero attivo",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "45m Facile",
+                                    "duration_type": "time",
+                                    "duration_sec": 2700,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:05",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": "(~8 km) corsa facile piano"
+                        }
                     }
                 ]
             },
@@ -1009,49 +1650,98 @@
                         "run": "Riposo corsa (scarico muscolare 48h pre-esami)",
                         "shoe": "",
                         "gym": "ANKLE-PRO (no saltelli)",
-                        "mobility": "Core 10' + Upper 1"
+                        "mobility": "Core 10' + Upper 1",
+                        "iso_date": "2027-02-01"
                     },
                     {
                         "date": "Mar 2 Feb",
                         "run": "Riposo completo gambe (scarico muscolare 24h pre-esami)",
                         "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-02-02"
                     },
                     {
                         "date": "Mer 3 Feb",
                         "run": "<strong>PRELIEVO CONTROLLO FEBBRAIO (ore 7:30).</strong> Pom: 10 km corsa facile Z2 4:45\"-4:55\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-03"
                     },
                     {
                         "date": "Gio 4 Feb",
                         "run": "10 km collinare facile asfalto 4:45\"-4:55\"/km eq. (400 m D+) [Niente GYM-B1 pre-gara]",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-02-04",
+                        "workout_spec": {
+                            "title": "S08-Gio 10 km collinare fa",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "10 km collinare fa",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "10 km collinare facile asfalto 4:45\"-4:55\"/km eq. (400 m D+) [Niente GYM-B1 pre-gara]"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Ven 5 Feb",
                         "run": "Riposo corsa + Test Carbo-Load Tabella C",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10' + Upper 2"
+                        "mobility": "Core 10' + Upper 2",
+                        "iso_date": "2027-02-05"
                     },
                     {
                         "date": "Sab 6 Feb",
                         "run": "<strong>GARA TAPPA 1 — SUPER COMBO TRAIL (ore 14:00):</strong> 18 km, 1.000 m D+. Freno a mano in discesa, power hiking con bastoncini in salita",
                         "shoe": "La Sportiva Prodigio Max",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-06",
+                        "workout_spec": {
+                            "title": "S08-Sab GARA TAPPA 1 — SUP",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "GARA TAPPA 1 — SUP",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "GARA TAPPA 1 — SUPER COMBO TRAIL (ore 14:00): 18 km, 1.000 m D+. Freno a mano in discesa, power hiking con bastoncini in salita"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Dom 7 Feb",
                         "run": "<strong>GARA TAPPA 2 — SUPER COMBO TRAIL (ore 09:00):</strong> 30 km, 1.100 m D+. Ritmo gara Marganai + test 60-75g CHO/h",
                         "shoe": "La Sportiva Prodigio Max",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-07",
+                        "workout_spec": {
+                            "title": "S08-Dom GARA TAPPA 2 — SUP",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "GARA TAPPA 2 — SUP",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "GARA TAPPA 2 — SUPER COMBO TRAIL (ore 09:00): 30 km, 1.100 m D+. Ritmo gara Marganai + test 60-75g CHO/h"
+                                }
+                            ]
+                        }
                     }
                 ]
             },
@@ -1064,49 +1754,163 @@
                         "run": "Riposo corsa (recupero post-Combo Trail)",
                         "shoe": "",
                         "gym": "GYM-B2",
-                        "mobility": "Core 10' + Upper 1"
+                        "mobility": "Core 10' + Upper 1",
+                        "iso_date": "2027-02-08"
                     },
                     {
                         "date": "Mar 9 Feb",
                         "run": "Richiamo brillantezza (Piano): 3 km risc + 4&times;800m @ 4:15\"-4:18\"/km (rec 90\") + 2 km def",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-02-09",
+                        "workout_spec": {
+                            "title": "S09-Mar Richiamo 4x800",
+                            "label": "Richiamo brillantezza (Piano)",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "warmup",
+                                    "name": "Risc",
+                                    "duration_type": "distance",
+                                    "duration_m": 3000,
+                                    "target_type": "open",
+                                    "ui_suffix": "risc"
+                                },
+                                {
+                                    "type": "repeat",
+                                    "repeat_count": 4,
+                                    "steps": [
+                                        {
+                                            "type": "active",
+                                            "name": "800m",
+                                            "duration_type": "distance",
+                                            "duration_m": 800,
+                                            "target_type": "pace",
+                                            "pace_min_km": "4:15",
+                                            "pace_max_km": "4:18"
+                                        },
+                                        {
+                                            "type": "rest",
+                                            "name": "Rec",
+                                            "duration_type": "time",
+                                            "duration_sec": 90,
+                                            "target_type": "open"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "cooldown",
+                                    "name": "Def",
+                                    "duration_type": "distance",
+                                    "duration_m": 2000,
+                                    "target_type": "open",
+                                    "ui_suffix": "def"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Mer 10 Feb",
                         "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-10",
+                        "workout_spec": {
+                            "title": "S09-Mer 8km corsa rigene",
+                            "label": "Corsa rigenerante",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "8km",
+                                    "duration_type": "distance",
+                                    "duration_m": 8000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:00",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": ""
+                        }
                     },
                     {
                         "date": "Gio 11 Feb",
                         "run": "10 km collinare facile asfalto 4:45\"-4:55\"/km eq. (350 m D+)",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-02-11",
+                        "workout_spec": {
+                            "title": "S09-Gio 10 km collinare fa",
+                            "label": "",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "10 km collinare fa",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "10 km collinare facile asfalto 4:45\"-4:55\"/km eq. (350 m D+)"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Ven 12 Feb",
                         "run": "Riposo corsa (scarico pre-lungo)",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10' + Upper 2"
+                        "mobility": "Core 10' + Upper 2",
+                        "iso_date": "2027-02-12"
                     },
                     {
                         "date": "Sab 13 Feb",
                         "run": "Lungo Trail Specifico: 3h30'-3h45' (~28-30 km, 1.600 m D+) full test materiale &amp; bastoncini + gut training 60-75g CHO/ora",
                         "shoe": "La Sportiva Prodigio Max",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-13",
+                        "workout_spec": {
+                            "title": "S09-Sab Lungo Trail Specif",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "Lungo Trail Specif",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "Lungo Trail Specifico: 3h30'-3h45' (~28-30 km, 1.600 m D+) full test materiale & bastoncini + gut training 60-75g CHO/ora"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Dom 14 Feb",
                         "run": "Recupero attivo: 45' (~8 km) corsa facile piano 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-14",
+                        "workout_spec": {
+                            "title": "S09-Dom Rec 45min",
+                            "label": "Recupero attivo",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "45m Facile",
+                                    "duration_type": "time",
+                                    "duration_sec": 2700,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:05",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": "(~8 km) corsa facile piano"
+                        }
                     }
                 ]
             },
@@ -1120,49 +1924,150 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "GYM-A1 (corpo libero)",
-                        "mobility": "Core 10' + Upper 1 (2 serie)"
+                        "mobility": "Core 10' + Upper 1 (2 serie)",
+                        "iso_date": "2027-02-15"
                     },
                     {
                         "date": "Mar 16 Feb",
                         "run": "Medio breve (Piano): 3 km risc + 5 km @ 4:22\"-4:28\"/km + 2 km def",
                         "shoe": "Endorphin Pro 4 / Azura",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-02-16",
+                        "workout_spec": {
+                            "title": "S10-Mar Medio 5km",
+                            "label": "Medio Strada (Piano)",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "warmup",
+                                    "name": "Risc",
+                                    "duration_type": "distance",
+                                    "duration_m": 3000,
+                                    "target_type": "open",
+                                    "ui_suffix": "risc"
+                                },
+                                {
+                                    "type": "active",
+                                    "name": "Medio 5k",
+                                    "duration_type": "distance",
+                                    "duration_m": 5000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "4:22",
+                                    "pace_max_km": "4:28"
+                                },
+                                {
+                                    "type": "cooldown",
+                                    "name": "Def",
+                                    "duration_type": "distance",
+                                    "duration_m": 2000,
+                                    "target_type": "open",
+                                    "ui_suffix": "def"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Mer 17 Feb",
                         "run": "8 km corsa rigenerante 5:00\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-17",
+                        "workout_spec": {
+                            "title": "S10-Mer 8km corsa rigene",
+                            "label": "Corsa rigenerante",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "8km",
+                                    "duration_type": "distance",
+                                    "duration_m": 8000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:00",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": ""
+                        }
                     },
                     {
                         "date": "Gio 18 Feb",
                         "run": "9 km collinare facile asfalto 4:45\"-4:55\"/km eq. (350 m D+)",
                         "shoe": "Adidas Hyperboost Run",
                         "gym": "GYM-B2",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-02-18",
+                        "workout_spec": {
+                            "title": "S10-Gio 9 km collinare fac",
+                            "label": "",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "9 km collinare fac",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "9 km collinare facile asfalto 4:45\"-4:55\"/km eq. (350 m D+)"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Ven 19 Feb",
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10' + Upper 2 (2 serie)"
+                        "mobility": "Core 10' + Upper 2 (2 serie)",
+                        "iso_date": "2027-02-19"
                     },
                     {
                         "date": "Sab 20 Feb",
                         "run": "Ultimo Lungo Trail: 2h30' (~20 km, 950 m D+) sforzo facile + gut training 60-75g CHO/ora",
                         "shoe": "La Sportiva Prodigio Pro",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-20",
+                        "workout_spec": {
+                            "title": "S10-Sab Ultimo Lungo Trail",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "Ultimo Lungo Trail",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "Ultimo Lungo Trail: 2h30' (~20 km, 950 m D+) sforzo facile + gut training 60-75g CHO/ora"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Dom 21 Feb",
                         "run": "Recupero attivo: 40' (~7,5 km) corsa facile piano 5:05\"-5:15\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-21",
+                        "workout_spec": {
+                            "title": "S10-Dom Rec 40min",
+                            "label": "Recupero attivo",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "40m Facile",
+                                    "duration_type": "time",
+                                    "duration_sec": 2400,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:05",
+                                    "pace_max_km": "5:15"
+                                }
+                            ],
+                            "notes": "(~7,5 km) corsa facile piano"
+                        }
                     }
                 ]
             },
@@ -1175,49 +2080,163 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10' + Upper 1 leggero"
+                        "mobility": "Core 10' + Upper 1 leggero",
+                        "iso_date": "2027-02-22"
                     },
                     {
                         "date": "Mar 23 Feb",
                         "run": "Richiamo neuromuscolare (Piano): 3 km risc + 4&times;600m @ 4:15\"/km (rec 2') + 2 km def",
                         "shoe": "Endorphin Pro 4 / Azura",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-02-23",
+                        "workout_spec": {
+                            "title": "S11-Mar Richiamo 4x600",
+                            "label": "Richiamo neuromuscolare (Piano)",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "warmup",
+                                    "name": "Risc",
+                                    "duration_type": "distance",
+                                    "duration_m": 3000,
+                                    "target_type": "open",
+                                    "ui_suffix": "risc"
+                                },
+                                {
+                                    "type": "repeat",
+                                    "repeat_count": 4,
+                                    "steps": [
+                                        {
+                                            "type": "active",
+                                            "name": "600m",
+                                            "duration_type": "distance",
+                                            "duration_m": 600,
+                                            "target_type": "pace",
+                                            "pace_min_km": "4:15",
+                                            "pace_max_km": "4:15"
+                                        },
+                                        {
+                                            "type": "rest",
+                                            "name": "Rec",
+                                            "duration_type": "time",
+                                            "duration_sec": 120,
+                                            "target_type": "open"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "cooldown",
+                                    "name": "Def",
+                                    "duration_type": "distance",
+                                    "duration_m": 2000,
+                                    "target_type": "open",
+                                    "ui_suffix": "def"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Mer 24 Feb",
                         "run": "6 km corsa rigenerante 5:05\"-5:20\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-24",
+                        "workout_spec": {
+                            "title": "S11-Mer 6km corsa rigene",
+                            "label": "Corsa rigenerante",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "6km",
+                                    "duration_type": "distance",
+                                    "duration_m": 6000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:05",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": ""
+                        }
                     },
                     {
                         "date": "Gio 25 Feb",
                         "run": "8 km collinare facile asfalto 4:45\"-4:55\"/km eq. (200 m D+) — Stop pesi gambe fino a gara",
                         "shoe": "Saucony Azura",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-02-25",
+                        "workout_spec": {
+                            "title": "S11-Gio 8 km collinare fac",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "8 km collinare fac",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "8 km collinare facile asfalto 4:45\"-4:55\"/km eq. (200 m D+) — Stop pesi gambe fino a gara"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Ven 26 Feb",
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-26"
                     },
                     {
                         "date": "Sab 27 Feb",
                         "run": "Trail Rifinitura: 1h15' (~11 km, 400 m D+) sciolto",
                         "shoe": "Asics Trabuco 14",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-27",
+                        "workout_spec": {
+                            "title": "S11-Sab Trail Rifinitura",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "Trail Rifinitura",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "Trail Rifinitura: 1h15' (~11 km, 400 m D+) sciolto"
+                                }
+                            ]
+                        }
                     },
                     {
                         "date": "Dom 28 Feb",
                         "run": "Recupero attivo: 35' (~6,5 km) corsa facile piano 5:05\"-5:15\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-02-28",
+                        "workout_spec": {
+                            "title": "S11-Dom Rec 35min",
+                            "label": "Recupero attivo",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "35m Facile",
+                                    "duration_type": "time",
+                                    "duration_sec": 2100,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:05",
+                                    "pace_max_km": "5:15"
+                                }
+                            ],
+                            "notes": "(~6,5 km) corsa facile piano"
+                        }
                     }
                 ]
             },
@@ -1230,35 +2249,91 @@
                         "run": "Riposo corsa + controllo materiale obbligatorio",
                         "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-03-01"
                     },
                     {
                         "date": "Mar 2 Mar",
                         "run": "6 km corsa facile 4:45\"-4:55\"/km + 4 allunghi 100m",
                         "shoe": "Saucony Azura",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-03-02",
+                        "workout_spec": {
+                            "title": "S12-Mar 6km corsa facile",
+                            "label": "Corsa facile",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "6km",
+                                    "duration_type": "distance",
+                                    "duration_m": 6000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "4:45",
+                                    "pace_max_km": "4:55"
+                                }
+                            ],
+                            "notes": "+ 4 allunghi 100m"
+                        }
                     },
                     {
                         "date": "Mer 3 Mar",
                         "run": "5 km corsa rigenerante 5:05\"-5:20\"/km + inizio carico glicogeno",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-03-03",
+                        "workout_spec": {
+                            "title": "S12-Mer 5km corsa rigene",
+                            "label": "Corsa rigenerante",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "5km",
+                                    "duration_type": "distance",
+                                    "duration_m": 5000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:05",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": "+ inizio carico glicogeno"
+                        }
                     },
                     {
                         "date": "Gio 4 Mar",
                         "run": "Riposo corsa + idratazione/carbo-load (Tabella C)",
                         "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10"
+                        "mobility": "Core 10' + MOB-10",
+                        "iso_date": "2027-03-04"
                     },
                     {
                         "date": "Ven 5 Mar",
                         "run": "20' (~4 km) sgambata pre-gara 5:05\"-5:20\"/km + 3 allunghi + ritiro pettorale (Tabella C | Puntare a 8-9h di sonno)",
                         "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'"
+                        "mobility": "Core 10'",
+                        "iso_date": "2027-03-05",
+                        "workout_spec": {
+                            "title": "S12-Ven Rec 20min",
+                            "label": "Recupero attivo",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "20m Facile",
+                                    "duration_type": "time",
+                                    "duration_sec": 1200,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:05",
+                                    "pace_max_km": "5:20"
+                                }
+                            ],
+                            "notes": "(~4 km) sgambata pre-gara"
+                        }
                     },
                     {
                         "date": "Sab 6 Mar",
@@ -1266,7 +2341,22 @@
                         "shoe": "La Sportiva Prodigio Pro",
                         "gym": "&mdash;",
                         "mobility": "&mdash;",
-                        "is_race_day": true
+                        "is_race_day": true,
+                        "iso_date": "2027-03-06",
+                        "workout_spec": {
+                            "title": "S12-Sab GARA",
+                            "label": "",
+                            "sub_sport": "trail",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "GARA",
+                                    "duration_type": "open",
+                                    "target_type": "open",
+                                    "label_duration": "GARA: 100K DEL MARGANAI (Partenza ore 15:30) — Ore 08:30 colazione + moka da 3, ore 11:30 pasto pre-gara, ore 12:15-13:00 power nap 45' | Target 15h30'-16h45' (Ottimale 14h30'-15h30'), 60-75g CHO/h, 500-800mg Na/h, caffeina 3x100mg (22:30 / 01:30 / 04:00)"
+                                }
+                            ]
+                        }
                     }
                 ]
             }

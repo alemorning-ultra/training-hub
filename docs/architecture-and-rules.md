@@ -65,7 +65,8 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |   |-- js/
     |   |       |-- app.js                          # Logica centrale (risoluzione YouTube Shorts, titolo PDF)
     |   |       |-- dashboard-loader.js             # Caricamento dinamico Dashboard da index.json e profile.json
-    |   |       |-- plan-loader.js                  # Motore dinamico Piano Gara ed export JSON contesto AI
+    |   |       |-- fit-workout-encoder.js          # Compilatore binario Garmin FIT v2.0 + ZIP Store (zero dipendenze)
+    |   |       |-- plan-loader.js                  # Motore dinamico Piano Gara, formatter workout_spec ed export AI
     |   |-- data/
     |       |-- athletes/
     |           |-- index.json                      # Registro globale degli atleti (zero hardcoding nel JS)
@@ -95,6 +96,8 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 7. **Export Contesto AI Single-File & Stampa PDF:** Pulsante giallo **Scarica Contesto AI** (in barra superiore e inferiore di `plan.html`) che esporta un singolo file auto-sufficiente `<athlete>-context-gg-mm-aaaa.json` (v3) con direttive invarianti, `project_paths`, `architecture-and-rules.md`, `profile.json`, schede complete (`strength_routines`, `nutrition_tables`), settimane attive e `daily_logs` recenti, eliminando la necessita di allegare piu file al mattino; pulsante **Esporta PDF** (`window.print()` -> *Salva come PDF*) con titolo dinamico uguale allo slug `?race=`.
 
 8. **Standard Esecuzione Esercizi Unilaterali (`UNILATERAL_ALTERNATING_RULE`):** In tutte le schede forza e prevenzione, gli esercizi monolaterali si eseguono alternando i due lati ad ogni serie (Lato A -> micro-pausa -> Lato B -> recupero completo; vietato completare tutte le serie su un singolo lato). Micro-pausa tra i lati: **15-20"** per gambe pesanti/eccentriche; **0-10"** (cambio tecnico) per Upper Body, Core e Caviglie. Negli arti inferiori iniziare sempre dal lato infortunato (sinistro) pareggiando le ripetizioni pulite sul controlaterale.
+
+9. **Esportazione Allenamenti Binari Garmin FIT (`fit-workout-encoder.js` & `workout_spec`):** Ogni sessione di corsa attiva in `<race>.json` definisce `iso_date` e `workout_spec` (Single Source of Truth per UI HTML e file `.fit`). L'header settimanale espone `↓ .FIT Settimana` (pacchetto `.zip` Store senza dipendenze esterne, escludendo solo i giorni già commutati in `STOP TOTALE`) e ogni riga espone `↓ .fit` per singolo allenamento/rimodulazione (`[MOD]`), con naming `S<nn>-<Giorno> <Titolo>` e `Pace Ceiling Guard` (`>= 4:15"/km`).
 
 ## 4. Direttive AI Tassative (Coach Kernel v7 & Continuita Sessione)
 

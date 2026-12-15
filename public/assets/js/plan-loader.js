@@ -1,3 +1,71 @@
+function FormatStepSummary(st) {
+    if (st.type === "repeat" && Array.isArray(st.steps)) {
+        const inner = st.steps.map(FormatStepSummary).join(" + ");
+        return (st.repeat_count || 1) + "&times;(" + inner + ")";
+    }
+    let dur = "";
+    if (st.duration_type === "distance" && st.duration_m) {
+        dur = st.duration_m >= 1000 ? (st.duration_m / 1000) + " km" : st.duration_m + "m";
+    } else if (st.duration_type === "time" && st.duration_sec) {
+        const m = Math.floor(st.duration_sec / 60);
+        const s = st.duration_sec % 60;
+        dur = s > 0 ? m + "'" + String(s).padStart(2, "0") + "\"" : m + "'";
+    } else if (st.label_duration) {
+        dur = st.label_duration;
+    }
+    const pace = (st.target_type === "pace" && st.pace_min_km && st.pace_max_km)
+        ? " @ " + st.pace_min_km + "\"-\"" + st.pace_max_km + "\"/km" : "";
+    const tag = st.ui_suffix ? " " + st.ui_suffix : "";
+    return (dur + " " + tag + pace).replace(/\s+/g, " ").trim();
+}
+
+function FormatWorkoutSpecHtml(spec) {
+    if (!spec) return "";
+    const mod_badge = spec.variant_tag ? '<span style="background:#dc2626;color:#fff;font-size:6.8pt;padding:1px 4px;border-radius:3px;margin-right:4px;">[' + spec.variant_tag + ']</span>' : "";
+    const title_part = spec.label ? "<strong>" + spec.label + ":</strong> " : "";
+    const steps_txt = (spec.steps || []).map(FormatStepSummary).join(" + ");
+    const notes_txt = spec.notes ? " " + spec.notes : "";
+    return mod_badge + title_part + steps_txt + notes_txt;
+}
+
+function BuildFitFilename(iso_date, spec) {
+    const safe_title = (spec.title || "Workout").replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "");
+    return (iso_date || "workout") + "_" + safe_title + ".fit";
+}
+
+function BindFitDownloadButtons(weeks_data) {
+    const day_btns = document.querySelectorAll(".fit-day-btn");
+    for (let i = 0; i < day_btns.length; i++) {
+        day_btns[i].addEventListener("click", function () {
+            const w_i = parseInt(this.getAttribute("data-w"), 10);
+            const d_i = parseInt(this.getAttribute("data-d"), 10);
+            const day = weeks_data[w_i].days[d_i];
+            if (!day || !day.workout_spec || typeof BuildFitWorkoutBytes !== "function") return;
+            const bytes = BuildFitWorkoutBytes(day.workout_spec, day.iso_date || "");
+            TriggerBinaryDownload(bytes, BuildFitFilename(day.iso_date, day.workout_spec), "application/octet-stream");
+        });
+    }
+    const wk_btns = document.querySelectorAll(".fit-week-btn");
+    for (let j = 0; j < wk_btns.length; j++) {
+        wk_btns[j].addEventListener("click", function () {
+            const w_i = parseInt(this.getAttribute("data-w"), 10);
+            const wk = weeks_data[w_i];
+            const entries = [];
+            for (let d = 0; d < wk.days.length; d++) {
+                const day = wk.days[d];
+                if (!day.workout_spec || (day.run && day.run.toUpperCase().indexOf("STOP TOTALE") !== -1)) continue;
+                entries.push({
+                    name: BuildFitFilename(day.iso_date, day.workout_spec),
+                    bytes: BuildFitWorkoutBytes(day.workout_spec, day.iso_date || "")
+                });
+            }
+            if (!entries.length) { alert("Nessun allenamento di corsa esportabile in questa settimana."); return; }
+            const zip_bytes = BuildZipStoreBytes(entries);
+            TriggerBinaryDownload(zip_bytes, "garmin-fit-sett-" + (w_i + 1) + ".zip", "application/zip");
+        });
+    }
+}
+
 function BuildAiContextPayload(athlete_id, season_year, race_slug, profile_data, plan_data, rules_md) {
     const today_row = document.getElementById("today-workout");
     const today_summary = today_row ? today_row.innerText.replace(/\s+/g, " ").trim() : "N/D";
@@ -501,7 +569,9 @@ function RenderScheduleSection(schedule_data, meta_data) {
     const weeks = schedule_data.weeks || [];
     for (let w_idx = 0; w_idx < weeks.length; w_idx++) {
         const week = weeks[w_idx];
-        html += '<div class="week-header">' + week.header + (week.diet_tag ? " <span>(" + week.diet_tag + ")</span>" : "") + "</div>";
+        const has_fit = week.days.some(function (x) { return Boolean(x.workout_spec); });
+        const fit_wk_btn = has_fit ? '<button type="button" class="no-print fit-week-btn" data-w="' + w_idx + '" title="Scarica pacchetto .FIT settimanale per Garmin Fenix 8">&darr; .FIT Settimana</button>' : "";
+        html += '<div class="week-header"><div>' + week.header + (week.diet_tag ? " <span>(" + week.diet_tag + ")</span>" : "") + "</div>" + fit_wk_btn + "</div>";
 
         if (week.warning) {
             html +=
@@ -527,10 +597,13 @@ function RenderScheduleSection(schedule_data, meta_data) {
             }
             const today_tag = is_today ? ' <span style="background:#c2410c; color:#ffffff; font-size:7pt; padding:1px 5px; border-radius:3px; margin-left:4px; vertical-align:middle;">OGGI</span>' : "";
             const shoe_html = day.shoe ? " <em>(" + day.shoe + ")</em>" : "";
+            const is_stopped = day.run && day.run.toUpperCase().indexOf("STOP TOTALE") !== -1;
+            const run_html = (day.workout_spec && !is_stopped) ? FormatWorkoutSpecHtml(day.workout_spec) : day.run;
+            const fit_day_btn = (day.workout_spec && !is_stopped) ? '<button type="button" class="no-print fit-day-btn" data-w="' + w_idx + '" data-d="' + d_idx + '" title="Scarica singolo file .FIT per Garmin Fenix 8">&darr; .fit</button>' : "";
             rows_html +=
                 "<tr" + row_id_attr + row_style + ">" +
                     "<td><strong>" + day.date + "</strong>" + today_tag + "</td>" +
-                    "<td>" + day.run + shoe_html + "</td>" +
+                    "<td>" + run_html + shoe_html + fit_day_btn + "</td>" +
                     "<td>" + FormatCategoryBadges(day.gym) + "</td>" +
                     "<td>" + FormatCategoryBadges(day.mobility) + "</td>" +
                 "</tr>";
@@ -616,6 +689,7 @@ async function LoadTrainingPlan() {
         }
 
         BindDownloadAiContextButton(athlete_id, season_year, race_slug, plan_data);
+        BindFitDownloadButtons(plan_data.schedule.weeks || []);
 
         if (typeof ResolveYoutubeLinks === "function") {
             ResolveYoutubeLinks();

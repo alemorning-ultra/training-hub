@@ -45,6 +45,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |   |   |-- js/
     |   |       |-- app.js                  # Risoluzione link video YouTube Shorts e titolo dinamico PDF
     |   |       |-- dashboard-loader.js     # Motore dinamico Dashboard
+    |   |       |-- fit-workout-encoder.js  # Compilatore binario Garmin FIT (Fenix 8) + ZIP client-side
     |   |       |-- plan-loader.js          # Motore dinamico Piano Gara, ancore ed export contesto AI
     |   |-- data/
     |       |-- athletes/
