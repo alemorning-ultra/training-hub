@@ -639,28 +639,11 @@
                     },
                     {
                         "date": "Mer 16 Dic",
-                        "run": "6 km corsa rigenerante 5:05\"-5:20\"/km (Sterrato bianco / Piano)",
-                        "shoe": "NB Rebel v5",
-                        "gym": "GYM-B1 + ANKLE-PRO",
-                        "mobility": "Core 10'",
-                        "iso_date": "2026-12-16",
-                        "workout_spec": {
-                            "title": "S01-Mer 6km corsa rigene",
-                            "label": "Corsa rigenerante",
-                            "sub_sport": "generic",
-                            "steps": [
-                                {
-                                    "type": "active",
-                                    "name": "6km",
-                                    "duration_type": "distance",
-                                    "duration_m": 6000,
-                                    "target_type": "pace",
-                                    "pace_min_km": "5:05",
-                                    "pace_max_km": "5:20"
-                                }
-                            ],
-                            "notes": "(Sterrato bianco / Piano)"
-                        }
+                        "run": "Riposo corsa",
+                        "shoe": "",
+                        "gym": "&mdash;",
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
+                        "iso_date": "2026-12-16"
                     },
                     {
                         "date": "Gio 17 Dic",
@@ -2442,6 +2425,26 @@
             },
             "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
             "notes": "Sonno 7h19m (profondo 1h30m, REM 1h34m, leggero 4h15m). Step-down mattutino 7/10 con cedimento immediato a inizio discesa, doppia fitta (esterno anca/TFL e interno coscia/inguine sx). Test corsa sospeso: stop totale arti inferiori, vietato MOB-10, consentito solo Core 10' a 0/10 + calore serale."
+        },
+        {
+            "date": "2026-12-16",
+            "gate_status": "PHASE_0_STOP_RUN_LEVEL_2",
+            "biometrics": {
+                "pain_score": 7,
+                "giving_way": true,
+                "rpe": null,
+                "resting_hr": 52,
+                "sleep_quality_1_5": 3
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": true
+            },
+            "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
+            "notes": "Sonno 6h28m (profondo 1h, leggero 5h3m, REM 25m, sveglio 13m; HRV 36 ms sotto range 38-62 ms, FC 52 bpm, resp 13.9 brpm, temp +0.5). Core 10' e calore serale 15 Dic eseguiti. Step-down 7/10 con cedimento in fase di discesa (area anterolaterale prossimale anca/coscia sx)."
         }
     ]
 }
