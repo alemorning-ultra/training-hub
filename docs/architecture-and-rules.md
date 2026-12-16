@@ -44,6 +44,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |-- backend/                                    # Spazio predisposto per futuri script e modelli predittivi AI/ML
     |-- docs/
 
+    |   |-- dev-context-manifest.json               # Manifest file sorgenti generato automaticamente
     |   |-- architecture-and-rules.md               # Documentazione tecnica, regole AI & protocolli operativi
     |   |-- templates/
     |       |-- ai-rules-template.md                # Template direttive comportamentali AI
@@ -52,18 +53,21 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |       |-- races-history-template.json         # Stampo JSON storico gare & dataset ML zero-PII
     |-- public/
 
+    |   |-- data/project-config.json                # Config centrale multi-atleta (versione, PB, enum, modali)
     |   |-- index.html                              # Dashboard multi-atleta, piani, storico gare & medagliere
     |   |-- plan.html                               # Vista piano giornaliero/settimanale, export AI & PDF
     |   |-- assets/
     |   |   |-- css/
-    |   |   |   |-- dashboard.css                   # Stili dashboard, card KPI, tabella gare & badge medaglie
+    |   |   |   |-- theme.css                       # Token :root condivisi, bottoni, varianti colore & modali
+    |   |   |   |-- dashboard.css                   # Stili dashboard, card KPI-filtro, tabella gare & badge
     |   |   |   |-- training-plan.css               # Stili vista piano allenamento & impaginazione stampa A4
     |   |   |-- js/
-    |   |       |-- app.js                          # Logica interattiva vista piano, modali routine & filtri
+    |   |       |-- app.js                          # Logica interattiva vista piano, link YouTube & titolo PDF
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
     |   |       |-- fit-workout-encoder.js          # Generatore binario file Garmin .FIT per allenamenti strutturati
-    |   |       |-- plan-loader.js                  # Motore rendering piano JSON & export singolo contesto AI
+    |   |       |-- plan-loader.js                  # Motore rendering piano JSON & popup Regole
+    |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
     |   |-- data/
     |       |-- athletes/
     |           |-- index.json                      # Registro anagrafico atleti attivi nella piattaforma
@@ -74,6 +78,8 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |                   |-- <race-slug>.json        # Piano dettagliato di preparazione gara o ciclo continuo
     |-- scripts/
 
+    |   |-- pack-dev-context.py                     # Generatore manifest e bundle testuali .txt (soglia 180 KB)
+    |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=
     |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (oEmbed)
     |   |-- hooks/
     |       |-- pre-commit                          # Git pre-commit hook (copiare in .git/hooks/pre-commit)
@@ -164,3 +170,5 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - `PRE_CHECK_ABSTRACTION`: prima di emettere qualsiasi modifica a CSS, JS, HTML o JSON, dichiarare in 1-2 righe dove vive la responsabilità unica (`theme.css` per token/bottoni, `ui-config.js` / `project-config.json` per config e comportamenti comuni, regola base singola per stili identici su desktop e mobile).
 - `FORBIDDEN`: duplicare regole identiche tra `@media (min-width: 769px)` e `@media (max-width: 768px)`, accodare override a fine file, cablare ID atleta o casi singoli nel runtime.
 - `COMMAND_TAIL`: quando una patch modifica asset, HTML, JSON o config, accodare sempre `py scripts/sync-project.py` come ultima riga dello stesso blocco PowerShell proposto all'utente (mai in un blocco separato).
+- `SHARED_MODAL_CONTRACT`: tutti i `<dialog>` usano il contenitore condiviso `.app-modal` / `.rules-modal` in `theme.css` (scroll lock `html:has(dialog[open])`, `overscroll-behavior: contain`, chiusura solo da pulsante esplicito via `BindModalGuard()`), traducendo eventuali enum con `race_enum_labels` in `public/data/project-config.json` e `TrainingHubUI.FormatEnumLabel`.
+- `JS_CODEGEN_SAFETY`: nei generatori Python che emettono file JS (es. `build_ui_js` in `scripts/sync-project.py`) usare stringhe triple-quoted pulite anziche concatenazioni riga per riga con escape annidati, verificando lo script con `compile()` prima di scrivere.

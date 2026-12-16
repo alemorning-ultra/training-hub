@@ -111,6 +111,60 @@
         border-color: var(--yt-border);
     }
 
+.app-modal {
+        width: min(92vw, 680px);
+        max-height: 84vh;
+        padding: 0;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+    }
+    .app-modal::backdrop { background: rgba(10, 9, 7, 0.78); }
+    .app-modal-head {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 12px 88px;
+        border-bottom: 1px solid var(--border-strong);
+        background: var(--bg);
+        text-align: center;
+    }
+    .app-modal-head strong {
+        font: 800 9.6pt/1.25 var(--mono);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-hover);
+    }
+    .app-modal-head > button {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .app-modal-body { padding: 14px 16px; overflow-y: auto; overflow-x: hidden; max-height: calc(84vh - 54px); }
+    .app-modal-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .app-modal-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .app-modal-table td:first-child { width: 38%; font: 700 0.68rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    .app-modal-table tr.is-prized-row td { background: var(--surface-active); color: var(--accent); font-weight: 700; }
+    .app-modal-table tr.is-prized-row td:first-child { border-left: 3px solid var(--accent); }
+    #races-tbody tr { cursor: pointer; }
+    #races-tbody tr:hover { background: var(--surface-active); }
+
+    html:has(dialog[open]),
+    body:has(dialog[open]) {
+        overflow: hidden;
+        overscroll-behavior: none;
+    }
+
+    dialog,
+    .app-modal-body,
+    .rules-modal-body {
+        overscroll-behavior: contain;
+    }
+
     button:disabled {
         opacity: 0.4;
         cursor: not-allowed;

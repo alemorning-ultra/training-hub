@@ -373,6 +373,7 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
             "<td>" + dist_txt + "</td>" +
             "<td>" + time_txt + "</td>" +
             "<td>" + pos_html + "</td>";
+        tr.onclick = function () { OpenRaceDetailModal(r); };
         tbody.appendChild(tr);
     }
 
@@ -436,6 +437,44 @@ function BindKpiRaceFilters(selected_year) {
             }
         };
     });
+}
+
+function OpenRaceDetailModal(rec) {
+    if (!rec) return;
+    let dlg = document.getElementById("race-detail-modal");
+    if (!dlg) {
+        dlg = document.createElement("dialog");
+        dlg.id = "race-detail-modal";
+        dlg.className = "app-modal";
+        dlg.innerHTML =
+            '<div class="app-modal-head"><strong id="race-detail-title">Dettaglio Gara</strong>' +
+            '<button type="button" class="ui-btn" id="close-race-detail-btn" style="padding:5px 10px;font-size:0.66rem;">Chiudi</button></div>' +
+            '<div class="app-modal-body" id="race-detail-body"></div>';
+        document.body.appendChild(dlg);
+        dlg.querySelector("#close-race-detail-btn").addEventListener("click", function () { dlg.close(); });
+    }
+    const rows = [
+        ["Data", FormatItalianDate(rec.date)],
+        ["Stagione", rec.season],
+        ["Tipo sforzo", window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("effort_type", rec.effort_type) : rec.effort_type],
+        ["Esito", window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("outcome_category", rec.outcome_category) : rec.outcome_category],
+        ["Distanza", rec.actual_km !== null && rec.actual_km !== undefined ? rec.actual_km + " km" : null],
+        ["Dislivello D+", rec.elevation_d_plus_m !== null && rec.elevation_d_plus_m !== undefined ? rec.elevation_d_plus_m + " m" : null],
+        ["Tempo", rec.best_time_str],
+        ["Passo medio", rec.avg_pace ? rec.avg_pace + "/km" : null],
+        ["FC media", rec.avg_hr_bpm ? rec.avg_hr_bpm + " bpm" : null],
+        ["Pos. assoluta", rec.pos_overall ? (rec.podium_prize && rec.prize_scope === "overall" ? BuildPrizeBadgeHtml(rec.pos_overall, "Ass.") : rec.pos_overall) : null, Boolean(rec.podium_prize && rec.prize_scope === "overall")],
+        ["Pos. categoria", rec.pos_category ? (rec.podium_prize && rec.prize_scope === "category" ? BuildPrizeBadgeHtml(rec.pos_category, "Cat.") : rec.pos_category) : null, Boolean(rec.podium_prize && rec.prize_scope === "category")],
+        ["Dolore attivo", rec.raced_with_active_pain ? "Sì" : "No"],
+        ["Carico recente", rec.rolling_load ? ("Ultima gara: " + (rec.rolling_load.days_since_prev_race !== null && rec.rolling_load.days_since_prev_race !== undefined ? rec.rolling_load.days_since_prev_race + " gg fa" : "N/D") + " • Ultime 2 sett.: " + rec.rolling_load.races_last_14d + (rec.rolling_load.races_last_14d === 1 ? " gara" : " gare") + " • Ultimo mese: " + rec.rolling_load.races_last_30d + (rec.rolling_load.races_last_30d === 1 ? " gara" : " gare")) : null],
+        ["Note / Contesto", rec.clinical_context || null]
+    ].filter(function (pair) { return pair[1] !== null && pair[1] !== undefined && pair[1] !== ""; });
+    dlg.querySelector("#race-detail-title").textContent = CleanRaceTitle(rec.race_name) || "Dettaglio Gara";
+    dlg.querySelector("#race-detail-body").innerHTML =
+        '<table class="app-modal-table"><tbody>' +
+        rows.map(function (pair) { return "<tr" + (pair[2] ? ' class="is-prized-row"' : "") + "><td>" + pair[0] + "</td><td>" + pair[1] + "</td></tr>"; }).join("") +
+        "</tbody></table>";
+    dlg.showModal();
 }
 
 function BindHistoryControls() {

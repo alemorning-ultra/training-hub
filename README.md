@@ -10,7 +10,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     * `daily_logs`: vettori giornalieri tipizzati (biometria, carico reale, decisioni del coach) pronti per modelli predittivi di rischio infortunio e stato di forma.
     * `public/data/athletes/<athlete-id>/races-history.json`: dataset storico gare anonimizzato per l'analisi della densita competitiva e del recupero post-gara.
 * **Sincronizzazione Automatica Video Shorts (Git Hook):** Al commit di un piano JSON, `scripts/sync-youtube-shorts.py` (tramite `scripts/hooks/pre-commit`) rileva automaticamente esercizi nuovi o sostituiti e aggiorna i link YouTube Shorts verticali verificati.
-* **Navigazione Rapida, Export Contesto AI & Stampa PDF:** Badge interattivi collegati alle routine di forza/mobilita, pulsante giallo **Scarica Contesto AI** (export singolo JSON mobile-first per il daily check) ed esportazione PDF impaginata su A4 (`Esporta PDF`).
+* **Navigazione Rapida, Export Contesto AI & Stampa PDF:** Badge interattivi collegati alle routine di forza/mobilita, pulsanti **Scarica Contesto Plan** (`plan.html`) e **Scarica Contesto Dev** (`index.html`) ed esportazione PDF impaginata su A4 (`Esporta PDF`).
 * **Privacy by Design:** Nessun dato clinico numerico puntuale, localita geografica specifica o riferimento cronometrico incrociabile nei file pubblici.
 
 ## Struttura del Repository
@@ -23,6 +23,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |-- backend/                                    # Spazio predisposto per futuri script e modelli predittivi AI/ML
     |-- docs/
 
+    |   |-- dev-context-manifest.json               # Manifest file sorgenti generato automaticamente
     |   |-- architecture-and-rules.md               # Documentazione tecnica, regole AI & protocolli operativi
     |   |-- templates/
     |       |-- ai-rules-template.md                # Template direttive comportamentali AI
@@ -31,17 +32,21 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |       |-- races-history-template.json         # Stampo JSON storico gare & dataset ML zero-PII
     |-- public/
 
+    |   |-- data/project-config.json                # Config centrale multi-atleta (versione, PB, enum, modali)
     |   |-- index.html                              # Dashboard multi-atleta, piani, storico gare & medagliere
     |   |-- plan.html                               # Vista piano giornaliero/settimanale, export AI & PDF
     |   |-- assets/
     |   |   |-- css/
-    |   |   |   |-- dashboard.css                   # Stili dashboard, card KPI, tabella gare & badge medaglie
+    |   |   |   |-- theme.css                       # Token :root condivisi, bottoni, varianti colore & modali
+    |   |   |   |-- dashboard.css                   # Stili dashboard, card KPI-filtro, tabella gare & badge
     |   |   |   |-- training-plan.css               # Stili vista piano allenamento & impaginazione stampa A4
     |   |   |-- js/
-    |   |       |-- app.js                          # Logica interattiva vista piano, modali routine & filtri
+    |   |       |-- app.js                          # Logica interattiva vista piano, link YouTube & titolo PDF
+    |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
     |   |       |-- fit-workout-encoder.js          # Generatore binario file Garmin .FIT per allenamenti strutturati
-    |   |       |-- plan-loader.js                  # Motore rendering piano JSON & export singolo contesto AI
+    |   |       |-- plan-loader.js                  # Motore rendering piano JSON & popup Regole
+    |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
     |   |-- data/
     |       |-- athletes/
     |           |-- index.json                      # Registro anagrafico atleti attivi nella piattaforma
@@ -52,6 +57,8 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |                   |-- <race-slug>.json        # Piano dettagliato di preparazione gara o ciclo continuo
     |-- scripts/
 
+    |   |-- pack-dev-context.py                     # Generatore manifest e bundle testuali .txt (soglia 180 KB)
+    |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=
     |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (oEmbed)
     |   |-- hooks/
     |       |-- pre-commit                          # Git pre-commit hook (copiare in .git/hooks/pre-commit)

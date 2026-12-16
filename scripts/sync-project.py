@@ -17,58 +17,73 @@ def validate_all_json():
                     json.load(f)
 
 def build_ui_js(cfg):
-    runtime = {
-        k: cfg[k]
-        for k in ("version", "races_page_size", "pb_fields", "coach_only_block_titles", "export_labels", "button_selector", "rules_modal")
-    }
-    helpers = (
-        "window.TrainingHubUI = {\n"
-        "    IsCoachOnlyBlock: function (block) {\n"
-        "        if (!block) return false;\n"
-        "        if (block.audience === \"coach\") return true;\n"
-        "        if (block.audience === \"athlete\") return false;\n"
-        "        const up = String(block.title || \"\").toUpperCase();\n"
-        "        return window.TRAINING_HUB_UI.coach_only_block_titles.some(function (t) {\n"
-        "            return up.indexOf(t) !== -1;\n"
-        "        });\n"
-        "    },\n"
-        "    FormatRoadPbs: function (pbs) {\n"
-        "        if (!pbs) return \"\";\n"
-        "        const items = [];\n"
-        "        window.TRAINING_HUB_UI.pb_fields.forEach(function (f) {\n"
-        "            const raw = pbs[f.key] || (f.alt ? pbs[f.alt] : \"\");\n"
-        "            if (raw) items.push(f.label + \": \" + String(raw).split(\" \")[0]);\n"
-        "        });\n"
-        "        return items.join(\" &bull; \");\n"
-        "    },\n"
-        "    BindButtonHover: function () {\n"
-        "        if (window.__th_hover_bound) return;\n"
-        "        window.__th_hover_bound = true;\n"
-        "        const sel = window.TRAINING_HUB_UI.button_selector;\n"
-        "        let activeEl = null;\n"
-        "        document.addEventListener(\"pointermove\", function (e) {\n"
-        "            if (e.pointerType !== \"mouse\") return;\n"
-        "            const hit = e.target.closest(sel);\n"
-        "            if (hit === activeEl) return;\n"
-        "            if (activeEl) activeEl.classList.remove(\"btn-hover-on\");\n"
-        "            activeEl = (hit && !hit.disabled) ? hit : null;\n"
-        "            if (activeEl) activeEl.classList.add(\"btn-hover-on\");\n"
-        "        }, true);\n"
-        "        document.addEventListener(\"mouseleave\", function () {\n"
-        "            if (activeEl) { activeEl.classList.remove(\"btn-hover-on\"); activeEl = null; }\n"
-        "        });\n"
-        "    }\n"
-        "    BindModalGuard: function () {\n"
-        "        if (window.__th_modal_guard_bound) return;\n"
-        "        window.__th_modal_guard_bound = true;\n"
-        "        document.addEventListener(\"cancel\", function (e) {\n"
-        "            if (e.target && e.target.tagName === \"DIALOG\") e.preventDefault();\n"
-        "        }, true);\n"
-        "    }\n"
-        "};\n"
-        "window.TrainingHubUI.BindButtonHover();\n"
-        "window.TrainingHubUI.BindModalGuard();\n"
+    keys = (
+        "version",
+        "races_page_size",
+        "pb_fields",
+        "coach_only_block_titles",
+        "export_labels",
+        "button_selector",
+        "rules_modal",
+        "race_enum_labels",
     )
+    runtime = {k: cfg[k] for k in keys if k in cfg}
+    helpers = """window.TrainingHubUI = {
+    IsCoachOnlyBlock: function (block) {
+        if (!block) return false;
+        if (block.audience === "coach") return true;
+        if (block.audience === "athlete") return false;
+        const up = String(block.title || "").toUpperCase();
+        return window.TRAINING_HUB_UI.coach_only_block_titles.some(function (t) {
+            return up.indexOf(t) !== -1;
+        });
+    },
+    FormatEnumLabel: function (group, val) {
+        if (val === null || val === undefined || val === "") return "";
+        const raw = String(val);
+        const all = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.race_enum_labels) || {};
+        const dict = all[group] || {};
+        if (dict[raw]) return dict[raw];
+        const clean = raw.replace(/_/g, " ");
+        return clean.charAt(0).toUpperCase() + clean.slice(1);
+    },
+    FormatRoadPbs: function (pbs) {
+        if (!pbs) return "";
+        const items = [];
+        window.TRAINING_HUB_UI.pb_fields.forEach(function (f) {
+            const raw = pbs[f.key] || (f.alt ? pbs[f.alt] : "");
+            if (raw) items.push(f.label + ": " + String(raw).split(" ")[0]);
+        });
+        return items.join(" &bull; ");
+    },
+    BindButtonHover: function () {
+        if (window.__th_hover_bound) return;
+        window.__th_hover_bound = true;
+        const sel = window.TRAINING_HUB_UI.button_selector;
+        let activeEl = null;
+        document.addEventListener("pointermove", function (e) {
+            if (e.pointerType !== "mouse") return;
+            const hit = e.target.closest(sel);
+            if (hit === activeEl) return;
+            if (activeEl) activeEl.classList.remove("btn-hover-on");
+            activeEl = (hit && !hit.disabled) ? hit : null;
+            if (activeEl) activeEl.classList.add("btn-hover-on");
+        }, true);
+        document.addEventListener("mouseleave", function () {
+            if (activeEl) { activeEl.classList.remove("btn-hover-on"); activeEl = null; }
+        });
+    },
+    BindModalGuard: function () {
+        if (window.__th_modal_guard_bound) return;
+        window.__th_modal_guard_bound = true;
+        document.addEventListener("cancel", function (e) {
+            if (e.target && e.target.tagName === "DIALOG") e.preventDefault();
+        }, true);
+    }
+};
+window.TrainingHubUI.BindButtonHover();
+window.TrainingHubUI.BindModalGuard();
+"""
     return "window.TRAINING_HUB_UI = " + json.dumps(runtime, ensure_ascii=False, indent=4) + ";\n\n" + helpers
 
 from datetime import date

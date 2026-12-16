@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261217aj",
+    "version": "20261217au",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -62,6 +62,29 @@ window.TRAINING_HUB_UI = {
             ],
             "target_card_title": "Regole Cliniche & Nutrizionali"
         }
+    },
+    "race_enum_labels": {
+        "effort_type": {
+            "competitive_max": "Gara tirata (massimale)",
+            "pacer_duty": "Servizio pacer / scopa",
+            "non_competitive": "Non competitiva",
+            "social_companion": "Accompagnamento / non competitiva",
+            "dnf": "Ritiro (DNF)",
+            "dns": "Non partito (DNS)"
+        },
+        "outcome_category": {
+            "completed": "Completata (Finisher)",
+            "muscular_tendon_injury": "Infortunio muscolo / tendine",
+            "ankle_sprain": "Distorsione caviglia",
+            "hip_iliopsoas_flareup": "Infiammazione anca / ileopsoas",
+            "iron_depletion": "Deplezione ferro / emoglobina",
+            "viral_gi_distress": "Disturbo gastrointestinale / virale",
+            "mental_saturation": "Stop volontario / saturazione"
+        },
+        "prize_scope": {
+            "overall": "Assoluta",
+            "category": "Categoria"
+        }
     }
 };
 
@@ -74,6 +97,15 @@ window.TrainingHubUI = {
         return window.TRAINING_HUB_UI.coach_only_block_titles.some(function (t) {
             return up.indexOf(t) !== -1;
         });
+    },
+    FormatEnumLabel: function (group, val) {
+        if (val === null || val === undefined || val === "") return "";
+        const raw = String(val);
+        const all = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.race_enum_labels) || {};
+        const dict = all[group] || {};
+        if (dict[raw]) return dict[raw];
+        const clean = raw.replace(/_/g, " ");
+        return clean.charAt(0).toUpperCase() + clean.slice(1);
     },
     FormatRoadPbs: function (pbs) {
         if (!pbs) return "";
@@ -100,7 +132,7 @@ window.TrainingHubUI = {
         document.addEventListener("mouseleave", function () {
             if (activeEl) { activeEl.classList.remove("btn-hover-on"); activeEl = null; }
         });
-    }
+    },
     BindModalGuard: function () {
         if (window.__th_modal_guard_bound) return;
         window.__th_modal_guard_bound = true;

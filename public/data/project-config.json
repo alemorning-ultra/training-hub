@@ -1,6 +1,6 @@
 {
     "schema_version": "training-hub-project-config-v1",
-    "version": "20261217aj",
+    "version": "20261217au",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -62,6 +62,29 @@
                 }
             ],
             "target_card_title": "Regole Cliniche & Nutrizionali"
+        }
+    },
+    "race_enum_labels": {
+        "effort_type": {
+            "competitive_max": "Gara tirata (massimale)",
+            "pacer_duty": "Servizio pacer / scopa",
+            "non_competitive": "Non competitiva",
+            "social_companion": "Accompagnamento / non competitiva",
+            "dnf": "Ritiro (DNF)",
+            "dns": "Non partito (DNS)"
+        },
+        "outcome_category": {
+            "completed": "Completata (Finisher)",
+            "muscular_tendon_injury": "Infortunio muscolo / tendine",
+            "ankle_sprain": "Distorsione caviglia",
+            "hip_iliopsoas_flareup": "Infiammazione anca / ileopsoas",
+            "iron_depletion": "Deplezione ferro / emoglobina",
+            "viral_gi_distress": "Disturbo gastrointestinale / virale",
+            "mental_saturation": "Stop volontario / saturazione"
+        },
+        "prize_scope": {
+            "overall": "Assoluta",
+            "category": "Categoria"
         }
     }
 }
