@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261217ai",
+    "version": "20261217aj",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -101,5 +101,13 @@ window.TrainingHubUI = {
             if (activeEl) { activeEl.classList.remove("btn-hover-on"); activeEl = null; }
         });
     }
+    BindModalGuard: function () {
+        if (window.__th_modal_guard_bound) return;
+        window.__th_modal_guard_bound = true;
+        document.addEventListener("cancel", function (e) {
+            if (e.target && e.target.tagName === "DIALOG") e.preventDefault();
+        }, true);
+    }
 };
 window.TrainingHubUI.BindButtonHover();
+window.TrainingHubUI.BindModalGuard();

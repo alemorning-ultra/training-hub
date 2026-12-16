@@ -1,6 +1,5 @@
 import json
 import os
-import zipfile
 from datetime import datetime
 
 ROOT_DIR = os.getcwd()
@@ -9,6 +8,8 @@ ROOT_FILES = ["README.md", ".editorconfig", ".gitignore"]
 ALLOWED_EXT = {".html", ".css", ".js", ".json", ".md", ".py", ".yml", ".yaml"}
 SKIP_DIRS = {"__pycache__", ".git", "node_modules", ".venv", "venv"}
 MANIFEST_REL = os.path.join("docs", "dev-context-manifest.json")
+MAX_PART_BYTES = 180000
+BUNDLE_PREFIX = "training-hub-dev-bundle"
 
 def collect_sources():
     found = []
@@ -32,11 +33,20 @@ def collect_sources():
                     found.append(rel)
     return sorted(set(found))
 
+def clean_old_bundles():
+    for name in os.listdir(ROOT_DIR):
+        is_old_txt = name.startswith(BUNDLE_PREFIX + "-") and name.endswith(".txt")
+        is_old_zip = name.startswith("training-hub-dev-sources-") and name.endswith(".zip")
+        if is_old_txt or is_old_zip:
+            os.remove(os.path.join(ROOT_DIR, name))
+
 def main():
     sources = collect_sources()
     stamp = datetime.now().strftime("%d-%m-%Y")
     manifest = {
-        "schema_version": "training-hub-dev-manifest-v1",
+        "schema_version": "training-hub-dev-manifest-v2",
+        "bundle_format": "utf8-txt-chunked",
+        "max_part_bytes": MAX_PART_BYTES,
         "updated_at": datetime.now().isoformat(timespec="seconds"),
         "file_count": len(sources),
         "sources": sources,
@@ -47,14 +57,43 @@ def main():
         json.dump(manifest, f, ensure_ascii=False, indent=4)
         f.write("\n")
 
-    zip_name = f"training-hub-dev-sources-{stamp}.zip"
-    zip_path = os.path.join(ROOT_DIR, zip_name)
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        zf.write(manifest_full, MANIFEST_REL.replace("\\", "/"))
-        for rel in sources:
-            zf.write(os.path.join(ROOT_DIR, rel), rel)
+    all_rel = [MANIFEST_REL.replace("\\", "/")] + sources
+    parts = []
+    cur_chunks = []
+    cur_size = 0
 
-    print(f"OK: {zip_name} ({len(sources) + 1} file inclusi)")
+    for rel in all_rel:
+        full = os.path.join(ROOT_DIR, rel)
+        with open(full, "r", encoding="utf-8-sig") as f:
+            content = f.read().replace("\r\n", "\n")
+        block = f"=== FILE: {rel} ===\n{content.rstrip()}\n=== END FILE: {rel} ===\n\n"
+        block_size = len(block.encode("utf-8"))
+        if cur_chunks and cur_size + block_size > MAX_PART_BYTES:
+            parts.append("".join(cur_chunks))
+            cur_chunks = [block]
+            cur_size = block_size
+        else:
+            cur_chunks.append(block)
+            cur_size += block_size
+
+    if cur_chunks:
+        parts.append("".join(cur_chunks))
+
+    clean_old_bundles()
+    written = []
+    total = len(parts)
+    for idx, body in enumerate(parts, 1):
+        out_name = f"{BUNDLE_PREFIX}-{stamp}-part{idx}of{total}.txt"
+        out_path = os.path.join(ROOT_DIR, out_name)
+        header = (
+            f"# TRAINING HUB DEV BUNDLE ({stamp}) - PARTE {idx}/{total}\n"
+            f"# File totali nel manifest: {len(all_rel)}\n\n"
+        )
+        with open(out_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(header + body)
+        written.append(out_name)
+
+    print("OK:", ", ".join(written))
 
 if __name__ == "__main__":
     main()

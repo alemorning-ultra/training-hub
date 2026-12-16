@@ -272,7 +272,7 @@ window.addEventListener("DOMContentLoaded", async function () {
 
 
 let current_races_payload = null;
-let show_prizes_only = false;
+let active_races_filter = "all";
 let current_races_page = 1;
 let last_races_filter_key = "";
 const RACES_PAGE_SIZE = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.races_page_size) || 20;
@@ -294,28 +294,35 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
     const all_races = current_races_payload.races || [];
     const q_el = document.getElementById("race-search-input");
     const q_txt = q_el ? q_el.value.trim().toLowerCase() : "";
-    const filtered = all_races.filter(function (r) {
+    const base_filtered = all_races.filter(function (r) {
         const yr_ok = selected_year === "all" || (r.date && r.date.startsWith(String(selected_year)));
-        const pr_ok = !show_prizes_only || Boolean(r.podium_prize);
         const q_ok = !q_txt || (r.race_name && r.race_name.toLowerCase().includes(q_txt)) || (r.race_series_slug && r.race_series_slug.includes(q_txt));
-        return yr_ok && pr_ok && q_ok;
+        return yr_ok && q_ok;
     }).slice().reverse();
 
+    const filtered = base_filtered.filter(function (r) {
+        if (active_races_filter === "prizes") return Boolean(r.podium_prize);
+        if (active_races_filter === "dnf") return r.effort_type === "dnf";
+        return true;
+    });
+
+    const run_base = base_filtered.filter(function (r) { return r.effort_type !== "dns"; });
     const run_filtered = filtered.filter(function (r) { return r.effort_type !== "dns"; });
-    const prizes_cnt = run_filtered.filter(function (r) { return r.podium_prize; }).length;
-    const dnf_cnt = run_filtered.filter(function (r) { return r.effort_type === "dnf"; }).length;
+    const prizes_cnt = run_base.filter(function (r) { return r.podium_prize; }).length;
+    const dnf_cnt = run_base.filter(function (r) { return r.effort_type === "dnf"; }).length;
     const tot_km = run_filtered.reduce(function (acc, r) { return acc + (Number(r.actual_km) || 0); }, 0);
     const tot_dplus = run_filtered.reduce(function (acc, r) { return acc + (Number(r.elevation_d_plus_m) || 0); }, 0);
     if (kpi_bar) {
         kpi_bar.innerHTML =
-            '<div class="stat-pill"><span>Gare Disputate</span><strong>' + run_filtered.length + '</strong></div>' +
-            '<div class="stat-pill" style="border-left-color:#f59e0b;"><span>Premiazioni / Podi &#127942;</span><strong>' + prizes_cnt + '</strong></div>' +
-            '<div class="stat-pill" style="border-left-color:#dc2626;"><span>Ritiri (DNF)</span><strong>' + dnf_cnt + '</strong></div>' +
+            '<div class="stat-pill"><span>Gare Disputate</span><strong>' + run_base.length + '</strong></div>' +
+            '<div class="stat-pill stat-pill-accent"><span>Premiazioni / Podi &#127942;</span><strong>' + prizes_cnt + '</strong></div>' +
+            '<div class="stat-pill stat-pill-danger"><span>Ritiri (DNF)</span><strong>' + dnf_cnt + '</strong></div>' +
             '<div class="stat-pill"><span>Distanza &amp; D+ Gara</span><strong>' + tot_km.toFixed(1) + ' km &bull; ' + tot_dplus.toLocaleString("it-IT") + ' m D+</strong></div>' +
-            (function () { const txt = window.TrainingHubUI ? window.TrainingHubUI.FormatRoadPbs(current_profile_data && current_profile_data.personal_bests) : ""; return txt ? '<div class="stat-pill"><span>Riferimenti PB</span><strong>' + txt + "</strong></div>" : ""; })()
+            (function () { const txt = window.TrainingHubUI ? window.TrainingHubUI.FormatRoadPbs(current_profile_data && current_profile_data.personal_bests) : ""; return txt ? '<div class="stat-pill"><span>Riferimenti PB</span><strong>' + txt + "</strong></div>" : ""; })();
+        BindKpiRaceFilters(selected_year);
     }
 
-    const filter_key = String(selected_year) + "|" + String(show_prizes_only) + "|" + q_txt;
+    const filter_key = String(selected_year) + "|" + active_races_filter + "|" + q_txt;
     if (filter_key !== last_races_filter_key) {
         current_races_page = 1;
         last_races_filter_key = filter_key;
@@ -403,6 +410,34 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
     }
 }
 
+function BindKpiRaceFilters(selected_year) {
+    const bar = document.getElementById("races-kpi-bar");
+    if (!bar) return;
+    const pills = bar.querySelectorAll(".stat-pill");
+    const modes = ["all", "prizes", "dnf"];
+    modes.forEach(function (mode, i) {
+        const el = pills[i];
+        if (!el) return;
+        el.classList.add("stat-pill-filter");
+        el.classList.toggle("is-active", active_races_filter === mode);
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("aria-pressed", String(active_races_filter === mode));
+        const toggle = function () {
+            active_races_filter = (mode !== "all" && active_races_filter === mode) ? "all" : mode;
+            current_races_page = 1;
+            window.RenderRacesHistoryTable(selected_year);
+        };
+        el.onclick = toggle;
+        el.onkeydown = function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggle();
+            }
+        };
+    });
+}
+
 function BindHistoryControls() {
     const dev_btn = document.getElementById("download-dev-context-btn");
     if (dev_btn) {
@@ -417,7 +452,6 @@ function BindHistoryControls() {
         });
     }
     const toggle_btn = document.getElementById("toggle-races-btn");
-    const prizes_btn = document.getElementById("toggle-prizes-only-btn");
     const panel = document.getElementById("races-history-panel");
     const form = document.getElementById("new-race-form");
     const search_inp = document.getElementById("race-search-input");
@@ -431,15 +465,7 @@ function BindHistoryControls() {
             const is_open = panel.style.display !== "none";
             panel.style.display = is_open ? "none" : "block";
             toggle_btn.textContent = is_open ? "Mostra Storico Gare" : "Nascondi Storico Gare";
-            if (prizes_btn) prizes_btn.style.display = is_open ? "none" : "inline-block";
             if (!is_open) RenderRacesHistoryTable(document.getElementById("year-select").value);
-        });
-    }
-    if (prizes_btn) {
-        prizes_btn.addEventListener("click", function () {
-            show_prizes_only = !show_prizes_only;
-            prizes_btn.classList.toggle("active", show_prizes_only);
-            RenderRacesHistoryTable(document.getElementById("year-select").value);
         });
     }
     if (form) {

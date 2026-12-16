@@ -140,7 +140,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     * Modulo `scripts/ml/build_dataset.py`: estrazione e normalizzazione dei JSON in dataset tabellari (`CSV`/`Parquet`) senza data leakage temporale.
     * Modulo `scripts/ml/train_readiness_model.py`: validazione time-series split e valutazione metriche (Precision/Recall sulla classe `Stop` per minimizzare i falsi negativi clinici).
 ## Regola Operativa Allineamento Dev (Pacchetto Sorgenti)
-- Prima di modificare HTML, CSS, JS, JSON o script, eseguire `py scripts/pack-dev-context.py` e allegare in chat lo zip `training-hub-dev-sources-GG-MM-AAAA.zip` generato nella root del repository.
+- Prima di modificare HTML, CSS, JS, JSON o script, eseguire `py scripts/pack-dev-context.py` e allegare in chat lo zip `training-hub-dev-bundle-GG-MM-AAAA-partXofY.txt` generato nella root del repository.
 - Lo script aggiorna automaticamente `docs/dev-context-manifest.json` scansionando `docs/`, `public/`, `scripts/` e `.github/workflows/`: ogni nuovo file sorgente aggiunto al progetto entra nel pacchetto senza liste manuali.
 - Non applicare patch DOM o CSS alla cieca senza aver letto i file aggiornati contenuti nell'ultimo zip.
 ## Architettura UI Centralizzata & Breakpoint
@@ -152,12 +152,15 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Dopo ogni modifica strutturale o aggiunta di file, rigenerare lo snapshot sorgenti con `py scripts/pack-dev-context.py`.
 ## Regola Esecuzione CLI / Python (AI-Driven)
 - L'utente non deve ricordare né lanciare manualmente comandi CLI o script Python fuori dagli hook Git (`scripts/hooks/pre-commit`).
-- Ogni volta che serve eseguire `py scripts/sync-project.py` (dopo modifiche a `public/data/project-config.json`), `py scripts/sync-project.py --check` o `py scripts/pack-dev-context.py` (per allegare lo zip sorgenti aggiornato in chat), deve essere esplicitamente il contesto AI a richiederlo indicando il comando pronto da incollare.
+- Ogni volta che serve eseguire `py scripts/sync-project.py` (dopo modifiche a `public/data/project-config.json`), `py scripts/sync-project.py --check` o `py scripts/pack-dev-context.py` (per allegare i file training-hub-dev-bundle-GG-MM-AAAA-partXofY.txt aggiornati in chat), deve essere esplicitamente il contesto AI a richiederlo indicando il comando pronto da incollare.
 - Tutti i popup `<dialog>` del progetto (presenti e futuri) non devono chiudersi al clic sul backdrop esterno né con il tasto `Escape`: la chiusura avviene solo tramite pulsante esplicito gestito da `window.TrainingHubUI.BindModalGuard()` in `ui-config.js`.
 - Nessun ID atleta, nome integratore o regola clinica individuale deve essere cablato in HTML/CSS/JS: l'atleta attivo si risolve da query string `?athlete=` o da `public/data/athletes/index.json`, e i blocchi destinati al popup `Regole` si dichiarano con `"modal": "rules"` nel JSON del piano (integrati automaticamente con `profile.supplements` via `project-config.json`).
 - Responsabilità AI-to-DB (prima regola multi-atleta): l'atleta non modifica né conosce i campi JSON. È il coach/nutrizionista AI a mappare ogni indicazione nei metadati standard (`"audience": "coach"` per dati riservati al coach, `"modal": "rules"` per regole/vademecum mostrati nel popup `Regole`, `profile.supplements.{keep,targeted,cut}` per l'integrazione), mantenendo `project-config.json` e il frontend privi di override per singolo atleta.
 
 ### AI Execution Gate (Obbligatorio prima di ogni patch)
+- `REQUIRED_FILES`: prima di scrivere qualsiasi script che modifica uno o più file, elencare tutti i file target e verificare di avere il testo completo e aggiornato di ciascuno nel contesto corrente. Se anche un solo file manca o è scaduto, non emettere alcuna patch e chiedere solo i file mancanti o il bundle `.txt` aggiornato.
+- `BUNDLE_FORMAT`: usare esclusivamente `training-hub-dev-bundle-GG-MM-AAAA-partXofY.txt` generato da `py scripts/pack-dev-context.py` (soglia `180000` byte per parte, zero `.zip`, zero troncamenti).
+- `SAFE_PATCH_WRITE`: ogni script Python di modifica deve prima leggere in memoria tutti i file target, verificare con `assert` tutte le ancore previste e scrivere su disco solo dopo che ogni verifica è passata.
 - `PRE_CHECK_ABSTRACTION`: prima di emettere qualsiasi modifica a CSS, JS, HTML o JSON, dichiarare in 1-2 righe dove vive la responsabilità unica (`theme.css` per token/bottoni, `ui-config.js` / `project-config.json` per config e comportamenti comuni, regola base singola per stili identici su desktop e mobile).
 - `FORBIDDEN`: duplicare regole identiche tra `@media (min-width: 769px)` e `@media (max-width: 768px)`, accodare override a fine file, cablare ID atleta o casi singoli nel runtime.
 - `COMMAND_TAIL`: quando una patch modifica asset, HTML, JSON o config, accodare sempre `py scripts/sync-project.py` come ultima riga dello stesso blocco PowerShell proposto all'utente (mai in un blocco separato).

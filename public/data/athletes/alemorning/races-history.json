@@ -294,7 +294,7 @@
                 "races_last_30d": 2
             },
             "prize_scope": null,
-            "race_series_slug": "elighes-spring-trail-uttiosos",
+            "race_series_slug": "ellighes-uttiosos",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -353,7 +353,7 @@
                 "races_last_30d": 2
             },
             "prize_scope": "category",
-            "race_series_slug": "capu-mannu-running-trail",
+            "race_series_slug": "capo-mannu-trail",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -382,7 +382,7 @@
                 "races_last_30d": 2
             },
             "prize_scope": null,
-            "race_series_slug": "esterzili",
+            "race_series_slug": "esterzili-trail",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -1060,7 +1060,7 @@
                 "races_last_30d": 1
             },
             "prize_scope": null,
-            "race_series_slug": "capo-mannu-sunset",
+            "race_series_slug": "capo-mannu-trail",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -1210,10 +1210,11 @@
             },
             "prize_scope": null,
             "race_series_slug": "assemini-mezza",
-            "incomplete_core_data": false,
+            "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
                 "best_time_str",
+                "avg_pace",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ]
@@ -1271,10 +1272,11 @@
             },
             "prize_scope": null,
             "race_series_slug": "baggy-run",
-            "incomplete_core_data": false,
+            "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
                 "best_time_str",
+                "avg_pace",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ]
@@ -1303,7 +1305,7 @@
             "prize_scope": null,
             "race_series_slug": "corre-nureci",
             "incomplete_core_data": true,
-            "incomplete_secondary_data": false,
+            "incomplete_secondary_data": true,
             "missing_fields": [
                 "pos_overall",
                 "pos_category"
@@ -1422,7 +1424,7 @@
                 "races_last_30d": 1
             },
             "prize_scope": null,
-            "race_series_slug": "capoterra-cioffus-correndo-trail",
+            "race_series_slug": "capoterra-trail",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -1471,7 +1473,7 @@
             "actual_km": 10.49,
             "elevation_d_plus_m": null,
             "best_time_str": "56:09",
-            "avg_pace": null,
+            "avg_pace": "5:21",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "Ritiro al km 10.5 per crollo ferritina/emoglobina post-Marganai 100K.",
@@ -2163,10 +2165,11 @@
             },
             "prize_scope": null,
             "race_series_slug": "oliena-sky-trail",
-            "incomplete_core_data": false,
+            "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
                 "best_time_str",
+                "avg_pace",
                 "avg_hr_bpm"
             ]
         },
@@ -2252,7 +2255,7 @@
                 "races_last_30d": 5
             },
             "prize_scope": "category",
-            "race_series_slug": "amicizia-castelsardo-dell-trail",
+            "race_series_slug": "castelsardo-trail",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -2369,7 +2372,7 @@
                 "races_last_30d": 6
             },
             "prize_scope": "category",
-            "race_series_slug": "ghilarza-guilcerace",
+            "race_series_slug": "guilce-race",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -2507,7 +2510,7 @@
             "actual_km": 9.14,
             "elevation_d_plus_m": 232,
             "best_time_str": "38:26",
-            "avg_pace": "4:08",
+            "avg_pace": "4:12",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
             "clinical_context": "",
@@ -2547,7 +2550,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "curri-pirri-santu-stevini",
-            "incomplete_core_data": false,
+            "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
                 "best_time_str",
@@ -2607,7 +2610,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "cross-pabillonis",
-            "incomplete_core_data": false,
+            "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
                 "best_time_str",
@@ -2650,7 +2653,7 @@
             "race_name": "Limbara Trail",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": 100,
+            "pos_overall": 10,
             "pos_category": null,
             "podium_prize": false,
             "actual_km": 31.92,
@@ -2727,7 +2730,7 @@
             },
             "prize_scope": null,
             "race_series_slug": "marganai-trail",
-            "incomplete_core_data": false,
+            "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
                 "best_time_str",

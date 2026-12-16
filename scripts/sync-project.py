@@ -58,14 +58,86 @@ def build_ui_js(cfg):
         "            if (activeEl) { activeEl.classList.remove(\"btn-hover-on\"); activeEl = null; }\n"
         "        });\n"
         "    }\n"
+        "    BindModalGuard: function () {\n"
+        "        if (window.__th_modal_guard_bound) return;\n"
+        "        window.__th_modal_guard_bound = true;\n"
+        "        document.addEventListener(\"cancel\", function (e) {\n"
+        "            if (e.target && e.target.tagName === \"DIALOG\") e.preventDefault();\n"
+        "        }, true);\n"
+        "    }\n"
         "};\n"
         "window.TrainingHubUI.BindButtonHover();\n"
+        "window.TrainingHubUI.BindModalGuard();\n"
     )
     return "window.TRAINING_HUB_UI = " + json.dumps(runtime, ensure_ascii=False, indent=4) + ";\n\n" + helpers
+
+from datetime import date
+
+def parse_duration_sec(val):
+    if not val or not isinstance(val, str):
+        return None
+    parts = val.strip().split(":")
+    try:
+        nums = [float(x) for x in parts]
+    except ValueError:
+        return None
+    if len(nums) == 2:
+        return nums[0] * 60.0 + nums[1]
+    if len(nums) == 3:
+        return nums[0] * 3600.0 + nums[1] * 60.0 + nums[2]
+    return None
+
+def format_pace(sec_per_km):
+    total = int(round(sec_per_km))
+    return f"{total // 60}:{total % 60:02d}"
+
+def normalize_races_histories(check_only=False):
+    athletes_root = os.path.join("public", "data", "athletes")
+    if not os.path.isdir(athletes_root):
+        return
+    for name in sorted(os.listdir(athletes_root)):
+        fp = os.path.join(athletes_root, name, "races-history.json")
+        if not os.path.isfile(fp):
+            continue
+        with open(fp, "r", encoding="utf-8-sig") as f:
+            raw = f.read()
+        data = json.loads(raw)
+        races = data.get("races", [])
+        parsed_dates = [date.fromisoformat(r["date"]) for r in races]
+        for idx, r in enumerate(races):
+            cur_d = parsed_dates[idx]
+            prev_dates = [d for j, d in enumerate(parsed_dates) if j < idx and d <= cur_d]
+            days_prev = (cur_d - prev_dates[-1]).days if prev_dates else None
+            r["rolling_load"] = {
+                "days_since_prev_race": days_prev,
+                "races_last_14d": sum(1 for d in prev_dates if 0 <= (cur_d - d).days <= 14),
+                "races_last_30d": sum(1 for d in prev_dates if 0 <= (cur_d - d).days <= 30),
+            }
+            dur = parse_duration_sec(r.get("best_time_str"))
+            km = r.get("actual_km")
+            if dur and isinstance(km, (int, float)) and km > 0:
+                r["avg_pace"] = format_pace(dur / float(km))
+            effort = r.get("effort_type") or ""
+            check_keys = ["best_time_str", "avg_pace", "elevation_d_plus_m", "avg_hr_bpm"]
+            if effort not in ("dnf", "dns", "non_competitive"):
+                check_keys = ["pos_overall", "pos_category"] + check_keys
+            r["missing_fields"] = [k for k in check_keys if r.get(k) is None]
+            r["incomplete_core_data"] = any(k in r["missing_fields"] for k in ("pos_overall", "best_time_str"))
+            r["incomplete_secondary_data"] = any(k in r["missing_fields"] for k in ("pos_category", "elevation_d_plus_m", "avg_hr_bpm"))
+        data["total_races"] = len(races)
+        data["prized_races"] = sum(1 for r in races if r.get("podium_prize"))
+        out = json.dumps(data, ensure_ascii=False, indent=4) + "\n"
+        if check_only:
+            if raw.replace("\r\n", "\n") != out:
+                raise SystemExit(f"races-history non normalizzato: {fp}")
+        elif raw.replace("\r\n", "\n") != out:
+            with open(fp, "w", encoding="utf-8", newline="\n") as f:
+                f.write(out)
 
 def main():
     check_only = "--check" in sys.argv
     validate_all_json()
+    normalize_races_histories(check_only=check_only)
     with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
     ver = cfg["version"]
