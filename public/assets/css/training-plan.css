@@ -24,7 +24,7 @@ th { font: 700 7pt var(--mono); letter-spacing: 0.1em; text-transform: uppercase
 .plan-badge-compound .badge-sub-link { text-decoration: underline; margin-left: 4px; }
 td:has(> a.yt-btn) { text-align: center; vertical-align: middle; }
 a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: center; padding: 4px 8px; font: 700 6.8pt/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
-.fit-day-btn { margin: 6px 8px 2px 0; }
+.fit-day-btn { display: block; width: fit-content; margin: 8px 0 2px; }
 /* 2. Schermo */
 @media screen {
     body { font-size: 9.5pt; padding-bottom: 64px; }
@@ -61,7 +61,6 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
     .week-header { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; }
     .week-header .fit-week-btn { margin-top: 4px; }
     .plan-top-actions > * { padding: 6px 8px; font-size: 6.4pt; }
-    .fit-day-btn { display: block; width: fit-content; margin: 8px 0 2px; }
     table, thead, tbody, tr, td { display: block; width: 100%; }
     thead { display: none; }
     tr { margin-bottom: 10px; border: 1px solid var(--border); padding: 10px 12px; background: var(--surface); }

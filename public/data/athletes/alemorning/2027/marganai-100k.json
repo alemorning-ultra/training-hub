@@ -443,13 +443,24 @@
                         "yt_for": "CORE (10' Tutti i giorni) — 2. Dead Bug Lento"
                     },
                     {
-                        "name": "CORE (10' Tutti i giorni) — 3. Plank Frontale & Side Plank",
-                        "dose": "Plank 2 &times; 30-40\" + Side Plank 2 &times; 25\"/lato (pausa lati 0-10\")",
+                        "name": "CORE (10' Tutti i giorni) — 3. Plank Frontale",
+                        "dose": "2 &times; 30-40\" (rec. 30\")",
                         "load": "Tappetino (corpo libero)",
-                        "cues": "Setup: gomiti sotto spalle, punte a terra (Plank) o corpo sul fianco con piedi sovrapposti (Side Plank). Esecuzione: mantieni l'isometria con bacino in leggera retroversione e glutei contratti. Controllo: non lasciar cadere né alzare il bacino.",
-                        "yt_id": "WWPpxTrE0Uk",
+                        "cues": "Setup: gomiti sotto le spalle e punte dei piedi a terra. Esecuzione: mantieni l'isometria con bacino in leggera retroversione e glutei contratti. Controllo: non lasciar cadere né alzare la zona lombare.",
+                        "yt_id": "_uBAvfZobXw",
                         "row_group": "day-2",
-                        "yt_for": "CORE (10' Tutti i giorni) — 3. Plank Frontale & Side Plank"
+                        "yt_for": "CORE (10' Tutti i giorni) — 3. Plank Frontale",
+                        "yt_start": 0
+                    },
+                    {
+                        "name": "CORE (10' Tutti i giorni) — 4. Side Plank",
+                        "dose": "2 &times; 25\"/lato (pausa lati 0-10\")",
+                        "load": "Tappetino (corpo libero)",
+                        "cues": "Setup: corpo sul fianco, gomito sotto la spalla e piedi sovrapposti. Esecuzione: solleva il bacino mantenendo il tronco allineato su entrambi i lati. Controllo: evita rotazioni del bacino o cedimenti della spalla.",
+                        "yt_id": "WhQyR_5nuhQ",
+                        "row_group": "day-2",
+                        "yt_for": "CORE (10' Tutti i giorni) — 4. Side Plank",
+                        "yt_start": 0
                     },
                     {
                         "name": "ANKLE-PRO (Mer & Ven) — 1. Peroneal Eversion",
