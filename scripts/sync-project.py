@@ -26,6 +26,7 @@ def build_ui_js(cfg):
         "button_selector",
         "rules_modal",
         "race_enum_labels",
+        "effort_model",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = """window.TrainingHubUI = {
@@ -46,6 +47,21 @@ def build_ui_js(cfg):
         if (dict[raw]) return dict[raw];
         const clean = raw.replace(/_/g, " ");
         return clean.charAt(0).toUpperCase() + clean.slice(1);
+    },
+    FormatRelativeEffort: function (val, thr_pace) {
+        if (val === null || val === undefined || isNaN(Number(val))) return "";
+        const num = Number(val);
+        const model = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.effort_model) || {};
+        const bands = Array.isArray(model.labels) ? model.labels.slice().sort(function (a, b) { return Number(b.min) - Number(a.min); }) : [];
+        let desc = "Sforzo relativo";
+        for (let i = 0; i < bands.length; i++) {
+            if (num >= Number(bands[i].min)) {
+                desc = bands[i].label;
+                break;
+            }
+        }
+        const thr_txt = thr_pace ? " (soglia stimata pre-gara: " + thr_pace + "/km)" : "";
+        return desc + " — indice " + num.toFixed(2) + thr_txt;
     },
     FormatRoadPbs: function (pbs) {
         if (!pbs) return "";
@@ -106,7 +122,57 @@ def format_pace(sec_per_km):
     total = int(round(sec_per_km))
     return f"{total // 60}:{total % 60:02d}"
 
-def normalize_races_histories(check_only=False):
+def compute_effort_pace_sec(rec, d_plus_div):
+    km = rec.get("actual_km")
+    if not isinstance(km, (int, float)) or km <= 0:
+        return None
+    d_plus = rec.get("elevation_d_plus_m")
+    eq_km = float(km) + (float(d_plus) / d_plus_div if isinstance(d_plus, (int, float)) and d_plus > 0 else 0.0)
+    if eq_km <= 0:
+        return None
+    dur = parse_duration_sec(rec.get("best_time_str"))
+    if dur and dur > 0:
+        return dur / eq_km
+    pace_sec = parse_duration_sec(rec.get("avg_pace"))
+    if pace_sec and pace_sec > 0:
+        return (pace_sec * float(km)) / eq_km
+    return None
+
+def apply_effort_trend(races, parsed_dates, model):
+    lookback = int(model.get("lookback_days", 90))
+    d_plus_div = float(model.get("d_plus_per_km_equiv", 100.0))
+    eligible_types = set(model.get("eligible_trend_efforts", ["competitive_max"]))
+    steps = sorted(model.get("detraining_steps", []), key=lambda s: int(s["min_gap_days"]))
+    pain_factor = float(model.get("active_pain_factor", 1.0))
+    history = []
+    for idx, r in enumerate(races):
+        cur_d = parsed_dates[idx]
+        eff_pace = compute_effort_pace_sec(r, d_plus_div)
+        window = [p for d, p in history if 0 < (cur_d - d).days <= lookback]
+        base_thr = sorted(window)[len(window) // 2] if window else None
+        if base_thr is not None:
+            gap = (cur_d - history[-1][0]).days
+            factor = 1.0
+            for st in steps:
+                if gap >= int(st["min_gap_days"]):
+                    factor = float(st["factor"])
+            if r.get("raced_with_active_pain"):
+                factor *= pain_factor
+            adj_thr = base_thr * factor
+            r["trend_threshold_pace"] = format_pace(adj_thr)
+            r["relative_effort_index"] = round(adj_thr / eff_pace, 3) if eff_pace else None
+        else:
+            r["trend_threshold_pace"] = None
+            r["relative_effort_index"] = None
+        if (
+            eff_pace
+            and r.get("effort_type") in eligible_types
+            and r.get("outcome_category") == "completed"
+            and not r.get("raced_with_active_pain")
+        ):
+            history.append((cur_d, eff_pace))
+
+def normalize_races_histories(check_only=False, effort_model=None):
     athletes_root = os.path.join("public", "data", "athletes")
     if not os.path.isdir(athletes_root):
         return
@@ -139,6 +205,8 @@ def normalize_races_histories(check_only=False):
             r["missing_fields"] = [k for k in check_keys if r.get(k) is None]
             r["incomplete_core_data"] = any(k in r["missing_fields"] for k in ("pos_overall", "best_time_str"))
             r["incomplete_secondary_data"] = any(k in r["missing_fields"] for k in ("pos_category", "elevation_d_plus_m", "avg_hr_bpm"))
+        if effort_model:
+            apply_effort_trend(races, parsed_dates, effort_model)
         data["total_races"] = len(races)
         data["prized_races"] = sum(1 for r in races if r.get("podium_prize"))
         out = json.dumps(data, ensure_ascii=False, indent=4) + "\n"
@@ -152,9 +220,9 @@ def normalize_races_histories(check_only=False):
 def main():
     check_only = "--check" in sys.argv
     validate_all_json()
-    normalize_races_histories(check_only=check_only)
     with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
+    normalize_races_histories(check_only=check_only, effort_model=cfg.get("effort_model"))
     ver = cfg["version"]
     expected_js = build_ui_js(cfg)
     cur_js = open(UI_JS_PATH, "r", encoding="utf-8-sig").read() if os.path.isfile(UI_JS_PATH) else ""

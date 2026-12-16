@@ -1,6 +1,6 @@
 {
     "schema_version": "training-hub-project-config-v1",
-    "version": "20261217bg",
+    "version": "20261217bi",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -86,5 +86,45 @@
             "overall": "Assoluta",
             "category": "Categoria"
         }
+    },
+    "effort_model": {
+        "lookback_days": 90,
+        "d_plus_per_km_equiv": 100.0,
+        "eligible_trend_efforts": [
+            "competitive_max"
+        ],
+        "detraining_steps": [
+            {
+                "min_gap_days": 14,
+                "factor": 1.05
+            },
+            {
+                "min_gap_days": 21,
+                "factor": 1.08
+            },
+            {
+                "min_gap_days": 28,
+                "factor": 1.12
+            }
+        ],
+        "active_pain_factor": 1.05,
+        "labels": [
+            {
+                "min": 1.03,
+                "label": "Oltre soglia del periodo"
+            },
+            {
+                "min": 0.95,
+                "label": "Vicino alla soglia del periodo"
+            },
+            {
+                "min": 0.85,
+                "label": "Sforzo medio-alto controllato"
+            },
+            {
+                "min": 0.0,
+                "label": "Sforzo aerobico / gestito"
+            }
+        ]
     }
 }

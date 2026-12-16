@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261217bg",
+    "version": "20261217bi",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -85,6 +85,46 @@ window.TRAINING_HUB_UI = {
             "overall": "Assoluta",
             "category": "Categoria"
         }
+    },
+    "effort_model": {
+        "lookback_days": 90,
+        "d_plus_per_km_equiv": 100.0,
+        "eligible_trend_efforts": [
+            "competitive_max"
+        ],
+        "detraining_steps": [
+            {
+                "min_gap_days": 14,
+                "factor": 1.05
+            },
+            {
+                "min_gap_days": 21,
+                "factor": 1.08
+            },
+            {
+                "min_gap_days": 28,
+                "factor": 1.12
+            }
+        ],
+        "active_pain_factor": 1.05,
+        "labels": [
+            {
+                "min": 1.03,
+                "label": "Oltre soglia del periodo"
+            },
+            {
+                "min": 0.95,
+                "label": "Vicino alla soglia del periodo"
+            },
+            {
+                "min": 0.85,
+                "label": "Sforzo medio-alto controllato"
+            },
+            {
+                "min": 0.0,
+                "label": "Sforzo aerobico / gestito"
+            }
+        ]
     }
 };
 
@@ -106,6 +146,21 @@ window.TrainingHubUI = {
         if (dict[raw]) return dict[raw];
         const clean = raw.replace(/_/g, " ");
         return clean.charAt(0).toUpperCase() + clean.slice(1);
+    },
+    FormatRelativeEffort: function (val, thr_pace) {
+        if (val === null || val === undefined || isNaN(Number(val))) return "";
+        const num = Number(val);
+        const model = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.effort_model) || {};
+        const bands = Array.isArray(model.labels) ? model.labels.slice().sort(function (a, b) { return Number(b.min) - Number(a.min); }) : [];
+        let desc = "Sforzo relativo";
+        for (let i = 0; i < bands.length; i++) {
+            if (num >= Number(bands[i].min)) {
+                desc = bands[i].label;
+                break;
+            }
+        }
+        const thr_txt = thr_pace ? " (soglia stimata pre-gara: " + thr_pace + "/km)" : "";
+        return desc + " — indice " + num.toFixed(2) + thr_txt;
     },
     FormatRoadPbs: function (pbs) {
         if (!pbs) return "";
