@@ -1,0 +1,118 @@
+:root {
+    --bg: #14120e;
+    --surface: #1e1b14;
+    --surface-active: #241e15;
+    --border: #3a3426;
+    --border-strong: #6e624a;
+    --text: #f2ede2;
+    --muted: #9e947e;
+    --accent: #e8b26e;
+    --accent-hover: #f0c287;
+    --ink: #14120e;
+    --danger-text: #d9826c;
+    --danger-border: #6e453b;
+    --fit-bg: #183147;
+    --fit-text: #e6f2fc;
+    --fit-border: #4a8bc2;
+    --yt-bg: #4a1919;
+    --yt-text: #fde8e8;
+    --yt-border: #c9544d;
+    --gym-bg: #1e293b;
+    --gym-text: #dbeafe;
+    --gym-border: #60a5fa;
+    --ankle-bg: #2f2314;
+    --ankle-text: #f7e1bd;
+    --ankle-border: #e8b26e;
+    --upper-bg: #172b21;
+    --upper-text: #d1fae5;
+    --upper-border: #5f9e79;
+    --core-bg: #2b2613;
+    --core-text: #fef08a;
+    --core-border: #d4a64a;
+    --mob-bg: #281d33;
+    --mob-text: #ede9fe;
+    --mob-border: #9c7ab8;
+    --radius: 2px;
+    --container-max: 980px;
+    --btn-transition: background-color 0.18s linear, border-color 0.18s linear, color 0.18s linear;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+@media screen {
+    body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        line-height: 1.5;
+    }
+
+    .ui-btn,
+    .btn,
+    .btn-download-ai,
+    .btn-secondary,
+    .btn-gold,
+    .plan-nav-btn,
+    .plan-pdf-btn,
+    .jump-download-ai,
+    .jump-pill,
+    .back-to-schedule-btn,
+    .back-to-top-btn,
+    .fit-week-btn,
+    .fit-day-btn,
+    a.yt-btn {
+        background-color: transparent;
+        color: var(--text);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        font-family: var(--mono);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition: var(--btn-transition);
+    }
+
+    .ui-btn:hover,
+    .btn:hover,
+    .btn-download-ai:hover,
+    .btn-secondary:hover,
+    .btn-gold:hover,
+    .btn-gold.active,
+    .plan-nav-btn:hover,
+    .plan-pdf-btn:hover,
+    .jump-download-ai:hover,
+    .jump-pill:hover,
+    .back-to-schedule-btn:hover,
+    .back-to-top-btn:hover,
+    .fit-week-btn:hover:not(:disabled),
+    .fit-day-btn:hover,
+    a.yt-btn:hover,
+    .btn-hover-on {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--ink);
+    }
+
+.fit-week-btn,
+    .fit-day-btn {
+        background-color: var(--fit-bg);
+        color: var(--fit-text);
+        border-color: var(--fit-border);
+    }
+
+    a.yt-btn {
+        background-color: var(--yt-bg);
+        color: var(--yt-text);
+        border-color: var(--yt-border);
+    }
+
+    button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+}

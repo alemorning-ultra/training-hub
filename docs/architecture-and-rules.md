@@ -139,3 +139,20 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 4. **Pipeline ML Prevista (TBD):**
     * Modulo `scripts/ml/build_dataset.py`: estrazione e normalizzazione dei JSON in dataset tabellari (`CSV`/`Parquet`) senza data leakage temporale.
     * Modulo `scripts/ml/train_readiness_model.py`: validazione time-series split e valutazione metriche (Precision/Recall sulla classe `Stop` per minimizzare i falsi negativi clinici).
+## Regola Operativa Allineamento Dev (Pacchetto Sorgenti)
+- Prima di modificare HTML, CSS, JS, JSON o script, eseguire `py scripts/pack-dev-context.py` e allegare in chat lo zip `training-hub-dev-sources-GG-MM-AAAA.zip` generato nella root del repository.
+- Lo script aggiorna automaticamente `docs/dev-context-manifest.json` scansionando `docs/`, `public/`, `scripts/` e `.github/workflows/`: ogni nuovo file sorgente aggiunto al progetto entra nel pacchetto senza liste manuali.
+- Non applicare patch DOM o CSS alla cieca senza aver letto i file aggiornati contenuti nell'ultimo zip.
+## Architettura UI Centralizzata & Breakpoint
+- `public/assets/css/theme.css`: unica fonte dei token `:root` (colori, raggi, font, transizioni) e del contratto bottoni (default trasparente con bordo `--border-strong`, hover/attivo pieno `--accent` con testo `--ink`). Non duplicare colori letterali o override `!important` nei fogli di pagina.
+- `public/assets/css/dashboard.css` e `public/assets/css/training-plan.css`: strutturati in sezioni fisse (`1. Layout base`, `2. Componenti`, `3. Responsive`, `4. Stampa A4`). Non accodare patch in fondo ai file.
+- Breakpoint canonici: mobile `<= 768px`, desktop `>= 769px`, stampa `@media print` su sfondo bianco A4.
+- `public/assets/js/ui-config.js`: espone `window.TRAINING_HUB_UI` (`races_page_size`, `pb_fields`, `coach_only_block_titles`, `export_labels`, `button_selector`) e `window.TrainingHubUI` (`IsCoachOnlyBlock`, `FormatRoadPbs`, `BindButtonHover`).
+- Blocchi JSON con `"audience": "coach"` vengono esclusi dalla vista atleta in `plan-loader.js` ma restano inclusi in `context-exporter.js`.
+- Dopo ogni modifica strutturale o aggiunta di file, rigenerare lo snapshot sorgenti con `py scripts/pack-dev-context.py`.
+## Regola Esecuzione CLI / Python (AI-Driven)
+- L'utente non deve ricordare né lanciare manualmente comandi CLI o script Python fuori dagli hook Git (`scripts/hooks/pre-commit`).
+- Ogni volta che serve eseguire `py scripts/sync-project.py` (dopo modifiche a `public/data/project-config.json`), `py scripts/sync-project.py --check` o `py scripts/pack-dev-context.py` (per allegare lo zip sorgenti aggiornato in chat), deve essere esplicitamente il contesto AI a richiederlo indicando il comando pronto da incollare.
+- Tutti i popup `<dialog>` del progetto (presenti e futuri) non devono chiudersi al clic sul backdrop esterno né con il tasto `Escape`: la chiusura avviene solo tramite pulsante esplicito gestito da `window.TrainingHubUI.BindModalGuard()` in `ui-config.js`.
+- Nessun ID atleta, nome integratore o regola clinica individuale deve essere cablato in HTML/CSS/JS: l'atleta attivo si risolve da query string `?athlete=` o da `public/data/athletes/index.json`, e i blocchi destinati al popup `Regole` si dichiarano con `"modal": "rules"` nel JSON del piano (integrati automaticamente con `profile.supplements` via `project-config.json`).
+- Responsabilità AI-to-DB (prima regola multi-atleta): l'atleta non modifica né conosce i campi JSON. È il coach/nutrizionista AI a mappare ogni indicazione nei metadati standard (`"audience": "coach"` per dati riservati al coach, `"modal": "rules"` per regole/vademecum mostrati nel popup `Regole`, `profile.supplements.{keep,targeted,cut}` per l'integrazione), mantenendo `project-config.json` e il frontend privi di override per singolo atleta.

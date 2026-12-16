@@ -4,19 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Training Hub</title>
-    <link rel="stylesheet" href="assets/css/dashboard.css?v=20261215g">
+        <link rel="stylesheet" href="assets/css/theme.css?v=20261217af">
+    <link rel="stylesheet" href="assets/css/dashboard.css?v=20261217af">
 </head>
 <body>
-
 <div class="header">
     <div class="header-inner">
-        <h1>TRAINING HUB</h1>
-        <p id="header-subtitle">Caricamento profilo...</p>
+        <div>
+            <h1>TRAINING HUB</h1>
+            <p id="header-subtitle">Caricamento profilo...</p>
+        </div>
+        <button type="button" id="download-dev-context-btn" class="btn-download-ai" title="Scarica contesto completo per sviluppo piattaforma e storico gare">Scarica Contesto Dev</button>
     </div>
 </div>
-
 <div class="container">
-
     <div class="filter-bar">
         <div class="filter-group">
             <label for="athlete-select">Atleta</label>
@@ -26,16 +27,9 @@
             <label for="year-select">Stagione</label>
             <select id="year-select"></select>
         </div>
-        <div class="filter-actions">
-            <button type="button" id="download-dev-context-btn" class="btn-download-ai" title="Scarica contesto completo per sviluppo piattaforma e storico gare">Scarica Contesto Dev</button>
-        </div>
     </div>
-
-    <div id="quick-stats-bar" class="stats-bar"></div>
-
-        <h2 class="section-title">Piani di Preparazione</h2>
+    <h2 class="section-title">Piani di Preparazione</h2>
     <div id="plans-grid" class="grid"></div>
-
     <div class="history-toolbar">
         <h2 class="section-title" style="margin:0;">Storico Gare &amp; Podi</h2>
         <div class="history-actions">
@@ -43,69 +37,34 @@
             <button type="button" id="toggle-prizes-only-btn" class="btn-gold" style="display:none;">Solo Premiati &#127942;</button>
         </div>
     </div>
-
     <div id="races-history-panel" style="display:none;">
-        <div id="races-kpi-bar" class="stats-bar" style="margin-bottom:12px;"></div>
+        <div id="races-kpi-bar" class="stats-bar"></div>
         <div class="search-bar-wrap"><input type="text" id="race-search-input" class="search-race-input" oninput="OnRaceSearchChange()" placeholder="&#128269; Cerca gara per nome (es. Marganai, Uta, 10k)..."><button type="button" id="clear-race-search-btn" class="clear-search-btn" onclick="ClearRaceSearch()" aria-label="Cancella ricerca">&#10005;</button></div>
         <details class="race-form-box">
             <summary>+ Registra Nuova Gara Terminata (Aggiorna Dataset ML)</summary>
             <form id="new-race-form" class="race-form-grid">
                 <input type="date" id="rf-date" required title="Data gara">
                 <input type="text" id="rf-name" placeholder="Nome gara (es. Trail del Marganai 100k)" required>
-                <select id="rf-effort">
-                    <option value="competitive_max">Gara Tirata (Massimale)</option>
-                    <option value="pacer_duty">Servizio Pacer / Scopa</option>
-                    <option value="social_companion">Accompagnamento / Non Comp.</option>
-                    <option value="dnf">Ritiro (DNF)</option>
-                </select>
-                <select id="rf-outcome">
-                    <option value="completed">Completata (Finisher)</option>
-                    <option value="muscular_tendon_injury">Infortunio Muscolo/Tendine</option>
-                    <option value="ankle_sprain">Distorsione Caviglia</option>
-                    <option value="hip_iliopsoas_flareup">Infiammazione Anca/Ileopsoas</option>
-                    <option value="iron_depletion">Deplezione Ferro/Emoglobina</option>
-                    <option value="viral_gi_distress">Disturbo GI / Virale</option>
-                    <option value="mental_saturation">Stop Volontario / Saturazione</option>
-                </select>
+                <select id="rf-effort"><option value="competitive_max">Gara Tirata (Massimale)</option><option value="pacer_duty">Servizio Pacer / Scopa</option><option value="social_companion">Accompagnamento / Non Comp.</option><option value="dnf">Ritiro (DNF)</option></select>
+                <select id="rf-outcome"><option value="completed">Completata (Finisher)</option><option value="muscular_tendon_injury">Infortunio Muscolo/Tendine</option><option value="ankle_sprain">Distorsione Caviglia</option><option value="hip_iliopsoas_flareup">Infiammazione Anca/Ileopsoas</option><option value="iron_depletion">Deplezione Ferro/Emoglobina</option><option value="viral_gi_distress">Disturbo GI / Virale</option><option value="mental_saturation">Stop Volontario / Saturazione</option></select>
                 <input type="number" step="0.01" id="rf-km" placeholder="Distanza GPS (km)">
                 <input type="number" id="rf-dplus" placeholder="Dislivello D+ (m)">
                 <input type="text" id="rf-time" placeholder="Tempo reale (HH:MM:SS)">
                 <input type="text" id="rf-pace" placeholder="Passo medio (MM:SS)">
                 <input type="number" id="rf-pos-all" placeholder="Pos. Assoluta (opzionale)">
                 <input type="number" id="rf-pos-cat" placeholder="Pos. Categoria (opzionale)">
-                <select id="rf-prize-scope" title="Tipo premiazione">
-                    <option value="none">Nessuna premiazione</option>
-                    <option value="overall">Premio Assoluto &#127942;</option>
-                    <option value="category">Premio Categoria &#127942;</option>
-                </select>
+                <select id="rf-prize-scope" title="Tipo premiazione"><option value="none">Nessuna premiazione</option><option value="overall">Premio Assoluto &#127942;</option><option value="category">Premio Categoria &#127942;</option></select>
                 <label class="chk-lbl"><input type="checkbox" id="rf-pain"> Dolore attivo pre-gara</label>
                 <input type="text" id="rf-note" placeholder="Note tecniche / sensazioni / contesto clinico" style="grid-column: 1 / -1;">
                 <button type="submit" class="btn" style="grid-column: 1 / -1;">Aggiungi Gara &amp; Scarica JSON Aggiornato &darr;</button>
             </form>
         </details>
-        <div class="table-wrap">
-            <table class="races-table">
-                <thead>
-                    <tr>
-                        <th>Data</th>
-                        <th>Gara</th>
-                        <th>Distanza / D+</th>
-                        <th>Tempo / Passo</th>
-                        <th>Piazzamento</th>
-                    </tr>
-                </thead>
-                <tbody id="races-tbody"></tbody>
-            </table>
-        </div>
+        <div class="table-wrap"><table class="races-table"><thead><tr><th>Data</th><th>Gara</th><th>Distanza / D+</th><th>Tempo / Passo</th><th>Piazzamento</th></tr></thead><tbody id="races-tbody"></tbody></table></div>
     </div>
-
 </div>
-
-<footer>
-    Training Hub &bull; Architettura Modulare Multi-Atleta
-</footer>
-
-<script src="assets/js/context-exporter.js"></script>
-<script src="assets/js/dashboard-loader.js?v=20261215e"></script>
+<footer>Training Hub &bull; Architettura Modulare Multi-Atleta</footer>
+<script src="assets/js/ui-config.js?v=20261217af"></script>
+<script src="assets/js/context-exporter.js?v=20261217af"></script>
+<script src="assets/js/dashboard-loader.js?v=20261217af"></script>
 </body>
 </html>

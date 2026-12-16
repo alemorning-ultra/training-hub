@@ -9,3 +9,5 @@ if [ -n "$STAGED_JSONS" ]; then
     done
 fi
 exit 0
+python3 scripts/sync-project.py || py scripts/sync-project.py
+git add public/assets/js/ui-config.js public/index.html public/plan.html docs/dev-context-manifest.json

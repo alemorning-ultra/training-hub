@@ -1,0 +1,67 @@
+{
+    "schema_version": "training-hub-project-config-v1",
+    "version": "20261217af",
+    "races_page_size": 20,
+    "pb_fields": [
+        {
+            "key": "5k_road",
+            "alt": "5k",
+            "label": "5K"
+        },
+        {
+            "key": "10k_road",
+            "alt": "10k",
+            "label": "10K"
+        },
+        {
+            "key": "half_marathon",
+            "alt": "",
+            "label": "HM"
+        },
+        {
+            "key": "marathon",
+            "alt": "",
+            "label": "M"
+        }
+    ],
+    "coach_only_block_titles": [
+        "STATO CLINICO & DIAGNOSTICO"
+    ],
+    "export_labels": {
+        "dev": "Scarica Contesto Dev",
+        "plan": "Scarica Contesto Plan"
+    },
+    "button_selector": "button, a.btn, a.plan-nav-btn, a.jump-pill, a.back-to-schedule-btn, a.back-to-top-btn, a.yt-btn",
+    "rules_modal": {
+        "title": "Regole & Integrazione",
+        "include_patterns": [
+            "REGOLA\\s*\\d+",
+            "INTEGRAZION",
+            "INTEGRATOR",
+            "SEMAFORO",
+            "PRELIEVO",
+            "ESAMI",
+            "REGOLE SALTI"
+        ],
+        "strip_intro_patterns": [],
+        "title_overrides": {},
+        "supplements_sections": {
+            "title": "Integrazione Attuale & Sospesa",
+            "groups": [
+                {
+                    "key": "keep",
+                    "label": "Mantenuti"
+                },
+                {
+                    "key": "targeted",
+                    "label": "Mirati"
+                },
+                {
+                    "key": "cut",
+                    "label": "Sospesi / Non necessari"
+                }
+            ],
+            "target_card_title": "Regole Cliniche & Nutrizionali"
+        }
+    }
+}

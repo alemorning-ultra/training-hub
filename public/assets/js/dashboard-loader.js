@@ -107,7 +107,7 @@ async function PopulateAthleteSelector() {
         for (let index = 0; index < athletes_list.length; index++) {
             const option = document.createElement("option");
             option.value = athletes_list[index].id;
-            option.textContent = athletes_list[index].label;
+            option.textContent = String(athletes_list[index].label || "").replace(/\s*\([^)]*\)/g, "").trim();
             athlete_select.appendChild(option);
         }
 
@@ -235,7 +235,7 @@ async function LoadAthleteProfile(athlete_id) {
 
         await LoadRacesHistory(athlete_id);
         PopulateYearSelector(current_profile_data.plans || []);
-        RenderQuickStatsBar(current_profile_data);
+        
         RenderPlansGrid(current_profile_data.plans || [], DEFAULT_SEASON_YEAR);
         RenderRacesHistoryTable(DEFAULT_SEASON_YEAR);
     } catch (error) {
@@ -273,6 +273,9 @@ window.addEventListener("DOMContentLoaded", async function () {
 
 let current_races_payload = null;
 let show_prizes_only = false;
+let current_races_page = 1;
+let last_races_filter_key = "";
+const RACES_PAGE_SIZE = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.races_page_size) || 20;
 
 async function LoadRacesHistory(athlete_id) {
     try {
@@ -308,12 +311,23 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
             '<div class="stat-pill"><span>Gare Disputate</span><strong>' + run_filtered.length + '</strong></div>' +
             '<div class="stat-pill" style="border-left-color:#f59e0b;"><span>Premiazioni / Podi &#127942;</span><strong>' + prizes_cnt + '</strong></div>' +
             '<div class="stat-pill" style="border-left-color:#dc2626;"><span>Ritiri (DNF)</span><strong>' + dnf_cnt + '</strong></div>' +
-            '<div class="stat-pill"><span>Distanza &amp; D+ Gara</span><strong>' + tot_km.toFixed(1) + ' km &bull; ' + tot_dplus.toLocaleString("it-IT") + ' m D+</strong></div>';
+            '<div class="stat-pill"><span>Distanza &amp; D+ Gara</span><strong>' + tot_km.toFixed(1) + ' km &bull; ' + tot_dplus.toLocaleString("it-IT") + ' m D+</strong></div>' +
+            (function () { const txt = window.TrainingHubUI ? window.TrainingHubUI.FormatRoadPbs(current_profile_data && current_profile_data.personal_bests) : ""; return txt ? '<div class="stat-pill"><span>Riferimenti PB</span><strong>' + txt + "</strong></div>" : ""; })()
     }
 
+    const filter_key = String(selected_year) + "|" + String(show_prizes_only) + "|" + q_txt;
+    if (filter_key !== last_races_filter_key) {
+        current_races_page = 1;
+        last_races_filter_key = filter_key;
+    }
+    const total_pages = Math.max(1, Math.ceil(filtered.length / RACES_PAGE_SIZE));
+    if (current_races_page > total_pages) current_races_page = total_pages;
+    const page_start = (current_races_page - 1) * RACES_PAGE_SIZE;
+    const page_items = filtered.slice(page_start, page_start + RACES_PAGE_SIZE);
+
     tbody.innerHTML = "";
-    for (let i = 0; i < filtered.length; i++) {
-        const r = filtered[i];
+    for (let i = 0; i < page_items.length; i++) {
+        const r = page_items[i];
         const tr = document.createElement("tr");
         if (r.podium_prize) tr.className = "race-row-prize";
         else if (r.effort_type === "dnf") tr.className = "race-row-dnf";
@@ -354,6 +368,39 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
             "<td>" + pos_html + "</td>";
         tbody.appendChild(tr);
     }
+
+    const wrap = tbody.closest(".table-wrap");
+    if (wrap) {
+        let pager = document.getElementById("races-pagination");
+        if (!pager) {
+            pager = document.createElement("div");
+            pager.id = "races-pagination";
+            pager.className = "races-pagination";
+            wrap.appendChild(pager);
+        }
+        if (filtered.length <= RACES_PAGE_SIZE) {
+            pager.style.display = "none";
+            pager.innerHTML = "";
+        } else {
+            pager.style.display = "flex";
+            const dis_first = current_races_page <= 1 ? " disabled" : "";
+            const dis_last = current_races_page >= total_pages ? " disabled" : "";
+            pager.innerHTML =
+                '<button type="button" class="btn-secondary" id="races-first-page" aria-label="Prima pagina"' + dis_first + ">&laquo;</button>" +
+                '<button type="button" class="btn-secondary" id="races-prev-page"' + dis_first + ">&larr; Prec</button>" +
+                "<span class=\"races-page-info\"><span>Pag. " + current_races_page + " / " + total_pages + "</span><span class=\"races-page-total\">(" + filtered.length + " gare)</span></span>" +
+                '<button type="button" class="btn-secondary" id="races-next-page"' + dis_last + ">Succ &rarr;</button>" +
+                '<button type="button" class="btn-secondary" id="races-last-page" aria-label="Ultima pagina"' + dis_last + ">&raquo;</button>";
+            const first_b = document.getElementById("races-first-page");
+            const prev_b = document.getElementById("races-prev-page");
+            const next_b = document.getElementById("races-next-page");
+            const last_b = document.getElementById("races-last-page");
+            if (first_b) first_b.onclick = function () { current_races_page = 1; window.RenderRacesHistoryTable(selected_year); };
+            if (prev_b) prev_b.onclick = function () { current_races_page--; window.RenderRacesHistoryTable(selected_year); };
+            if (next_b) next_b.onclick = function () { current_races_page++; window.RenderRacesHistoryTable(selected_year); };
+            if (last_b) last_b.onclick = function () { current_races_page = total_pages; window.RenderRacesHistoryTable(selected_year); };
+        }
+    }
 }
 
 function BindHistoryControls() {
@@ -365,7 +412,7 @@ function BindHistoryControls() {
             if (typeof ExportDevContext === "function") {
                 await ExportDevContext(ath_id);
                 dev_btn.textContent = "Scaricato!";
-                setTimeout(function () { dev_btn.textContent = "Scarica Contesto Dev"; }, 2200);
+                setTimeout(function () { dev_btn.textContent = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.export_labels.dev) || "Scarica Contesto Dev"; }, 2200);
             }
         });
     }

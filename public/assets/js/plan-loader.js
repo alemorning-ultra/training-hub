@@ -80,7 +80,7 @@ function BindDownloadAiContextButton(athlete_id, season_year, race_slug, plan_da
             }
             setTimeout(function () {
                 for (let k = 0; k < btns.length; k++) {
-                    btns[k].textContent = "Scarica Contesto AI";
+                    btns[k].textContent = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.export_labels.plan) || "Scarica Contesto Plan";
                     btns[k].classList.remove("copied");
                 }
             }, 2200);
@@ -257,20 +257,17 @@ function RenderClinicalSection(clinical_data) {
 
     for (let idx = 0; idx < blocks.length; idx++) {
         const block = blocks[idx];
+        if (window.TrainingHubUI && window.TrainingHubUI.IsCoachOnlyBlock(block)) continue;
         let sub_html = "";
         if (block.sub_items && block.sub_items.length > 0) {
-            sub_html = "<ul>";
+            let kv_rows = "";
             for (let s_idx = 0; s_idx < block.sub_items.length; s_idx++) {
-                sub_html += "<li>" + block.sub_items[s_idx] + "</li>";
+                const m = block.sub_items[s_idx].match(/^<strong>([^<]+):?<\/strong>\s*:?\s*([\s\S]+)$/i);
+                kv_rows += m ? "<tr><td>" + m[1].replace(/:$/, "") + "</td><td>" + m[2] + "</td></tr>" : '<tr><td colspan="2">' + block.sub_items[s_idx] + "</td></tr>";
             }
-            sub_html += "</ul>";
+            sub_html = '<table class="prose-kv-table"><thead><tr><th>Voce</th><th>Indicazione operativa</th></tr></thead><tbody>' + kv_rows + "</tbody></table>";
         }
-        html +=
-            '<div class="card">' +
-                '<div class="card-title">' + block.title + "</div>" +
-                "<p>" + block.content + "</p>" +
-                sub_html +
-            "</div>";
+        html += '<div class="card"' + (block.modal ? ' data-modal="' + block.modal + '"' : "") + '><div class="card-title">' + block.title + "</div><p>" + block.content + "</p>" + sub_html + "</div>";
     }
 
     if (clinical_data.alert_box) {
@@ -382,7 +379,7 @@ function RenderNutritionSection(nutrition_data, schedule_data) {
             for (let d_idx = 0; d_idx < table.days.length; d_idx++) {
                 const day = table.days[d_idx];
                 const is_today_diet = is_target_table && day.day.toLowerCase().indexOf(today_wd) !== -1;
-                const row_style = is_today_diet ? ' style="background:#fdf0e8; border-color:#c2410c;"' : "";
+                const row_style = is_today_diet ? ' class="is-today-row"' : "";
                 let row_id = "";
                 if (is_today_diet && !has_diet_anchor) {
                     row_id = ' id="today-diet"';
@@ -523,7 +520,7 @@ function RenderScheduleSection(schedule_data, meta_data) {
             const is_today_cyclic = is_cyclic && day.date && day.date.toLowerCase().indexOf(today_weekday) !== -1;
             const is_today = is_today_exact || is_today_cyclic;
             const highlight = day.is_race_day || is_today;
-            const row_style = highlight ? ' style="background:#fdf0e8; border-color:#c2410c;"' : "";
+            const row_style = highlight ? ' class="is-today-row"' : "";
             let row_id_attr = "";
             if (is_today && !has_today_anchor) {
                 row_id_attr = ' id="today-workout"';
@@ -538,8 +535,8 @@ function RenderScheduleSection(schedule_data, meta_data) {
                 "<tr" + row_id_attr + row_style + ">" +
                     "<td><strong>" + day.date + "</strong>" + today_tag + "</td>" +
                     "<td>" + run_html + shoe_html + fit_day_btn + "</td>" +
-                    "<td>" + FormatCategoryBadges(day.gym) + "</td>" +
-                    "<td>" + FormatCategoryBadges(day.mobility) + "</td>" +
+                    "<td" + (FormatCategoryBadges(day.gym) === "&mdash;" ? ' class="empty-dash-cell"' : "") + ">" + FormatCategoryBadges(day.gym) + "</td>" +
+                    "<td" + (FormatCategoryBadges(day.mobility) === "&mdash;" ? ' class="empty-dash-cell"' : "") + ">" + FormatCategoryBadges(day.mobility) + "</td>" +
                 "</tr>";
         }
 
@@ -706,3 +703,128 @@ window.addEventListener("hashchange", HighlightSelectedExerciseGroup);
 window.addEventListener("DOMContentLoaded", function () {
     LoadTrainingPlan();
 });
+(function InitRulesModalAndRenumber() {
+    function normalizeLists(root) {
+        root.querySelectorAll("ul").forEach(function (ul) {
+            const rows = Array.from(ul.children)
+                .filter(function (li) { return li.tagName === "LI"; })
+                .map(function (li) {
+                    const raw = li.innerHTML.trim();
+                    const m = raw.match(/^<strong>([^<]+?):?<\/strong>\s*:?\s*([\s\S]+)$/i);
+                    return m
+                        ? "<tr><td>" + m[1].replace(/:$/, "") + "</td><td>" + m[2] + "</td></tr>"
+                        : '<tr><td colspan="2">' + raw + "</td></tr>";
+                });
+            if (!rows.length) return;
+            const tbl = document.createElement("table");
+            tbl.innerHTML = "<tbody>" + rows.join("") + "</tbody>";
+            ul.replaceWith(tbl);
+        });
+    }
+
+    function collectRulesNodes() {
+        const cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.rules_modal) || {};
+        const pats = cfg.include_patterns || [];
+        const keepRe = new RegExp(pats.join("|"), "i");
+        const stripList = cfg.strip_intro_patterns || [];
+        const overrides = cfg.title_overrides || {};
+        const frag = document.createDocumentFragment();
+        document.querySelectorAll("#section-clinical .card, #section-clinical .alert-box, #section-protocol .card, #section-protocol .alert-box").forEach(function (el) {
+            const explicit = el.getAttribute("data-modal") === "rules";
+            if (!explicit && (!pats.length || !keepRe.test(el.textContent || ""))) return;
+            const cloned = el.cloneNode(true);
+            cloned.className = "card";
+            const head = cloned.querySelector(".card-title, .alert-title, strong.title");
+            if (head) {
+                head.className = "card-title";
+                const up = (head.textContent || "").toUpperCase();
+                Object.keys(overrides).forEach(function (k) {
+                    if (up.indexOf(k.toUpperCase()) !== -1) head.textContent = overrides[k];
+                });
+                if (stripList.some(function (k) { return up.indexOf(k.toUpperCase()) !== -1; })) {
+                    const intro = cloned.querySelector("p");
+                    if (intro) intro.remove();
+                }
+            }
+            normalizeLists(cloned);
+            frag.appendChild(cloned);
+        });
+        return frag;
+    }
+
+    function setup() {
+        document.querySelectorAll(".coach-hidden-section").forEach(function (s) { s.style.display = "none"; });
+        let idx = 1;
+        document.querySelectorAll("h2").forEach(function (h2) {
+            if (h2.closest(".coach-hidden-section") || h2.offsetParent === null) return;
+            h2.textContent = idx + ". " + (h2.textContent || "").replace(/^\s*\d+\.\s*/, "").trim();
+            idx++;
+        });
+        const btn = document.getElementById("open-rules-modal-btn");
+        if (!btn || document.getElementById("rules-modal")) return;
+        const cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.rules_modal) || {};
+        const dlg = document.createElement("dialog");
+        dlg.id = "rules-modal";
+        dlg.className = "rules-modal";
+        dlg.innerHTML =
+            '<div class="rules-modal-head"><strong>' + (cfg.title || "Regole") + "</strong>" +
+            '<button type="button" class="ui-btn" id="close-rules-modal-btn" style="padding:5px 10px;font-size:6.8pt;">Chiudi</button></div>' +
+            '<div class="rules-modal-body" id="rules-modal-body"></div>';
+        document.body.appendChild(dlg);
+        dlg.querySelector("#close-rules-modal-btn").addEventListener("click", function () { dlg.close(); });
+        async function buildSupplementsCard() {
+            const supCfg = cfg.supplements_sections;
+            if (!supCfg || !Array.isArray(supCfg.groups)) return null;
+            const params = new URLSearchParams(window.location.search);
+            let ath = params.get("athlete") || "";
+            if (!ath) {
+                const idxRes = await fetch("data/athletes/index.json", { cache: "no-store" });
+                const idxData = idxRes.ok ? await idxRes.json() : null;
+                ath = (idxData && (idxData.default_athlete || (idxData.athletes && idxData.athletes[0] && idxData.athletes[0].id))) || "";
+            }
+            if (!ath) return null;
+            try {
+                const res = await fetch("data/athletes/" + encodeURIComponent(ath) + "/profile.json", { cache: "no-store" });
+                if (!res.ok) return null;
+                const prof = await res.json();
+                const sup = prof && prof.supplements;
+                if (!sup) return null;
+                const rows = [];
+                supCfg.groups.forEach(function (g) {
+                    const list = Array.isArray(sup[g.key]) ? sup[g.key] : [];
+                    if (list.length) rows.push("<tr><td>" + g.label + "</td><td>" + list.join(" &bull; ") + "</td></tr>");
+                });
+                if (!rows.length) return null;
+                return rows.join("");
+            } catch (err) {
+                return null;
+            }
+        }
+        btn.addEventListener("click", async function () {
+            const body = dlg.querySelector("#rules-modal-body");
+            body.innerHTML = "";
+            body.appendChild(collectRulesNodes());
+            const supRowsHtml = await buildSupplementsCard();
+            if (supRowsHtml) {
+                const supCfg = cfg.supplements_sections || {};
+                const targetTitle = String(supCfg.target_card_title || "").toUpperCase();
+                const targetCard = Array.from(body.querySelectorAll(".card")).find(function (c) {
+                    const t = c.querySelector(".card-title");
+                    return t && targetTitle && (t.textContent || "").toUpperCase().indexOf(targetTitle) !== -1;
+                });
+                const targetBody = targetCard ? targetCard.querySelector("tbody") : null;
+                if (targetBody) {
+                    targetBody.insertAdjacentHTML("beforeend", supRowsHtml);
+                } else {
+                    const card = document.createElement("div");
+                    card.className = "card";
+                    card.innerHTML = '<div class="card-title">' + (supCfg.title || "Integrazione") + "</div><table><tbody>" + supRowsHtml + "</tbody></table>";
+                    body.appendChild(card);
+                }
+            }
+            dlg.showModal();
+        });
+    }
+
+    window.addEventListener("load", function () { setTimeout(setup, 250); });
+})();
