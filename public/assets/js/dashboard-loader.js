@@ -192,15 +192,15 @@ function RenderPlansGrid(plans_list, selected_year) {
                 : FormatItalianDate(plan.race_date));
 
         const distance_info = (plan.distance_km && plan.elevation_d_plus)
-            ? " &bull; " + plan.distance_km + " km | " + plan.elevation_d_plus + " m D+"
+            ? "<br>" + plan.distance_km + "&nbsp;km &bull; " + Number(plan.elevation_d_plus).toLocaleString("it-IT") + "&nbsp;m&nbsp;D+"
             : "";
 
         const protocol_line = plan.protocol_summary
-            ? "<strong>Protocollo:</strong> " + plan.protocol_summary + "<br>"
+            ? "<strong>Protocollo:</strong><br>" + plan.protocol_summary + "<br>"
             : "";
         const goal_line = plan.goal_summary
-            ? "<strong>Obiettivo:</strong> " + plan.goal_summary
-            : "<strong>Modalità:</strong> " + (is_forever ? "Mantenimento Ciclico Settimanale" : "Preparazione Finalizzata");
+            ? "<strong>Obiettivo:</strong><br>" + plan.goal_summary
+            : "<strong>Modalità:</strong><br>" + (is_forever ? "Mantenimento Ciclico Settimanale" : "Preparazione Finalizzata");
 
         const card = document.createElement("div");
         card.className = "plan-card";
@@ -315,9 +315,9 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
     if (kpi_bar) {
         kpi_bar.innerHTML =
             '<div class="stat-pill"><span>Gare Disputate</span><strong>' + run_base.length + '</strong></div>' +
-            '<div class="stat-pill stat-pill-accent"><span>Premiazioni / Podi &#127942;</span><strong>' + prizes_cnt + '</strong></div>' +
+            '<div class="stat-pill stat-pill-accent"><span>Premiazioni &#127942;</span><strong>' + prizes_cnt + '</strong></div>' +
             '<div class="stat-pill stat-pill-danger"><span>Ritiri (DNF)</span><strong>' + dnf_cnt + '</strong></div>' +
-            '<div class="stat-pill"><span>Distanza &amp; D+ Gara</span><strong>' + tot_km.toFixed(1) + ' km &bull; ' + tot_dplus.toLocaleString("it-IT") + ' m D+</strong></div>' +
+            '<div class="stat-pill"><span>Distanza &amp; D+ Gara</span><strong>' + tot_km.toFixed(1) + '&nbsp;km<br>' + tot_dplus.toLocaleString("it-IT") + '&nbsp;m&nbsp;D+</strong></div>' +
             (function () { const txt = window.TrainingHubUI ? window.TrainingHubUI.FormatRoadPbs(current_profile_data && current_profile_data.personal_bests) : ""; return txt ? '<div class="stat-pill"><span>Riferimenti PB</span><strong>' + txt + "</strong></div>" : ""; })();
         BindKpiRaceFilters(selected_year);
     }

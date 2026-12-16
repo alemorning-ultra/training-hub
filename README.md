@@ -43,7 +43,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |   |   |-- js/
     |   |       |-- app.js                          # Logica interattiva vista piano, link YouTube & titolo PDF
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
-    |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
+    |   |       |-- dashboard-loader.js             # Motore dashboard, filtri KPI, dettaglio gara & form ML
     |   |       |-- fit-workout-encoder.js          # Generatore binario file Garmin .FIT per allenamenti strutturati
     |   |       |-- plan-loader.js                  # Motore rendering piano JSON & popup Regole
     |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
@@ -76,4 +76,4 @@ Per convenzioni di naming, standard di formattazione, protocolli AI e gestione d
 
 ## Storico Gare Multi-Atleta, Medagliere & Dataset ML
 * **Single Source of Truth:** Ogni atleta dispone del proprio file pseudonimizzato `public/data/athletes/<athlete-id>/races-history.json` (`training-hub-ml-races-v1`, zero PII).
-* **Dashboard & Filtri:** La dashboard (`public/index.html`) consente di filtrare le gare per atleta, stagione, ricerca testuale e premiazioni (`Oro 🥇`, `Argento 🥈`, `Bronzo 🥉`), oltre a registrare nuove gare con calcolo automatico del carico cumulativo (`rolling_load`).
+* **Dashboard & Filtri:** La dashboard (`public/index.html`) consente di filtrare le gare per atleta, stagione, ricerca testuale e badge KPI cliccabili (`Gare Disputate`, `Premiazioni`, `Ritiri (DNF)`), oltre a registrare nuove gare con calcolo automatico del carico cumulativo (`rolling_load`).
