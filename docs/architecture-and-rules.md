@@ -146,14 +146,14 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     * Modulo `scripts/ml/build_dataset.py`: estrazione e normalizzazione dei JSON in dataset tabellari (`CSV`/`Parquet`) senza data leakage temporale.
     * Modulo `scripts/ml/train_readiness_model.py`: validazione time-series split e valutazione metriche (Precision/Recall sulla classe `Stop` per minimizzare i falsi negativi clinici).
 ## Regola Operativa Allineamento Dev (Pacchetto Sorgenti)
-- Prima di modificare HTML, CSS, JS, JSON o script, eseguire `py scripts/pack-dev-context.py` e allegare in chat i file `training-hub-dev-bundle-GG-MM-AAAA-partXofY.txt` generato nella root del repository.
+- Prima di modificare HTML, CSS, JS, JSON o script, eseguire `py scripts/pack-dev-context.py` e allegare in chat i file `training-hub-dev-bundle-GG-MM-AAAA-partXofY.txt` generati nella root del repository.
 - Lo script aggiorna automaticamente `docs/dev-context-manifest.json` scansionando `docs/`, `public/`, `scripts/` e `.github/workflows/`: ogni nuovo file sorgente aggiunto al progetto entra nel pacchetto senza liste manuali.
 - Non applicare patch DOM o CSS alla cieca senza aver letto i file aggiornati contenuti nell'ultimo bundle `.txt`.
 ## Architettura UI Centralizzata & Breakpoint
 - `public/assets/css/theme.css`: unica fonte dei token `:root` (colori, raggi, font, transizioni) e del contratto bottoni (default trasparente con bordo `--border-strong`, hover/attivo pieno `--accent` con testo `--ink`). Non duplicare colori letterali o override `!important` nei fogli di pagina.
 - `public/assets/css/dashboard.css` e `public/assets/css/training-plan.css`: strutturati in sezioni fisse (`1. Layout base`, `2. Componenti`, `3. Responsive`, `4. Stampa A4`). Non accodare patch in fondo ai file.
 - Breakpoint canonici: mobile `<= 768px`, desktop `>= 769px`, stampa `@media print` su sfondo bianco A4.
-- `public/assets/js/ui-config.js`: espone `window.TRAINING_HUB_UI` (`races_page_size`, `pb_fields`, `coach_only_block_titles`, `export_labels`, `button_selector`) e `window.TrainingHubUI` (`IsCoachOnlyBlock`, `FormatRoadPbs`, `BindButtonHover`).
+- `public/assets/js/ui-config.js`: espone `window.TRAINING_HUB_UI` (`version`, `races_page_size`, `pb_fields`, `coach_only_block_titles`, `export_labels`, `button_selector`, `rules_modal`, `race_enum_labels`) e `window.TrainingHubUI` (`IsCoachOnlyBlock`, `FormatEnumLabel`, `FormatRoadPbs`, `BindButtonHover`, `BindModalGuard`).
 - Blocchi JSON con `"audience": "coach"` vengono esclusi dalla vista atleta in `plan-loader.js` ma restano inclusi in `context-exporter.js`.
 - Dopo ogni modifica strutturale o aggiunta di file, rigenerare lo snapshot sorgenti con `py scripts/pack-dev-context.py`.
 ## Regola Esecuzione CLI / Python (AI-Driven)
@@ -172,3 +172,11 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - `COMMAND_TAIL`: quando una patch modifica asset, HTML, JSON o config, accodare sempre `py scripts/sync-project.py` come ultima riga dello stesso blocco PowerShell proposto all'utente (mai in un blocco separato).
 - `SHARED_MODAL_CONTRACT`: tutti i `<dialog>` usano il contenitore condiviso `.app-modal` / `.rules-modal` in `theme.css` (scroll lock `html:has(dialog[open])`, `overscroll-behavior: contain`, chiusura solo da pulsante esplicito via `BindModalGuard()`), traducendo eventuali enum con `race_enum_labels` in `public/data/project-config.json` e `TrainingHubUI.FormatEnumLabel`.
 - `JS_CODEGEN_SAFETY`: nei generatori Python che emettono file JS (es. `build_ui_js` in `scripts/sync-project.py`) usare stringhe triple-quoted pulite anziche concatenazioni riga per riga con escape annidati, verificando lo script con `compile()` prima di scrivere.
+
+### CURRENT_HANDOFF (Stato Aperto per Nuova Chat)
+- Per sessioni di sviluppo codice/dati avviare la nuova chat in modalita `[DEV_ARCHITECT]` allegando tutte le parti `training-hub-dev-bundle-GG-MM-AAAA-partXofY.txt`.
+- Per sessioni coach/daily check avviare la nuova chat in modalita `[COACH_CLINICAL]` allegando l'export da **Scarica Contesto Plan** (`public/plan.html`).
+- Anomalie dati aperte da chiudere (3):
+    1. Date/descrizioni discordanti: `Trail del Marganai` 2026 (`dnf`, `2026-03-14` in `races-history.json` vs `2026-03-07` con `9h15'` in `profile.json`) e `2026-12-06` `Cagliari Respira` (`21.19 km` mezza maratona in `races-history.json` vs `pacer maratona locale` in `profile.json` e `marganai-100k.json`).
+    2. Letture `avg_hr_bpm` basse (`2025-09-21` `Trail di San Benedetto` `115`, `2025-12-07` `Cagliari Respira` `128`, `2025-06-15` `Muliniadi` `136`, `2024-06-02` `Lago di Corsa Villacidro` `139`) e piazzamenti valorizzati su `pacer_duty` (`2025-10-05` `Alghero Half Marathon`, `2026-12-06` `Cagliari Respira`).
+    3. Allineamento `incomplete_core_data` sui `dnf` / `non_competitive` tra `scripts/sync-project.py` e `public/assets/js/dashboard-loader.js`, unificazione slug `cagliari-karalis` / `karalis` e pulizia anno/edizione nei titoli `Cagliari Respira` 2022 e 2023.

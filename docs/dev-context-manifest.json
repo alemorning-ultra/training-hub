@@ -2,8 +2,8 @@
     "schema_version": "training-hub-dev-manifest-v2",
     "bundle_format": "utf8-txt-chunked",
     "max_part_bytes": 180000,
-    "updated_at": "2026-12-16T17:16:09",
-    "file_count": 28,
+    "updated_at": "2026-12-16T17:21:03",
+    "file_count": 29,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -30,6 +30,7 @@
         "public/data/project-config.json",
         "public/index.html",
         "public/plan.html",
+        "scripts/hooks/pre-commit",
         "scripts/pack-dev-context.py",
         "scripts/sync-project.py",
         "scripts/sync-youtube-shorts.py"
