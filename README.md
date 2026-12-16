@@ -32,7 +32,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |       |-- races-history-template.json         # Stampo JSON storico gare & dataset ML zero-PII
     |-- public/
 
-    |   |-- data/project-config.json                # Config centrale multi-atleta (versione, PB, enum, modali)
+    |   |-- data/project-config.json                # Config centrale multi-atleta (versione, PB, enum, effort_model, modali)
     |   |-- index.html                              # Dashboard multi-atleta, piani, storico gare & medagliere
     |   |-- plan.html                               # Vista piano giornaliero/settimanale, export AI & PDF
     |   |-- assets/
@@ -58,7 +58,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |-- scripts/
 
     |   |-- pack-dev-context.py                     # Generatore manifest e bundle testuali .txt (soglia 180 KB)
-    |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=
+    |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, effort/serie, ui-config.js e ?v=
     |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (oEmbed)
     |   |-- hooks/
     |       |-- pre-commit                          # Git pre-commit hook (copiare in .git/hooks/pre-commit)

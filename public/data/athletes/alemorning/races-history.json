@@ -34,7 +34,10 @@
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": null,
-            "relative_effort_index": null
+            "relative_effort_index": null,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2022-12-26",
@@ -65,8 +68,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:48",
-            "relative_effort_index": 1.129
+            "trend_threshold_pace": "4:33",
+            "relative_effort_index": 1.072,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-02-26",
@@ -98,7 +104,10 @@
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "4:58",
-            "relative_effort_index": 1.126
+            "relative_effort_index": 1.126,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-03-26",
@@ -129,8 +138,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:57",
-            "relative_effort_index": 1.036
+            "trend_threshold_pace": "5:00",
+            "relative_effort_index": 1.047,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-04-02",
@@ -161,8 +173,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:47",
-            "relative_effort_index": 1.102
+            "trend_threshold_pace": "4:13",
+            "relative_effort_index": 0.974,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-04-16",
@@ -194,7 +209,10 @@
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "4:38",
-            "relative_effort_index": 0.789
+            "relative_effort_index": 0.789,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-04-23",
@@ -225,8 +243,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:47",
-            "relative_effort_index": 1.124
+            "trend_threshold_pace": "4:32",
+            "relative_effort_index": 1.067,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-05-07",
@@ -257,8 +278,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:38",
-            "relative_effort_index": 1.175
+            "trend_threshold_pace": "4:26",
+            "relative_effort_index": 1.123,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-05-21",
@@ -289,8 +313,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:38",
-            "relative_effort_index": 1.076
+            "trend_threshold_pace": "4:16",
+            "relative_effort_index": 0.989,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-05-28",
@@ -321,8 +348,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:20",
-            "relative_effort_index": 0.969
+            "trend_threshold_pace": "8:30",
+            "relative_effort_index": 1.082,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-06-02",
@@ -353,8 +383,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:20",
-            "relative_effort_index": 1.008
+            "trend_threshold_pace": "4:05",
+            "relative_effort_index": 0.951,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-06-24",
@@ -384,8 +417,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:41",
-            "relative_effort_index": 1.123
+            "trend_threshold_pace": "5:16",
+            "relative_effort_index": 1.089,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-07-02",
@@ -416,8 +452,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:18",
-            "relative_effort_index": 0.822
+            "trend_threshold_pace": "4:01",
+            "relative_effort_index": 0.768,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-08-19",
@@ -448,8 +487,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:50",
-            "relative_effort_index": 0.729
+            "trend_threshold_pace": "4:41",
+            "relative_effort_index": 0.706,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-09-10",
@@ -479,8 +521,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:39",
-            "relative_effort_index": 1.728
+            "trend_threshold_pace": "5:06",
+            "relative_effort_index": 1.313,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-09-16",
@@ -511,8 +556,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:14",
-            "relative_effort_index": 1.268
+            "trend_threshold_pace": "4:01",
+            "relative_effort_index": 0.973,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-09-24",
@@ -543,8 +591,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:14",
-            "relative_effort_index": 1.229
+            "trend_threshold_pace": "7:32",
+            "relative_effort_index": 1.189,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-10-01",
@@ -575,8 +626,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:15",
-            "relative_effort_index": 0.929
+            "trend_threshold_pace": "3:39",
+            "relative_effort_index": 0.795,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-10-07",
@@ -607,8 +661,12 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:15",
-            "relative_effort_index": 0.813
+            "trend_threshold_pace": "8:22",
+            "relative_effort_index": 0.936,
+            "terrain_grade": "extreme_sky",
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-10-29",
@@ -639,8 +697,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:57",
-            "relative_effort_index": 0.767
+            "trend_threshold_pace": "4:02",
+            "relative_effort_index": 0.627,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-11-05",
@@ -671,8 +732,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:35",
-            "relative_effort_index": 1.199
+            "trend_threshold_pace": "3:56",
+            "relative_effort_index": 0.987,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-11-12",
@@ -703,8 +767,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:35",
-            "relative_effort_index": 0.881
+            "trend_threshold_pace": "3:46",
+            "relative_effort_index": 0.724,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-11-19",
@@ -735,8 +802,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:35",
-            "relative_effort_index": 1.117
+            "trend_threshold_pace": "3:53",
+            "relative_effort_index": 0.949,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2023-12-03",
@@ -767,8 +837,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:28",
-            "relative_effort_index": 1.062
+            "trend_threshold_pace": "4:05",
+            "relative_effort_index": 0.971,
+            "series_prev_date": "2022-12-04",
+            "series_delta_pct": -5.28,
+            "event_format": "competitive"
         },
         {
             "date": "2023-12-10",
@@ -799,8 +872,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:15",
-            "relative_effort_index": 0.697
+            "trend_threshold_pace": "6:00",
+            "relative_effort_index": 0.736,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-02-11",
@@ -830,8 +906,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:43",
-            "relative_effort_index": 0.893
+            "trend_threshold_pace": "8:32",
+            "relative_effort_index": 1.049,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-02-18",
@@ -862,8 +941,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:17",
-            "relative_effort_index": 1.284
+            "trend_threshold_pace": "4:12",
+            "relative_effort_index": 1.023,
+            "series_prev_date": "2023-02-26",
+            "series_delta_pct": -6.97,
+            "event_format": "competitive"
         },
         {
             "date": "2024-02-25",
@@ -894,8 +976,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:17",
-            "relative_effort_index": 1.137
+            "trend_threshold_pace": "7:05",
+            "relative_effort_index": 1.068,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-03-17",
@@ -926,8 +1011,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:01",
-            "relative_effort_index": 0.674
+            "trend_threshold_pace": "7:52",
+            "relative_effort_index": 0.717,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-04-13",
@@ -958,8 +1046,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:42",
-            "relative_effort_index": 0.991
+            "trend_threshold_pace": "8:26",
+            "relative_effort_index": 0.948,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-04-21",
@@ -989,8 +1080,12 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:17",
-            "relative_effort_index": 0.904
+            "trend_threshold_pace": "9:36",
+            "relative_effort_index": 0.96,
+            "terrain_grade": "extreme_sky",
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-05-02",
@@ -1020,8 +1115,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:45",
-            "relative_effort_index": 0.956
+            "trend_threshold_pace": "5:13",
+            "relative_effort_index": 0.703,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-05-12",
@@ -1052,8 +1150,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:50",
-            "relative_effort_index": 1.35
+            "trend_threshold_pace": "3:56",
+            "relative_effort_index": 0.909,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-05-24",
@@ -1084,8 +1185,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:50",
-            "relative_effort_index": 1.166
+            "trend_threshold_pace": "7:10",
+            "relative_effort_index": 0.993,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-06-02",
@@ -1116,8 +1220,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:50",
-            "relative_effort_index": 1.331
+            "trend_threshold_pace": "4:10",
+            "relative_effort_index": 0.949,
+            "series_prev_date": "2023-06-02",
+            "series_delta_pct": 1.76,
+            "event_format": "competitive"
         },
         {
             "date": "2024-06-29",
@@ -1147,8 +1254,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:13",
-            "relative_effort_index": 1.302
+            "trend_threshold_pace": "5:24",
+            "relative_effort_index": 0.969,
+            "series_prev_date": "2023-06-24",
+            "series_delta_pct": 14.09,
+            "event_format": "competitive"
         },
         {
             "date": "2024-07-06",
@@ -1179,8 +1289,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:00",
-            "relative_effort_index": 1.076
+            "trend_threshold_pace": "4:12",
+            "relative_effort_index": 0.904,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-08-24",
@@ -1211,8 +1324,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:13",
-            "relative_effort_index": 0.837
+            "trend_threshold_pace": "5:03",
+            "relative_effort_index": 0.811,
+            "series_prev_date": "2023-08-19",
+            "series_delta_pct": -6.08,
+            "event_format": "competitive"
         },
         {
             "date": "2024-09-07",
@@ -1243,8 +1359,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:01",
-            "relative_effort_index": 0.762
+            "trend_threshold_pace": "4:50",
+            "relative_effort_index": 0.734,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-09-15",
@@ -1275,8 +1394,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:13",
-            "relative_effort_index": 1.186
+            "trend_threshold_pace": "8:58",
+            "relative_effort_index": 1.119,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-10-06",
@@ -1309,8 +1431,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:43",
-            "relative_effort_index": null
+            "trend_threshold_pace": "4:38",
+            "relative_effort_index": null,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-10-13",
@@ -1341,14 +1466,17 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:58",
-            "relative_effort_index": 1.163
+            "trend_threshold_pace": "7:29",
+            "relative_effort_index": 0.892,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-11-09",
             "season": "Anno 2023-24",
             "race_name": "Baggy Run",
-            "effort_type": "non_competitive",
+            "effort_type": "training_controlled",
             "outcome_category": "completed",
             "pos_overall": null,
             "pos_category": null,
@@ -1370,13 +1498,18 @@
             "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
+                "pos_overall",
+                "pos_category",
                 "best_time_str",
                 "avg_pace",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:43",
-            "relative_effort_index": null
+            "trend_threshold_pace": "4:58",
+            "relative_effort_index": null,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "non_competitive"
         },
         {
             "date": "2024-11-10",
@@ -1408,8 +1541,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:58",
-            "relative_effort_index": 1.464
+            "trend_threshold_pace": "7:25",
+            "relative_effort_index": 1.181,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2024-12-01",
@@ -1441,8 +1577,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:28",
-            "relative_effort_index": 1.264
+            "trend_threshold_pace": "4:50",
+            "relative_effort_index": 0.943,
+            "series_prev_date": "2023-12-03",
+            "series_delta_pct": 21.67,
+            "event_format": "competitive"
         },
         {
             "date": "2024-12-26",
@@ -1473,8 +1612,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:32",
-            "relative_effort_index": 1.191
+            "trend_threshold_pace": "4:21",
+            "relative_effort_index": 0.937,
+            "series_prev_date": "2022-12-26",
+            "series_delta_pct": 9.19,
+            "event_format": "competitive"
         },
         {
             "date": "2025-02-09",
@@ -1505,8 +1647,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:44",
-            "relative_effort_index": 0.861
+            "trend_threshold_pace": "9:38",
+            "relative_effort_index": 0.991,
+            "series_prev_date": "2024-02-11",
+            "series_delta_pct": 25.97,
+            "event_format": "competitive"
         },
         {
             "date": "2025-02-23",
@@ -1536,8 +1681,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:22",
-            "relative_effort_index": 0.961
+            "trend_threshold_pace": "8:38",
+            "relative_effort_index": 1.082,
+            "series_prev_date": "2024-02-25",
+            "series_delta_pct": 20.41,
+            "event_format": "competitive"
         },
         {
             "date": "2025-03-08",
@@ -1568,8 +1716,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:36",
-            "relative_effort_index": 0.649
+            "trend_threshold_pace": "8:53",
+            "relative_effort_index": 0.694,
+            "series_prev_date": "2024-03-17",
+            "series_delta_pct": 15.2,
+            "event_format": "competitive"
         },
         {
             "date": "2025-04-06",
@@ -1600,8 +1751,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:28",
-            "relative_effort_index": 1.394
+            "trend_threshold_pace": "5:06",
+            "relative_effort_index": 0.951,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-04-13",
@@ -1632,8 +1786,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:28",
-            "relative_effort_index": 1.181
+            "trend_threshold_pace": "4:57",
+            "relative_effort_index": 0.782,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-05-11",
@@ -1664,8 +1821,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:05",
-            "relative_effort_index": 1.629
+            "trend_threshold_pace": "5:05",
+            "relative_effort_index": 1.169,
+            "series_prev_date": "2024-05-12",
+            "series_delta_pct": 0.44,
+            "event_format": "competitive"
         },
         {
             "date": "2025-05-18",
@@ -1695,8 +1855,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:19",
-            "relative_effort_index": 0.919
+            "trend_threshold_pace": "8:35",
+            "relative_effort_index": 0.8,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-05-24",
@@ -1727,14 +1890,17 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:19",
-            "relative_effort_index": 1.548
+            "trend_threshold_pace": "4:22",
+            "relative_effort_index": 1.068,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-05-25",
             "season": "Anno 2024-25",
             "race_name": "Giba di Corsa",
-            "effort_type": "non_competitive",
+            "effort_type": "training_controlled",
             "outcome_category": "completed",
             "pos_overall": null,
             "pos_category": null,
@@ -1753,14 +1919,19 @@
             },
             "prize_scope": null,
             "race_series_slug": "giba",
-            "incomplete_core_data": false,
+            "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
+                "pos_overall",
+                "pos_category",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:19",
-            "relative_effort_index": 0.937
+            "trend_threshold_pace": "4:21",
+            "relative_effort_index": 0.645,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "non_competitive"
         },
         {
             "date": "2025-06-01",
@@ -1790,8 +1961,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:19",
-            "relative_effort_index": 1.644
+            "trend_threshold_pace": "5:16",
+            "relative_effort_index": 1.111,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-06-02",
@@ -1822,8 +1996,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:19",
-            "relative_effort_index": 1.425
+            "trend_threshold_pace": "4:17",
+            "relative_effort_index": 0.965,
+            "series_prev_date": "2024-06-02",
+            "series_delta_pct": 1.17,
+            "event_format": "competitive"
         },
         {
             "date": "2025-06-14",
@@ -1854,8 +2031,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:26",
-            "relative_effort_index": 1.086
+            "trend_threshold_pace": "4:08",
+            "relative_effort_index": 1.012,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-06-15",
@@ -1886,8 +2066,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:21",
-            "relative_effort_index": 0.997
+            "trend_threshold_pace": "4:04",
+            "relative_effort_index": 0.934,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-06-21",
@@ -1918,8 +2101,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:21",
-            "relative_effort_index": 1.127
+            "trend_threshold_pace": "4:09",
+            "relative_effort_index": 1.075,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-07-05",
@@ -1951,7 +2137,10 @@
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "4:34",
-            "relative_effort_index": 0.743
+            "relative_effort_index": 0.743,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-07-13",
@@ -1982,8 +2171,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:21",
-            "relative_effort_index": 1.107
+            "trend_threshold_pace": "4:04",
+            "relative_effort_index": 1.036,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-07-27",
@@ -2014,8 +2206,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:34",
-            "relative_effort_index": 1.156
+            "trend_threshold_pace": "4:08",
+            "relative_effort_index": 1.047,
+            "series_prev_date": "2024-07-06",
+            "series_delta_pct": -15.13,
+            "event_format": "competitive"
         },
         {
             "date": "2025-08-03",
@@ -2046,8 +2241,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:05",
-            "relative_effort_index": 1.068
+            "trend_threshold_pace": "3:56",
+            "relative_effort_index": 1.028,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-08-10",
@@ -2078,8 +2276,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:05",
-            "relative_effort_index": 1.112
+            "trend_threshold_pace": "4:36",
+            "relative_effort_index": 1.059,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-08-17",
@@ -2110,8 +2311,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:57",
-            "relative_effort_index": 0.671
+            "trend_threshold_pace": "4:07",
+            "relative_effort_index": 0.7,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-09-06",
@@ -2142,8 +2346,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:09",
-            "relative_effort_index": 0.796
+            "trend_threshold_pace": "4:13",
+            "relative_effort_index": 0.809,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-09-13",
@@ -2173,8 +2380,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:16",
-            "relative_effort_index": 1.221
+            "trend_threshold_pace": "5:52",
+            "relative_effort_index": 1.285,
+            "series_prev_date": "2024-09-07",
+            "series_delta_pct": -53.3,
+            "event_format": "competitive"
         },
         {
             "date": "2025-09-14",
@@ -2205,8 +2415,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:56",
-            "relative_effort_index": 1.029
+            "trend_threshold_pace": "3:55",
+            "relative_effort_index": 1.026,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-09-21",
@@ -2237,8 +2450,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:56",
-            "relative_effort_index": 0.911
+            "trend_threshold_pace": "7:04",
+            "relative_effort_index": 1.092,
+            "series_prev_date": "2024-09-15",
+            "series_delta_pct": -17.78,
+            "event_format": "competitive"
         },
         {
             "date": "2025-09-28",
@@ -2269,8 +2485,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:56",
-            "relative_effort_index": 0.99
+            "trend_threshold_pace": "3:43",
+            "relative_effort_index": 0.938,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-10-05",
@@ -2301,8 +2520,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:56",
-            "relative_effort_index": 0.847
+            "trend_threshold_pace": "3:54",
+            "relative_effort_index": 0.841,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-10-12",
@@ -2334,8 +2556,12 @@
                 "avg_pace",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:09",
-            "relative_effort_index": null
+            "trend_threshold_pace": "9:21",
+            "relative_effort_index": null,
+            "terrain_grade": "extreme_sky",
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-10-19",
@@ -2366,8 +2592,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:16",
-            "relative_effort_index": 0.87
+            "trend_threshold_pace": "3:54",
+            "relative_effort_index": 0.795,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-10-25",
@@ -2398,8 +2627,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:57",
-            "relative_effort_index": 1.186
+            "trend_threshold_pace": "6:23",
+            "relative_effort_index": 1.277,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-10-26",
@@ -2429,8 +2661,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:49",
-            "relative_effort_index": 0.84
+            "trend_threshold_pace": "6:35",
+            "relative_effort_index": 0.94,
+            "series_prev_date": "2024-05-02",
+            "series_delta_pct": -33.12,
+            "event_format": "competitive"
         },
         {
             "date": "2025-11-02",
@@ -2460,8 +2695,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:58",
-            "relative_effort_index": 1.13
+            "trend_threshold_pace": "4:06",
+            "relative_effort_index": 1.013,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-11-08",
@@ -2491,8 +2729,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:58",
-            "relative_effort_index": 1.175
+            "trend_threshold_pace": "4:15",
+            "relative_effort_index": 1.021,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-11-09",
@@ -2523,8 +2764,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:58",
-            "relative_effort_index": 1.237
+            "trend_threshold_pace": "5:02",
+            "relative_effort_index": 1.181,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-11-16",
@@ -2555,8 +2799,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:49",
-            "relative_effort_index": 0.767
+            "trend_threshold_pace": "3:06",
+            "relative_effort_index": 0.622,
+            "series_prev_date": "2023-11-12",
+            "series_delta_pct": -4.04,
+            "event_format": "competitive"
         },
         {
             "date": "2025-11-23",
@@ -2587,8 +2834,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:49",
-            "relative_effort_index": 1.098
+            "trend_threshold_pace": "4:49",
+            "relative_effort_index": 1.04,
+            "series_prev_date": "2024-11-10",
+            "series_delta_pct": -27.11,
+            "event_format": "competitive"
         },
         {
             "date": "2025-11-30",
@@ -2620,8 +2870,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:49",
-            "relative_effort_index": 0.616
+            "trend_threshold_pace": "3:15",
+            "relative_effort_index": 0.525,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-12-07",
@@ -2651,8 +2904,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:49",
-            "relative_effort_index": 1.01
+            "trend_threshold_pace": "3:22",
+            "relative_effort_index": 0.854,
+            "series_prev_date": "2024-12-01",
+            "series_delta_pct": -26.46,
+            "event_format": "competitive"
         },
         {
             "date": "2025-12-13",
@@ -2683,8 +2939,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:49",
-            "relative_effort_index": 0.854
+            "trend_threshold_pace": "3:26",
+            "relative_effort_index": 0.77,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-12-21",
@@ -2714,8 +2973,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:58",
-            "relative_effort_index": 1.182
+            "trend_threshold_pace": "4:49",
+            "relative_effort_index": 1.144,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2025-12-26",
@@ -2746,8 +3008,11 @@
                 "best_time_str",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:47",
-            "relative_effort_index": 1.032
+            "trend_threshold_pace": "2:53",
+            "relative_effort_index": 0.757,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-01-11",
@@ -2778,8 +3043,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:05",
-            "relative_effort_index": 1.079
+            "trend_threshold_pace": "3:01",
+            "relative_effort_index": 0.8,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-01-18",
@@ -2810,8 +3078,11 @@
                 "best_time_str",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:47",
-            "relative_effort_index": 0.971
+            "trend_threshold_pace": "2:54",
+            "relative_effort_index": 0.695,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-02-08",
@@ -2842,8 +3113,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:14",
-            "relative_effort_index": 0.954
+            "trend_threshold_pace": "7:16",
+            "relative_effort_index": 1.092,
+            "series_prev_date": "2024-02-11",
+            "series_delta_pct": -15.06,
+            "event_format": "competitive"
         },
         {
             "date": "2026-02-22",
@@ -2874,8 +3148,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:40",
-            "relative_effort_index": 0.987
+            "trend_threshold_pace": "7:05",
+            "relative_effort_index": 0.976,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-03-01",
@@ -2906,8 +3183,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:26",
-            "relative_effort_index": 1.177
+            "trend_threshold_pace": "5:44",
+            "relative_effort_index": 1.132,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-03-14",
@@ -2938,8 +3218,11 @@
                 "best_time_str",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:58",
-            "relative_effort_index": 0.682
+            "trend_threshold_pace": "6:20",
+            "relative_effort_index": 0.729,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-04-06",
@@ -2969,8 +3252,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:58",
-            "relative_effort_index": 1.263
+            "trend_threshold_pace": "4:42",
+            "relative_effort_index": 1.029,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-05-03",
@@ -3002,8 +3288,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:48",
-            "relative_effort_index": 0.79
+            "trend_threshold_pace": "3:56",
+            "relative_effort_index": 0.647,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-05-17",
@@ -3033,8 +3322,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:57",
-            "relative_effort_index": 0.979
+            "trend_threshold_pace": "7:48",
+            "relative_effort_index": 0.97,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-06-02",
@@ -3065,8 +3357,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:19",
-            "relative_effort_index": 1.155
+            "trend_threshold_pace": "3:57",
+            "relative_effort_index": 0.858,
+            "series_prev_date": "2025-06-02",
+            "series_delta_pct": 3.87,
+            "event_format": "competitive"
         },
         {
             "date": "2026-06-07",
@@ -3097,8 +3392,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:04",
-            "relative_effort_index": 1.075
+            "trend_threshold_pace": "7:43",
+            "relative_effort_index": 1.088,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-06-28",
@@ -3128,8 +3426,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:05",
-            "relative_effort_index": 1.162
+            "trend_threshold_pace": "4:46",
+            "relative_effort_index": 0.954,
+            "series_prev_date": "2024-06-29",
+            "series_delta_pct": -8.07,
+            "event_format": "competitive"
         },
         {
             "date": "2026-07-19",
@@ -3159,8 +3460,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:05",
-            "relative_effort_index": 1.573
+            "trend_threshold_pace": "7:01",
+            "relative_effort_index": 1.474,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-08-07",
@@ -3190,8 +3494,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:50",
-            "relative_effort_index": 1.449
+            "trend_threshold_pace": "5:26",
+            "relative_effort_index": 1.285,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-08-09",
@@ -3221,8 +3528,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:36",
-            "relative_effort_index": 1.265
+            "trend_threshold_pace": "3:32",
+            "relative_effort_index": 0.821,
+            "series_prev_date": "2025-08-10",
+            "series_delta_pct": -0.8,
+            "event_format": "competitive"
         },
         {
             "date": "2026-08-23",
@@ -3252,8 +3562,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:36",
-            "relative_effort_index": 1.332
+            "trend_threshold_pace": "5:14",
+            "relative_effort_index": 1.091,
+            "series_prev_date": "2025-07-05",
+            "series_delta_pct": -50.68,
+            "event_format": "competitive"
         },
         {
             "date": "2026-08-29",
@@ -3284,8 +3597,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:38",
-            "relative_effort_index": 0.954
+            "trend_threshold_pace": "2:57",
+            "relative_effort_index": 0.774,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-09-06",
@@ -3316,8 +3632,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:38",
-            "relative_effort_index": 0.818
+            "trend_threshold_pace": "5:07",
+            "relative_effort_index": 0.8,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-09-12",
@@ -3348,8 +3667,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:38",
-            "relative_effort_index": 0.842
+            "trend_threshold_pace": "3:02",
+            "relative_effort_index": 0.703,
+            "series_prev_date": "2025-09-13",
+            "series_delta_pct": 40.67,
+            "event_format": "competitive"
         },
         {
             "date": "2026-09-13",
@@ -3380,8 +3702,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:49",
-            "relative_effort_index": 0.982
+            "trend_threshold_pace": "3:02",
+            "relative_effort_index": 0.78,
+            "series_prev_date": "2025-09-28",
+            "series_delta_pct": -2.06,
+            "event_format": "competitive"
         },
         {
             "date": "2026-09-20",
@@ -3411,8 +3736,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:49",
-            "relative_effort_index": 1.079
+            "trend_threshold_pace": "3:48",
+            "relative_effort_index": 0.89,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-09-26",
@@ -3443,8 +3771,12 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:49",
-            "relative_effort_index": 0.606
+            "trend_threshold_pace": "7:44",
+            "relative_effort_index": 0.726,
+            "terrain_grade": "extreme_sky",
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-10-04",
@@ -3475,8 +3807,11 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:49",
-            "relative_effort_index": 0.767
+            "trend_threshold_pace": "5:04",
+            "relative_effort_index": 0.721,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-10-18",
@@ -3506,14 +3841,17 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:05",
-            "relative_effort_index": 1.046
+            "trend_threshold_pace": "5:40",
+            "relative_effort_index": 1.067,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-10-24",
             "season": "Anno 2025-26",
             "race_name": "Urban Trail di Castelsardo",
-            "effort_type": "non_competitive",
+            "effort_type": "training_controlled",
             "outcome_category": "completed",
             "pos_overall": null,
             "pos_category": null,
@@ -3532,13 +3870,18 @@
                 "races_last_14d": 1,
                 "races_last_30d": 3
             },
-            "incomplete_core_data": false,
+            "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
+                "pos_overall",
+                "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:53",
-            "relative_effort_index": 0.537
+            "trend_threshold_pace": "5:39",
+            "relative_effort_index": 0.531,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "non_competitive"
         },
         {
             "date": "2026-10-25",
@@ -3568,8 +3911,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:05",
-            "relative_effort_index": 0.716
+            "trend_threshold_pace": "6:35",
+            "relative_effort_index": 0.719,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         },
         {
             "date": "2026-11-08",
@@ -3600,8 +3946,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:13",
-            "relative_effort_index": 0.98
+            "trend_threshold_pace": "3:37",
+            "relative_effort_index": 0.842,
+            "series_prev_date": "2023-11-05",
+            "series_delta_pct": 12.77,
+            "event_format": "competitive"
         },
         {
             "date": "2026-11-22",
@@ -3632,8 +3981,11 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:31",
-            "relative_effort_index": 1.072
+            "trend_threshold_pace": "4:04",
+            "relative_effort_index": 0.966,
+            "series_prev_date": "2023-11-19",
+            "series_delta_pct": 2.56,
+            "event_format": "competitive"
         },
         {
             "date": "2026-12-06",
@@ -3663,8 +4015,11 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:31",
-            "relative_effort_index": 0.988
+            "trend_threshold_pace": "4:26",
+            "relative_effort_index": 0.939,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive"
         }
     ]
 }

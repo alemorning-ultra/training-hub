@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261217bi",
+    "version": "20261217bq",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -65,10 +65,10 @@ window.TRAINING_HUB_UI = {
     },
     "race_enum_labels": {
         "effort_type": {
-            "competitive_max": "Gara tirata (massimale)",
+            "competitive_max": "Ritmo massimale",
+            "training_controlled": "Ritmo di allenamento / gestito",
             "pacer_duty": "Servizio pacer / scopa",
-            "non_competitive": "Non competitiva",
-            "social_companion": "Accompagnamento / non competitiva",
+            "social_companion": "Accompagnamento",
             "dnf": "Ritiro (DNF)",
             "dns": "Non partito (DNS)"
         },
@@ -84,11 +84,27 @@ window.TRAINING_HUB_UI = {
         "prize_scope": {
             "overall": "Assoluta",
             "category": "Categoria"
+        },
+        "terrain_grade": {
+            "road": "Strada / asfalto",
+            "flow_trail": "Trail scorrevole",
+            "mixed_trail": "Trail misto",
+            "technical_trail": "Trail tecnico",
+            "extreme_sky": "Sky / alta tecnicità"
+        },
+        "event_format": {
+            "competitive": "Gara competitiva",
+            "non_competitive": "Manifestazione non competitiva"
         }
     },
     "effort_model": {
         "lookback_days": 90,
+        "reference_km": 10.0,
+        "fatigue_exponent": 1.06,
         "d_plus_per_km_equiv": 100.0,
+        "trail_grade_threshold_m_per_km": 25.0,
+        "trail_terrain_factor": 1.12,
+        "trend_percentile": 0.25,
         "eligible_trend_efforts": [
             "competitive_max"
         ],
@@ -124,7 +140,15 @@ window.TRAINING_HUB_UI = {
                 "min": 0.0,
                 "label": "Sforzo aerobico / gestito"
             }
-        ]
+        ],
+        "terrain_factors": {
+            "road": 1.0,
+            "flow_trail": 1.06,
+            "mixed_trail": 1.12,
+            "technical_trail": 1.22,
+            "extreme_sky": 1.32
+        },
+        "series_max_km_delta_ratio": 0.15
     }
 };
 
@@ -161,6 +185,15 @@ window.TrainingHubUI = {
         }
         const thr_txt = thr_pace ? " (soglia stimata pre-gara: " + thr_pace + "/km)" : "";
         return desc + " — indice " + num.toFixed(2) + thr_txt;
+    },
+    FormatSeriesDelta: function (prev_date, delta_pct) {
+        if (!prev_date || delta_pct === null || delta_pct === undefined || isNaN(Number(delta_pct))) return "";
+        const val = Number(delta_pct);
+        const abs_txt = Math.abs(val).toFixed(1) + "%";
+        const trend = val < -0.2 ? "più veloce" : (val > 0.2 ? "più lento" : "in linea");
+        const parts = String(prev_date).split("-");
+        const date_it = parts.length === 3 ? (parts[2] + "/" + parts[1] + "/" + parts[0]) : String(prev_date);
+        return trend + " (" + (val > 0 ? "+" : "") + val.toFixed(1) + "% rispetto al " + date_it + ", scarto " + abs_txt + ")";
     },
     FormatRoadPbs: function (pbs) {
         if (!pbs) return "";

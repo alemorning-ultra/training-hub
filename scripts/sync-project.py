@@ -63,6 +63,15 @@ def build_ui_js(cfg):
         const thr_txt = thr_pace ? " (soglia stimata pre-gara: " + thr_pace + "/km)" : "";
         return desc + " — indice " + num.toFixed(2) + thr_txt;
     },
+    FormatSeriesDelta: function (prev_date, delta_pct) {
+        if (!prev_date || delta_pct === null || delta_pct === undefined || isNaN(Number(delta_pct))) return "";
+        const val = Number(delta_pct);
+        const abs_txt = Math.abs(val).toFixed(1) + "%";
+        const trend = val < -0.2 ? "più veloce" : (val > 0.2 ? "più lento" : "in linea");
+        const parts = String(prev_date).split("-");
+        const date_it = parts.length === 3 ? (parts[2] + "/" + parts[1] + "/" + parts[0]) : String(prev_date);
+        return trend + " (" + (val > 0 ? "+" : "") + val.toFixed(1) + "% rispetto al " + date_it + ", scarto " + abs_txt + ")";
+    },
     FormatRoadPbs: function (pbs) {
         if (!pbs) return "";
         const items = [];
@@ -122,36 +131,52 @@ def format_pace(sec_per_km):
     total = int(round(sec_per_km))
     return f"{total // 60}:{total % 60:02d}"
 
-def compute_effort_pace_sec(rec, d_plus_div):
+def compute_effort_pace_sec(rec, model):
     km = rec.get("actual_km")
     if not isinstance(km, (int, float)) or km <= 0:
         return None
+    d_plus_div = float(model.get("d_plus_per_km_equiv", 100.0))
+    ref_km = float(model.get("reference_km", 10.0))
+    fatigue_exp = float(model.get("fatigue_exponent", 1.06))
+    grade_thr = float(model.get("trail_grade_threshold_m_per_km", 25.0))
+    terrain_factor = float(model.get("trail_terrain_factor", 1.0))
     d_plus = rec.get("elevation_d_plus_m")
-    eq_km = float(km) + (float(d_plus) / d_plus_div if isinstance(d_plus, (int, float)) and d_plus > 0 else 0.0)
+    d_val = float(d_plus) if isinstance(d_plus, (int, float)) and d_plus > 0 else 0.0
+    eq_km = float(km) + (d_val / d_plus_div)
     if eq_km <= 0:
         return None
     dur = parse_duration_sec(rec.get("best_time_str"))
     if dur and dur > 0:
-        return dur / eq_km
-    pace_sec = parse_duration_sec(rec.get("avg_pace"))
-    if pace_sec and pace_sec > 0:
-        return (pace_sec * float(km)) / eq_km
-    return None
+        raw_eq_pace = dur / eq_km
+    else:
+        pace_sec = parse_duration_sec(rec.get("avg_pace"))
+        if not pace_sec or pace_sec <= 0:
+            return None
+        raw_eq_pace = (pace_sec * float(km)) / eq_km
+    terrain_factors = model.get("terrain_factors") or {}
+    t_grade = rec.get("terrain_grade")
+    if t_grade and t_grade in terrain_factors:
+        raw_eq_pace /= float(terrain_factors[t_grade])
+    elif (d_val / float(km)) >= grade_thr:
+        raw_eq_pace /= terrain_factor
+    return raw_eq_pace * ((ref_km / eq_km) ** (fatigue_exp - 1.0))
 
 def apply_effort_trend(races, parsed_dates, model):
     lookback = int(model.get("lookback_days", 90))
-    d_plus_div = float(model.get("d_plus_per_km_equiv", 100.0))
+    pct = float(model.get("trend_percentile", 0.25))
     eligible_types = set(model.get("eligible_trend_efforts", ["competitive_max"]))
     steps = sorted(model.get("detraining_steps", []), key=lambda s: int(s["min_gap_days"]))
     pain_factor = float(model.get("active_pain_factor", 1.0))
     history = []
+    last_active_date = None
     for idx, r in enumerate(races):
         cur_d = parsed_dates[idx]
-        eff_pace = compute_effort_pace_sec(r, d_plus_div)
-        window = [p for d, p in history if 0 < (cur_d - d).days <= lookback]
-        base_thr = sorted(window)[len(window) // 2] if window else None
-        if base_thr is not None:
-            gap = (cur_d - history[-1][0]).days
+        eff_pace = compute_effort_pace_sec(r, model)
+        window = sorted(p for d, p in history if 0 < (cur_d - d).days <= lookback)
+        if window:
+            q_idx = min(len(window) - 1, max(0, int(round((len(window) - 1) * pct))))
+            base_thr = window[q_idx]
+            gap = (cur_d - last_active_date).days if last_active_date else 0
             factor = 1.0
             for st in steps:
                 if gap >= int(st["min_gap_days"]):
@@ -159,11 +184,29 @@ def apply_effort_trend(races, parsed_dates, model):
             if r.get("raced_with_active_pain"):
                 factor *= pain_factor
             adj_thr = base_thr * factor
-            r["trend_threshold_pace"] = format_pace(adj_thr)
+            km_val = float(r["actual_km"])
+            d_plus = r.get("elevation_d_plus_m")
+            d_val = float(d_plus) if isinstance(d_plus, (int, float)) and d_plus > 0 else 0.0
+            d_plus_div = float(model.get("d_plus_per_km_equiv", 100.0))
+            ref_km = float(model.get("reference_km", 10.0))
+            fatigue_exp = float(model.get("fatigue_exponent", 1.06))
+            eq_km = km_val + (d_val / d_plus_div)
+            t_factors = model.get("terrain_factors") or {}
+            t_grade = r.get("terrain_grade")
+            if t_grade and t_grade in t_factors:
+                t_mult = float(t_factors[t_grade])
+            elif (d_val / km_val) >= float(model.get("trail_grade_threshold_m_per_km", 25.0)):
+                t_mult = float(model.get("trail_terrain_factor", 1.0))
+            else:
+                t_mult = 1.0
+            course_thr_sec = (adj_thr / ((ref_km / eq_km) ** (fatigue_exp - 1.0))) * t_mult * (eq_km / km_val)
+            r["trend_threshold_pace"] = format_pace(course_thr_sec)
             r["relative_effort_index"] = round(adj_thr / eff_pace, 3) if eff_pace else None
         else:
             r["trend_threshold_pace"] = None
             r["relative_effort_index"] = None
+        if r.get("effort_type") != "dns" and isinstance(r.get("actual_km"), (int, float)) and r["actual_km"] > 0:
+            last_active_date = cur_d
         if (
             eff_pace
             and r.get("effort_type") in eligible_types
@@ -171,6 +214,42 @@ def apply_effort_trend(races, parsed_dates, model):
             and not r.get("raced_with_active_pain")
         ):
             history.append((cur_d, eff_pace))
+
+def apply_series_comparison(races, parsed_dates, model):
+    eligible_types = set(model.get("eligible_trend_efforts", ["competitive_max"]))
+    max_km_delta = float(model.get("series_max_km_delta_ratio", 0.15))
+    by_slug = {}
+    for idx, r in enumerate(races):
+        cur_d = parsed_dates[idx]
+        slug = r.get("race_series_slug")
+        km = r.get("actual_km")
+        eff_pace = compute_effort_pace_sec(r, model)
+        is_eligible = (
+            bool(slug)
+            and isinstance(km, (int, float))
+            and km > 0
+            and bool(eff_pace)
+            and r.get("effort_type") in eligible_types
+            and r.get("outcome_category") == "completed"
+        )
+        r["series_prev_date"] = None
+        r["series_delta_pct"] = None
+        if not is_eligible:
+            continue
+        prev_entries = by_slug.get(slug, [])
+        match = None
+        for p_date, p_km, p_pace in reversed(prev_entries):
+            if p_date >= cur_d:
+                continue
+            km_ratio = abs(float(km) - float(p_km)) / max(float(km), float(p_km))
+            if km_ratio <= max_km_delta:
+                match = (p_date, p_pace)
+                break
+        if match:
+            p_date, p_pace = match
+            r["series_prev_date"] = p_date.isoformat()
+            r["series_delta_pct"] = round(((eff_pace - p_pace) / p_pace) * 100.0, 2)
+        by_slug.setdefault(slug, []).append((cur_d, float(km), eff_pace))
 
 def normalize_races_histories(check_only=False, effort_model=None):
     athletes_root = os.path.join("public", "data", "athletes")
@@ -198,6 +277,11 @@ def normalize_races_histories(check_only=False, effort_model=None):
             km = r.get("actual_km")
             if dur and isinstance(km, (int, float)) and km > 0:
                 r["avg_pace"] = format_pace(dur / float(km))
+            if r.get("effort_type") == "non_competitive":
+                r["event_format"] = "non_competitive"
+                r["effort_type"] = "training_controlled"
+            elif "event_format" not in r:
+                r["event_format"] = "competitive"
             effort = r.get("effort_type") or ""
             check_keys = ["best_time_str", "avg_pace", "elevation_d_plus_m", "avg_hr_bpm"]
             if effort not in ("dnf", "dns", "non_competitive"):
@@ -207,6 +291,7 @@ def normalize_races_histories(check_only=False, effort_model=None):
             r["incomplete_secondary_data"] = any(k in r["missing_fields"] for k in ("pos_category", "elevation_d_plus_m", "avg_hr_bpm"))
         if effort_model:
             apply_effort_trend(races, parsed_dates, effort_model)
+            apply_series_comparison(races, parsed_dates, effort_model)
         data["total_races"] = len(races)
         data["prized_races"] = sum(1 for r in races if r.get("podium_prize"))
         out = json.dumps(data, ensure_ascii=False, indent=4) + "\n"

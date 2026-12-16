@@ -456,9 +456,11 @@ function OpenRaceDetailModal(rec) {
     const rows = [
         ["Data", FormatItalianDate(rec.date)],
         ["Stagione", rec.season],
+        ["Formato evento", rec.event_format ? (window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("event_format", rec.event_format) : rec.event_format) : null],
         ["Tipo sforzo", window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("effort_type", rec.effort_type) : rec.effort_type],
         ["Esito", window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("outcome_category", rec.outcome_category) : rec.outcome_category],
         ["Distanza", rec.actual_km !== null && rec.actual_km !== undefined ? rec.actual_km + " km" : null],
+        ["Fondo / Tecnicità", rec.terrain_grade ? (window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("terrain_grade", rec.terrain_grade) : rec.terrain_grade) : null],
         ["Dislivello D+", rec.elevation_d_plus_m !== null && rec.elevation_d_plus_m !== undefined ? rec.elevation_d_plus_m + " m" : null],
         ["Tempo", rec.best_time_str],
         ["Passo medio", rec.avg_pace ? rec.avg_pace + "/km" : null],
@@ -467,6 +469,7 @@ function OpenRaceDetailModal(rec) {
         ["Pos. categoria", rec.pos_category ? (rec.podium_prize && rec.prize_scope === "category" ? BuildPrizeBadgeHtml(rec.pos_category, "Cat.") : rec.pos_category) : null, Boolean(rec.podium_prize && rec.prize_scope === "category")],
         ["Dolore attivo", rec.raced_with_active_pain ? "Sì" : "No"],
         ["Sforzo relativo", rec.relative_effort_index !== null && rec.relative_effort_index !== undefined ? (window.TrainingHubUI ? window.TrainingHubUI.FormatRelativeEffort(rec.relative_effort_index, rec.trend_threshold_pace) : String(rec.relative_effort_index)) : null],
+        ["Confronto serie", rec.series_prev_date && rec.series_delta_pct !== null && rec.series_delta_pct !== undefined ? (window.TrainingHubUI ? window.TrainingHubUI.FormatSeriesDelta(rec.series_prev_date, rec.series_delta_pct) : (rec.series_delta_pct + "%")) : null],
         ["Carico recente", rec.rolling_load ? ("Ultima gara: " + (rec.rolling_load.days_since_prev_race !== null && rec.rolling_load.days_since_prev_race !== undefined ? rec.rolling_load.days_since_prev_race + " gg fa" : "N/D") + " • Ultime 2 sett.: " + rec.rolling_load.races_last_14d + (rec.rolling_load.races_last_14d === 1 ? " gara" : " gare") + " • Ultimo mese: " + rec.rolling_load.races_last_30d + (rec.rolling_load.races_last_30d === 1 ? " gara" : " gare")) : null],
         ["Note / Contesto", rec.clinical_context || null]
     ].filter(function (pair) { return pair[1] !== null && pair[1] !== undefined && pair[1] !== ""; });
