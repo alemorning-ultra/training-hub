@@ -283,9 +283,7 @@ def normalize_races_histories(check_only=False, effort_model=None):
             elif "event_format" not in r:
                 r["event_format"] = "competitive"
             effort = r.get("effort_type") or ""
-            check_keys = ["best_time_str", "avg_pace", "elevation_d_plus_m", "avg_hr_bpm"]
-            if effort not in ("dnf", "dns", "non_competitive"):
-                check_keys = ["pos_overall", "pos_category"] + check_keys
+            check_keys = ["pos_overall", "pos_category", "best_time_str", "avg_pace", "elevation_d_plus_m", "avg_hr_bpm"]
             r["missing_fields"] = [k for k in check_keys if r.get(k) is None]
             r["incomplete_core_data"] = any(k in r["missing_fields"] for k in ("pos_overall", "best_time_str"))
             r["incomplete_secondary_data"] = any(k in r["missing_fields"] for k in ("pos_category", "elevation_d_plus_m", "avg_hr_bpm"))

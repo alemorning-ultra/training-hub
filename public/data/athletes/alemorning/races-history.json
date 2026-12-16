@@ -1426,6 +1426,8 @@
             "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
+                "pos_overall",
+                "pos_category",
                 "best_time_str",
                 "avg_pace",
                 "elevation_d_plus_m",
@@ -1745,9 +1747,11 @@
             },
             "prize_scope": null,
             "race_series_slug": "sulcis",
-            "incomplete_core_data": false,
+            "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
+                "pos_overall",
+                "pos_category",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
@@ -1900,7 +1904,7 @@
             "date": "2025-05-25",
             "season": "Anno 2024-25",
             "race_name": "Giba di Corsa",
-            "effort_type": "training_controlled",
+            "effort_type": "social_companion",
             "outcome_category": "completed",
             "pos_overall": null,
             "pos_category": null,
@@ -2552,6 +2556,8 @@
             "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
+                "pos_overall",
+                "pos_category",
                 "best_time_str",
                 "avg_pace",
                 "avg_hr_bpm"
@@ -3005,6 +3011,8 @@
             "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
+                "pos_overall",
+                "pos_category",
                 "best_time_str",
                 "avg_hr_bpm"
             ],
@@ -3075,6 +3083,8 @@
             "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
+                "pos_overall",
+                "pos_category",
                 "best_time_str",
                 "avg_hr_bpm"
             ],
@@ -3215,6 +3225,8 @@
             "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
+                "pos_overall",
+                "pos_category",
                 "best_time_str",
                 "avg_hr_bpm"
             ],
@@ -3851,7 +3863,7 @@
             "date": "2026-10-24",
             "season": "Anno 2025-26",
             "race_name": "Urban Trail di Castelsardo",
-            "effort_type": "training_controlled",
+            "effort_type": "pacer_duty",
             "outcome_category": "completed",
             "pos_overall": null,
             "pos_category": null,
@@ -3881,7 +3893,7 @@
             "relative_effort_index": 0.531,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "non_competitive"
+            "event_format": "competitive"
         },
         {
             "date": "2026-10-25",
@@ -3906,9 +3918,11 @@
             },
             "prize_scope": null,
             "race_series_slug": "castelsardo-trail",
-            "incomplete_core_data": false,
+            "incomplete_core_data": true,
             "incomplete_secondary_data": true,
             "missing_fields": [
+                "pos_overall",
+                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "6:35",
