@@ -178,5 +178,4 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Per sessioni coach/daily check avviare la nuova chat in modalita `[COACH_CLINICAL]` allegando l'export da **Scarica Contesto Plan** (`public/plan.html`).
 - Anomalie dati aperte da chiudere (3):
     1. Date/descrizioni discordanti: `Trail del Marganai` 2026 (`dnf`, `2026-03-14` in `races-history.json` vs `2026-03-07` con `9h15'` in `profile.json`) e `2026-12-06` `Cagliari Respira` (`21.19 km` mezza maratona in `races-history.json` vs `pacer maratona locale` in `profile.json` e `marganai-100k.json`).
-    2. Letture `avg_hr_bpm` basse (`2025-09-21` `Trail di San Benedetto` `115`, `2025-12-07` `Cagliari Respira` `128`, `2025-06-15` `Muliniadi` `136`, `2024-06-02` `Lago di Corsa Villacidro` `139`) e piazzamenti valorizzati su `pacer_duty` (`2025-10-05` `Alghero Half Marathon`, `2026-12-06` `Cagliari Respira`).
     3. Allineamento `incomplete_core_data` sui `dnf` / `non_competitive` tra `scripts/sync-project.py` e `public/assets/js/dashboard-loader.js`, unificazione slug `cagliari-karalis` / `karalis` e pulizia anno/edizione nei titoli `Cagliari Respira` 2022 e 2023.
