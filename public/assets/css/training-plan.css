@@ -20,7 +20,8 @@ th { font: 700 7pt var(--mono); letter-spacing: 0.1em; text-transform: uppercase
 .tag-list { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
 .plan-badge { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: var(--radius); font: 700 6.8pt/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
 .plan-badge-compound { white-space: normal; line-height: 1.4; }
-.plan-badge-compound .badge-main-link { color: inherit; text-decoration: none; }
+.plan-badge-compound .badge-main-link, .plan-badge-compound .badge-sub-link { color: inherit; }
+.plan-badge-compound .badge-main-link { text-decoration: none; }
 .plan-badge-compound .badge-sub-link { text-decoration: underline; margin-left: 4px; }
 td:has(> a.yt-btn) { text-align: center; vertical-align: middle; }
 .meal-supp-line { white-space: nowrap; }
@@ -74,18 +75,7 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
     td[data-meal-label]::before { content: attr(data-meal-label); display: block; font: 700 6.8pt var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
 }
 
-.rules-modal {
-    width: min(92vw, 760px);
-    max-height: 84vh;
-    padding: 0;
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius);
-}
-.rules-modal::backdrop {
-    background: rgba(10, 9, 7, 0.78);
-}
+.rules-modal { width: min(92vw, 760px); }
 .rules-modal-head {
     display: flex;
     align-items: center;

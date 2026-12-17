@@ -67,7 +67,7 @@ function BuildPrizeBadgeHtml(pos_num, label_suffix) {
 }
 
 const ATHLETES_INDEX_PATH = "data/athletes/index.json";
-const FALLBACK_ATHLETE_ID = "alemorning";
+const FALLBACK_ATHLETE_ID = "";
 const DEFAULT_SEASON_YEAR = "all";
 
 let current_profile_data = null;
@@ -115,8 +115,8 @@ async function PopulateAthleteSelector() {
         athlete_select.value = default_id;
         return default_id;
     } catch (error) {
-        athlete_select.innerHTML = '<option value="' + FALLBACK_ATHLETE_ID + '">AleMorning</option>';
-        return FALLBACK_ATHLETE_ID;
+        athlete_select.innerHTML = "";
+        return "";
     }
 }
 

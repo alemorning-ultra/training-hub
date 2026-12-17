@@ -41,7 +41,7 @@ function BindFitDownloadButtons(weeks_data) {
             const d_i = parseInt(this.getAttribute("data-d"), 10);
             const day = weeks_data[w_i].days[d_i];
             if (!day || !day.workout_spec || typeof BuildFitWorkoutBytes !== "function") return;
-            const bytes = BuildFitWorkoutBytes(day.workout_spec, day.iso_date || "");
+            const bytes = BuildFitWorkoutBytes(day.workout_spec, day.iso_date || "", active_min_pace_sec);
             TriggerBinaryDownload(bytes, BuildFitFilename(day.iso_date, day.workout_spec), "application/octet-stream");
         });
     }
@@ -56,7 +56,7 @@ function BindFitDownloadButtons(weeks_data) {
                 if (!day.workout_spec || (day.run && day.run.toUpperCase().indexOf("STOP TOTALE") !== -1)) continue;
                 entries.push({
                     name: BuildFitFilename(day.iso_date, day.workout_spec),
-                    bytes: BuildFitWorkoutBytes(day.workout_spec, day.iso_date || "")
+                    bytes: BuildFitWorkoutBytes(day.workout_spec, day.iso_date || "", active_min_pace_sec)
                 });
             }
             if (!entries.length) { alert("Nessun allenamento di corsa esportabile in questa settimana."); return; }
@@ -88,9 +88,7 @@ function BindDownloadAiContextButton(athlete_id, season_year, race_slug, plan_da
     }
 }
 
-const DEFAULT_PLAN_ATHLETE = "alemorning";
-const DEFAULT_PLAN_YEAR = "2027";
-const DEFAULT_PLAN_RACE = "marganai-100k";
+let active_min_pace_sec = null;
 
 function GetCurrentItalianWeekday() {
     const days = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
@@ -130,13 +128,6 @@ function ParseItalianDayRowDate(date_label, week_header) {
 }
 
 function GetExerciseAnchorId(ex_obj, seen_groups) {
-    const low = (ex_obj && ex_obj.name ? ex_obj.name : "").toLowerCase();
-    if (low.indexOf("ripiego") === -1 && low.indexOf("upper 1") !== -1 && low.indexOf("1. rematore") !== -1) return "ex-upper-1";
-    if (low.indexOf("upper 2") !== -1 && low.indexOf("1. distensioni") !== -1) return "ex-upper-2";
-    if (low.indexOf("core") !== -1 && low.indexOf("1. crunch") !== -1) return "ex-core-10";
-    if (low.indexOf("ankle-pro") !== -1 && low.indexOf("1. peroneal") !== -1) return "ex-ankle-pro";
-    if (low.indexOf("mob-10") !== -1 && low.indexOf("1. 90/90") !== -1) return "ex-mob-10";
-    if (low.indexOf("wall sit") !== -1) return "ex-gym-b2";
     if (ex_obj && ex_obj.row_group && !seen_groups[ex_obj.row_group]) {
         seen_groups[ex_obj.row_group] = true;
         return "ex-" + ex_obj.row_group;
@@ -192,13 +183,13 @@ function FormatCategoryBadges(raw_text) {
             badge_cls = "badge-mob";
             target_href = "#ex-ripiego-gambe";
         } else if (upper_label.indexOf("RIPIEGO UPPER 1") !== -1) {
-            badge_cls = "badge-mob";
+            badge_cls = "badge-upper";
             target_href = "#ex-ripiego-upper-1";
         } else if (upper_label.indexOf("RIPIEGO UPPER 2") !== -1) {
-            badge_cls = "badge-mob";
+            badge_cls = "badge-upper";
             target_href = "#ex-ripiego-upper-2";
         } else if (upper_label.indexOf("RIPIEGO UPPER") !== -1) {
-            badge_cls = "badge-mob";
+            badge_cls = "badge-upper";
             target_href = "#ex-ripiego-upper-1";
         } else if (upper_label.indexOf("RIPIEGO") !== -1) {
             badge_cls = "badge-mob";
@@ -375,6 +366,13 @@ function RenderNutritionSection(nutrition_data, schedule_data) {
                     (table.note ? '<p style="margin:5px 0 0 0; font-size:8.3pt; color:var(--muted);">' + table.note + "</p>" : "") +
                 "</div>";
         } else if (table.days) {
+            const meal_cols = [
+                { label: "Colazione", width: "18%" },
+                { label: "Metà Mattina", width: "16%" },
+                { label: "Pranzo", width: "20%" },
+                { label: "Merenda", width: "14%" },
+                { label: "Cena", width: "22%" }
+            ];
             let rows_html = "";
             for (let d_idx = 0; d_idx < table.days.length; d_idx++) {
                 const day = table.days[d_idx];
@@ -404,14 +402,13 @@ function RenderNutritionSection(nutrition_data, schedule_data) {
                             return '<div class="meal-supp-line"><strong>' + lb + "</strong></div>";
                         }).join("");
                     };
+                    const meal_vals = [day.breakfast, day.mid_morning, day.lunch, day.snack, day.dinner];
                     rows_html +=
                         "<tr" + row_id + row_style + ">" +
                             "<td><strong>" + day.day + "</strong>" + today_badge + "</td>" +
-                            '<td data-meal-label="Colazione">' + fmt(day.breakfast, 1) + "</td>" +
-                            '<td data-meal-label="Metà Mattina">' + fmt(day.mid_morning, 2) + "</td>" +
-                            '<td data-meal-label="Pranzo">' + fmt(day.lunch, 3) + "</td>" +
-                            '<td data-meal-label="Merenda">' + fmt(day.snack, 4) + "</td>" +
-                            '<td data-meal-label="Cena">' + fmt(day.dinner, 5) + "</td>" +
+                            meal_vals.map(function (mv, mi) {
+                                return '<td data-meal-label="' + meal_cols[mi].label + '">' + fmt(mv, mi + 1) + "</td>";
+                            }).join("") +
                         "</tr>";
                 }
             }
@@ -419,11 +416,9 @@ function RenderNutritionSection(nutrition_data, schedule_data) {
                 "<table>" +
                     "<thead><tr>" +
                         '<th style="width:10%;">Giorno</th>' +
-                        '<th style="width:18%;">Colazione</th>' +
-                        '<th style="width:16%;">Metà Mattina</th>' +
-                        '<th style="width:20%;">Pranzo</th>' +
-                        '<th style="width:14%;">Merenda</th>' +
-                        '<th style="width:22%;">Cena</th>' +
+                        meal_cols.map(function (mc) {
+                            return '<th style="width:' + mc.width + ';">' + mc.label + "</th>";
+                        }).join("") +
                     "</tr></thead>" +
                     "<tbody>" + rows_html + "</tbody>" +
                 "</table>";
@@ -604,9 +599,29 @@ function DetectTodayStrengthAnchor(schedule_data) {
 
 async function LoadTrainingPlan() {
     const url_params = new URLSearchParams(window.location.search);
-    const athlete_id = url_params.get("athlete") || DEFAULT_PLAN_ATHLETE;
-    const season_year = url_params.get("year") || DEFAULT_PLAN_YEAR;
-    const race_slug = url_params.get("race") || DEFAULT_PLAN_RACE;
+    let athlete_id = url_params.get("athlete") || "";
+    let season_year = url_params.get("year") || "";
+    let race_slug = url_params.get("race") || "";
+    if (!athlete_id) {
+        const idx_res = await fetch("data/athletes/index.json");
+        const idx_json = idx_res.ok ? await idx_res.json() : {};
+        athlete_id = idx_json.default_athlete_id || (idx_json.athletes && idx_json.athletes[0] && idx_json.athletes[0].id) || "";
+    }
+    if (athlete_id) {
+        const prof_res = await fetch("data/athletes/" + athlete_id + "/profile.json");
+        if (prof_res.ok) {
+            const prof_json = await prof_res.json();
+            const ceil_raw = prof_json.training_rules && prof_json.training_rules.paces && prof_json.training_rules.paces.quality_ceiling;
+            const ceil_match = ceil_raw ? String(ceil_raw).match(/(\d+:\d{2})/) : null;
+            if (ceil_match && typeof ParsePaceToSeconds === "function") active_min_pace_sec = ParsePaceToSeconds(ceil_match[1]);
+            const plans = prof_json.plans || [];
+            const active_plan = plans.find(function (p) { return p.status === "active"; }) || plans[0];
+            if ((!season_year || !race_slug) && active_plan) {
+                season_year = season_year || String(active_plan.season_year || "");
+                race_slug = race_slug || String(active_plan.plan_id || "");
+            }
+        }
+    }
 
     const json_path = "data/athletes/" + athlete_id + "/" + season_year + "/" + race_slug + ".json";
 

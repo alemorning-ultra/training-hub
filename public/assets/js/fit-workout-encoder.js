@@ -1,6 +1,5 @@
 /* Motore binario Garmin FIT (Fenix 8) + ZIP Store client-side (zero dipendenze) */
 const FIT_EPOCH_OFFSET_SEC = 631065600;
-const MIN_ALLOWED_PACE_SEC = 255; // 4:15"/km tetto clinico ileopsoas
 
 function ComputeFitCrc16(byte_arr, start_idx, end_idx) {
     const crc_table = [
@@ -59,7 +58,7 @@ function EncodeUtf8Bytes(str_val, max_len) {
     return out;
 }
 
-function BuildFitWorkoutBytes(workout_spec, iso_date) {
+function BuildFitWorkoutBytes(workout_spec, iso_date, min_pace_sec) {
     const flat_steps = ExpandWorkoutSteps(workout_spec.steps || []);
     const wkt_name_bytes = EncodeUtf8Bytes(workout_spec.title || "Workout", 32);
     const sub_sport_id = workout_spec.sub_sport === "trail" ? 3 : 0;
@@ -106,7 +105,8 @@ function BuildFitWorkoutBytes(workout_spec, iso_date) {
             else if (st.duration_type === "distance" && st.duration_m) { dur_type = 1; dur_val = Math.round(st.duration_m * 100); }
             let tgt_type = 2; let low_spd = 0; let high_spd = 0;
             if (st.target_type === "pace" && st.pace_min_km && st.pace_max_km) {
-                const fast_sec = Math.max(MIN_ALLOWED_PACE_SEC, ParsePaceToSeconds(st.pace_min_km));
+                const parsed_fast = ParsePaceToSeconds(st.pace_min_km);
+                const fast_sec = min_pace_sec ? Math.max(min_pace_sec, parsed_fast) : parsed_fast;
                 const slow_sec = Math.max(fast_sec, ParsePaceToSeconds(st.pace_max_km));
                 tgt_type = 0; low_spd = Math.round(1000000 / slow_sec); high_spd = Math.round(1000000 / fast_sec);
             }

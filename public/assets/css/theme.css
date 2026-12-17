@@ -17,12 +17,12 @@
     --yt-bg: #4a1919;
     --yt-text: #fde8e8;
     --yt-border: #c9544d;
-    --gym-bg: #1e293b;
-    --gym-text: #dbeafe;
-    --gym-border: #60a5fa;
-    --ankle-bg: #2f2314;
-    --ankle-text: #f7e1bd;
-    --ankle-border: #e8b26e;
+    --gym-bg: #332014;
+    --gym-text: #ffedd5;
+    --gym-border: #d97745;
+    --ankle-bg: #331a29;
+    --ankle-text: #fce7f3;
+    --ankle-border: #c06c9d;
     --upper-bg: #172b21;
     --upper-text: #d1fae5;
     --upper-border: #5f9e79;
@@ -111,7 +111,7 @@
         border-color: var(--yt-border);
     }
 
-.app-modal {
+.app-modal, .rules-modal {
         width: min(92vw, 680px);
         max-height: 84vh;
         padding: 0;
@@ -120,7 +120,7 @@
         border: 1px solid var(--border-strong);
         border-radius: var(--radius);
     }
-    .app-modal::backdrop { background: rgba(10, 9, 7, 0.78); }
+    .app-modal::backdrop, .rules-modal::backdrop { background: rgba(10, 9, 7, 0.78); }
     .app-modal-head {
         position: relative;
         display: flex;

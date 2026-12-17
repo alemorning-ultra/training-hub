@@ -300,9 +300,26 @@ def normalize_races_histories(check_only=False, effort_model=None):
             with open(fp, "w", encoding="utf-8", newline="\n") as f:
                 f.write(out)
 
+def check_runtime_abstraction():
+    idx_path = os.path.join("public", "data", "athletes", "index.json")
+    forbidden = []
+    if os.path.isfile(idx_path):
+        with open(idx_path, "r", encoding="utf-8-sig") as f:
+            idx_data = json.load(f)
+        forbidden.extend(a["id"] for a in idx_data.get("athletes", []) if a.get("id"))
+    js_dir = os.path.join("public", "assets", "js")
+    for name in sorted(os.listdir(js_dir)):
+        if not name.endswith(".js") or name == "ui-config.js":
+            continue
+        txt = open(os.path.join(js_dir, name), "r", encoding="utf-8-sig").read()
+        for token in forbidden:
+            if re.search(rf'["\']{re.escape(token)}["\']', txt, flags=re.I):
+                raise SystemExit(f"Violazione astrazione: token atleta '{token}' in {name}")
+
 def main():
     check_only = "--check" in sys.argv
     validate_all_json()
+    check_runtime_abstraction()
     with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
     normalize_races_histories(check_only=check_only, effort_model=cfg.get("effort_model"))

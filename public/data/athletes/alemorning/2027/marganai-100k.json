@@ -334,7 +334,8 @@
                         "load": "Parete libera + 1 Disco o Kettlebell 5-8 kg sulla coscia portante (da Sett. 6)",
                         "cues": "Setup: schiena piatta al muro, ginocchia piegate a ~110-120° (non 90°). Esecuzione: sposta leggermente il piede portante al centro, solleva l'altro piede di pochi cm e mantieni l'isometria. Controllo: non scendere a 90° e tieni i lombari aderenti al muro.",
                         "yt_id": "qmI4O44Idzs",
-                        "yt_for": "1. Wall Sit Monopodalico"
+                        "yt_for": "1. Wall Sit Monopodalico",
+                        "row_group": "gym-b2"
                     },
                     {
                         "name": "2. Bent-Knee Calf Raise",
@@ -363,7 +364,7 @@
                         "load": "Panca piana + 1 Manubrio componibile 16-20 kg (o Kettlebell modulabile)",
                         "cues": "Setup: ginocchio e mano dello stesso lato sulla panca, schiena piatta parallela al suolo, alternando i lati ad ogni serie. Esecuzione: tira il peso verso l'anca chiudendo la scapola, poi controlla la discesa. Controllo: non ruotare il busto e scarica il peso sul braccio d'appoggio.",
                         "yt_id": "BXnZ4UXVL_c",
-                        "row_group": "day-1",
+                        "row_group": "upper-1",
                         "yt_for": "UPPER 1 (Lun) — 1. Rematore Bilanciere / Manubrio"
                     },
                     {
@@ -408,7 +409,7 @@
                         "load": "Panca nel rack + Bilanciere dritto 40-50 kg (oppure 2 Manubri 16-20 kg/lato)",
                         "cues": "Setup: regola gli appoggi del rack, supino con scapole addotte, piedi a terra e presa poco più larga delle spalle. Esecuzione: scendi al centro del petto e spingi fino a distendere le braccia (RIR 2). Controllo: nessun rimbalzo sul petto e glutei sempre sulla panca.",
                         "yt_id": "PTzUJkPrrDw",
-                        "row_group": "day-5",
+                        "row_group": "upper-2",
                         "yt_for": "UPPER 2 (Ven) — 1. Distensioni su Panca Piana/Incl."
                     },
                     {
@@ -449,7 +450,7 @@
                         "load": "Tappetino (corpo libero, piedi a terra, zero flessione anca)",
                         "cues": "Setup: supino con ginocchia piegate e piante a terra (zero flessione anca). Esecuzione: solleva solo testa e scapole contraendo l'addome ed espirando, poi scendi controllato. Controllo: non tirare il collo; vietati sit-up o leg raise.",
                         "yt_id": "lbdizyszocI",
-                        "row_group": "day-2",
+                        "row_group": "core-10",
                         "yt_for": "CORE (10' Tutti i giorni) — 1. Crunch Classico Corto"
                     },
                     {
@@ -487,7 +488,7 @@
                         "load": "Loop band leggera/media bloccata sotto l'altro piede (zero pali necessari)",
                         "cues": "Setup: seduto con gambe distese, blocca un capo dell'elastico sotto il piede fermo e l'altro sull'avampiede che lavora. Esecuzione: ruota l'avampiede verso l'esterno con tallone fermo, poi rientra lento. Controllo: muovi solo la caviglia senza ruotare ginocchio o gamba.",
                         "yt_id": "wxoG5DRj_wU",
-                        "row_group": "day-3",
+                        "row_group": "ankle-pro",
                         "yt_for": "ANKLE-PRO (Mer & Ven) — 1. Peroneal Eversion"
                     },
                     {
@@ -514,7 +515,7 @@
                         "load": "Tappetino + Panca piana (o parete) per Couch Stretch",
                         "cues": "Setup: 90/90 seduto con ginocchia a 90°; Couch Stretch in affondo con dorso piede posteriore su panca/parete. Esecuzione: ruota dolce le ginocchia nel 90/90; retroversione bacino statica nel Couch Stretch. Controllo: tensione max 4-5/10 sull'inguine; sospendi se dolore acuto.",
                         "yt_id": "R8k8bxQL5dU",
-                        "row_group": "mob",
+                        "row_group": "mob-10",
                         "yt_for": "MOB-10 (Mar & Gio) — 1. 90/90 Hip Switch + Couch Stretch"
                     },
                     {
