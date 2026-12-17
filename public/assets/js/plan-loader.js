@@ -475,10 +475,71 @@ async function RenderRaceNutritionStrategySection(strategy_data) {
             '<input type="file" id="course-gpx-file-input" accept=".gpx,application/gpx+xml">' +
             '<button type="button" class="ui-btn fit-day-btn" id="export-course-fit-btn">&darr; Esporta COURSE .fit</button>' +
             '<div id="course-fit-export-msg" class="pending-strategy-note"></div></div>' +
+            '<div class="card"><div class="card-title" id="watch-preview-title">Anteprima Dispositivo</div><select id="watch-preview-select" class="watch-preview-select"></select><div class="watch-preview-dial"><div class="watch-preview-meta" id="watch-preview-meta"></div><div class="watch-preview-label" id="watch-preview-label"></div><div class="watch-preview-note" id="watch-preview-note"></div></div></div>' +
             (bind_rows ? '<div class="card"><div class="card-title">Prodotti Associati</div><table class="app-modal-table"><tbody>' + bind_rows + "</tbody></table></div>" : "") +
             (slot_rows ? '<div class="card"><div class="card-title">Legenda Flask &amp; Assetto Partenza</div><table class="app-modal-table"><tbody>' + slot_rows + "</tbody></table></div>" : "") +
             '<div class="card"><div class="card-title">Timer Ciclici &amp; Sveglie</div><table class="app-modal-table"><tbody>' + loop_rows + alarm_rows + "</tbody></table></div>" +
             '<div class="card"><div class="card-title">Checkpoint (' + strategy_data.checkpoints.length + ')</div><table class="app-modal-table"><tbody>' + cp_rows + "</tbody></table></div>";
+        const sim_items = [];
+        const pre_m = exp_cfg.course_point_pre_alert_m;
+        const ref = strategy_data.race_ref || {};
+        const start_dt = ref.start_local ? new Date(ref.start_local) : null;
+        const has_start = Boolean(start_dt && !isNaN(start_dt.getTime()));
+        const dur_raw = ref.target_duration_min;
+        const total_min = Array.isArray(dur_raw) ? ((Number(dur_raw[0]) + Number(dur_raw[1])) / 2) : (Number(dur_raw) || 0);
+        const max_dist = cp_list.reduce(function (mx, c) {
+            const v = Number(c[unit_key] !== undefined ? c[unit_key] : c.km) || 0;
+            return Math.max(mx, v);
+        }, 0);
+        const fmtClock = function (off_m) {
+            if (!has_start) return "+" + Math.round(off_m) + "'";
+            const dt = new Date(start_dt.getTime() + Math.round(off_m) * 60000);
+            return String(dt.getHours()).padStart(2, "0") + ":" + String(dt.getMinutes()).padStart(2, "0");
+        };
+        const loop_cfg = strategy_data.recurring_loop || {};
+        const period_min = Number(loop_cfg.period_min) || 0;
+        const loop_steps = Array.isArray(loop_cfg.steps) ? loop_cfg.steps : [];
+        if (period_min > 0 && loop_steps.length && total_min > 0) {
+            for (let base_m = 0; base_m <= total_min; base_m += period_min) {
+                loop_steps.forEach(function (st) {
+                    const t_m = base_m + (Number(st.offset_min) || 0);
+                    if (t_m > total_min) return;
+                    const clk = fmtClock(t_m);
+                    sim_items.push({ t: t_m, prio: 1, opt: clk + " TIMER - " + st.garmin_label, meta: "AVVISO | " + clk + " (+" + Math.round(t_m) + "')", label: st.garmin_label, note: "" });
+                });
+            }
+        }
+        (strategy_data.clock_alarms || []).forEach(function (al) {
+            const parts = String(al.local_time || "").split(":").map(Number);
+            let t_m = 0;
+            if (has_start && parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+                const start_tod = start_dt.getHours() * 60 + start_dt.getMinutes();
+                const al_tod = parts[0] * 60 + parts[1];
+                t_m = al_tod >= start_tod ? (al_tod - start_tod) : (1440 - start_tod + al_tod);
+            }
+            sim_items.push({ t: t_m, prio: 0, opt: al.local_time + " SVEGLIA - " + al.garmin_label, meta: "SVEGLIA | " + al.local_time + " (+" + Math.round(t_m) + "')", label: al.garmin_label, note: "" });
+        });
+        cp_list.forEach(function (cp) {
+            const d_val = Number(cp[unit_key] !== undefined ? cp[unit_key] : cp.km) || 0;
+            const t_m = (max_dist > 0 && total_min > 0) ? ((d_val / max_dist) * total_min) : d_val;
+            const clk = fmtClock(t_m);
+            const m_txt = clk + " | " + (pre_m ? ("TRA " + pre_m + " M | ") : "") + d_val + " " + String(unit_key).toUpperCase();
+            sim_items.push({ t: t_m, prio: 2, opt: clk + " " + cp.code + " (" + d_val + " " + unit_key + ") - " + cp.garmin_label, meta: m_txt, label: cp.garmin_label, note: cp.garmin_note || "" });
+        });
+        sim_items.sort(function (a, b) { return a.t !== b.t ? (a.t - b.t) : (a.prio - b.prio); });
+        const sim_sel = body_el.querySelector("#watch-preview-select");
+        const sim_title = body_el.querySelector("#watch-preview-title");
+        if (sim_title && dict_data.target_device) sim_title.textContent = "Anteprima " + String(dict_data.target_device).replace(/_/g, " ");
+        const drawSim = function (i) {
+            const it = sim_items[i];
+            if (!it) return;
+            body_el.querySelector("#watch-preview-meta").textContent = it.meta;
+            body_el.querySelector("#watch-preview-label").textContent = it.label;
+            body_el.querySelector("#watch-preview-note").textContent = it.note;
+        };
+        sim_sel.innerHTML = sim_items.map(function (it, i) { return '<option value="' + i + '">' + it.opt + "</option>"; }).join("");
+        sim_sel.addEventListener("change", function () { drawSim(Number(this.value) || 0); });
+        drawSim(0);
         body_el.querySelector("#export-course-fit-btn").addEventListener("click", async function () {
             const msg_el = body_el.querySelector("#course-fit-export-msg");
             const file_inp = body_el.querySelector("#course-gpx-file-input");
