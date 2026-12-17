@@ -13,7 +13,7 @@
             "description": "Front flask plain water (micro-sips only)"
         },
         "CARB_ACTIVE": {
-            "default_code": "F2_CARB",
+            "default_code": "F_CARB",
             "description": "Front flask active carb mix (switches to plain water when dry backups are exhausted)"
         },
         "CARB_DRY_BACKUP": {
@@ -45,7 +45,7 @@
             "delivery": "capsule"
         },
         "CARB_MIX_HALF": {
-            "token": "1/2 F2_CARB",
+            "token": "1/2 F_CARB",
             "delivery": "drink_block"
         },
         "SMALL_SIP": {

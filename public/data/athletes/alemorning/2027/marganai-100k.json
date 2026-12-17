@@ -2551,7 +2551,7 @@
                 "start_state": "water"
             },
             {
-                "code": "F2_CARB",
+                "code": "F_CARB",
                 "role": "CARB_ACTIVE",
                 "capacity_ml": 500,
                 "start_state": "mixed_drink"
@@ -2600,11 +2600,11 @@
                 },
                 {
                     "offset_min": 35,
-                    "garmin_label": "1/2 F2_CARB",
+                    "garmin_label": "1/2 F_CARB",
                     "intakes": [
                         {
                             "unit": "CARB_MIX_HALF",
-                            "slot": "F2_CARB",
+                            "slot": "F_CARB",
                             "volume_ml": [
                                 240,
                                 250
@@ -2634,10 +2634,6 @@
                 {
                     "period_min": 60,
                     "garmin_label": "GEL+2SALT"
-                },
-                {
-                    "period_min": 30,
-                    "garmin_label": "1/2 F2_CARB"
                 }
             ]
         },
@@ -2719,7 +2715,7 @@
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "water",
-                    "F2_CARB": "mixed_drink",
+                    "F_CARB": "mixed_drink",
                     "F_BKP_1": "dry_powder",
                     "F_BKP_2": "dry_powder"
                 },
@@ -2752,7 +2748,7 @@
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "water",
-                    "F2_CARB": "mixed_drink",
+                    "F_CARB": "mixed_drink",
                     "F_BKP_1": "empty",
                     "F_BKP_2": "dry_powder"
                 },
@@ -2781,7 +2777,7 @@
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "water",
-                    "F2_CARB": "mixed_drink",
+                    "F_CARB": "mixed_drink",
                     "F_BKP_1": "empty",
                     "F_BKP_2": "dry_powder"
                 },
@@ -2822,7 +2818,7 @@
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "water",
-                    "F2_CARB": "mixed_drink",
+                    "F_CARB": "mixed_drink",
                     "F_BKP_1": "empty",
                     "F_BKP_2": "empty"
                 },
@@ -2859,7 +2855,7 @@
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "water",
-                    "F2_CARB": "mixed_drink",
+                    "F_CARB": "mixed_drink",
                     "F_BKP_1": "empty",
                     "F_BKP_2": "empty"
                 },
@@ -2879,7 +2875,7 @@
                 "km": 47.0,
                 "type": "RH20",
                 "garmin_label": "FILL 2F",
-                "garmin_note": "RH20_3: RIEMPI F_H2O E F2_CARB CON ACQUA SEMPLICE",
+                "garmin_note": "RH20_3: RIEMPI F_H2O E F_CARB CON ACQUA SEMPLICE",
                 "actions": [
                     {
                         "action": "REFILL_WATER",
@@ -2887,12 +2883,12 @@
                     },
                     {
                         "action": "REFILL_WATER",
-                        "slot": "F2_CARB"
+                        "slot": "F_CARB"
                     }
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "water",
-                    "F2_CARB": "water",
+                    "F_CARB": "water",
                     "F_BKP_1": "empty",
                     "F_BKP_2": "empty"
                 },
@@ -2931,7 +2927,7 @@
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "water",
-                    "F2_CARB": "water",
+                    "F_CARB": "water",
                     "F_BKP_1": "empty",
                     "F_BKP_2": "empty"
                 },
@@ -2971,7 +2967,7 @@
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "water",
-                    "F2_CARB": "mixed_drink",
+                    "F_CARB": "mixed_drink",
                     "F_BKP_1": "dry_powder",
                     "F_BKP_2": "empty",
                     "F_H2O_EXT": "water"
@@ -3028,7 +3024,7 @@
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "water",
-                    "F2_CARB": "mixed_drink",
+                    "F_CARB": "mixed_drink",
                     "F_BKP_1": "empty",
                     "F_BKP_2": "empty",
                     "F_H2O_EXT": "empty"
@@ -3060,7 +3056,7 @@
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "water",
-                    "F2_CARB": "mixed_drink",
+                    "F_CARB": "mixed_drink",
                     "F_BKP_1": "empty",
                     "F_BKP_2": "empty",
                     "F_H2O_EXT": "empty"
@@ -3098,7 +3094,7 @@
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "water",
-                    "F2_CARB": "mixed_drink",
+                    "F_CARB": "mixed_drink",
                     "F_BKP_1": "empty",
                     "F_BKP_2": "empty",
                     "F_H2O_EXT": "empty"
@@ -3127,7 +3123,7 @@
                 ],
                 "slot_states_on_exit": {
                     "F_H2O": "empty",
-                    "F2_CARB": "empty",
+                    "F_CARB": "empty",
                     "F_BKP_1": "empty",
                     "F_BKP_2": "empty",
                     "F_H2O_EXT": "empty"
@@ -3142,6 +3138,14 @@
                     "alarm_refs": []
                 }
             }
-        ]
+        ],
+        "start_kit": {
+            "gels": 7,
+            "salt_caps": [
+                22,
+                26
+            ],
+            "caffeine_doses_100mg": 2
+        }
     }
 }

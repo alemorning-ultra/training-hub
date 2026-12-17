@@ -472,12 +472,33 @@ async function RenderRaceNutritionStrategySection(strategy_data) {
         alarms_cfg.forEach(function (al) {
             setup_rows.push("<tr><td>SVEGLIA</td><td>" + al.local_time + "</td><td>" + al.garmin_label + "</td></tr>");
         });
-        const dev_lbl = dict_data.target_device ? String(dict_data.target_device).replace(/_/g, " ") : "dispositivo";
-        const off_note = loop_obj.disable_generic_nutrition_alerts
+        const hasKitQty = function (v) { return Array.isArray(v) ? v.some(function (n) { return Number(n) > 0; }) : Number(v) > 0; };
+        const kit_lines = new Array();
+        const sk = strategy_data.start_kit;
+        const sk_parts = new Array();
+        if (sk && hasKitQty(sk.gels)) sk_parts.push(sk.gels + " " + tok("GEL"));
+        if (sk && hasKitQty(sk.salt_caps)) sk_parts.push(fmtRange(sk.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
+        if (sk && hasKitQty(sk.caffeine_doses_100mg)) sk_parts.push(sk.caffeine_doses_100mg + " " + tok("CAFFEINE_CAP"));
+        if (sk_parts.length) {
+            kit_lines.push('<p style="margin:5px 0 0;font-size:7.4pt;text-align:center;color:var(--muted);">START: ' + sk_parts.join(" &bull; ") + "</p>");
+        }
+        cp_list.forEach(function (cp) {
+            const dk = cp.dropbag_kit;
+            if (!dk) return;
+            const bag_parts = new Array();
+            if (hasKitQty(dk.dry_backup_flasks)) bag_parts.push(dk.dry_backup_flasks + " " + bkp_tok);
+            if (hasKitQty(dk.gels)) bag_parts.push(dk.gels + " " + tok("GEL"));
+            if (hasKitQty(dk.salt_caps)) bag_parts.push(fmtRange(dk.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
+            if (hasKitQty(dk.caffeine_doses_100mg)) bag_parts.push(dk.caffeine_doses_100mg + " " + tok("CAFFEINE_CAP"));
+            if (bag_parts.length) {
+                kit_lines.push('<p style="margin:2px 0 0;font-size:7.4pt;text-align:center;color:var(--muted);">DROPBAG (' + cp.code + "): " + bag_parts.join(" &bull; ") + "</p>");
+            }
+        });
+        const off_note = kit_lines.join("") + (loop_obj.disable_generic_nutrition_alerts
             ? '<p class="setup-off-alert">Disattivare avvisi automatici Mangia / Bevi</p>'
-            : "";
+            : "");
         const setup_alert_html = setup_rows.length
-            ? '<div class="alert-box"><div class="alert-title">ATTENZIONE &mdash; Setup Manuale Pre-Gara (' + dev_lbl + ')</div>' +
+            ? '<div class="alert-box"><div class="alert-title">Setup Manuale Pre-Gara</div>' +
               '<table class="app-modal-table" style="margin:0;"><thead><tr><th>Tipo</th><th>Quando</th><th>Etichetta</th></tr></thead><tbody>' +
               setup_rows.join("") + "</tbody></table>" + off_note + "</div>"
             : "";
