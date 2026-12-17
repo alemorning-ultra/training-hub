@@ -179,3 +179,89 @@ function TriggerBinaryDownload(bytes, filename, mime_type) {
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
 }
+function ValidateRaceStrategyForExport(strategy_data, dictionary_data) {
+    const errs = [];
+    const dc = (dictionary_data && dictionary_data.display_constraints) || {};
+    const max_lbl = dc.garmin_label_max_chars || 12;
+    const max_note = (strategy_data.export_profile && strategy_data.export_profile.note_hard_max_chars) || dc.garmin_note_max_chars || 180;
+    const ascii_rx = /^[A-Z0-9 +\/_:\-]+$/;
+    const valid_states = new Set((dictionary_data && dictionary_data.slot_states) || []);
+    const cp_types = (dictionary_data && dictionary_data.checkpoint_types) || {};
+    const known_slots = new Set((strategy_data.loadout_slots || []).map(function (sl) { return sl.code; }));
+    (strategy_data.checkpoints || []).forEach(function (c) { (c.actions || []).forEach(function (a) { if (a.slot) known_slots.add(a.slot); }); });
+    (strategy_data.checkpoints || []).forEach(function (cp) {
+        const lbl = String(cp.garmin_label || "");
+        const note = String(cp.garmin_note || "");
+        if (lbl.length > max_lbl || !ascii_rx.test(lbl)) errs.push(cp.code + ": garmin_label non valida");
+        if (note.length > max_note || !ascii_rx.test(note)) errs.push(cp.code + ": garmin_note non valida");
+        (cp.actions || []).forEach(function (act) {
+            if (act.action === "EAT_FOOD" && (!cp_types[cp.type] || !cp_types[cp.type].allows_real_food)) errs.push(cp.code + ": EAT_FOOD non ammesso");
+        });
+        Object.entries(cp.slot_states_on_exit || {}).forEach(function (pair) {
+            if (known_slots.size && !known_slots.has(pair[0])) errs.push(cp.code + ": slot non dichiarato " + pair[0]);
+            if (valid_states.size && !valid_states.has(pair[1])) errs.push(cp.code + ": stato slot non valido " + pair[1]);
+        });
+    });
+    return errs;
+}
+function ParseGpxTrackPoints(gpx_text) {
+    const doc = new DOMParser().parseFromString(String(gpx_text || ""), "application/xml");
+    const nodes = Array.from(doc.querySelectorAll("trkpt, rtept"));
+    const pts = []; let cum_m = 0;
+    nodes.forEach(function (nd) {
+        const lat = parseFloat(nd.getAttribute("lat")), lon = parseFloat(nd.getAttribute("lon"));
+        if (isNaN(lat) || isNaN(lon)) return;
+        if (pts.length) {
+            const p = pts[pts.length - 1], r = Math.PI / 180, dlat = (lat - p.lat) * r, dlon = (lon - p.lon) * r;
+            const a = Math.sin(dlat / 2) ** 2 + Math.cos(p.lat * r) * Math.cos(lat * r) * Math.sin(dlon / 2) ** 2;
+            cum_m += 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+        pts.push({ lat: lat, lon: lon, dist_m: cum_m });
+    });
+    return pts;
+}
+function BuildFitCourseBytes(gpx_text, strategy_data, dictionary_data) {
+    const errs = ValidateRaceStrategyForExport(strategy_data, dictionary_data);
+    if (errs.length) throw new Error(errs.join(" | "));
+    const pts = ParseGpxTrackPoints(gpx_text);
+    if (pts.length < 2) throw new Error("Traccia GPX priva di punti validi.");
+    const exp = strategy_data.export_profile || {}, total_m = pts[pts.length - 1].dist_m || 1;
+    const base_ts = Math.max(1, Math.floor(new Date((strategy_data.race_ref && strategy_data.race_ref.start_local) || Date.now()).getTime() / 1000) - FIT_EPOCH_OFFSET_SEC);
+    const semi = function (deg) { return Math.round(deg * 2147483648 / 180) | 0; };
+    const chunks = [], push = function (arr) { chunks.push(new Uint8Array(arr)); };
+    push(Array.of(0x40, 0, 0, 0, 0, 5, 0, 1, 0, 1, 2, 0x84, 2, 2, 0x84, 3, 4, 0x8C, 4, 4, 0x86));
+    const fid = new ArrayBuffer(14), fv = new DataView(fid); fv.setUint8(0, 0); fv.setUint8(1, 6); fv.setUint16(2, 1, true); fv.setUint16(4, 65534, true); fv.setUint32(6, 1, true); fv.setUint32(10, base_ts, true); push(fid);
+    push(Array.of(0x41, 0, 0, 0x1F, 0, 2, 4, 1, 0, 5, 0x20, 7));
+    const crs = new ArrayBuffer(34), cv = new DataView(crs); cv.setUint8(0, 1); cv.setUint8(1, 1); new Uint8Array(crs, 2, 32).set(EncodeUtf8Bytes(exp.track_name || "Course", 32)); push(crs);
+    push(Array.of(0x42, 0, 0, 0x14, 0, 4, 0xFD, 4, 0x86, 0, 4, 0x85, 1, 4, 0x85, 5, 4, 0x86));
+    let last_rec_ts = base_ts - 1;
+    pts.forEach(function (pt) {
+        const b = new ArrayBuffer(17), v = new DataView(b); v.setUint8(0, 2); v.setUint32(1, (last_rec_ts = Math.max(last_rec_ts + 1, base_ts + Math.round(pt.dist_m))), true);
+        v.setInt32(5, semi(pt.lat), true); v.setInt32(9, semi(pt.lon), true); v.setUint32(13, Math.round(pt.dist_m * 100), true); push(b);
+    });
+    push(Array.of(0x43, 0, 0, 0x20, 0, 7, 0xFE, 2, 0x84, 1, 4, 0x86, 2, 4, 0x85, 3, 4, 0x85, 4, 4, 0x86, 5, 1, 0, 6, 12, 7));
+    push(Array.of(0x44, 0, 0, 0x91, 0, 5, 0xFA, 4, 0x86, 1, 2, 0x84, 2, 2, 0x84, 3, 1, 0x02, 4, 180, 0x0A));
+    const cps = strategy_data.checkpoints || [], unit_map = (dictionary_data && dictionary_data.distance_unit_meters) || { km: 1000 };
+    const unit_key = exp.distance_unit || "km", scale = Number(unit_map[unit_key]) || 1000;
+    const max_m = cps.reduce(function (mx, c) { return Math.max(mx, Number(c[unit_key] !== undefined ? c[unit_key] : c.km) || 0); }, 0) * scale || 1;
+    const fit_ratio = max_m > total_m ? (total_m / max_m) : 1;
+    let last_cp_ts = last_rec_ts;
+    cps.forEach(function (cp, idx) {
+        const raw_val = Number(cp[unit_key] !== undefined ? cp[unit_key] : cp.km) || 0;
+        const tm = Math.min(total_m, raw_val * scale * fit_ratio);
+        const mp = pts.find(function (p) { return p.dist_m >= tm; }) || pts[pts.length - 1];
+        const cb = new ArrayBuffer(32), cpv = new DataView(cb); cpv.setUint8(0, 3); cpv.setUint16(1, idx, true); cpv.setUint32(3, (last_cp_ts = Math.max(last_cp_ts + 1, base_ts + Math.round(tm))), true);
+        cpv.setInt32(7, semi(mp.lat), true); cpv.setInt32(11, semi(mp.lon), true); cpv.setUint32(15, Math.round(tm * 100), true); const tp_meta = ((dictionary_data && dictionary_data.checkpoint_types) || {})[cp.type] || {}; cpv.setUint8(19, Number(tp_meta.fit_point_type) || 0);
+        new Uint8Array(cb, 20, 12).set(EncodeUtf8Bytes(cp.garmin_label || cp.code, 12)); push(cb);
+        const mb = new ArrayBuffer(190), mv = new DataView(mb); mv.setUint8(0, 4); mv.setUint32(1, idx, true);
+        mv.setUint16(5, 32, true); mv.setUint16(7, idx, true); mv.setUint8(9, 6);
+        new Uint8Array(mb, 10, 180).set(EncodeUtf8Bytes(cp.garmin_note || "", 180)); push(mb);
+    });
+    let dlen = 0; chunks.forEach(function (c) { dlen += c.length; });
+    const out = new Uint8Array(14 + dlen + 2), hv = new DataView(out.buffer);
+    hv.setUint8(0, 14); hv.setUint8(1, 0x20); hv.setUint16(2, 2132, true); hv.setUint32(4, dlen, true); out.set(Array.of(0x2E, 0x46, 0x49, 0x54), 8);
+    hv.setUint16(12, ComputeFitCrc16(out, 0, 12), true);
+    let off = 14; chunks.forEach(function (c) { out.set(c, off); off += c.length; });
+    hv.setUint16(off, ComputeFitCrc16(out, 0, off), true);
+    return out;
+}

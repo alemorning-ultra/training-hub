@@ -417,11 +417,51 @@ function RenderRaceNutritionStrategySection(strategy_data) {
     }
     const modal_title = strategy_data.section_title || "Strategia Nutrizione Gara";
     dlg.querySelector("#race-strategy-modal-title").textContent = modal_title;
-    const items = Array.isArray(strategy_data.items) ? strategy_data.items : [];
-    const body_html = items.length
-        ? "<ul>" + items.map(function (it) { return "<li>" + it + "</li>"; }).join("") + "</ul>"
-        : '<p class="pending-strategy-note">In attesa di definizione da parte del coach.</p>';
-    dlg.querySelector("#race-strategy-modal-body").innerHTML = body_html;
+    const body_el = dlg.querySelector("#race-strategy-modal-body");
+    if (Array.isArray(strategy_data.checkpoints) && strategy_data.checkpoints.length) {
+        const exp_cfg = strategy_data.export_profile || {};
+        const unit_key = exp_cfg.distance_unit || "km";
+        const fit_name = exp_cfg.course_fit_filename || "course.fit";
+        const loop_rows = ((strategy_data.recurring_loop && strategy_data.recurring_loop.steps) || []).map(function (st) {
+            return "<tr><td>+" + st.offset_min + "'</td><td>" + st.garmin_label + "</td></tr>";
+        }).join("");
+        const alarm_rows = (strategy_data.clock_alarms || []).map(function (al) {
+            return "<tr><td>" + al.local_time + "</td><td>" + al.garmin_label + "</td></tr>";
+        }).join("");
+        const cp_rows = strategy_data.checkpoints.map(function (cp) {
+            const dist_val = cp[unit_key] !== undefined ? cp[unit_key] : cp.km;
+            return "<tr><td>" + cp.code + " (" + dist_val + " " + unit_key + ")</td><td><strong>" + cp.garmin_label + "</strong><br>" + cp.garmin_note + "</td></tr>";
+        }).join("");
+        body_el.innerHTML =
+            '<div class="card"><div class="card-title">Esportazione COURSE .FIT (GPX generico)</div>' +
+            '<p class="pending-strategy-note">Carica qualsiasi traccia .gpx per generare ' + fit_name + " con timestamp sintetici crescenti e note memo_glob.</p>" +
+            '<input type="file" id="course-gpx-file-input" accept=".gpx,application/gpx+xml">' +
+            '<button type="button" class="ui-btn fit-day-btn" id="export-course-fit-btn">&darr; Esporta COURSE .fit</button>' +
+            '<div id="course-fit-export-msg" class="pending-strategy-note"></div></div>' +
+            '<div class="card"><div class="card-title">Timer Ciclici &amp; Sveglie</div><table class="app-modal-table"><tbody>' + loop_rows + alarm_rows + "</tbody></table></div>" +
+            '<div class="card"><div class="card-title">Checkpoint (' + strategy_data.checkpoints.length + ')</div><table class="app-modal-table"><tbody>' + cp_rows + "</tbody></table></div>";
+        body_el.querySelector("#export-course-fit-btn").addEventListener("click", async function () {
+            const msg_el = body_el.querySelector("#course-fit-export-msg");
+            const file_inp = body_el.querySelector("#course-gpx-file-input");
+            const gpx_file = file_inp && file_inp.files && file_inp.files.item(0);
+            if (!gpx_file) { msg_el.textContent = "Seleziona prima un file .gpx."; return; }
+            try {
+                const gpx_text = await gpx_file.text();
+                const dict_url = String(strategy_data.dictionary_path || "data/race-strategy-dictionary.v1.json").replace(/^public\//, "");
+                const dict_res = await fetch(dict_url, { cache: "no-store" });
+                const dict_data = dict_res.ok ? await dict_res.json() : {};
+                TriggerBinaryDownload(BuildFitCourseBytes(gpx_text, strategy_data, dict_data), fit_name, "application/octet-stream");
+                msg_el.textContent = "File .fit esportato.";
+            } catch (err) {
+                msg_el.textContent = "Errore: " + err.message;
+            }
+        });
+    } else {
+        const items = Array.isArray(strategy_data.items) ? strategy_data.items : [];
+        body_el.innerHTML = items.length
+            ? "<ul>" + items.map(function (it) { return "<li>" + it + "</li>"; }).join("") + "</ul>"
+            : '<p class="pending-strategy-note">In attesa di definizione da parte del coach.</p>';
+    }
     btn.onclick = function () { dlg.showModal(); };
 }
 

@@ -2492,7 +2492,646 @@
     ],
     "race_nutrition_strategy": {
         "section_title": "Strategia Nutrizione Gara",
-        "status": "pending_coach_review",
-        "items": []
+        "schema_version": "1.4.0",
+        "dictionary_version": "1.4.0",
+        "status": "coach_approved",
+        "race_ref": {
+            "race_id": "marganai-100k",
+            "start_local": "2027-03-06T15:30:00+01:00",
+            "target_duration_min": [
+                930,
+                1005
+            ],
+            "hourly_cho_target_g": [
+                60,
+                75
+            ],
+            "hourly_na_target_mg": [
+                500,
+                800
+            ]
+        },
+        "inventory_bindings": {
+            "source": "profile.race_fuel_inventory",
+            "read_only": true,
+            "unit_to_product": {
+                "GEL": "SiS Beta Fuel Dual Source Energy Gel (Strawberry & Lime)",
+                "CARB_MIX_HALF": "SiS Beta Fuel Dual Source Energy Drink (Strawberry & Lime)",
+                "ELECTROLYTE_CAP": "Enervit Salt Caps",
+                "CAFFEINE_CAP": null
+            },
+            "pending_purchase": [
+                {
+                    "unit": "CAFFEINE_CAP",
+                    "spec": "100 mg pure caffeine dry capsule per unit",
+                    "required_qty": 3,
+                    "test_deadline": "2027-01-30"
+                }
+            ]
+        },
+        "export_profile": {
+            "course_fit_filename": "marganai_100k_course.fit",
+            "track_name": "N00-TdM2025 100K 5000D+",
+            "fit_file_type": "COURSE",
+            "emit_message_index_on_course_points": true,
+            "require_timestamp_on_course_points": true,
+            "note_encoding": "SINGLE_MEMO_GLOB_MESG_145",
+            "note_hard_max_chars": 180,
+            "ignore_source_timestamps": true,
+            "synthetic_timestamp_mode": "monotonic_from_cumulative_distance",
+            "course_point_pre_alert_m": 175,
+            "emit_hourly_distance_fallback_points": false,
+            "distance_unit": "km"
+        },
+        "loadout_slots": [
+            {
+                "code": "F_H2O",
+                "role": "WATER_PRIMARY",
+                "capacity_ml": 500,
+                "start_state": "water"
+            },
+            {
+                "code": "F2_CARB",
+                "role": "CARB_ACTIVE",
+                "capacity_ml": 500,
+                "start_state": "mixed_drink"
+            },
+            {
+                "code": "F_BKP_1",
+                "role": "CARB_DRY_BACKUP",
+                "capacity_ml": 500,
+                "start_state": "dry_powder"
+            },
+            {
+                "code": "F_BKP_2",
+                "role": "CARB_DRY_BACKUP",
+                "capacity_ml": 500,
+                "start_state": "dry_powder"
+            }
+        ],
+        "recurring_loop": {
+            "channel": "WATCH_RECURRING_TIMER",
+            "period_min": 60,
+            "fallback_single_timer_min": 30,
+            "disable_generic_nutrition_alerts": true,
+            "steps": [
+                {
+                    "offset_min": 0,
+                    "garmin_label": "GEL+2SALT",
+                    "intakes": [
+                        {
+                            "unit": "GEL",
+                            "qty": 1
+                        },
+                        {
+                            "unit": "ELECTROLYTE_CAP",
+                            "qty": 2
+                        },
+                        {
+                            "unit": "SMALL_SIP",
+                            "slot": "F_H2O",
+                            "volume_ml": [
+                                50,
+                                60
+                            ]
+                        }
+                    ],
+                    "override_rule": "skip_gel_if_real_food_within_prev_30_min"
+                },
+                {
+                    "offset_min": 35,
+                    "garmin_label": "1/2 F2_CARB",
+                    "intakes": [
+                        {
+                            "unit": "CARB_MIX_HALF",
+                            "slot": "F2_CARB",
+                            "volume_ml": [
+                                240,
+                                250
+                            ],
+                            "spread_min": 10
+                        }
+                    ],
+                    "override_rule": "small_sip_only_if_slot_state_is_water"
+                },
+                {
+                    "offset_min": 50,
+                    "garmin_label": "SIP F_H2O",
+                    "intakes": [
+                        {
+                            "unit": "SMALL_SIP",
+                            "slot": "F_H2O",
+                            "volume_ml": [
+                                30,
+                                40
+                            ]
+                        }
+                    ],
+                    "override_rule": null
+                }
+            ]
+        },
+        "clock_alarms": [
+            {
+                "channel": "WATCH_CLOCK_ALARM",
+                "id": "CAF1",
+                "local_time": "22:30",
+                "garmin_label": "CAF1 100 SIP",
+                "intakes": [
+                    {
+                        "unit": "CAFFEINE_CAP",
+                        "dose_mg": 100
+                    },
+                    {
+                        "unit": "SMALL_SIP",
+                        "slot": "F_H2O",
+                        "volume_ml": [
+                            40,
+                            50
+                        ]
+                    }
+                ]
+            },
+            {
+                "channel": "WATCH_CLOCK_ALARM",
+                "id": "CAF2",
+                "local_time": "01:30",
+                "garmin_label": "CAF2 100 SIP",
+                "intakes": [
+                    {
+                        "unit": "CAFFEINE_CAP",
+                        "dose_mg": 100
+                    },
+                    {
+                        "unit": "SMALL_SIP",
+                        "slot": "F_H2O",
+                        "volume_ml": [
+                            40,
+                            50
+                        ]
+                    }
+                ]
+            },
+            {
+                "channel": "WATCH_CLOCK_ALARM",
+                "id": "CAF3",
+                "local_time": "04:00",
+                "garmin_label": "CAF3 100 SIP",
+                "intakes": [
+                    {
+                        "unit": "CAFFEINE_CAP",
+                        "dose_mg": 100
+                    },
+                    {
+                        "unit": "SMALL_SIP",
+                        "slot": "F_H2O",
+                        "volume_ml": [
+                            40,
+                            50
+                        ]
+                    }
+                ]
+            }
+        ],
+        "checkpoints": [
+            {
+                "channel": "COURSE_POINT",
+                "code": "RH20_1",
+                "km": 8.0,
+                "type": "RH20",
+                "garmin_label": "FILL F_H2O",
+                "garmin_note": "RH20_1: RIEMPI SOLO F_H2O CON ACQUA SEMPLICE",
+                "actions": [
+                    {
+                        "action": "REFILL_WATER",
+                        "slot": "F_H2O"
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "water",
+                    "F2_CARB": "mixed_drink",
+                    "F_BKP_1": "dry_powder",
+                    "F_BKP_2": "dry_powder"
+                },
+                "during_budget": {
+                    "gels": 1,
+                    "drink_halves": 1,
+                    "salt_caps": [
+                        2,
+                        2
+                    ],
+                    "alarm_refs": []
+                }
+            },
+            {
+                "channel": "COURSE_POINT",
+                "code": "RFULL_1",
+                "km": 14.0,
+                "type": "RFULL",
+                "garmin_label": "SWAP BKP1",
+                "garmin_note": "RFULL_1: CAMBIA F_BKP_1 META ACQUA AGITA 25S RABBOCCA + RIEMPI F_H2O",
+                "actions": [
+                    {
+                        "action": "ACTIVATE_DRY_BACKUP",
+                        "slot": "F_BKP_1"
+                    },
+                    {
+                        "action": "REFILL_WATER",
+                        "slot": "F_H2O"
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "water",
+                    "F2_CARB": "mixed_drink",
+                    "F_BKP_1": "empty",
+                    "F_BKP_2": "dry_powder"
+                },
+                "during_budget": {
+                    "gels": 0,
+                    "drink_halves": 1,
+                    "salt_caps": [
+                        2,
+                        2
+                    ],
+                    "alarm_refs": []
+                }
+            },
+            {
+                "channel": "COURSE_POINT",
+                "code": "RH20_2",
+                "km": 21.0,
+                "type": "RH20",
+                "garmin_label": "FILL F_H2O",
+                "garmin_note": "RH20_2: RIEMPI SOLO F_H2O CON ACQUA SEMPLICE",
+                "actions": [
+                    {
+                        "action": "REFILL_WATER",
+                        "slot": "F_H2O"
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "water",
+                    "F2_CARB": "mixed_drink",
+                    "F_BKP_1": "empty",
+                    "F_BKP_2": "dry_powder"
+                },
+                "during_budget": {
+                    "gels": 1,
+                    "drink_halves": 1,
+                    "salt_caps": [
+                        2,
+                        2
+                    ],
+                    "alarm_refs": []
+                }
+            },
+            {
+                "channel": "COURSE_POINT",
+                "code": "RFULL_2",
+                "km": 30.0,
+                "type": "RFULL",
+                "garmin_label": "BKP2+FOOD",
+                "garmin_note": "RFULL_2: CAMBIA F_BKP_2 + RIEMPI F_H2O + FOOD 20-25G CRACKERS O PANE O BANANA",
+                "actions": [
+                    {
+                        "action": "ACTIVATE_DRY_BACKUP",
+                        "slot": "F_BKP_2"
+                    },
+                    {
+                        "action": "REFILL_WATER",
+                        "slot": "F_H2O"
+                    },
+                    {
+                        "action": "EAT_FOOD",
+                        "food_category": "STARCH_DRY",
+                        "cho_g": [
+                            20,
+                            25
+                        ]
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "water",
+                    "F2_CARB": "mixed_drink",
+                    "F_BKP_1": "empty",
+                    "F_BKP_2": "empty"
+                },
+                "during_budget": {
+                    "gels": 0,
+                    "drink_halves": 1,
+                    "salt_caps": [
+                        2,
+                        3
+                    ],
+                    "alarm_refs": []
+                }
+            },
+            {
+                "channel": "COURSE_POINT",
+                "code": "RFULL_3",
+                "km": 36.0,
+                "type": "RFULL",
+                "garmin_label": "H20+FOOD",
+                "garmin_note": "RFULL_3: RIEMPI F_H2O + FOOD 25G PATATE LESSE O PANE + NO CAFFEINA",
+                "actions": [
+                    {
+                        "action": "REFILL_WATER",
+                        "slot": "F_H2O"
+                    },
+                    {
+                        "action": "EAT_FOOD",
+                        "food_category": "STARCH_SOFT",
+                        "cho_g": [
+                            25,
+                            25
+                        ]
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "water",
+                    "F2_CARB": "mixed_drink",
+                    "F_BKP_1": "empty",
+                    "F_BKP_2": "empty"
+                },
+                "during_budget": {
+                    "gels": 1,
+                    "drink_halves": 1,
+                    "salt_caps": [
+                        2,
+                        2
+                    ],
+                    "alarm_refs": []
+                }
+            },
+            {
+                "channel": "COURSE_POINT",
+                "code": "RH20_3",
+                "km": 47.0,
+                "type": "RH20",
+                "garmin_label": "FILL 2F",
+                "garmin_note": "RH20_3: RIEMPI F_H2O E F2_CARB CON ACQUA SEMPLICE",
+                "actions": [
+                    {
+                        "action": "REFILL_WATER",
+                        "slot": "F_H2O"
+                    },
+                    {
+                        "action": "REFILL_WATER",
+                        "slot": "F2_CARB"
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "water",
+                    "F2_CARB": "water",
+                    "F_BKP_1": "empty",
+                    "F_BKP_2": "empty"
+                },
+                "during_budget": {
+                    "gels": 2,
+                    "drink_halves": 1,
+                    "salt_caps": [
+                        3,
+                        4
+                    ],
+                    "alarm_refs": [
+                        "CAF1"
+                    ]
+                }
+            },
+            {
+                "channel": "COURSE_POINT",
+                "code": "RFULL_4",
+                "km": 53.0,
+                "type": "RFULL",
+                "garmin_label": "H20+FOOD",
+                "garmin_note": "RFULL_4: RIEMPI F_H2O + FOOD 30G BRODO CALDO SALATO CON RISO O PANE",
+                "actions": [
+                    {
+                        "action": "REFILL_WATER",
+                        "slot": "F_H2O"
+                    },
+                    {
+                        "action": "EAT_FOOD",
+                        "food_category": "WARM_BROTH",
+                        "cho_g": [
+                            30,
+                            30
+                        ]
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "water",
+                    "F2_CARB": "water",
+                    "F_BKP_1": "empty",
+                    "F_BKP_2": "empty"
+                },
+                "during_budget": {
+                    "gels": 1,
+                    "drink_halves": 0,
+                    "salt_caps": [
+                        2,
+                        2
+                    ],
+                    "alarm_refs": []
+                }
+            },
+            {
+                "channel": "COURSE_POINT",
+                "code": "RFULL_5",
+                "km": 62.5,
+                "type": "DROPBAG",
+                "garmin_label": "SWAP BAG+H20",
+                "garmin_note": "RFULL_5 BORSA: CAMBIA 2 F_BKP + 5 GEL + 14-16 SALT + 500ML F_H2O_EXT + FOOD 35-40G BRODO",
+                "actions": [
+                    {
+                        "action": "DROPBAG_SWAP"
+                    },
+                    {
+                        "action": "ADD_EXTRA_WATER",
+                        "slot": "F_H2O_EXT"
+                    },
+                    {
+                        "action": "EAT_FOOD",
+                        "food_category": "WARM_BROTH",
+                        "cho_g": [
+                            35,
+                            40
+                        ]
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "water",
+                    "F2_CARB": "mixed_drink",
+                    "F_BKP_1": "dry_powder",
+                    "F_BKP_2": "empty",
+                    "F_H2O_EXT": "water"
+                },
+                "during_budget": {
+                    "gels": 1,
+                    "drink_halves": 0,
+                    "salt_caps": [
+                        2,
+                        2
+                    ],
+                    "alarm_refs": [
+                        "CAF2"
+                    ]
+                },
+                "dropbag_kit": {
+                    "dry_backup_flasks": 2,
+                    "gels": 5,
+                    "salt_caps": [
+                        14,
+                        16
+                    ],
+                    "caffeine_doses_100mg": 1
+                }
+            },
+            {
+                "channel": "COURSE_POINT",
+                "code": "RFULL_6",
+                "km": 78.0,
+                "type": "RFULL",
+                "garmin_label": "BKP1+FOOD",
+                "garmin_note": "RFULL_6: CAMBIA F_BKP_1 + RIEMPI F_H2O + LASCIA F_H2O_EXT + FOOD 25-30G BRODO O PATATE",
+                "actions": [
+                    {
+                        "action": "ACTIVATE_DRY_BACKUP",
+                        "slot": "F_BKP_1"
+                    },
+                    {
+                        "action": "REFILL_WATER",
+                        "slot": "F_H2O"
+                    },
+                    {
+                        "action": "DROP_EXTRA_WATER",
+                        "slot": "F_H2O_EXT"
+                    },
+                    {
+                        "action": "EAT_FOOD",
+                        "food_category": "WARM_BROTH",
+                        "cho_g": [
+                            25,
+                            30
+                        ]
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "water",
+                    "F2_CARB": "mixed_drink",
+                    "F_BKP_1": "empty",
+                    "F_BKP_2": "empty",
+                    "F_H2O_EXT": "empty"
+                },
+                "during_budget": {
+                    "gels": 2,
+                    "drink_halves": 2,
+                    "salt_caps": [
+                        4,
+                        5
+                    ],
+                    "alarm_refs": [
+                        "CAF3"
+                    ]
+                }
+            },
+            {
+                "channel": "COURSE_POINT",
+                "code": "RH20_4",
+                "km": 84.0,
+                "type": "RH20",
+                "garmin_label": "FILL F_H2O",
+                "garmin_note": "RH20_4: RIEMPI SOLO F_H2O CON ACQUA SEMPLICE",
+                "actions": [
+                    {
+                        "action": "REFILL_WATER",
+                        "slot": "F_H2O"
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "water",
+                    "F2_CARB": "mixed_drink",
+                    "F_BKP_1": "empty",
+                    "F_BKP_2": "empty",
+                    "F_H2O_EXT": "empty"
+                },
+                "during_budget": {
+                    "gels": 1,
+                    "drink_halves": 1,
+                    "salt_caps": [
+                        2,
+                        3
+                    ],
+                    "alarm_refs": []
+                }
+            },
+            {
+                "channel": "COURSE_POINT",
+                "code": "RFULL_7",
+                "km": 90.0,
+                "type": "RFULL",
+                "garmin_label": "H20+FOOD",
+                "garmin_note": "RFULL_7: RIEMPI F_H2O + FOOD 15-20G LEGGERO CRACKERS O MEZZA BANANA",
+                "actions": [
+                    {
+                        "action": "REFILL_WATER",
+                        "slot": "F_H2O"
+                    },
+                    {
+                        "action": "EAT_FOOD",
+                        "food_category": "STARCH_DRY",
+                        "cho_g": [
+                            15,
+                            20
+                        ]
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "water",
+                    "F2_CARB": "mixed_drink",
+                    "F_BKP_1": "empty",
+                    "F_BKP_2": "empty",
+                    "F_H2O_EXT": "empty"
+                },
+                "during_budget": {
+                    "gels": 0,
+                    "drink_halves": 1,
+                    "salt_caps": [
+                        2,
+                        2
+                    ],
+                    "alarm_refs": []
+                }
+            },
+            {
+                "channel": "COURSE_POINT",
+                "code": "END",
+                "km": 100.0,
+                "type": "FINISH",
+                "garmin_label": "STOP",
+                "garmin_note": "ARRIVO 100KM: FERMA ATTIVITA E AVVISI",
+                "actions": [
+                    {
+                        "action": "STOP"
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "empty",
+                    "F2_CARB": "empty",
+                    "F_BKP_1": "empty",
+                    "F_BKP_2": "empty",
+                    "F_H2O_EXT": "empty"
+                },
+                "during_budget": {
+                    "gels": 1,
+                    "drink_halves": 0,
+                    "salt_caps": [
+                        2,
+                        2
+                    ],
+                    "alarm_refs": []
+                }
+            }
+        ]
     }
 }

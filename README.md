@@ -33,6 +33,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |-- public/
 
     |   |-- data/project-config.json                # Config centrale multi-atleta (versione, PB, enum, effort_model, modali)
+    |   |-- data/race-strategy-dictionary.v1.json   # Dizionario globale strategie gara & vincoli COURSE .fit
     |   |-- index.html                              # Dashboard multi-atleta, piani, storico gare & medagliere
     |   |-- plan.html                               # Vista piano giornaliero/settimanale, export AI & PDF
     |   |-- assets/
@@ -44,7 +45,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |   |       |-- app.js                          # Logica interattiva vista piano, link YouTube & titolo PDF
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtri KPI, dettaglio gara & form ML
-    |   |       |-- fit-workout-encoder.js          # Generatore binario file Garmin .FIT per allenamenti strutturati
+    |   |       |-- fit-workout-encoder.js          # Generatore binario Garmin .FIT (allenamenti & COURSE da .gpx con memo_glob)
     |   |       |-- plan-loader.js                  # Motore rendering piano JSON, popup Regole & Strategia Gara
     |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
     |   |-- data/

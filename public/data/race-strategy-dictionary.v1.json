@@ -1,0 +1,143 @@
+{
+    "dictionary_version": "1.4.0",
+    "target_device": "GARMIN_FENIX_8_51MM",
+    "display_constraints": {
+        "garmin_label_max_chars": 12,
+        "garmin_note_max_chars": 180,
+        "garmin_note_language": "it_IT_ASCII_UPPER_NO_ACCENTS",
+        "allowed_charset": "ASCII_UPPER_DIGIT_SPACE_PLUS_SLASH_UNDERSCORE_COLON_HYPHEN"
+    },
+    "slot_roles": {
+        "WATER_PRIMARY": {
+            "default_code": "F_H2O",
+            "description": "Front flask plain water (micro-sips only)"
+        },
+        "CARB_ACTIVE": {
+            "default_code": "F2_CARB",
+            "description": "Front flask active carb mix (switches to plain water when dry backups are exhausted)"
+        },
+        "CARB_DRY_BACKUP": {
+            "default_code": "F_BKP",
+            "description": "Belt dry backup flask with pre-measured powder (indexed 1..N)"
+        },
+        "WATER_EXTRA": {
+            "default_code": "F_H2O_EXT",
+            "description": "Extra plain water flask carried only across long unsupported legs"
+        }
+    },
+    "slot_states": [
+        "empty",
+        "water",
+        "mixed_drink",
+        "dry_powder"
+    ],
+    "intake_units": {
+        "GEL": {
+            "token": "GEL",
+            "delivery": "solid_gel"
+        },
+        "ELECTROLYTE_CAP": {
+            "token": "SALT",
+            "delivery": "capsule"
+        },
+        "CAFFEINE_CAP": {
+            "token": "CAF",
+            "delivery": "capsule"
+        },
+        "CARB_MIX_HALF": {
+            "token": "1/2 F2_CARB",
+            "delivery": "drink_block"
+        },
+        "SMALL_SIP": {
+            "token": "SIP",
+            "delivery": "micro_sip"
+        },
+        "REAL_FOOD": {
+            "token": "FOOD",
+            "delivery": "aid_solid"
+        }
+    },
+    "food_categories": {
+        "STARCH_DRY": "Dry salted starches (crackers, white bread)",
+        "STARCH_SOFT": "Soft easy-chew starches (boiled salted potatoes, half ripe banana)",
+        "WARM_BROTH": "Hot salted broth with rice or small pasta",
+        "FLAT_COLA": "Optional flat cola sips when sweet gel flavor fatigues"
+    },
+    "checkpoint_types": {
+        "RH20": {
+            "prefix": "RH20",
+            "allows_liquids": true,
+            "allows_real_food": false,
+            "allows_gear_swap": false,
+            "fit_point_type": 6
+        },
+        "RFOOD": {
+            "prefix": "RFOOD",
+            "allows_liquids": false,
+            "allows_real_food": true,
+            "allows_gear_swap": false,
+            "fit_point_type": 6
+        },
+        "RFULL": {
+            "prefix": "RFULL",
+            "allows_liquids": true,
+            "allows_real_food": true,
+            "allows_gear_swap": false,
+            "fit_point_type": 6
+        },
+        "DROPBAG": {
+            "prefix": "RFULL",
+            "allows_liquids": true,
+            "allows_real_food": true,
+            "allows_gear_swap": true,
+            "fit_point_type": 6
+        },
+        "FINISH": {
+            "prefix": "END",
+            "allows_liquids": false,
+            "allows_real_food": false,
+            "allows_gear_swap": false,
+            "fit_point_type": 23
+        }
+    },
+    "checkpoint_actions": {
+        "REFILL_WATER": {
+            "token": "FILL",
+            "requires_slot": true
+        },
+        "ACTIVATE_DRY_BACKUP": {
+            "token": "SWAP",
+            "requires_slot": true
+        },
+        "EAT_FOOD": {
+            "token": "FOOD",
+            "requires_food_category": true
+        },
+        "DROPBAG_SWAP": {
+            "token": "SWAP BAG",
+            "requires_slot": false
+        },
+        "ADD_EXTRA_WATER": {
+            "token": "+500ML",
+            "requires_slot": true
+        },
+        "DROP_EXTRA_WATER": {
+            "token": "-500ML",
+            "requires_slot": true
+        },
+        "STOP": {
+            "token": "STOP",
+            "requires_slot": false
+        }
+    },
+    "trigger_channels": {
+        "COURSE_POINT": "Serialized inside the COURSE .fit file along the GPS track (garmin_label + single memo_glob)",
+        "WATCH_RECURRING_TIMER": "Configured as recurring native alert in the activity profile",
+        "WATCH_CLOCK_ALARM": "Configured as fixed wall-clock alarm independent of pace"
+    },
+    "distance_unit_meters": {
+        "m": 1,
+        "km": 1000,
+        "mi": 1609.344
+    }
+}

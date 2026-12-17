@@ -54,6 +54,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |-- public/
 
     |   |-- data/project-config.json                # Config centrale multi-atleta (versione, PB, enum, modali)
+    |   |-- data/race-strategy-dictionary.v1.json   # Dizionario globale strategie gara & vincoli COURSE .fit
     |   |-- index.html                              # Dashboard multi-atleta, piani, storico gare & medagliere
     |   |-- plan.html                               # Vista piano giornaliero/settimanale, export AI & PDF
     |   |-- assets/
@@ -65,7 +66,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |       |-- app.js                          # Logica interattiva vista piano, link YouTube & titolo PDF
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
-    |   |       |-- fit-workout-encoder.js          # Generatore binario file Garmin .FIT per allenamenti strutturati
+    |   |       |-- fit-workout-encoder.js          # Generatore binario Garmin .FIT (allenamenti & COURSE da .gpx con memo_glob)
     |   |       |-- plan-loader.js                  # Motore rendering piano JSON, popup Regole & Strategia Gara
     |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
     |   |-- data/
@@ -134,7 +135,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     * Prima di proporre modifiche o script su un file non allegato nella sessione, fermarsi e chiedere all'utente l'ultima versione locale.
     * Fornire sempre uno script `py` in **un unico blocco PowerShell autonomo (max ~45 righe)** senza variabili spezzate tra blocchi separati, senza backslash errati davanti a `$` e senza triple backtick annidati: scrivere `upd.py` con `[System.IO.File]::WriteAllText((Join-Path $PWD 'upd.py'), $code, [System.Text.UTF8Encoding]::new($false))`, lanciare solo `py upd.py` (mai `python`), leggere i JSON con `encoding="utf-8-sig"`, scriverli con `encoding="utf-8"` e newline finale, auto-rimuovere `__file__` e stampare `OK`.
     * Dopo ogni `daily_check` mattutino validato (o cambio stato clinico), fornire uno script `py` (senza BOM, auto-rimovente) per aggiornare `clinical_gate`, `current_status` (`profile.json`), `daily_logs` e la cella del giorno odierno in `schedule.weeks` (`<race>.json`) sostituendo le clausole condizionali con la prescrizione esecutiva reale.
-    * Quando il coach definisce o aggiorna la strategia nutrizionale gara, popolare `race_nutrition_strategy.items` e aggiornare `race_nutrition_strategy.status` esclusivamente nel file indicato da `project_paths.race_json`, trattando `profile.race_fuel_inventory` in `project_paths.profile_json` in sola lettura.
+    * Quando il coach definisce o aggiorna la strategia nutrizionale gara (`schema_version: "1.4.0"`), popolare `race_nutrition_strategy` (`status`, `race_ref`, `inventory_bindings`, `export_profile`, `loadout_slots`, `recurring_loop`, `clock_alarms`, `checkpoints`) esclusivamente nel file indicato da `project_paths.race_json` rispettando il dizionario `project_paths.race_strategy_dictionary_json` (`public/data/race-strategy-dictionary.v1.json`), trattando `profile.race_fuel_inventory` in `project_paths.profile_json` in sola lettura.
 5. **Privacy & Anonimizzazione nei JSON Pubblici:**
     * Mai inserire nei JSON pubblici valori clinici numerici puntuali (referti ematici/strumentali), codici sanitari, localita geografiche specifiche di allenamento/residenza o crono/piazzamenti gara esatti incrociabili.
 

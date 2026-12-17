@@ -2,8 +2,8 @@
     "schema_version": "training-hub-dev-manifest-v2",
     "bundle_format": "utf8-txt-chunked",
     "max_part_bytes": 180000,
-    "updated_at": "2026-12-17T11:12:35",
-    "file_count": 29,
+    "updated_at": "2026-12-17T13:05:30",
+    "file_count": 30,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -28,6 +28,7 @@
         "public/data/athletes/alemorning/races-history.json",
         "public/data/athletes/index.json",
         "public/data/project-config.json",
+        "public/data/race-strategy-dictionary.v1.json",
         "public/index.html",
         "public/plan.html",
         "scripts/hooks/pre-commit",
