@@ -45,7 +45,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtri KPI, dettaglio gara & form ML
     |   |       |-- fit-workout-encoder.js          # Generatore binario file Garmin .FIT per allenamenti strutturati
-    |   |       |-- plan-loader.js                  # Motore rendering piano JSON & popup Regole
+    |   |       |-- plan-loader.js                  # Motore rendering piano JSON, popup Regole & Strategia Gara
     |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
     |   |-- data/
     |       |-- athletes/

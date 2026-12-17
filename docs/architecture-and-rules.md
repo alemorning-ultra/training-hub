@@ -66,7 +66,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
     |   |       |-- fit-workout-encoder.js          # Generatore binario file Garmin .FIT per allenamenti strutturati
-    |   |       |-- plan-loader.js                  # Motore rendering piano JSON & popup Regole
+    |   |       |-- plan-loader.js                  # Motore rendering piano JSON, popup Regole & Strategia Gara
     |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
     |   |-- data/
     |       |-- athletes/
@@ -161,6 +161,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - L'utente non deve ricordare né lanciare manualmente comandi CLI o script Python fuori dagli hook Git (`scripts/hooks/pre-commit`).
 - Ogni volta che serve eseguire `py scripts/sync-project.py` (dopo modifiche a `public/data/project-config.json`), `py scripts/sync-project.py --check` o `py scripts/pack-dev-context.py` (per allegare i file training-hub-dev-bundle-GG-MM-AAAA-partXofY.txt aggiornati in chat), deve essere esplicitamente il contesto AI a richiederlo indicando il comando pronto da incollare.
 - Tutti i popup `<dialog>` del progetto (presenti e futuri) non devono chiudersi al clic sul backdrop esterno né con il tasto `Escape`: la chiusura avviene solo tramite pulsante esplicito gestito da `window.TrainingHubUI.BindModalGuard()` in `ui-config.js`.
+- Il pulsante `Strategia Gara` (`#open-race-strategy-modal-btn` in `public/plan.html`) apre la modale condivisa `#race-strategy-modal` (`.app-modal`, header su riga singola in `theme.css`), popolata da `RenderRaceNutritionStrategySection()` in `public/assets/js/plan-loader.js` a partire da `race_nutrition_strategy` nel JSON del piano attivo (nascosto automaticamente se il nodo è assente).
 - Nessun ID atleta, nome integratore o regola clinica individuale deve essere cablato in HTML/CSS/JS: l'atleta attivo si risolve da query string `?athlete=` o da `public/data/athletes/index.json`, e i blocchi destinati al popup `Regole` si dichiarano con `"modal": "rules"` nel JSON del piano (integrati automaticamente con `profile.supplements` via `project-config.json`).
 - Responsabilità AI-to-DB (prima regola multi-atleta): l'atleta non modifica né conosce i campi JSON. È il coach/nutrizionista AI a mappare ogni indicazione nei metadati standard (`"audience": "coach"` per dati riservati al coach, `"modal": "rules"` per regole/vademecum mostrati nel popup `Regole`, `profile.supplements.{keep,targeted,cut}` per l'integrazione), mantenendo `project-config.json` e il frontend privi di override per singolo atleta.
 
@@ -170,6 +171,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - `SAFE_PATCH_WRITE`: ogni script Python di modifica deve prima leggere in memoria tutti i file target, verificare con `assert` tutte le ancore previste e scrivere su disco solo dopo che ogni verifica è passata.
 - `PRE_CHECK_ABSTRACTION`: prima di emettere qualsiasi modifica a CSS, JS, HTML o JSON, dichiarare in 1-2 righe dove vive la responsabilità unica (`theme.css` per token/bottoni, `ui-config.js` / `project-config.json` per config e comportamenti comuni, regola base singola per stili identici su desktop e mobile).
 - `FORBIDDEN`: duplicare regole identiche tra `@media (min-width: 769px)` e `@media (max-width: 768px)`, accodare override a fine file, cablare ID atleta o casi singoli nel runtime.
+- `DOCS_SYNC`: ogni modifica a UI, modali, endpoint dati, schema JSON o script deve aggiornare nello stesso turno sia `README.md` sia `docs/architecture-and-rules.md` (albero file e sezioni architetturali).
 - `COMMAND_TAIL`: quando una patch modifica asset, HTML, JSON o config, accodare sempre `py scripts/sync-project.py` come ultima riga dello stesso blocco PowerShell proposto all'utente (mai in un blocco separato).
 - `SHARED_MODAL_CONTRACT`: tutti i `<dialog>` usano il contenitore condiviso `.app-modal` / `.rules-modal` in `theme.css` (scroll lock `html:has(dialog[open])`, `overscroll-behavior: contain`, chiusura solo da pulsante esplicito via `BindModalGuard()`), traducendo eventuali enum con `race_enum_labels` in `public/data/project-config.json` e `TrainingHubUI.FormatEnumLabel`.
 - `JS_CODEGEN_SAFETY`: nei generatori Python che emettono file JS (es. `build_ui_js` in `scripts/sync-project.py`) usare stringhe triple-quoted pulite anziche concatenazioni riga per riga con escape annidati, verificando lo script con `compile()` prima di scrivere.

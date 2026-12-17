@@ -394,22 +394,35 @@ function RenderNutritionSection(nutrition_data, schedule_data) {
 }
 
 function RenderRaceNutritionStrategySection(strategy_data) {
-    const nut_el = document.getElementById("section-nutrition");
-    if (!nut_el || !strategy_data) {
+    const btn = document.getElementById("open-race-strategy-modal-btn");
+    if (!btn) {
         return;
     }
-    nut_el.style.display = "block";
+    if (!strategy_data) {
+        btn.style.display = "none";
+        return;
+    }
+    btn.style.display = "";
+    let dlg = document.getElementById("race-strategy-modal");
+    if (!dlg) {
+        dlg = document.createElement("dialog");
+        dlg.id = "race-strategy-modal";
+        dlg.className = "app-modal";
+        dlg.innerHTML =
+            '<div class="app-modal-head"><strong id="race-strategy-modal-title"></strong>' +
+            '<button type="button" class="ui-btn" id="close-race-strategy-modal-btn" style="padding:5px 10px;font-size:0.66rem;">Chiudi</button></div>' +
+            '<div class="app-modal-body" id="race-strategy-modal-body"></div>';
+        document.body.appendChild(dlg);
+        dlg.querySelector("#close-race-strategy-modal-btn").addEventListener("click", function () { dlg.close(); });
+    }
+    const modal_title = strategy_data.section_title || "Strategia Nutrizione Gara";
+    dlg.querySelector("#race-strategy-modal-title").textContent = modal_title;
     const items = Array.isArray(strategy_data.items) ? strategy_data.items : [];
     const body_html = items.length
         ? "<ul>" + items.map(function (it) { return "<li>" + it + "</li>"; }).join("") + "</ul>"
         : '<p class="pending-strategy-note">In attesa di definizione da parte del coach.</p>';
-    nut_el.insertAdjacentHTML(
-        "beforeend",
-        '<div class="card" id="section-race-nutrition-strategy">' +
-            '<div class="card-title">' + (strategy_data.section_title || "Strategia Nutrizione Gara") + "</div>" +
-            body_html +
-        "</div>"
-    );
+    dlg.querySelector("#race-strategy-modal-body").innerHTML = body_html;
+    btn.onclick = function () { dlg.showModal(); };
 }
 
 function RenderStrengthSection(strength_data) {
