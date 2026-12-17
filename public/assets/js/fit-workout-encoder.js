@@ -51,8 +51,9 @@ function ExpandWorkoutSteps(steps) {
     return flat;
 }
 
-function EncodeUtf8Bytes(str_val, max_len) {
-    const enc = new TextEncoder().encode(String(str_val || "").slice(0, max_len - 1));
+function EncodeUtf8Bytes(str_val, max_len, allow_full_len) {
+    const cap = allow_full_len ? max_len : Math.max(0, max_len - 1);
+    const enc = new TextEncoder().encode(String(str_val || "").slice(0, cap));
     const out = new Uint8Array(max_len);
     out.set(enc);
     return out;
@@ -218,6 +219,12 @@ function ParseGpxTrackPoints(gpx_text) {
         }
         pts.push({ lat: lat, lon: lon, dist_m: cum_m });
     });
+    const wpts = Array.from(doc.querySelectorAll("wpt")).map(function (nd) {
+        const lat = parseFloat(nd.getAttribute("lat")), lon = parseFloat(nd.getAttribute("lon"));
+        const name_el = nd.querySelector("name");
+        return { lat: lat, lon: lon, name: name_el ? String(name_el.textContent || "").trim().toUpperCase() : "" };
+    }).filter(function (w) { return !isNaN(w.lat) && !isNaN(w.lon); });
+    pts.waypoints = wpts;
     return pts;
 }
 function BuildFitCourseBytes(gpx_text, strategy_data, dictionary_data) {
@@ -240,22 +247,32 @@ function BuildFitCourseBytes(gpx_text, strategy_data, dictionary_data) {
         v.setInt32(5, semi(pt.lat), true); v.setInt32(9, semi(pt.lon), true); v.setUint32(13, Math.round(pt.dist_m * 100), true); push(b);
     });
     push(Array.of(0x43, 0, 0, 0x20, 0, 7, 0xFE, 2, 0x84, 1, 4, 0x86, 2, 4, 0x85, 3, 4, 0x85, 4, 4, 0x86, 5, 1, 0, 6, 12, 7));
-    push(Array.of(0x44, 0, 0, 0x91, 0, 5, 0xFA, 4, 0x86, 1, 2, 0x84, 2, 2, 0x84, 3, 1, 0x02, 4, 180, 0x0A));
+    const enc_cfg = (dictionary_data && dictionary_data.fit_course_encoding) || {};
+    const mg_num = Number(enc_cfg.memo_glob_mesg_num) || 145;
+    const parent_num = Number(enc_cfg.parent_mesg_num) || 32;
+    const parent_field = Number(enc_cfg.parent_field_num) || 6;
+    const memo_max = Number(exp.note_hard_max_chars || enc_cfg.memo_max_bytes) || 180;
+    const lbl_max = Number((dictionary_data && dictionary_data.display_constraints && dictionary_data.display_constraints.garmin_label_max_chars) || 12);
+    push(Array.of(0x44, 0, 0, mg_num & 0xFF, (mg_num >> 8) & 0xFF, 5, 0xFA, 4, 0x86, 1, 2, 0x84, 2, 2, 0x84, 3, 1, 0x02, 4, memo_max, 0x0A));
     const cps = strategy_data.checkpoints || [], unit_map = (dictionary_data && dictionary_data.distance_unit_meters) || { km: 1000 };
     const unit_key = exp.distance_unit || "km", scale = Number(unit_map[unit_key]) || 1000;
     const max_m = cps.reduce(function (mx, c) { return Math.max(mx, Number(c[unit_key] !== undefined ? c[unit_key] : c.km) || 0); }, 0) * scale || 1;
     const fit_ratio = max_m > total_m ? (total_m / max_m) : 1;
+    const wpts = Array.isArray(pts.waypoints) ? pts.waypoints : [];
     let last_cp_ts = last_rec_ts;
     cps.forEach(function (cp, idx) {
         const raw_val = Number(cp[unit_key] !== undefined ? cp[unit_key] : cp.km) || 0;
         const tm = Math.min(total_m, raw_val * scale * fit_ratio);
-        const mp = pts.find(function (p) { return p.dist_m >= tm; }) || pts[pts.length - 1];
-        const cb = new ArrayBuffer(32), cpv = new DataView(cb); cpv.setUint8(0, 3); cpv.setUint16(1, idx, true); cpv.setUint32(3, (last_cp_ts = Math.max(last_cp_ts + 1, base_ts + Math.round(tm))), true);
+        const code_up = String(cp.code || "").toUpperCase();
+        const lbl_up = String(cp.garmin_label || "").toUpperCase();
+        const wpt_hit = wpts.find(function (w) { return w.name && (w.name === code_up || w.name === lbl_up); });
+        const mp = wpt_hit || pts.find(function (p) { return p.dist_m >= tm; }) || pts[pts.length - 1];
+        const cb = new ArrayBuffer(20 + lbl_max), cpv = new DataView(cb); cpv.setUint8(0, 3); cpv.setUint16(1, idx, true); cpv.setUint32(3, (last_cp_ts = Math.max(last_cp_ts + 1, base_ts + Math.round(tm))), true);
         cpv.setInt32(7, semi(mp.lat), true); cpv.setInt32(11, semi(mp.lon), true); cpv.setUint32(15, Math.round(tm * 100), true); const tp_meta = ((dictionary_data && dictionary_data.checkpoint_types) || {})[cp.type] || {}; cpv.setUint8(19, Number(tp_meta.fit_point_type) || 0);
-        new Uint8Array(cb, 20, 12).set(EncodeUtf8Bytes(cp.garmin_label || cp.code, 12)); push(cb);
-        const mb = new ArrayBuffer(190), mv = new DataView(mb); mv.setUint8(0, 4); mv.setUint32(1, idx, true);
-        mv.setUint16(5, 32, true); mv.setUint16(7, idx, true); mv.setUint8(9, 6);
-        new Uint8Array(mb, 10, 180).set(EncodeUtf8Bytes(cp.garmin_note || "", 180)); push(mb);
+        new Uint8Array(cb, 20, lbl_max).set(EncodeUtf8Bytes(cp.garmin_label || cp.code, lbl_max, true)); push(cb);
+        const mb = new ArrayBuffer(10 + memo_max), mv = new DataView(mb); mv.setUint8(0, 4); mv.setUint32(1, idx, true);
+        mv.setUint16(5, parent_num, true); mv.setUint16(7, idx, true); mv.setUint8(9, parent_field);
+        new Uint8Array(mb, 10, memo_max).set(EncodeUtf8Bytes(cp.garmin_note || "", memo_max, true)); push(mb);
     });
     let dlen = 0; chunks.forEach(function (c) { dlen += c.length; });
     const out = new Uint8Array(14 + dlen + 2), hv = new DataView(out.buffer);

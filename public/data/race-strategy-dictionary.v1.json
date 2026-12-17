@@ -139,5 +139,12 @@
         "m": 1,
         "km": 1000,
         "mi": 1609.344
+    },
+    "fit_course_encoding": {
+        "memo_glob_mesg_num": 145,
+        "parent_mesg_num": 32,
+        "parent_field_num": 6,
+        "memo_max_bytes": 180,
+        "waypoint_match_radius_m": 150
     }
 }
