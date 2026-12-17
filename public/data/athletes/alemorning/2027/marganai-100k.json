@@ -2576,7 +2576,7 @@
             "steps": [
                 {
                     "offset_min": 0,
-                    "garmin_label": "GEL+2SALT",
+                    "garmin_label": "GEL+3SALT",
                     "intakes": [
                         {
                             "unit": "GEL",
@@ -2584,7 +2584,7 @@
                         },
                         {
                             "unit": "ELECTROLYTE_CAP",
-                            "qty": 2
+                            "qty": 3
                         },
                         {
                             "unit": "SMALL_SIP",
@@ -2601,7 +2601,7 @@
             "native_timers": [
                 {
                     "period_min": 60,
-                    "garmin_label": "GEL+2SALT"
+                    "garmin_label": "GEL+3SALT"
                 }
             ]
         },
@@ -2691,8 +2691,8 @@
                     "gels": 1,
                     "drink_halves": 1,
                     "salt_caps": [
-                        2,
-                        2
+                        3,
+                        3
                     ],
                     "alarm_refs": []
                 }
@@ -2724,8 +2724,8 @@
                     "gels": 0,
                     "drink_halves": 1,
                     "salt_caps": [
-                        2,
-                        2
+                        3,
+                        3
                     ],
                     "alarm_refs": []
                 }
@@ -2753,8 +2753,8 @@
                     "gels": 1,
                     "drink_halves": 1,
                     "salt_caps": [
-                        2,
-                        2
+                        3,
+                        3
                     ],
                     "alarm_refs": []
                 }
@@ -2794,8 +2794,8 @@
                     "gels": 0,
                     "drink_halves": 1,
                     "salt_caps": [
-                        2,
-                        3
+                        3,
+                        4
                     ],
                     "alarm_refs": []
                 }
@@ -2831,8 +2831,8 @@
                     "gels": 1,
                     "drink_halves": 1,
                     "salt_caps": [
-                        2,
-                        2
+                        3,
+                        3
                     ],
                     "alarm_refs": []
                 }
@@ -2864,8 +2864,8 @@
                     "gels": 2,
                     "drink_halves": 1,
                     "salt_caps": [
-                        3,
-                        4
+                        4,
+                        5
                     ],
                     "alarm_refs": [
                         "CAF1"
@@ -2903,8 +2903,8 @@
                     "gels": 1,
                     "drink_halves": 0,
                     "salt_caps": [
-                        2,
-                        2
+                        3,
+                        3
                     ],
                     "alarm_refs": []
                 }
@@ -2915,7 +2915,7 @@
                 "km": 62.5,
                 "type": "DROPBAG",
                 "garmin_label": "SWAP BAG+H20",
-                "garmin_note": "RFULL_5 BORSA: CAMBIA 2 F_BKP + 5 GEL + 14-16 SALT + 500ML F_H2O_EXT + FOOD 35-40G BRODO",
+                "garmin_note": "RFULL_5 BORSA: CAMBIA 2 F_BKP + 5 GEL + 18-20 SALT + 500ML F_H2O_EXT + FOOD 35-40G BRODO",
                 "actions": [
                     {
                         "action": "DROPBAG_SWAP"
@@ -2944,8 +2944,8 @@
                     "gels": 1,
                     "drink_halves": 0,
                     "salt_caps": [
-                        2,
-                        2
+                        3,
+                        3
                     ],
                     "alarm_refs": [
                         "CAF2"
@@ -2955,8 +2955,8 @@
                     "dry_backup_flasks": 2,
                     "gels": 5,
                     "salt_caps": [
-                        14,
-                        16
+                        18,
+                        20
                     ],
                     "caffeine_doses_100mg": 1
                 }
@@ -3001,8 +3001,8 @@
                     "gels": 2,
                     "drink_halves": 2,
                     "salt_caps": [
-                        4,
-                        5
+                        5,
+                        6
                     ],
                     "alarm_refs": [
                         "CAF3"
@@ -3033,8 +3033,8 @@
                     "gels": 1,
                     "drink_halves": 1,
                     "salt_caps": [
-                        2,
-                        3
+                        3,
+                        4
                     ],
                     "alarm_refs": []
                 }
@@ -3071,8 +3071,8 @@
                     "gels": 0,
                     "drink_halves": 1,
                     "salt_caps": [
-                        2,
-                        2
+                        3,
+                        3
                     ],
                     "alarm_refs": []
                 }
@@ -3100,8 +3100,8 @@
                     "gels": 1,
                     "drink_halves": 0,
                     "salt_caps": [
-                        2,
-                        2
+                        3,
+                        3
                     ],
                     "alarm_refs": []
                 }
@@ -3110,8 +3110,8 @@
         "start_kit": {
             "gels": 7,
             "salt_caps": [
-                22,
-                26
+                28,
+                30
             ],
             "caffeine_doses_100mg": 2,
             "carb_flasks": 1,
