@@ -101,6 +101,7 @@ async function ExportPlanContext(athlete_id, season_year, race_slug, plan_data) 
         clinical_protocol: plan_data.clinical || null,
         operational_protocol: plan_data.protocol || null,
         nutrition_tables: (plan_data.nutrition && plan_data.nutrition.tables) ? plan_data.nutrition.tables : [],
+        race_nutrition_strategy: plan_data.race_nutrition_strategy || null,
         strength_routines: (plan_data.strength && plan_data.strength.routines) ? plan_data.strength.routines : [],
         active_schedule_weeks: SelectActiveScheduleWindow(all_weeks, now_parts.iso_date),
         today_schedule_row: today_summary,

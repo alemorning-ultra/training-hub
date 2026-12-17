@@ -189,5 +189,26 @@
         "gymb1_unlocked": false,
         "recovery_deadline": "2026-12-23",
         "coaching_mode": "STRICT_CLINICAL_GUARD"
-    }
+    },
+    "race_fuel_inventory": [
+        {
+            "product": "SiS Beta Fuel Dual Source Energy Gel (Strawberry & Lime)",
+            "format": "gel 60 ml",
+            "cho_g": 40,
+            "ratio": "1:0.8 maltodestrine:fruttosio",
+            "kcal": 158,
+            "sodium_mg": 12,
+            "caffeine_mg": 0
+        },
+        {
+            "product": "SiS Beta Fuel Dual Source Energy Drink (Strawberry & Lime)",
+            "format": "busta polvere 82 g (diluizione etichetta: 600 ml acqua)",
+            "cho_g": 80,
+            "ratio": "1:0.8 maltodestrine:fruttosio",
+            "kcal": 318,
+            "sodium_mg": 0,
+            "caffeine_mg": 0,
+            "shelf_life_after_opening": "1 giorno"
+        }
+    ]
 }

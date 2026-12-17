@@ -87,5 +87,10 @@
             }
         ]
     },
-    "daily_logs": []
+    "daily_logs": [],
+    "race_nutrition_strategy": {
+        "section_title": "Strategia Nutrizione Gara",
+        "status": "pending_coach_review",
+        "items": []
+    }
 }

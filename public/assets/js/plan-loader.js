@@ -393,6 +393,25 @@ function RenderNutritionSection(nutrition_data, schedule_data) {
     container.innerHTML = html;
 }
 
+function RenderRaceNutritionStrategySection(strategy_data) {
+    const nut_el = document.getElementById("section-nutrition");
+    if (!nut_el || !strategy_data) {
+        return;
+    }
+    nut_el.style.display = "block";
+    const items = Array.isArray(strategy_data.items) ? strategy_data.items : [];
+    const body_html = items.length
+        ? "<ul>" + items.map(function (it) { return "<li>" + it + "</li>"; }).join("") + "</ul>"
+        : '<p class="pending-strategy-note">In attesa di definizione da parte del coach.</p>';
+    nut_el.insertAdjacentHTML(
+        "beforeend",
+        '<div class="card" id="section-race-nutrition-strategy">' +
+            '<div class="card-title">' + (strategy_data.section_title || "Strategia Nutrizione Gara") + "</div>" +
+            body_html +
+        "</div>"
+    );
+}
+
 function RenderStrengthSection(strength_data) {
     const container = document.getElementById("section-strength");
     if (!container || !strength_data) {
@@ -600,6 +619,7 @@ async function LoadTrainingPlan() {
         RenderClinicalSection(plan_data.clinical);
         RenderProtocolSection(plan_data.protocol);
         RenderNutritionSection(plan_data.nutrition, plan_data.schedule);
+        RenderRaceNutritionStrategySection(plan_data.race_nutrition_strategy);
         RenderStrengthSection(plan_data.strength);
         RenderScheduleSection(plan_data.schedule, plan_data.meta);
 

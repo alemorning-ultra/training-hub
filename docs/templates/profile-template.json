@@ -80,5 +80,6 @@
         "gyma1_unlocked": true,
         "gymb1_unlocked": true,
         "recovery_deadline": null
-    }
+    },
+    "race_fuel_inventory": []
 }
