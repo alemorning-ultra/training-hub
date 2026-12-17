@@ -198,7 +198,8 @@
             "ratio": "1:0.8 maltodestrine:fruttosio",
             "kcal": 158,
             "sodium_mg": 12,
-            "caffeine_mg": 0
+            "caffeine_mg": 0,
+            "id": "sis_beta_fuel_gel"
         },
         {
             "product": "SiS Beta Fuel Dual Source Energy Drink (Strawberry & Lime)",
@@ -208,7 +209,8 @@
             "kcal": 318,
             "sodium_mg": 0,
             "caffeine_mg": 0,
-            "shelf_life_after_opening": "1 giorno"
+            "shelf_life_after_opening": "1 giorno",
+            "id": "sis_beta_fuel_drink"
         }
     ]
 }

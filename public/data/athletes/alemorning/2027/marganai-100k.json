@@ -2515,8 +2515,8 @@
             "source": "profile.race_fuel_inventory",
             "read_only": true,
             "unit_to_product": {
-                "GEL": "SiS Beta Fuel Dual Source Energy Gel (Strawberry & Lime)",
-                "CARB_MIX_HALF": "SiS Beta Fuel Dual Source Energy Drink (Strawberry & Lime)",
+                "GEL": "sis_beta_fuel_gel",
+                "CARB_MIX_HALF": "sis_beta_fuel_drink",
                 "ELECTROLYTE_CAP": "Enervit Salt Caps",
                 "CAFFEINE_CAP": null
             },
@@ -2572,7 +2572,6 @@
         "recurring_loop": {
             "channel": "WATCH_RECURRING_TIMER",
             "period_min": 60,
-            "fallback_single_timer_min": 30,
             "disable_generic_nutrition_alerts": true,
             "steps": [
                 {
@@ -2597,37 +2596,6 @@
                         }
                     ],
                     "override_rule": "skip_gel_if_real_food_within_prev_30_min"
-                },
-                {
-                    "offset_min": 35,
-                    "garmin_label": "1/2 F_CARB",
-                    "intakes": [
-                        {
-                            "unit": "CARB_MIX_HALF",
-                            "slot": "F_CARB",
-                            "volume_ml": [
-                                240,
-                                250
-                            ],
-                            "spread_min": 10
-                        }
-                    ],
-                    "override_rule": "small_sip_only_if_slot_state_is_water"
-                },
-                {
-                    "offset_min": 50,
-                    "garmin_label": "SIP F_H2O",
-                    "intakes": [
-                        {
-                            "unit": "SMALL_SIP",
-                            "slot": "F_H2O",
-                            "volume_ml": [
-                                30,
-                                40
-                            ]
-                        }
-                    ],
-                    "override_rule": null
                 }
             ],
             "native_timers": [
