@@ -170,3 +170,7 @@
         cursor: not-allowed;
     }
 }
+
+@media screen and (min-width: 769px) {
+    .header, th { text-align: center; }
+}

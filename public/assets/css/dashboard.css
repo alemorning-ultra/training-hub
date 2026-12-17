@@ -60,7 +60,7 @@ footer {
 .chk-lbl { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
 .table-wrap { overflow-x: auto; }
 .races-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
-.races-table th { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font: 700 0.66rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.races-table th { padding: 10px 12px; border-bottom: 1px solid var(--border); font: 700 0.66rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .races-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .races-table th:last-child, .races-table td:last-child { white-space: nowrap; }
 .race-row-prize { background: rgba(232, 178, 110, 0.06); }
@@ -84,7 +84,7 @@ footer {
 .plan-card { align-items: center; }
 /* 3. Desktop (>= 769px) */
 @media (min-width: 769px) {
-    .header-inner { position: relative; justify-content: center; text-align: center; }
+    .header-inner { position: relative; justify-content: center; }
     .header-inner .btn-download-ai { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); }
     .filter-bar { justify-content: center; gap: 20px; }
     .filter-group { align-items: center; }
@@ -96,7 +96,7 @@ footer {
     .history-toolbar .section-title { margin: 0; padding: 0; border-bottom: none; }
     #races-kpi-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }
     #races-kpi-bar .stat-pill:nth-child(5) { grid-column: 1 / -1; }
-    .races-table th, .races-table td { text-align: center; }
+    .races-table td { text-align: center; }
     .pos-badges-wrap { justify-content: center; }
 }
 
