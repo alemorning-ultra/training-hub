@@ -2629,6 +2629,16 @@
                     ],
                     "override_rule": null
                 }
+            ],
+            "native_timers": [
+                {
+                    "period_min": 60,
+                    "garmin_label": "GEL+2SALT"
+                },
+                {
+                    "period_min": 30,
+                    "garmin_label": "1/2 F2_CARB"
+                }
             ]
         },
         "clock_alarms": [

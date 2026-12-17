@@ -92,6 +92,21 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
     text-transform: uppercase;
     color: var(--accent);
 }
+#race-strategy-modal { max-height: 92vh; }
+#race-strategy-modal .app-modal-body { padding: 10px 14px; max-height: calc(92vh - 48px); }
+#race-strategy-modal .card, #race-strategy-modal .alert-box { padding: 10px 13px; margin-bottom: 8px; }
+#race-strategy-modal .card-title, #race-strategy-modal .alert-title { margin-bottom: 6px; font-size: 8.6pt; line-height: 1.25; }
+#race-strategy-modal .alert-box ul { margin: 4px 0 0; padding-left: 16px; font-size: 8.1pt; line-height: 1.35; }
+#race-strategy-modal .alert-box li { margin-bottom: 4px; }
+#race-strategy-modal .fit-day-btn { display: inline-flex; margin: 7px 0 1px; padding: 5px 11px; }
+#race-strategy-modal #course-gpx-file-input { display: block; width: 100%; max-width: 100%; padding: 5px 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font: 7.6pt var(--mono); }
+#race-strategy-modal .alert-box table { display: table; width: 100%; margin: 2px 0 0; border-collapse: collapse; }
+#race-strategy-modal .alert-box thead { display: table-header-group; }
+#race-strategy-modal .alert-box tbody { display: table-row-group; }
+#race-strategy-modal .alert-box tr { display: table-row; margin: 0; padding: 0; border: none; background: transparent; }
+#race-strategy-modal .alert-box th, #race-strategy-modal .alert-box td { display: table-cell; width: auto; padding: 2px 6px; border: none; border-bottom: 1px solid var(--border); font-size: 7.4pt; line-height: 1.22; text-align: center; }
+#race-strategy-modal .setup-off-alert { margin: 7px 0 0; padding: 5px 8px; background: var(--bg); border: 1px solid var(--danger-border); border-left: 3px solid var(--danger-text); color: var(--danger-text); font: 700 7.5pt/1.25 var(--mono); text-align: center; text-transform: uppercase; letter-spacing: 0.04em; }
+#race-strategy-modal .watch-preview-select { margin: 4px 0 10px; padding: 6px 8px; font-size: 0.74rem; }
 .watch-preview-select { width: 100%; padding: 7px 9px; margin: 6px 0 10px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font: 0.78rem var(--mono); }
 .watch-preview-dial { width: min(100%, 300px); aspect-ratio: 1 / 1; margin: 0 auto; padding: 26px 22px; border-radius: 50%; border: 3px solid var(--border-strong); background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; overflow: hidden; }
 .watch-preview-meta { font: 700 7.8pt/1.2 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
