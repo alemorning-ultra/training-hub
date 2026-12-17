@@ -343,7 +343,8 @@
                         "load": "Panca piana + Step/Dischi sotto avampiedi + Manubri/Dischi 10-15 kg sulle ginocchia",
                         "cues": "Setup: seduto sulla panca con ginocchia a 90°, avampiedi rialzati su step/dischi e pesi sopra le ginocchia. Esecuzione: spingi al massimo sulle punte per isolare il soleo, poi scendi lentamente sotto il livello del rialzo. Controllo: busto fermo, zero slanci.",
                         "yt_id": "Zog2A0-SmMU",
-                        "yt_for": "2. Bent-Knee Calf Raise"
+                        "yt_for": "2. Bent-Knee Calf Raise",
+                        "row_group": "gym-b2"
                     },
                     {
                         "name": "3. Tibialis Wall Raise",
@@ -351,7 +352,8 @@
                         "load": "Parete libera (corpo libero)",
                         "cues": "Setup: glutei e schiena al muro, talloni a 30-40 cm dalla parete e ginocchia tese. Esecuzione: solleva al massimo le punte dei piedi verso le tibie mantenendo i talloni a terra, poi riabbassa lento. Controllo: non piegare le ginocchia né staccare i glutei dal muro.",
                         "yt_id": "blH9X986nT8",
-                        "yt_for": "3. Tibialis Wall Raise"
+                        "yt_for": "3. Tibialis Wall Raise",
+                        "row_group": "gym-b2"
                     }
                 ]
             },
@@ -373,7 +375,7 @@
                         "load": "Panca con schienale a 80-85° + 2 Manubri 10-14 kg/lato (esecuzione da seduto)",
                         "cues": "Setup: seduto con schiena aderente allo schienale e piedi saldi a terra. Esecuzione: spingi i manubri sopra la testa fino a distendere le braccia, poi scendi fino alle orecchie. Controllo: non inarcare i lombari né spingere con le gambe.",
                         "yt_id": "2D0TyoHv_EY",
-                        "row_group": "day-1",
+                        "row_group": "upper-1",
                         "yt_for": "UPPER 1 (Lun) — 2. Military Press / Lento Avanti"
                     },
                     {
@@ -382,7 +384,7 @@
                         "load": "Panca piana + 2 Manubri 6-8 kg/lato (esecuzione da seduto)",
                         "cues": "Setup: seduto sul bordo della panca con busto eretto e gomiti leggermente flessi. Esecuzione: solleva i manubri lateralmente fino alle spalle guidando coi gomiti, poi scendi lento. Controllo: non dondolare col busto e tieni i trapezi rilassati.",
                         "yt_id": "ayhkwYrSY9E",
-                        "row_group": "day-1",
+                        "row_group": "upper-1",
                         "yt_for": "UPPER 1 (Lun) — 3a. Alzate Laterali"
                     },
                     {
@@ -391,7 +393,7 @@
                         "load": "Panca inclinabile a 35-45° + 2 Manubri o dischi 4-6 kg/lato (nessun ancoraggio a pali necessario)",
                         "cues": "Setup: prono con petto sullo schienale inclinato e braccia giù con gomiti leggermente flessi. Esecuzione: apri le braccia lateralmente ruotando i mignoli verso l'esterno fino alla linea spalle. Controllo: non sollevare il petto dallo schienale.",
                         "yt_id": "cXlSUlur-9s",
-                        "row_group": "day-1",
+                        "row_group": "upper-1",
                         "yt_for": "UPPER 1 (Lun) — 3b. Alzate Posteriori su Panca Inclinata (Alt. Face Pull)"
                     },
                     {
@@ -400,7 +402,7 @@
                         "load": "Panca inclinabile a 35-45° + 2 Manubri leggeri o dischi da 2-4 kg/lato",
                         "cues": "Setup: prono con petto sullo schienale inclinato e braccia perpendicolari al suolo. Esecuzione: solleva le braccia disegnando prima Y (45° avanti, pollici su), poi T (90°), infine W (gomiti piegati tirati indietro). Controllo: movimenti lenti privilegiando l'attivazione scapolare.",
                         "yt_id": "w-EnJ-5BFZU",
-                        "row_group": "day-1",
+                        "row_group": "upper-1",
                         "yt_for": "UPPER 1 (Lun) — 4. Y-T-W Prono su Panca Inclinata"
                     },
                     {
@@ -418,7 +420,7 @@
                         "load": "Panca piana + 2 Manubri 10-12 kg/lato",
                         "cues": "Setup: supino su panca, palmi uno verso l'altro e gomiti leggermente flessi e bloccati. Esecuzione: apri ad arco fino all'altezza del busto allungando il pettorale, poi richiudi sulla stessa traiettoria. Controllo: mantieni fisso l'angolo del gomito.",
                         "yt_id": "atcyT99YDeI",
-                        "row_group": "day-5",
+                        "row_group": "upper-2",
                         "yt_for": "UPPER 2 (Ven) — 2. Croci su Panca con Manubri"
                     },
                     {
@@ -427,7 +429,7 @@
                         "load": "Panca piana + Bilanciere EZ (curvo sul rack) 20-26 kg",
                         "cues": "Setup: supino su panca, impugna il bilanciere EZ sulla presa interna angolata, braccia verticali. Esecuzione: fletti solo i gomiti verso la fronte ed estendi completamente i tricipiti. Controllo: gomiti stretti e fermi nello spazio.",
                         "yt_id": "hG9FS0XVqFo",
-                        "row_group": "day-5",
+                        "row_group": "upper-2",
                         "yt_for": "UPPER 2 (Ven) — 3. French Press / Estensioni Tric."
                     },
                     {
@@ -436,7 +438,7 @@
                         "load": "2 Manubri componibili 10-12 kg/lato (seduto su panca o in piedi)",
                         "cues": "Setup: presa neutra (palmi verso le cosce, pollici avanti come sui bastoncini). Esecuzione: fletti i gomiti portando i manubri alle spalle, poi scendi lento fino a estensione completa. Controllo: polsi dritti e schiena ferma.",
                         "yt_id": "6qmFOofPmP0",
-                        "row_group": "day-5",
+                        "row_group": "upper-2",
                         "yt_for": "UPPER 2 (Ven) — 4. Hammer Curl (Presa Martello)"
                     }
                 ]
@@ -459,7 +461,7 @@
                         "load": "Tappetino (corpo libero)",
                         "cues": "Setup: supino, lombari schiacciati a terra, braccia verticali e ginocchia a 90°. Esecuzione: distendi lento braccio e gamba opposti (gamba sx solo a 0/10), poi torna al centro. Controllo: se i lombari si staccano da terra, riduci l'ampiezza.",
                         "yt_id": "8dJi4F-bvF4",
-                        "row_group": "day-2",
+                        "row_group": "core-10",
                         "yt_for": "CORE (10' Tutti i giorni) — 2. Dead Bug Lento"
                     },
                     {
@@ -468,7 +470,7 @@
                         "load": "Tappetino (corpo libero)",
                         "cues": "Setup: gomiti sotto le spalle e punte dei piedi a terra. Esecuzione: mantieni l'isometria con bacino in leggera retroversione e glutei contratti. Controllo: non lasciar cadere né alzare la zona lombare.",
                         "yt_id": "_uBAvfZobXw",
-                        "row_group": "day-2",
+                        "row_group": "core-10",
                         "yt_for": "CORE (10' Tutti i giorni) — 3. Plank Frontale",
                         "yt_start": 0
                     },
@@ -478,7 +480,7 @@
                         "load": "Tappetino (corpo libero)",
                         "cues": "Setup: corpo sul fianco, gomito sotto la spalla e piedi sovrapposti. Esecuzione: solleva il bacino mantenendo il tronco allineato su entrambi i lati. Controllo: evita rotazioni del bacino o cedimenti della spalla.",
                         "yt_id": "WhQyR_5nuhQ",
-                        "row_group": "day-2",
+                        "row_group": "core-10",
                         "yt_for": "CORE (10' Tutti i giorni) — 4. Side Plank",
                         "yt_start": 0
                     },
@@ -497,7 +499,7 @@
                         "load": "Pallina morbida / da tennis tra i talloni + appoggio leggero al muro",
                         "cues": "Setup: a piedi nudi vicino al muro, stringi la pallina tra i talloni. Esecuzione: sali lento sulle punte mantenendo costante la pressione sulla pallina, poi scendi controllato. Controllo: evita che i talloni si aprano in salita.",
                         "yt_id": "JB83Y4d_J7g",
-                        "row_group": "day-3",
+                        "row_group": "ankle-pro",
                         "yt_for": "ANKLE-PRO (Mer & Ven) — 2. Calf Raise + Pallina"
                     },
                     {
@@ -506,7 +508,7 @@
                         "load": "Pavimento libero / Tappetino (corpo libero, blocco 2\")",
                         "cues": "Setup: su un piede solo con ginocchio leggermente flesso. Esecuzione: piccolo balzo laterale, atterra morbido sull'avampiede e blocca l'equilibrio per 2\". Controllo: assorbi con caviglia e ginocchio allineati senza oscillare.",
                         "yt_id": "jR2z8pnYqrg",
-                        "row_group": "day-3",
+                        "row_group": "ankle-pro",
                         "yt_for": "ANKLE-PRO (Mer & Ven) — 3. Lateral Hop & Stick"
                     },
                     {
@@ -524,7 +526,7 @@
                         "load": "Parete libera",
                         "cues": "Setup: in affondo con punta del piede anteriore a 8-10 cm dal muro. Esecuzione: spingi il ginocchio avanti fino a toccare la parete, poi torna indietro. Controllo: tallone anteriore sempre incollato a terra.",
                         "yt_id": "YCKhLjR6ZPw",
-                        "row_group": "mob",
+                        "row_group": "mob-10",
                         "yt_for": "MOB-10 (Mar & Gio) — 2. Knee-to-Wall Caviglia"
                     }
                 ]

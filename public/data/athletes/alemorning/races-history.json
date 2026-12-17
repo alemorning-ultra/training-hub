@@ -7,7 +7,7 @@
         {
             "date": "2022-12-04",
             "season": "Anno 2022-23",
-            "race_name": "Cagliari Respira 22 14^ Mezza",
+            "race_name": "Cagliari Respira",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 186,
@@ -811,7 +811,7 @@
         {
             "date": "2023-12-03",
             "season": "Anno 2022-23",
-            "race_name": "Cagliari Respira 23 15^ Mezza",
+            "race_name": "Cagliari Respira",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 151,
@@ -1143,7 +1143,7 @@
                 "races_last_30d": 3
             },
             "prize_scope": null,
-            "race_series_slug": "karalis",
+            "race_series_slug": "cagliari-karalis",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -1152,8 +1152,8 @@
             ],
             "trend_threshold_pace": "3:56",
             "relative_effort_index": 0.909,
-            "series_prev_date": null,
-            "series_delta_pct": null,
+            "series_prev_date": "2023-05-07",
+            "series_delta_pct": 9.45,
             "event_format": "competitive"
         },
         {
@@ -1423,13 +1423,10 @@
             },
             "prize_scope": null,
             "race_series_slug": "assemini-mezza",
-            "incomplete_core_data": true,
+            "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_overall",
-                "pos_category",
                 "best_time_str",
-                "avg_pace",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
@@ -1497,13 +1494,10 @@
             },
             "prize_scope": null,
             "race_series_slug": "baggy-run",
-            "incomplete_core_data": true,
+            "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_overall",
-                "pos_category",
                 "best_time_str",
-                "avg_pace",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
@@ -1537,7 +1531,7 @@
             "prize_scope": null,
             "race_series_slug": "corre-nureci",
             "incomplete_core_data": true,
-            "incomplete_secondary_data": true,
+            "incomplete_secondary_data": false,
             "missing_fields": [
                 "pos_overall",
                 "pos_category",
@@ -1747,11 +1741,9 @@
             },
             "prize_scope": null,
             "race_series_slug": "sulcis",
-            "incomplete_core_data": true,
+            "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_overall",
-                "pos_category",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
@@ -1818,7 +1810,7 @@
                 "races_last_30d": 1
             },
             "prize_scope": null,
-            "race_series_slug": "karalis",
+            "race_series_slug": "cagliari-karalis",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -1923,11 +1915,9 @@
             },
             "prize_scope": null,
             "race_series_slug": "giba",
-            "incomplete_core_data": true,
+            "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_overall",
-                "pos_category",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
@@ -2553,13 +2543,10 @@
             },
             "prize_scope": null,
             "race_series_slug": "oliena-sky-trail",
-            "incomplete_core_data": true,
+            "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_overall",
-                "pos_category",
                 "best_time_str",
-                "avg_pace",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "9:21",
@@ -3008,11 +2995,9 @@
             },
             "prize_scope": null,
             "race_series_slug": "curri-pirri-santu-stevini",
-            "incomplete_core_data": true,
+            "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_overall",
-                "pos_category",
                 "best_time_str",
                 "avg_hr_bpm"
             ],
@@ -3080,11 +3065,9 @@
             },
             "prize_scope": null,
             "race_series_slug": "cross-pabillonis",
-            "incomplete_core_data": true,
+            "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_overall",
-                "pos_category",
                 "best_time_str",
                 "avg_hr_bpm"
             ],
@@ -3222,11 +3205,9 @@
             },
             "prize_scope": null,
             "race_series_slug": "marganai-trail",
-            "incomplete_core_data": true,
+            "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_overall",
-                "pos_category",
                 "best_time_str",
                 "avg_hr_bpm"
             ],
@@ -3883,7 +3864,7 @@
                 "races_last_30d": 3
             },
             "incomplete_core_data": true,
-            "incomplete_secondary_data": true,
+            "incomplete_secondary_data": false,
             "missing_fields": [
                 "pos_overall",
                 "pos_category",
@@ -3918,11 +3899,9 @@
             },
             "prize_scope": null,
             "race_series_slug": "castelsardo-trail",
-            "incomplete_core_data": true,
+            "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_overall",
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "6:35",

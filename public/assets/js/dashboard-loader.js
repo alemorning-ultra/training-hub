@@ -2,14 +2,14 @@ function ComputeDataCompleteness(rec) {
     const eff = rec.effort_type;
     const missing = [];
     let core_missing = false;
-    if (eff !== "dnf" && eff !== "dns" && eff !== "non_competitive") {
+    if (eff !== "dnf" && eff !== "dns" && rec.event_format !== "non_competitive" && eff !== "non_competitive") {
         ["actual_km", "best_time_str", "avg_pace", "pos_overall"].forEach(function (k) {
             if (rec[k] === null || rec[k] === undefined || rec[k] === "") { missing.push(k); core_missing = true; }
         });
         ["pos_category", "elevation_d_plus_m", "avg_hr_bpm"].forEach(function (k) {
             if (rec[k] === null || rec[k] === undefined || rec[k] === "") { missing.push(k); }
         });
-    } else if (eff === "dnf" || eff === "non_competitive") {
+    } else if (eff === "dnf" || rec.event_format === "non_competitive" || eff === "non_competitive") {
         ["actual_km", "best_time_str", "elevation_d_plus_m", "avg_hr_bpm"].forEach(function (k) {
             if (rec[k] === null || rec[k] === undefined || rec[k] === "") { missing.push(k); }
         });

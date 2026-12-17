@@ -152,6 +152,24 @@ function FormatPlanDateItalian(iso_date) {
     return day + " " + month_name + " " + parts[0];
 }
 
+function ResolveCategoryBadgeMeta(raw_label) {
+    const cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.category_badges) || {};
+    const upper_label = String(raw_label || "").toUpperCase();
+    const rules = Array.isArray(cfg.rules) ? cfg.rules : [];
+    for (let i = 0; i < rules.length; i++) {
+        if (rules[i].match && upper_label.indexOf(String(rules[i].match).toUpperCase()) !== -1) {
+            return {
+                badge_cls: rules[i].badge_class || cfg.default_class || "badge-default",
+                target_href: rules[i].href || cfg.default_href || "#section-strength"
+            };
+        }
+    }
+    return {
+        badge_cls: cfg.default_class || "badge-default",
+        target_href: cfg.default_href || "#section-strength"
+    };
+}
+
 function FormatCategoryBadges(raw_text) {
     if (!raw_text || raw_text === "—" || raw_text === "&mdash;" || raw_text === "-") {
         return "&mdash;";
@@ -163,56 +181,9 @@ function FormatCategoryBadges(raw_text) {
         if (!label) {
             continue;
         }
-        const upper_label = label.toUpperCase();
-        let badge_cls = "badge-default";
-        let target_href = "#section-strength";
-
-        if (upper_label.indexOf("GYM-A1") !== -1) {
-            badge_cls = "badge-gym";
-            target_href = "#routine-0";
-        } else if (upper_label.indexOf("GYM-B1") !== -1) {
-            badge_cls = "badge-gym";
-            target_href = "#routine-1";
-        } else if (upper_label.indexOf("GYM-B2") !== -1) {
-            badge_cls = "badge-gym";
-            target_href = "#routine-2";
-        } else if (upper_label.indexOf("RIPIEGO ANCA") !== -1) {
-            badge_cls = "badge-mob";
-            target_href = "#ex-ripiego-anca";
-        } else if (upper_label.indexOf("RIPIEGO GAMBE") !== -1) {
-            badge_cls = "badge-mob";
-            target_href = "#ex-ripiego-gambe";
-        } else if (upper_label.indexOf("RIPIEGO UPPER 1") !== -1) {
-            badge_cls = "badge-upper";
-            target_href = "#ex-ripiego-upper-1";
-        } else if (upper_label.indexOf("RIPIEGO UPPER 2") !== -1) {
-            badge_cls = "badge-upper";
-            target_href = "#ex-ripiego-upper-2";
-        } else if (upper_label.indexOf("RIPIEGO UPPER") !== -1) {
-            badge_cls = "badge-upper";
-            target_href = "#ex-ripiego-upper-1";
-        } else if (upper_label.indexOf("RIPIEGO") !== -1) {
-            badge_cls = "badge-mob";
-            target_href = "#routine-5";
-        } else if (upper_label.indexOf("ANKLE") !== -1) {
-            badge_cls = "badge-ankle";
-            target_href = "#ex-ankle-pro";
-        } else if (upper_label.indexOf("CORE") !== -1) {
-            badge_cls = "badge-core";
-            target_href = "#ex-core-10";
-        } else if (upper_label.indexOf("MOB") !== -1) {
-            badge_cls = "badge-mob";
-            target_href = "#ex-mob-10";
-        } else if (upper_label.indexOf("UPPER") !== -1) {
-            badge_cls = "badge-upper";
-            if (upper_label.indexOf("UPPER 2") !== -1) {
-                target_href = "#ex-upper-2";
-            } else {
-                target_href = "#ex-upper-1";
-            }
-        } else if (upper_label.indexOf("GYM") !== -1) {
-            badge_cls = "badge-gym";
-        }
+        const meta = ResolveCategoryBadgeMeta(label);
+        const badge_cls = meta.badge_cls;
+        const target_href = meta.target_href;
 
         if (label.indexOf("RIPIEGO_") !== -1) {
             const parts = label.split(/(RIPIEGO_[A-Z0-9_]+)/g);
@@ -366,13 +337,7 @@ function RenderNutritionSection(nutrition_data, schedule_data) {
                     (table.note ? '<p style="margin:5px 0 0 0; font-size:8.3pt; color:var(--muted);">' + table.note + "</p>" : "") +
                 "</div>";
         } else if (table.days) {
-            const meal_cols = [
-                { label: "Colazione", width: "18%" },
-                { label: "Metà Mattina", width: "16%" },
-                { label: "Pranzo", width: "20%" },
-                { label: "Merenda", width: "14%" },
-                { label: "Cena", width: "22%" }
-            ];
+            const meal_cols = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.nutrition_meal_columns) || [];
             let rows_html = "";
             for (let d_idx = 0; d_idx < table.days.length; d_idx++) {
                 const day = table.days[d_idx];
@@ -580,15 +545,12 @@ function DetectTodayStrengthAnchor(schedule_data) {
                 const gym_txt = (day.gym || "").toUpperCase();
                 const mob_txt = (day.mobility || "").toUpperCase();
 
-                if (gym_txt.indexOf("GYM-A1") !== -1) return "#routine-0";
-                if (gym_txt.indexOf("GYM-B1") !== -1) return "#routine-1";
-                if (gym_txt.indexOf("GYM-B2") !== -1) return "#routine-2";
-                if (gym_txt.indexOf("ANKLE") !== -1) return "#ex-ankle-pro";
-
-                if (mob_txt.indexOf("UPPER 2") !== -1) return "#ex-upper-2";
-                if (mob_txt.indexOf("UPPER 1") !== -1) return "#ex-upper-1";
-                if (mob_txt.indexOf("MOB") !== -1) return "#ex-mob-10";
-                if (mob_txt.indexOf("CORE") !== -1) return "#ex-core-10";
+                const badge_cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.category_badges) || {};
+                const order = Array.isArray(badge_cfg.today_anchor_order) ? badge_cfg.today_anchor_order : [];
+                const combined = gym_txt + " | " + mob_txt;
+                for (let o = 0; o < order.length; o++) {
+                    if (combined.indexOf(order[o]) !== -1) return ResolveCategoryBadgeMeta(order[o]).target_href;
+                }
 
                 return "#section-strength";
             }

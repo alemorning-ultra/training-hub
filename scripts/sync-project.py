@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -27,6 +28,8 @@ def build_ui_js(cfg):
         "rules_modal",
         "race_enum_labels",
         "effort_model",
+        "category_badges",
+        "nutrition_meal_columns",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = """window.TrainingHubUI = {
@@ -283,10 +286,24 @@ def normalize_races_histories(check_only=False, effort_model=None):
             elif "event_format" not in r:
                 r["event_format"] = "competitive"
             effort = r.get("effort_type") or ""
-            check_keys = ["pos_overall", "pos_category", "best_time_str", "avg_pace", "elevation_d_plus_m", "avg_hr_bpm"]
-            r["missing_fields"] = [k for k in check_keys if r.get(k) is None]
-            r["incomplete_core_data"] = any(k in r["missing_fields"] for k in ("pos_overall", "best_time_str"))
-            r["incomplete_secondary_data"] = any(k in r["missing_fields"] for k in ("pos_category", "elevation_d_plus_m", "avg_hr_bpm"))
+            ev_fmt = r.get("event_format") or "competitive"
+            missing = []
+            core_missing = False
+            if effort not in ("dnf", "dns") and ev_fmt != "non_competitive":
+                for k in ("actual_km", "best_time_str", "avg_pace", "pos_overall"):
+                    if r.get(k) in (None, ""):
+                        missing.append(k)
+                        core_missing = True
+                for k in ("pos_category", "elevation_d_plus_m", "avg_hr_bpm"):
+                    if r.get(k) in (None, ""):
+                        missing.append(k)
+            elif effort == "dnf" or ev_fmt == "non_competitive":
+                for k in ("actual_km", "best_time_str", "elevation_d_plus_m", "avg_hr_bpm"):
+                    if r.get(k) in (None, ""):
+                        missing.append(k)
+            r["missing_fields"] = missing
+            r["incomplete_core_data"] = core_missing
+            r["incomplete_secondary_data"] = (not core_missing) and bool(missing)
         if effort_model:
             apply_effort_trend(races, parsed_dates, effort_model)
             apply_series_comparison(races, parsed_dates, effort_model)
@@ -301,20 +318,44 @@ def normalize_races_histories(check_only=False, effort_model=None):
                 f.write(out)
 
 def check_runtime_abstraction():
-    idx_path = os.path.join("public", "data", "athletes", "index.json")
+    athletes_dir = os.path.join("public", "data", "athletes")
+    idx_path = os.path.join(athletes_dir, "index.json")
     forbidden = []
     if os.path.isfile(idx_path):
         with open(idx_path, "r", encoding="utf-8-sig") as f:
             idx_data = json.load(f)
-        forbidden.extend(a["id"] for a in idx_data.get("athletes", []) if a.get("id"))
-    js_dir = os.path.join("public", "assets", "js")
-    for name in sorted(os.listdir(js_dir)):
-        if not name.endswith(".js") or name == "ui-config.js":
+        for item in idx_data.get("athletes", []):
+            aid = item.get("id")
+            if not aid:
+                continue
+            forbidden.append(aid)
+            prof_path = os.path.join(athletes_dir, aid, "profile.json")
+            if os.path.isfile(prof_path):
+                prof = json.load(open(prof_path, "r", encoding="utf-8-sig"))
+                for pl in prof.get("plans", []):
+                    if pl.get("plan_id"):
+                        forbidden.append(pl["plan_id"])
+                for grp_vals in (prof.get("supplements") or {}).values():
+                    for entry in (grp_vals or []):
+                        head = re.split(r"\s*[\(,:]", str(entry), maxsplit=1)[0].strip()
+                        if len(head) >= 5:
+                            forbidden.append(head)
+    forbidden = sorted(set(forbidden))
+    targets = [os.path.join("public", "index.html"), os.path.join("public", "plan.html")]
+    for sub in ("js", "css"):
+        folder = os.path.join("public", "assets", sub)
+        for name in sorted(os.listdir(folder)):
+            if name != "ui-config.js" and name.endswith((".js", ".css")):
+                targets.append(os.path.join(folder, name))
+    for fp in targets:
+        if not os.path.isfile(fp):
             continue
-        txt = open(os.path.join(js_dir, name), "r", encoding="utf-8-sig").read()
+        txt = open(fp, "r", encoding="utf-8-sig").read()
+        if fp.endswith(".js") and shutil.which("node"):
+            subprocess.run(["node", "--check", fp], check=True)
         for token in forbidden:
-            if re.search(rf'["\']{re.escape(token)}["\']', txt, flags=re.I):
-                raise SystemExit(f"Violazione astrazione: token atleta '{token}' in {name}")
+            if re.search(rf'["\'][^"\']*\b{re.escape(token)}\b[^"\']*["\']', txt, flags=re.I):
+                raise SystemExit(f"Violazione astrazione: token '{token}' in {fp}")
 
 def main():
     check_only = "--check" in sys.argv

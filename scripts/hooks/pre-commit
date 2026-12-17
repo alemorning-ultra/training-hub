@@ -1,5 +1,5 @@
 #!/bin/sh
-STAGED_JSONS=$(git diff --cached --name-only --diff-filter=ACM | grep '^data/athletes/.*\.json$')
+STAGED_JSONS=$(git diff --cached --name-only --diff-filter=ACM | grep '^public/data/athletes/.*\.json$')
 
 if [ -n "$STAGED_JSONS" ]; then
     echo "[pre-commit] Sincronizzazione automatica YouTube Shorts sui JSON modificati..."
@@ -8,6 +8,5 @@ if [ -n "$STAGED_JSONS" ]; then
         git add "$FILE"
     done
 fi
-exit 0
 python3 scripts/sync-project.py || py scripts/sync-project.py
 git add public/assets/js/ui-config.js public/index.html public/plan.html docs/dev-context-manifest.json

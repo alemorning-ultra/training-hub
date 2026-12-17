@@ -155,7 +155,120 @@ window.TRAINING_HUB_UI = {
             "extreme_sky": 1.32
         },
         "series_max_km_delta_ratio": 0.15
-    }
+    },
+    "category_badges": {
+        "default_class": "badge-default",
+        "default_href": "#section-strength",
+        "rules": [
+            {
+                "match": "GYM-A1",
+                "badge_class": "badge-gym",
+                "href": "#routine-0"
+            },
+            {
+                "match": "GYM-B1",
+                "badge_class": "badge-gym",
+                "href": "#routine-1"
+            },
+            {
+                "match": "GYM-B2",
+                "badge_class": "badge-gym",
+                "href": "#routine-2"
+            },
+            {
+                "match": "RIPIEGO ANCA",
+                "badge_class": "badge-mob",
+                "href": "#ex-ripiego-anca"
+            },
+            {
+                "match": "RIPIEGO GAMBE",
+                "badge_class": "badge-mob",
+                "href": "#ex-ripiego-gambe"
+            },
+            {
+                "match": "RIPIEGO UPPER 1",
+                "badge_class": "badge-upper",
+                "href": "#ex-ripiego-upper-1"
+            },
+            {
+                "match": "RIPIEGO UPPER 2",
+                "badge_class": "badge-upper",
+                "href": "#ex-ripiego-upper-2"
+            },
+            {
+                "match": "RIPIEGO UPPER",
+                "badge_class": "badge-upper",
+                "href": "#ex-ripiego-upper-1"
+            },
+            {
+                "match": "RIPIEGO",
+                "badge_class": "badge-mob",
+                "href": "#routine-4"
+            },
+            {
+                "match": "ANKLE",
+                "badge_class": "badge-ankle",
+                "href": "#ex-ankle-pro"
+            },
+            {
+                "match": "CORE",
+                "badge_class": "badge-core",
+                "href": "#ex-core-10"
+            },
+            {
+                "match": "MOB",
+                "badge_class": "badge-mob",
+                "href": "#ex-mob-10"
+            },
+            {
+                "match": "UPPER 2",
+                "badge_class": "badge-upper",
+                "href": "#ex-upper-2"
+            },
+            {
+                "match": "UPPER",
+                "badge_class": "badge-upper",
+                "href": "#ex-upper-1"
+            },
+            {
+                "match": "GYM",
+                "badge_class": "badge-gym",
+                "href": "#section-strength"
+            }
+        ],
+        "today_anchor_order": [
+            "GYM-A1",
+            "GYM-B1",
+            "GYM-B2",
+            "ANKLE",
+            "UPPER 2",
+            "UPPER",
+            "MOB",
+            "CORE"
+        ]
+    },
+    "nutrition_meal_columns": [
+        {
+            "label": "Colazione",
+            "width": "18%"
+        },
+        {
+            "label": "Metà Mattina",
+            "width": "16%"
+        },
+        {
+            "label": "Pranzo",
+            "width": "20%"
+        },
+        {
+            "label": "Merenda",
+            "width": "14%"
+        },
+        {
+            "label": "Cena",
+            "width": "22%"
+        }
+    ]
 };
 
 window.TrainingHubUI = {
