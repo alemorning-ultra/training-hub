@@ -3145,7 +3145,11 @@
                 22,
                 26
             ],
-            "caffeine_doses_100mg": 2
+            "caffeine_doses_100mg": 2,
+            "carb_flasks": 1,
+            "dry_backup_flasks": 2,
+            "water_flasks": 1,
+            "food_portions": 0
         }
     }
 }

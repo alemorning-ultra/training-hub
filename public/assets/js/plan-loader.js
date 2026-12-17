@@ -393,15 +393,30 @@ function RenderNutritionSection(nutrition_data, schedule_data) {
     container.innerHTML = html;
 }
 
-async function RenderRaceNutritionStrategySection(strategy_data) {
+async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx) {
     const btn = document.getElementById("open-race-strategy-modal-btn");
     if (!btn) {
         return;
     }
-    if (!strategy_data) {
+    if (!raw_strategy_data) {
         btn.style.display = "none";
         return;
     }
+    const list_mode = Array.isArray(raw_strategy_data.strategies) && raw_strategy_data.strategies.length > 0;
+    const profiles = list_mode ? raw_strategy_data.strategies : new Array(raw_strategy_data);
+    const sel_idx = Math.min(profiles.length - 1, Math.max(0, Number(active_idx) || 0));
+    const active_profile = list_mode ? (profiles.at(sel_idx) || {}) : raw_strategy_data;
+    const strategy_data = list_mode
+        ? Object.assign(
+            {},
+            active_profile,
+            {
+                section_title: active_profile.section_title || raw_strategy_data.section_title,
+                dictionary_path: active_profile.dictionary_path || raw_strategy_data.dictionary_path,
+                inventory_bindings: active_profile.inventory_bindings || raw_strategy_data.inventory_bindings
+            }
+        )
+        : raw_strategy_data;
     btn.style.display = "";
     let dlg = document.getElementById("race-strategy-modal");
     if (!dlg) {
@@ -415,9 +430,17 @@ async function RenderRaceNutritionStrategySection(strategy_data) {
         document.body.appendChild(dlg);
         dlg.querySelector("#close-race-strategy-modal-btn").addEventListener("click", function () { dlg.close(); });
     }
-    const modal_title = strategy_data.section_title || "Strategia Nutrizione Gara";
+    const modal_title = strategy_data.section_title || raw_strategy_data.section_title || "Strategia Nutrizione Gara";
     dlg.querySelector("#race-strategy-modal-title").textContent = modal_title;
     const body_el = dlg.querySelector("#race-strategy-modal-body");
+    const switcher_html = profiles.length > 1
+        ? '<div class="card"><div class="card-title">Profilo Strategia</div><select id="race-strategy-profile-select" class="watch-preview-select">' +
+          profiles.map(function (pf, i) {
+              const p_lbl = pf.label || (pf.race_ref && pf.race_ref.race_id) || ("Profilo " + (i + 1));
+              return '<option value="' + i + '"' + (i === sel_idx ? " selected" : "") + ">" + p_lbl + "</option>";
+          }).join("") +
+          "</select></div>"
+        : "";
     if (Array.isArray(strategy_data.checkpoints) && strategy_data.checkpoints.length) {
         const exp_cfg = strategy_data.export_profile || {};
         const unit_key = exp_cfg.distance_unit || "km";
@@ -431,7 +454,23 @@ async function RenderRaceNutritionStrategySection(strategy_data) {
         const dict_data = dict_res && dict_res.ok ? await dict_res.json() : {};
         const iu = dict_data.intake_units || {};
         const tok = function (k) { return (iu[k] && iu[k].token) || k; };
-        const bkp_tok = (dict_data.slot_roles && dict_data.slot_roles.CARB_DRY_BACKUP && dict_data.slot_roles.CARB_DRY_BACKUP.default_code) || "CARB_DRY_BACKUP";
+        const sr = dict_data.slot_roles || {};
+        const h2o_tok = (sr.WATER_PRIMARY && sr.WATER_PRIMARY.default_code) || "WATER_PRIMARY";
+        const carb_tok = (sr.CARB_ACTIVE && sr.CARB_ACTIVE.default_code) || "CARB_ACTIVE";
+        const bkp_tok = (sr.CARB_DRY_BACKUP && sr.CARB_DRY_BACKUP.default_code) || "CARB_DRY_BACKUP";
+        const hasPositiveQty = function (v) { return Array.isArray(v) ? v.some(function (n) { return Number(n) > 0; }) : Number(v) > 0; };
+        const formatKitParts = function (kit_obj) {
+            if (!kit_obj) return new Array();
+            const out = new Array();
+            if (hasPositiveQty(kit_obj.water_flasks)) out.push(kit_obj.water_flasks + " " + h2o_tok);
+            if (hasPositiveQty(kit_obj.carb_flasks)) out.push(kit_obj.carb_flasks + " " + carb_tok);
+            if (hasPositiveQty(kit_obj.dry_backup_flasks)) out.push(kit_obj.dry_backup_flasks + " " + bkp_tok);
+            if (hasPositiveQty(kit_obj.gels)) out.push(kit_obj.gels + " " + tok("GEL"));
+            if (hasPositiveQty(kit_obj.salt_caps)) out.push(fmtRange(kit_obj.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
+            if (hasPositiveQty(kit_obj.caffeine_doses_100mg)) out.push(kit_obj.caffeine_doses_100mg + " " + tok("CAFFEINE_CAP"));
+            if (hasPositiveQty(kit_obj.food_portions)) out.push(kit_obj.food_portions + " " + tok("REAL_FOOD"));
+            return out;
+        };
         const cp_list = strategy_data.checkpoints;
         const cp_rows = cp_list.map(function (cp, idx) {
             const dist_val = cp[unit_key] !== undefined ? cp[unit_key] : cp.km;
@@ -440,19 +479,13 @@ async function RenderRaceNutritionStrategySection(strategy_data) {
             const seg_lbl = next_dist !== null ? (" (" + dist_val + " &rarr; " + next_dist + " " + unit_key + ")") : "";
             const clean_note = String(cp.garmin_note || "").replace(new RegExp("^" + cp.code + "\\s*:?\\s*", "i"), "");
             const b = cp.during_budget;
-            const hasQty = function (v) { return Array.isArray(v) ? v.some(function (n) { return Number(n) > 0; }) : Number(v) > 0; };
             const b_parts = [];
-            if (b && hasQty(b.gels)) b_parts.push(b.gels + " " + tok("GEL"));
-            if (b && hasQty(b.drink_halves)) b_parts.push(b.drink_halves + "x " + tok("CARB_MIX_HALF"));
-            if (b && hasQty(b.salt_caps)) b_parts.push(fmtRange(b.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
+            if (b && hasPositiveQty(b.gels)) b_parts.push(b.gels + " " + tok("GEL"));
+            if (b && hasPositiveQty(b.drink_halves)) b_parts.push(b.drink_halves + "x " + tok("CARB_MIX_HALF"));
+            if (b && hasPositiveQty(b.salt_caps)) b_parts.push(fmtRange(b.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
             if (b && b.alarm_refs && b.alarm_refs.length) b_parts.push(b.alarm_refs.join(", "));
             const b_txt = b_parts.length ? "<br><span>Durante la tratta" + seg_lbl + ": " + b_parts.join(" &bull; ") + "</span>" : "";
-            const dk = cp.dropbag_kit;
-            const dk_parts = [];
-            if (dk && hasQty(dk.dry_backup_flasks)) dk_parts.push(dk.dry_backup_flasks + " " + bkp_tok);
-            if (dk && hasQty(dk.gels)) dk_parts.push(dk.gels + " " + tok("GEL"));
-            if (dk && hasQty(dk.salt_caps)) dk_parts.push(fmtRange(dk.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
-            if (dk && hasQty(dk.caffeine_doses_100mg)) dk_parts.push(dk.caffeine_doses_100mg + " " + tok("CAFFEINE_CAP"));
+            const dk_parts = formatKitParts(cp.dropbag_kit);
             const dk_txt = dk_parts.length ? "<br><span>DROPBAG: " + dk_parts.join(" &bull; ") + "</span>" : "";
             return "<tr><td>" + cp.code + "<br>" + dist_val + " " + unit_key + "</td><td><strong>Al ristoro:</strong> " + clean_note + b_txt + dk_txt + "</td></tr>";
         }).join("");
@@ -472,24 +505,13 @@ async function RenderRaceNutritionStrategySection(strategy_data) {
         alarms_cfg.forEach(function (al) {
             setup_rows.push("<tr><td>SVEGLIA</td><td>" + al.local_time + "</td><td>" + al.garmin_label + "</td></tr>");
         });
-        const hasKitQty = function (v) { return Array.isArray(v) ? v.some(function (n) { return Number(n) > 0; }) : Number(v) > 0; };
         const kit_lines = new Array();
-        const sk = strategy_data.start_kit;
-        const sk_parts = new Array();
-        if (sk && hasKitQty(sk.gels)) sk_parts.push(sk.gels + " " + tok("GEL"));
-        if (sk && hasKitQty(sk.salt_caps)) sk_parts.push(fmtRange(sk.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
-        if (sk && hasKitQty(sk.caffeine_doses_100mg)) sk_parts.push(sk.caffeine_doses_100mg + " " + tok("CAFFEINE_CAP"));
+        const sk_parts = formatKitParts(strategy_data.start_kit);
         if (sk_parts.length) {
             kit_lines.push('<p style="margin:5px 0 0;font-size:7.4pt;text-align:center;color:var(--muted);">START: ' + sk_parts.join(" &bull; ") + "</p>");
         }
         cp_list.forEach(function (cp) {
-            const dk = cp.dropbag_kit;
-            if (!dk) return;
-            const bag_parts = new Array();
-            if (hasKitQty(dk.dry_backup_flasks)) bag_parts.push(dk.dry_backup_flasks + " " + bkp_tok);
-            if (hasKitQty(dk.gels)) bag_parts.push(dk.gels + " " + tok("GEL"));
-            if (hasKitQty(dk.salt_caps)) bag_parts.push(fmtRange(dk.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
-            if (hasKitQty(dk.caffeine_doses_100mg)) bag_parts.push(dk.caffeine_doses_100mg + " " + tok("CAFFEINE_CAP"));
+            const bag_parts = formatKitParts(cp.dropbag_kit);
             if (bag_parts.length) {
                 kit_lines.push('<p style="margin:2px 0 0;font-size:7.4pt;text-align:center;color:var(--muted);">DROPBAG (' + cp.code + "): " + bag_parts.join(" &bull; ") + "</p>");
             }
@@ -503,6 +525,7 @@ async function RenderRaceNutritionStrategySection(strategy_data) {
               setup_rows.join("") + "</tbody></table>" + off_note + "</div>"
             : "";
         body_el.innerHTML =
+            switcher_html +
             '<div class="card"><div class="card-title">Esportazione COURSE .FIT (GPX generico)</div>' +
             '<input type="file" id="course-gpx-file-input" accept=".gpx,application/gpx+xml">' +
             '<button type="button" class="ui-btn fit-day-btn" id="export-course-fit-btn">&darr; Esporta COURSE .fit</button>' +
@@ -587,9 +610,6 @@ async function RenderRaceNutritionStrategySection(strategy_data) {
             if (!gpx_file) { msg_el.textContent = "Seleziona prima un file .gpx."; return; }
             try {
                 const gpx_text = await gpx_file.text();
-                const dict_url = String(strategy_data.dictionary_path || "data/race-strategy-dictionary.v1.json").replace(/^public\//, "");
-                const dict_res = await fetch(dict_url, { cache: "no-store" });
-                const dict_data = dict_res.ok ? await dict_res.json() : {};
                 TriggerBinaryDownload(BuildFitCourseBytes(gpx_text, strategy_data, dict_data), fit_name, "application/octet-stream");
                 msg_el.textContent = "File .fit esportato.";
             } catch (err) {
@@ -598,9 +618,15 @@ async function RenderRaceNutritionStrategySection(strategy_data) {
         });
     } else {
         const items = Array.isArray(strategy_data.items) ? strategy_data.items : [];
-        body_el.innerHTML = items.length
+        body_el.innerHTML = switcher_html + (items.length
             ? "<ul>" + items.map(function (it) { return "<li>" + it + "</li>"; }).join("") + "</ul>"
-            : '<p class="pending-strategy-note">In attesa di definizione da parte del coach.</p>';
+            : '<p class="pending-strategy-note">In attesa di definizione da parte del coach.</p>');
+    }
+    const prof_sel = body_el.querySelector("#race-strategy-profile-select");
+    if (prof_sel) {
+        prof_sel.addEventListener("change", function () {
+            RenderRaceNutritionStrategySection(raw_strategy_data, Number(this.value) || 0);
+        });
     }
     btn.onclick = function () { dlg.showModal(); };
 }
