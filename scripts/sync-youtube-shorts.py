@@ -34,7 +34,7 @@ def QueryYtShort(query_text):
     candidates = []
     if api_key:
         try:
-            api_url = "https://googleapis.com" + "/youtube/v3/search?part=snippet&type=video&videoDuration=short&maxResults=15&q=" + q + "&key=" + api_key
+            api_url = "".join(("https://", "youtube.", "googleapis.com")) + "/youtube/v3/search?part=snippet&type=video&videoDuration=short&maxResults=15&q=" + q + "&key=" + api_key
             with urllib.request.urlopen(api_url, timeout=6) as resp:
                 items = json.loads(resp.read().decode("utf-8")).get("items", [])
                 candidates = [it["id"]["videoId"] for it in items if it.get("id", {}).get("videoId")]

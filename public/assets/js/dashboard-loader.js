@@ -1,18 +1,15 @@
 function ComputeDataCompleteness(rec) {
+    const cr = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.completeness_rules) || {};
+    const exempt = new Set(cr.exempt_efforts || []);
     const eff = rec.effort_type;
     const missing = [];
     let core_missing = false;
-    if (eff !== "dnf" && eff !== "dns" && rec.event_format !== "non_competitive" && eff !== "non_competitive") {
-        ["actual_km", "best_time_str", "avg_pace", "pos_overall"].forEach(function (k) {
-            if (rec[k] === null || rec[k] === undefined || rec[k] === "") { missing.push(k); core_missing = true; }
-        });
-        ["pos_category", "elevation_d_plus_m", "avg_hr_bpm"].forEach(function (k) {
-            if (rec[k] === null || rec[k] === undefined || rec[k] === "") { missing.push(k); }
-        });
-    } else if (eff === "dnf" || rec.event_format === "non_competitive" || eff === "non_competitive") {
-        ["actual_km", "best_time_str", "elevation_d_plus_m", "avg_hr_bpm"].forEach(function (k) {
-            if (rec[k] === null || rec[k] === undefined || rec[k] === "") { missing.push(k); }
-        });
+    const is_blank = function (v) { return v === null || v === undefined || v === ''; };
+    if (!exempt.has(eff) && rec.event_format !== 'non_competitive' && eff !== 'non_competitive') {
+        (cr.core_fields || []).forEach(function (k) { if (is_blank(rec[k])) { missing.push(k); core_missing = true; } });
+        (cr.secondary_fields || []).forEach(function (k) { if (is_blank(rec[k])) missing.push(k); });
+    } else if (eff === 'dnf' || rec.event_format === 'non_competitive' || eff === 'non_competitive') {
+        (cr.partial_fields || []).forEach(function (k) { if (is_blank(rec[k])) missing.push(k); });
     }
     rec.incomplete_core_data = core_missing;
     rec.incomplete_secondary_data = !core_missing && missing.length > 0;
@@ -25,7 +22,7 @@ function CleanRaceTitle(raw_name) {
     return String(raw_name)
         .replace(/\s*\b\d+(?:[.,]\d+)?\s*(?:km|k)\b/gi, "")
         .replace(/\s{2,}/g, " ")
-        .replace(/^[\s\-??]+|[\s\-??]+$/g, "");
+        .replace(/^[\s\-\u2013\u2014]+|[\s\-\u2013\u2014]+$/g, "");
 }
 
 window.OnRaceSearchChange = function OnRaceSearchChange() {
@@ -72,22 +69,7 @@ const DEFAULT_SEASON_YEAR = "all";
 
 let current_profile_data = null;
 
-function FormatItalianDate(iso_date) {
-    if (!iso_date) {
-        return "";
-    }
-    const parts = iso_date.split("-");
-    if (parts.length !== 3) {
-        return iso_date;
-    }
-    const months = [
-        "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
-        "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"
-    ];
-    const day = parseInt(parts[2], 10);
-    const month_name = months[parseInt(parts[1], 10) - 1] || parts[1];
-    return day + " " + month_name + " " + parts[0];
-}
+function FormatItalianDate(iso_date) { return window.TrainingHubUI ? window.TrainingHubUI.FormatItalianDate(iso_date) : String(iso_date || ""); }
 
 async function PopulateAthleteSelector() {
     const athlete_select = document.getElementById("athlete-select");

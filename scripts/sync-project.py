@@ -30,9 +30,18 @@ def build_ui_js(cfg):
         "effort_model",
         "category_badges",
         "nutrition_meal_columns",
+        "reminder_defaults",
+        "completeness_rules",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = """window.TrainingHubUI = {
+    FormatItalianDate: function (iso_date) {
+        if (!iso_date) return '';
+        const p = String(iso_date).split('-');
+        if (p.length !== 3) return String(iso_date);
+        const m = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+        return parseInt(p[2], 10) + ' ' + (m[parseInt(p[1], 10) - 1] || p[1]) + ' ' + p[0];
+    },
     IsCoachOnlyBlock: function (block) {
         if (!block) return false;
         if (block.audience === "coach") return true;
@@ -254,7 +263,7 @@ def apply_series_comparison(races, parsed_dates, model):
             r["series_delta_pct"] = round(((eff_pace - p_pace) / p_pace) * 100.0, 2)
         by_slug.setdefault(slug, []).append((cur_d, float(km), eff_pace))
 
-def normalize_races_histories(check_only=False, effort_model=None):
+def normalize_races_histories(check_only=False, effort_model=None, completeness_rules=None):
     athletes_root = os.path.join("public", "data", "athletes")
     if not os.path.isdir(athletes_root):
         return
@@ -289,16 +298,18 @@ def normalize_races_histories(check_only=False, effort_model=None):
             ev_fmt = r.get("event_format") or "competitive"
             missing = []
             core_missing = False
-            if effort not in ("dnf", "dns") and ev_fmt != "non_competitive":
-                for k in ("actual_km", "best_time_str", "avg_pace", "pos_overall"):
+            cr = completeness_rules or {}
+            exempt = set(cr.get("exempt_efforts", ("dnf", "dns", "pacer_duty")))
+            if effort not in exempt and ev_fmt != "non_competitive":
+                for k in cr.get("core_fields", ("actual_km", "best_time_str", "avg_pace", "pos_overall")):
                     if r.get(k) in (None, ""):
                         missing.append(k)
                         core_missing = True
-                for k in ("pos_category", "elevation_d_plus_m", "avg_hr_bpm"):
+                for k in cr.get("secondary_fields", ("pos_category", "elevation_d_plus_m", "avg_hr_bpm")):
                     if r.get(k) in (None, ""):
                         missing.append(k)
             elif effort == "dnf" or ev_fmt == "non_competitive":
-                for k in ("actual_km", "best_time_str", "elevation_d_plus_m", "avg_hr_bpm"):
+                for k in cr.get("partial_fields", ("actual_km", "best_time_str", "elevation_d_plus_m", "avg_hr_bpm")):
                     if r.get(k) in (None, ""):
                         missing.append(k)
             r["missing_fields"] = missing
@@ -363,7 +374,7 @@ def main():
     check_runtime_abstraction()
     with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
-    normalize_races_histories(check_only=check_only, effort_model=cfg.get("effort_model"))
+    normalize_races_histories(check_only=check_only, effort_model=cfg.get("effort_model"), completeness_rules=cfg.get("completeness_rules"))
     ver = cfg["version"]
     expected_js = build_ui_js(cfg)
     cur_js = open(UI_JS_PATH, "r", encoding="utf-8-sig").read() if os.path.isfile(UI_JS_PATH) else ""

@@ -2509,11 +2509,8 @@
             "prize_scope": null,
             "race_series_slug": "alghero",
             "incomplete_core_data": false,
-            "incomplete_secondary_data": true,
-            "missing_fields": [
-                "elevation_d_plus_m",
-                "avg_hr_bpm"
-            ],
+            "incomplete_secondary_data": false,
+            "missing_fields": [],
             "trend_threshold_pace": "3:54",
             "relative_effort_index": 0.841,
             "series_prev_date": null,
@@ -3863,13 +3860,9 @@
                 "races_last_14d": 1,
                 "races_last_30d": 3
             },
-            "incomplete_core_data": true,
+            "incomplete_core_data": false,
             "incomplete_secondary_data": false,
-            "missing_fields": [
-                "pos_overall",
-                "pos_category",
-                "avg_hr_bpm"
-            ],
+            "missing_fields": [],
             "trend_threshold_pace": "5:39",
             "relative_effort_index": 0.531,
             "series_prev_date": null,
@@ -4004,10 +3997,8 @@
             "prize_scope": null,
             "race_series_slug": "cagliari-respira",
             "incomplete_core_data": false,
-            "incomplete_secondary_data": true,
-            "missing_fields": [
-                "avg_hr_bpm"
-            ],
+            "incomplete_secondary_data": false,
+            "missing_fields": [],
             "trend_threshold_pace": "4:26",
             "relative_effort_index": 0.939,
             "series_prev_date": null,

@@ -269,5 +269,32 @@
             "label": "Cena",
             "width": "22%"
         }
-    ]
+    ],
+    "reminder_defaults": {
+        "blood_test_label": "controllo ematico programmato"
+    },
+    "completeness_rules": {
+        "exempt_efforts": [
+            "dnf",
+            "dns",
+            "pacer_duty"
+        ],
+        "core_fields": [
+            "actual_km",
+            "best_time_str",
+            "avg_pace",
+            "pos_overall"
+        ],
+        "secondary_fields": [
+            "pos_category",
+            "elevation_d_plus_m",
+            "avg_hr_bpm"
+        ],
+        "partial_fields": [
+            "actual_km",
+            "best_time_str",
+            "elevation_d_plus_m",
+            "avg_hr_bpm"
+        ]
+    }
 }

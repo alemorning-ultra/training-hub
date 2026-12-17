@@ -37,7 +37,8 @@
             {
                 "date": "2027-02-03",
                 "status": "scheduled",
-                "notes": "Scarico muscolare 48-60h su Lun 1 e Mar 2 Feb"
+                "notes": "Scarico muscolare 48-60h su Lun 1 e Mar 2 Feb",
+                "label": "prelievo ematico di controllo (ore 7:30)"
             }
         ],
         "iron_rules": [
@@ -211,6 +212,16 @@
             "caffeine_mg": 0,
             "shelf_life_after_opening": "1 giorno",
             "id": "sis_beta_fuel_drink"
+        },
+        {
+            "id": "enervit_salt_caps",
+            "product": "Enervit Salt Caps",
+            "format": "capsula (confezione 120 capsule = 60 dosi da 2 capsule)",
+            "ean": "8007640984754",
+            "cho_g": 0,
+            "kcal": 0,
+            "sodium_mg": 150,
+            "caffeine_mg": 0
         }
     ]
 }

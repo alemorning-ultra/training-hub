@@ -230,7 +230,7 @@
                     "<strong>Venerdì 5 Marzo (24h pre-gara — Vigilia — ~3.200–3.500 kcal):</strong> <em>Colaz:</em> Pane bianco tostato 130g, crudo sgrassato 60g (o budino prot. 200g), 1 banana matura + 30g miele/marm. | <em>Metà Matt:</em> 3–4 fette biscottate classiche con 25g marm. + 200 ml succo frutta | <em>Pranzo:</em> Riso bianco 150g + olio EVO 1,5c, merluzzo/pollo 180g, 100g pane bianco | <em>Merenda:</em> 1 banana matura + 4 fette biscottate con 25g miele/marm. | <em>Cena:</em> Pasta semola 150g (olio EVO 1,5c + grana 20g), pollo/pesce bianco 150g + 100g pane bianco (zero verdure fibrose) | <em>Idratazione:</em> +500–750 ml acqua con elettroliti fino a 2h prima di dormire.",
                     "<strong>Colazione Gara (Sabato 6 Marzo — 2,5–3h prima del via):</strong> Pane bianco tostato 100–120g con 30g miele/marmellata + 1 banana matura + caffè (se tollerato) + 500 ml acqua con elettroliti."
                 ],
-                "note": "<strong>Riepilogo Integrazione Gara (100K):</strong> Target 65–80 g carboidrati/ora (maltodestrine:fruttosio 1:0.8 o 2:1), 500–800 mg sodio/ora (2 Enervit Salt Caps ogni 45–60' con acqua), idratazione 500–650 ml/ora."
+                "note": "<strong>Riepilogo Integrazione Gara (100K):</strong> Target 60–75 g carboidrati/ora (maltodestrine:fruttosio 1:0.8), 3 Enervit Salt Caps ogni 60' (450 mg Na/h + ristori salati verso 500–800 mg Na/h), micro-sorsi acqua semplice da F_H2O."
             }
         ],
         "meal_supplements": {
@@ -1673,7 +1673,24 @@
                         "shoe": "NB Rebel v5",
                         "gym": "ANKLE-PRO",
                         "mobility": "Core 10'",
-                        "iso_date": "2027-02-03"
+                        "iso_date": "2027-02-03",
+                        "workout_spec": {
+                            "title": "S08-Mer 10km corsa facile",
+                            "label": "Corsa facile z2",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "10km",
+                                    "duration_type": "distance",
+                                    "duration_m": 10000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "4:45",
+                                    "pace_max_km": "4:55"
+                                }
+                            ],
+                            "notes": "(Pom. post-prelievo)"
+                        }
                     },
                     {
                         "date": "Gio 4 Feb",
@@ -2517,7 +2534,7 @@
             "unit_to_product": {
                 "GEL": "sis_beta_fuel_gel",
                 "CARB_MIX_HALF": "sis_beta_fuel_drink",
-                "ELECTROLYTE_CAP": "Enervit Salt Caps",
+                "ELECTROLYTE_CAP": "enervit_salt_caps",
                 "CAFFEINE_CAP": null
             },
             "pending_purchase": [

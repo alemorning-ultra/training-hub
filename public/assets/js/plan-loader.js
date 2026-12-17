@@ -21,7 +21,7 @@ function FormatStepSummary(st) {
 
 function FormatWorkoutSpecHtml(spec) {
     if (!spec) return "";
-    const mod_badge = spec.variant_tag ? '<span style="background:#dc2626;color:#fff;font-size:6.8pt;padding:1px 4px;border-radius:3px;margin-right:4px;">[' + spec.variant_tag + ']</span>' : "";
+    const mod_badge = spec.variant_tag ? '<span class="workout-mod-badge">[' + spec.variant_tag + ']</span>' : "";
     const title_part = spec.label ? "<strong>" + spec.label + ":</strong> " : "";
     const steps_txt = (spec.steps || []).map(FormatStepSummary).join(" + ");
     const notes_txt = spec.notes ? " " + spec.notes : "";
@@ -135,22 +135,7 @@ function GetExerciseAnchorId(ex_obj, seen_groups) {
     return "";
 }
 
-function FormatPlanDateItalian(iso_date) {
-    if (!iso_date) {
-        return "";
-    }
-    const parts = iso_date.split("-");
-    if (parts.length !== 3) {
-        return iso_date;
-    }
-    const months = [
-        "Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno",
-        "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"
-    ];
-    const day = parseInt(parts[2], 10);
-    const month_name = months[parseInt(parts[1], 10) - 1] || parts[1];
-    return day + " " + month_name + " " + parts[0];
-}
+function FormatPlanDateItalian(iso_date) { return window.TrainingHubUI ? window.TrainingHubUI.FormatItalianDate(iso_date) : String(iso_date || ""); }
 
 function ResolveCategoryBadgeMeta(raw_label) {
     const cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.category_badges) || {};
@@ -286,8 +271,9 @@ function DetectActiveDietTableName(schedule_data) {
     for (let w = 0; w < schedule_data.weeks.length; w++) {
         const wk = schedule_data.weeks[w];
         for (let d = 0; d < wk.days.length; d++) {
+            const today_iso_str = now_date.getFullYear() + "-" + String(now_date.getMonth() + 1).padStart(2, "0") + "-" + String(now_date.getDate()).padStart(2, "0");
             const parsed_d = ParseItalianDayRowDate(wk.days[d].date, wk.header);
-            if (parsed_d && parsed_d.getTime() === today_ms) {
+            if (wk.days[d].iso_date === today_iso_str || (parsed_d && parsed_d.getTime() === today_ms)) {
                 const tag = wk.diet_tag || "Tabella A";
                 if (tag.indexOf("Tabella C") !== -1 && (today_wd.indexOf("gioved") !== -1 || today_wd.indexOf("venerd") !== -1)) {
                     return "Tabella C";
@@ -348,7 +334,7 @@ function RenderNutritionSection(nutrition_data, schedule_data) {
                     row_id = ' id="today-diet"';
                     has_diet_anchor = true;
                 }
-                const today_badge = is_today_diet ? ' <span style="background:#c2410c; color:#ffffff; font-size:7pt; padding:1px 5px; border-radius:3px; margin-left:4px; vertical-align:middle;">OGGI</span>' : "";
+                const today_badge = is_today_diet ? ' <span class="schedule-today-badge">OGGI</span>' : "";
 
                 if (day.full_row_text) {
                     rows_html += "<tr" + row_id + row_style + "><td><strong>" + day.day + "</strong>" + today_badge + '</td><td colspan="5">' + day.full_row_text + "</td></tr>";
@@ -445,7 +431,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
         const exp_cfg = strategy_data.export_profile || {};
         const unit_key = exp_cfg.distance_unit || "km";
         const fit_name = exp_cfg.course_fit_filename || "course.fit";
-        const fmtRange = function (v) {
+        const FormatRange = function (v) {
             if (Array.isArray(v)) return v[0] === v[1] ? String(v[0]) : (v[0] + "-" + v[1]);
             return String(v !== undefined && v !== null ? v : 0);
         };
@@ -458,17 +444,17 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
         const h2o_tok = (sr.WATER_PRIMARY && sr.WATER_PRIMARY.default_code) || "WATER_PRIMARY";
         const carb_tok = (sr.CARB_ACTIVE && sr.CARB_ACTIVE.default_code) || "CARB_ACTIVE";
         const bkp_tok = (sr.CARB_DRY_BACKUP && sr.CARB_DRY_BACKUP.default_code) || "CARB_DRY_BACKUP";
-        const hasPositiveQty = function (v) { return Array.isArray(v) ? v.some(function (n) { return Number(n) > 0; }) : Number(v) > 0; };
-        const formatKitParts = function (kit_obj) {
+        const HasPositiveQty = function (v) { return Array.isArray(v) ? v.some(function (n) { return Number(n) > 0; }) : Number(v) > 0; };
+        const FormatKitParts = function (kit_obj) {
             if (!kit_obj) return new Array();
             const out = new Array();
-            if (hasPositiveQty(kit_obj.water_flasks)) out.push(kit_obj.water_flasks + " " + h2o_tok);
-            if (hasPositiveQty(kit_obj.carb_flasks)) out.push(kit_obj.carb_flasks + " " + carb_tok);
-            if (hasPositiveQty(kit_obj.dry_backup_flasks)) out.push(kit_obj.dry_backup_flasks + " " + bkp_tok);
-            if (hasPositiveQty(kit_obj.gels)) out.push(kit_obj.gels + " " + tok("GEL"));
-            if (hasPositiveQty(kit_obj.salt_caps)) out.push(fmtRange(kit_obj.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
-            if (hasPositiveQty(kit_obj.caffeine_doses_100mg)) out.push(kit_obj.caffeine_doses_100mg + " " + tok("CAFFEINE_CAP"));
-            if (hasPositiveQty(kit_obj.food_portions)) out.push(kit_obj.food_portions + " " + tok("REAL_FOOD"));
+            if (HasPositiveQty(kit_obj.water_flasks)) out.push(kit_obj.water_flasks + " " + h2o_tok);
+            if (HasPositiveQty(kit_obj.carb_flasks)) out.push(kit_obj.carb_flasks + " " + carb_tok);
+            if (HasPositiveQty(kit_obj.dry_backup_flasks)) out.push(kit_obj.dry_backup_flasks + " " + bkp_tok);
+            if (HasPositiveQty(kit_obj.gels)) out.push(kit_obj.gels + " " + tok("GEL"));
+            if (HasPositiveQty(kit_obj.salt_caps)) out.push(FormatRange(kit_obj.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
+            if (HasPositiveQty(kit_obj.caffeine_doses_100mg)) out.push(kit_obj.caffeine_doses_100mg + " " + tok("CAFFEINE_CAP"));
+            if (HasPositiveQty(kit_obj.food_portions)) out.push(kit_obj.food_portions + " " + tok("REAL_FOOD"));
             return out;
         };
         const cp_list = strategy_data.checkpoints;
@@ -480,12 +466,12 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
             const clean_note = String(cp.garmin_note || "").replace(new RegExp("^" + cp.code + "\\s*:?\\s*", "i"), "");
             const b = cp.during_budget;
             const b_parts = [];
-            if (b && hasPositiveQty(b.gels)) b_parts.push(b.gels + " " + tok("GEL"));
-            if (b && hasPositiveQty(b.drink_halves)) b_parts.push(b.drink_halves + "x " + tok("CARB_MIX_HALF"));
-            if (b && hasPositiveQty(b.salt_caps)) b_parts.push(fmtRange(b.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
+            if (b && HasPositiveQty(b.gels)) b_parts.push(b.gels + " " + tok("GEL"));
+            if (b && HasPositiveQty(b.drink_halves)) b_parts.push(b.drink_halves + "x " + tok("CARB_MIX_HALF"));
+            if (b && HasPositiveQty(b.salt_caps)) b_parts.push(FormatRange(b.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
             if (b && b.alarm_refs && b.alarm_refs.length) b_parts.push(b.alarm_refs.join(", "));
             const b_txt = b_parts.length ? "<br><span>Durante la tratta" + seg_lbl + ": " + b_parts.join(" &bull; ") + "</span>" : "";
-            const dk_parts = formatKitParts(cp.dropbag_kit);
+            const dk_parts = FormatKitParts(cp.dropbag_kit);
             const dk_txt = dk_parts.length ? "<br><span>DROPBAG: " + dk_parts.join(" &bull; ") + "</span>" : "";
             return "<tr><td>" + cp.code + "<br>" + dist_val + " " + unit_key + "</td><td><strong>Al ristoro:</strong> " + clean_note + b_txt + dk_txt + "</td></tr>";
         }).join("");
@@ -506,14 +492,14 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
             setup_rows.push("<tr><td>SVEGLIA</td><td>" + al.local_time + "</td><td>" + al.garmin_label + "</td></tr>");
         });
         const kit_lines = new Array();
-        const sk_parts = formatKitParts(strategy_data.start_kit);
+        const sk_parts = FormatKitParts(strategy_data.start_kit);
         if (sk_parts.length) {
-            kit_lines.push('<p style="margin:5px 0 0;font-size:7.4pt;text-align:center;color:var(--muted);">START: ' + sk_parts.join(" &bull; ") + "</p>");
+            kit_lines.push('<p class="setup-kit-line">START: ' + sk_parts.join(" &bull; ") + "</p>");
         }
         cp_list.forEach(function (cp) {
-            const bag_parts = formatKitParts(cp.dropbag_kit);
+            const bag_parts = FormatKitParts(cp.dropbag_kit);
             if (bag_parts.length) {
-                kit_lines.push('<p style="margin:2px 0 0;font-size:7.4pt;text-align:center;color:var(--muted);">DROPBAG (' + cp.code + "): " + bag_parts.join(" &bull; ") + "</p>");
+                kit_lines.push('<p class="setup-kit-line">DROPBAG (' + cp.code + "): " + bag_parts.join(" &bull; ") + "</p>");
             }
         });
         const off_note = kit_lines.join("") + (loop_obj.disable_generic_nutrition_alerts
@@ -678,7 +664,7 @@ function RenderStrengthSection(strength_data) {
     container.innerHTML = html;
 }
 
-function RenderScheduleSection(schedule_data, meta_data) {
+function RenderScheduleSection(schedule_data, meta_data, reminders_list) {
     const container = document.getElementById("section-schedule");
     if (!container || !schedule_data) {
         return;
@@ -696,11 +682,7 @@ function RenderScheduleSection(schedule_data, meta_data) {
         const start_label = FormatPlanDateItalian(meta_data.start_date);
         const end_label = is_cyclic ? "Ciclo Continuo (Settimana Tipo)" : FormatPlanDateItalian(meta_data.end_date);
         const mode_badge = is_cyclic ? "CICLO CONTINUO" : "PREPARAZIONE FINALIZZATA";
-        period_banner =
-            '<div style="display:inline-flex; align-items:center; gap:8px; background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid #1d4ed8; color:#1e3a8a; padding:5px 10px; border-radius:4px; margin:2px 0 8px 0; font-size:8.6pt; -webkit-print-color-adjust:exact; print-color-adjust:exact;">' +
-                '<span style="background:#1d4ed8; color:#ffffff; font-size:7pt; font-weight:700; padding:2px 6px; border-radius:3px; letter-spacing:0.4px;">' + mode_badge + "</span>" +
-                "<span><strong>Finestra Temporale:</strong> " + start_label + " &rarr; " + end_label + "</span>" +
-            "</div>";
+        period_banner = '<div class="schedule-period-banner"><span class="schedule-period-badge">' + mode_badge + '</span><span><strong>Finestra Temporale:</strong> ' + start_label + " &rarr; " + end_label + "</span></div>";
     }
 
     let html =
@@ -716,13 +698,17 @@ function RenderScheduleSection(schedule_data, meta_data) {
         const fit_wk_btn = has_fit ? '<button type="button" class="no-print fit-week-btn" data-w="' + w_idx + '" title="Scarica pacchetto .FIT settimanale per Garmin Fenix 8">&darr; .FIT Settimana</button>' : "";
         html += '<div class="week-header"><div>' + week.header + (week.diet_tag ? " <span>(" + week.diet_tag + ")</span>" : "") + "</div>" + fit_wk_btn + "</div>";
 
-        if (week.warning) {
-            html +=
-                '<div style="display:flex; align-items:center; gap:8px; background:#fef2f2; border:1px solid #fecaca; border-left:4px solid #dc2626; color:#991b1b; padding:5px 10px; border-radius:4px; margin:4px 0 6px 0; font-size:8.2pt; font-weight:600; -webkit-print-color-adjust:exact; print-color-adjust:exact;">' +
-                    '<span style="background:#dc2626; color:#ffffff; font-size:6.8pt; font-weight:700; padding:2px 6px; border-radius:3px; letter-spacing:0.4px; white-space:nowrap;">ATTENZIONE</span>' +
-                    "<span>" + week.warning + "</span>" +
-                "</div>";
-        }
+        const week_dates = new Set(week.days.map(function (x) { return x.iso_date; }).filter(Boolean));
+        const week_alerts = new Array();
+        if (week.warning) week_alerts.push(week.warning);
+        (reminders_list || []).forEach(function (rem) {
+            if (rem && rem.date && week_dates.has(rem.date) && rem.text) {
+                week_alerts.push(rem.text);
+            }
+        });
+        week_alerts.forEach(function (alert_txt) {
+            html += '<div class="schedule-warning-banner"><span class="schedule-warning-badge">ATTENZIONE</span><span>' + alert_txt + "</span></div>";
+        });
 
         let rows_html = "";
         for (let d_idx = 0; d_idx < week.days.length; d_idx++) {
@@ -738,7 +724,7 @@ function RenderScheduleSection(schedule_data, meta_data) {
                 row_id_attr = ' id="today-workout"';
                 has_today_anchor = true;
             }
-            const today_tag = is_today ? ' <span style="background:#c2410c; color:#ffffff; font-size:7pt; padding:1px 5px; border-radius:3px; margin-left:4px; vertical-align:middle;">OGGI</span>' : "";
+            const today_tag = is_today ? ' <span class="schedule-today-badge">OGGI</span>' : "";
             const shoe_html = day.shoe ? " <em>(" + day.shoe + ")</em>" : "";
             const is_stopped = day.run && day.run.toUpperCase().indexOf("STOP TOTALE") !== -1;
             const run_html = (day.workout_spec && !is_stopped) ? FormatWorkoutSpecHtml(day.workout_spec) : day.run;
@@ -778,8 +764,9 @@ function DetectTodayStrengthAnchor(schedule_data) {
         const wk = schedule_data.weeks[w];
         for (let d = 0; d < wk.days.length; d++) {
             const day = wk.days[d];
+            const today_iso_str = now_date.getFullYear() + "-" + String(now_date.getMonth() + 1).padStart(2, "0") + "-" + String(now_date.getDate()).padStart(2, "0");
             const parsed_d = ParseItalianDayRowDate(day.date, wk.header);
-            if (parsed_d && parsed_d.getTime() === today_ms) {
+            if (day.iso_date === today_iso_str || (parsed_d && parsed_d.getTime() === today_ms)) {
                 const gym_txt = (day.gym || "").toUpperCase();
                 const mob_txt = (day.mobility || "").toUpperCase();
 
@@ -807,10 +794,11 @@ async function LoadTrainingPlan() {
         const idx_json = idx_res.ok ? await idx_res.json() : {};
         athlete_id = idx_json.default_athlete_id || (idx_json.athletes && idx_json.athletes[0] && idx_json.athletes[0].id) || "";
     }
+    let prof_json = null;
     if (athlete_id) {
         const prof_res = await fetch("data/athletes/" + athlete_id + "/profile.json");
         if (prof_res.ok) {
-            const prof_json = await prof_res.json();
+            prof_json = await prof_res.json();
             const ceil_raw = prof_json.training_rules && prof_json.training_rules.paces && prof_json.training_rules.paces.quality_ceiling;
             const ceil_match = ceil_raw ? String(ceil_raw).match(/(\d+:\d{2})/) : null;
             if (ceil_match && typeof ParsePaceToSeconds === "function") active_min_pace_sec = ParsePaceToSeconds(ceil_match[1]);
@@ -840,7 +828,16 @@ async function LoadTrainingPlan() {
         RenderNutritionSection(plan_data.nutrition, plan_data.schedule);
         RenderRaceNutritionStrategySection(plan_data.race_nutrition_strategy);
         RenderStrengthSection(plan_data.strength);
-        RenderScheduleSection(plan_data.schedule, plan_data.meta);
+        const merged_reminders = Array.isArray(plan_data.reminders) ? plan_data.reminders.slice() : new Array();
+        const rem_cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.reminder_defaults) || {};
+        const b_tests = (prof_json && prof_json.clinical_and_hematology && prof_json.clinical_and_hematology.blood_tests) || new Array();
+        b_tests.forEach(function (bt) {
+            if (bt && bt.status === "scheduled" && bt.date) {
+                const bt_lbl = bt.label || rem_cfg.blood_test_label || "";
+                merged_reminders.push({ date: bt.date, text: FormatPlanDateItalian(bt.date) + (bt_lbl ? ": " + bt_lbl : "") + (bt.notes ? " (" + bt.notes + ")" : "") + "." });
+            }
+        });
+        RenderScheduleSection(plan_data.schedule, plan_data.meta, merged_reminders);
 
         const footer_el = document.getElementById("plan-footer");
         if (footer_el) {

@@ -268,10 +268,44 @@ window.TRAINING_HUB_UI = {
             "label": "Cena",
             "width": "22%"
         }
-    ]
+    ],
+    "reminder_defaults": {
+        "blood_test_label": "controllo ematico programmato"
+    },
+    "completeness_rules": {
+        "exempt_efforts": [
+            "dnf",
+            "dns",
+            "pacer_duty"
+        ],
+        "core_fields": [
+            "actual_km",
+            "best_time_str",
+            "avg_pace",
+            "pos_overall"
+        ],
+        "secondary_fields": [
+            "pos_category",
+            "elevation_d_plus_m",
+            "avg_hr_bpm"
+        ],
+        "partial_fields": [
+            "actual_km",
+            "best_time_str",
+            "elevation_d_plus_m",
+            "avg_hr_bpm"
+        ]
+    }
 };
 
 window.TrainingHubUI = {
+    FormatItalianDate: function (iso_date) {
+        if (!iso_date) return '';
+        const p = String(iso_date).split('-');
+        if (p.length !== 3) return String(iso_date);
+        const m = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+        return parseInt(p[2], 10) + ' ' + (m[parseInt(p[1], 10) - 1] || p[1]) + ' ' + p[0];
+    },
     IsCoachOnlyBlock: function (block) {
         if (!block) return false;
         if (block.audience === "coach") return true;
