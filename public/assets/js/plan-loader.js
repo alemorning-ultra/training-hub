@@ -393,7 +393,7 @@ function RenderNutritionSection(nutrition_data, schedule_data) {
     container.innerHTML = html;
 }
 
-function RenderRaceNutritionStrategySection(strategy_data) {
+async function RenderRaceNutritionStrategySection(strategy_data) {
     const btn = document.getElementById("open-race-strategy-modal-btn");
     if (!btn) {
         return;
@@ -428,9 +428,46 @@ function RenderRaceNutritionStrategySection(strategy_data) {
         const alarm_rows = (strategy_data.clock_alarms || []).map(function (al) {
             return "<tr><td>" + al.local_time + "</td><td>" + al.garmin_label + "</td></tr>";
         }).join("");
-        const cp_rows = strategy_data.checkpoints.map(function (cp) {
+        const bindings = (strategy_data.inventory_bindings && strategy_data.inventory_bindings.unit_to_product) || {};
+        const bind_rows = Object.keys(bindings).map(function (k) {
+            return "<tr><td>" + k + "</td><td>" + (bindings[k] || "Da definire / acquistare") + "</td></tr>";
+        }).join("");
+        const fmtRange = function (v) {
+            if (Array.isArray(v)) return v[0] === v[1] ? String(v[0]) : (v[0] + "-" + v[1]);
+            return String(v !== undefined && v !== null ? v : 0);
+        };
+        const slot_rows = (strategy_data.loadout_slots || []).map(function (sl) {
+            return "<tr><td>" + sl.code + "</td><td>" + sl.role.replace(/_/g, " ") + " (" + sl.capacity_ml + " ml, partenza: " + sl.start_state.replace(/_/g, " ") + ")</td></tr>";
+        }).join("");
+        const dict_url = String(strategy_data.dictionary_path || "data/race-strategy-dictionary.v1.json").replace(/^public\//, "");
+        const dict_res = await fetch(dict_url, { cache: "no-store" }).catch(function () { return null; });
+        const dict_data = dict_res && dict_res.ok ? await dict_res.json() : {};
+        const iu = dict_data.intake_units || {};
+        const tok = function (k) { return (iu[k] && iu[k].token) || k; };
+        const bkp_tok = (dict_data.slot_roles && dict_data.slot_roles.CARB_DRY_BACKUP && dict_data.slot_roles.CARB_DRY_BACKUP.default_code) || "CARB_DRY_BACKUP";
+        const cp_list = strategy_data.checkpoints;
+        const cp_rows = cp_list.map(function (cp, idx) {
             const dist_val = cp[unit_key] !== undefined ? cp[unit_key] : cp.km;
-            return "<tr><td>" + cp.code + " (" + dist_val + " " + unit_key + ")</td><td><strong>" + cp.garmin_label + "</strong><br>" + cp.garmin_note + "</td></tr>";
+            const next_cp = cp_list[idx + 1];
+            const next_dist = next_cp ? (next_cp[unit_key] !== undefined ? next_cp[unit_key] : next_cp.km) : null;
+            const seg_lbl = next_dist !== null ? (" (" + dist_val + " &rarr; " + next_dist + " " + unit_key + ")") : "";
+            const clean_note = String(cp.garmin_note || "").replace(new RegExp("^" + cp.code + "\\s*:?\\s*", "i"), "");
+            const b = cp.during_budget;
+            const hasQty = function (v) { return Array.isArray(v) ? v.some(function (n) { return Number(n) > 0; }) : Number(v) > 0; };
+            const b_parts = [];
+            if (b && hasQty(b.gels)) b_parts.push(b.gels + " " + tok("GEL"));
+            if (b && hasQty(b.drink_halves)) b_parts.push(b.drink_halves + "x " + tok("CARB_MIX_HALF"));
+            if (b && hasQty(b.salt_caps)) b_parts.push(fmtRange(b.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
+            if (b && b.alarm_refs && b.alarm_refs.length) b_parts.push(b.alarm_refs.join(", "));
+            const b_txt = b_parts.length ? "<br><span>Durante la tratta" + seg_lbl + ": " + b_parts.join(" &bull; ") + "</span>" : "";
+            const dk = cp.dropbag_kit;
+            const dk_parts = [];
+            if (dk && hasQty(dk.dry_backup_flasks)) dk_parts.push(dk.dry_backup_flasks + " " + bkp_tok);
+            if (dk && hasQty(dk.gels)) dk_parts.push(dk.gels + " " + tok("GEL"));
+            if (dk && hasQty(dk.salt_caps)) dk_parts.push(fmtRange(dk.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
+            if (dk && hasQty(dk.caffeine_doses_100mg)) dk_parts.push(dk.caffeine_doses_100mg + " " + tok("CAFFEINE_CAP"));
+            const dk_txt = dk_parts.length ? "<br><span>DROPBAG: " + dk_parts.join(" &bull; ") + "</span>" : "";
+            return "<tr><td>" + cp.code + "<br>" + dist_val + " " + unit_key + "</td><td><strong>Al ristoro:</strong> " + clean_note + b_txt + dk_txt + "</td></tr>";
         }).join("");
         body_el.innerHTML =
             '<div class="card"><div class="card-title">Esportazione COURSE .FIT (GPX generico)</div>' +
@@ -438,6 +475,8 @@ function RenderRaceNutritionStrategySection(strategy_data) {
             '<input type="file" id="course-gpx-file-input" accept=".gpx,application/gpx+xml">' +
             '<button type="button" class="ui-btn fit-day-btn" id="export-course-fit-btn">&darr; Esporta COURSE .fit</button>' +
             '<div id="course-fit-export-msg" class="pending-strategy-note"></div></div>' +
+            (bind_rows ? '<div class="card"><div class="card-title">Prodotti Associati</div><table class="app-modal-table"><tbody>' + bind_rows + "</tbody></table></div>" : "") +
+            (slot_rows ? '<div class="card"><div class="card-title">Legenda Flask &amp; Assetto Partenza</div><table class="app-modal-table"><tbody>' + slot_rows + "</tbody></table></div>" : "") +
             '<div class="card"><div class="card-title">Timer Ciclici &amp; Sveglie</div><table class="app-modal-table"><tbody>' + loop_rows + alarm_rows + "</tbody></table></div>" +
             '<div class="card"><div class="card-title">Checkpoint (' + strategy_data.checkpoints.length + ')</div><table class="app-modal-table"><tbody>' + cp_rows + "</tbody></table></div>";
         body_el.querySelector("#export-course-fit-btn").addEventListener("click", async function () {
