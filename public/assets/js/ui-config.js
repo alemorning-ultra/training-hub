@@ -42,22 +42,28 @@ window.TRAINING_HUB_UI = {
             "ESAMI",
             "REGOLE SALTI"
         ],
-        "strip_intro_patterns": [],
+        "strip_intro_patterns": [
+            "Regole Cliniche & Nutrizionali"
+        ],
         "title_overrides": {},
         "supplements_sections": {
             "title": "Integrazione Attuale & Sospesa",
             "groups": [
                 {
-                    "key": "keep",
-                    "label": "Mantenuti"
+                    "keys": [
+                        "keep",
+                        "targeted"
+                    ],
+                    "label": "Attivi & Dosaggio die"
                 },
                 {
-                    "key": "targeted",
-                    "label": "Mirati"
+                    "key": "optional",
+                    "label": "Opzionali"
                 },
                 {
                     "key": "cut",
-                    "label": "Sospesi / Non necessari"
+                    "label": "Sospesi / Non necessari",
+                    "structured": false
                 }
             ],
             "target_card_title": "Regole Cliniche & Nutrizionali"

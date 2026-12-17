@@ -23,6 +23,8 @@ th { font: 700 7pt var(--mono); letter-spacing: 0.1em; text-transform: uppercase
 .plan-badge-compound .badge-main-link { color: inherit; text-decoration: none; }
 .plan-badge-compound .badge-sub-link { text-decoration: underline; margin-left: 4px; }
 td:has(> a.yt-btn) { text-align: center; vertical-align: middle; }
+.meal-supp-line { white-space: nowrap; }
+.rules-supp-item { margin-bottom: 6px; }
 a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: center; padding: 4px 8px; font: 700 6.8pt/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .fit-day-btn { display: block; width: fit-content; margin: 8px 0 2px; }
 /* 2. Schermo */
@@ -68,6 +70,8 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
     td { border: none; padding: 4px 0; background: transparent; }
     td:first-child { border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 4px; }
     td:empty, td.empty-dash-cell { display: none; }
+    td[data-meal-label] { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; }
+    td[data-meal-label]::before { content: attr(data-meal-label); display: block; font: 700 6.8pt var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
 }
 
 .rules-modal {

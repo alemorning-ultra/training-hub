@@ -129,22 +129,23 @@
     ],
     "supplements": {
         "keep": [
-            "Enervit Salt Caps (lunghi >60-75' e rulli: 500-800mg Na/h)",
-            "Omega-3 Fish Oil"
+            "Omega-3 Fish Oil (1 dose die ai pasti con grassi)"
         ],
         "targeted": [
-            "Vitamina C 1000mg (ai pasti con ferro/ossalati Mar/Ven)",
-            "Vitamina D3 (colecalciferolo in perle/gocce oleose con grassi + Omega-3 | Amazon.it: cercare 'Vitamina D3 softgel/gocce', es. IBSA, Swisse, WeightWorld, Gloryfeel)",
-            "Acido Folico / L-Metilfolato (singolo senza B12 | Amazon.it: cercare 'Acido Folico' o 'Metilfolato', es. WeightWorld, Bandini Pharma, Jamieson, LongLife Folic; verificare assenza di B12)"
+            "Vitamina C 1000 mg vit4ever Time Release (1 cpr die Mar/Ven)",
+            "Vitamina D3 Gloryfeel gocce oleose MCT (1 goccia / 1.000 UI die)",
+            "Acido Folico LongLife Folic 400 mcg senza B12 (1 cpr die)",
+            "Enervit Salt Caps (solo lunghi >60-75' e rulli: 500-800 mg Na/h)"
         ],
         "optional": [
-            "Ashwagandha (solo picchi Gen-Feb se cala il sonno)"
+            "True Nature Bio Ashwagandha, polvere di radice non titolata (2+2 cps die da etichetta; solo picchi Gen-Feb se cala il sonno)"
         ],
         "cut": [
             "EAA",
             "Vitamina B Complex",
             "NAC 600",
-            "Spirulina"
+            "Spirulina",
+            "Ferrograd (sospeso finché riserve marziali nella norma)"
         ]
     },
     "plans": [

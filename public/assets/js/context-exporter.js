@@ -107,7 +107,7 @@ async function ExportPlanContext(athlete_id, season_year, race_slug, plan_data) 
         recent_daily_logs: (plan_data.daily_logs || []).slice(-7)
     };
 
-    const slug_prefix = athlete_id === "alemorning" ? "ale-morning" : athlete_id;
+    const slug_prefix = athlete_id;
     TriggerJsonFileDownload(payload, slug_prefix + "-plan-context-" + now_parts.file_date + ".json");
 }
 
@@ -151,6 +151,6 @@ async function ExportDevContext(athlete_id) {
         races_history: races_data
     };
 
-    const slug_prefix = athlete_id === "alemorning" ? "ale-morning" : athlete_id;
+    const slug_prefix = athlete_id;
     TriggerJsonFileDownload(payload, slug_prefix + "-dev-context-" + now_parts.file_date + ".json");
 }

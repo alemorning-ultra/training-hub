@@ -390,14 +390,28 @@ function RenderNutritionSection(nutrition_data, schedule_data) {
                 if (day.full_row_text) {
                     rows_html += "<tr" + row_id + row_style + "><td><strong>" + day.day + "</strong>" + today_badge + '</td><td colspan="5">' + day.full_row_text + "</td></tr>";
                 } else {
+                    const meal_cfg = nutrition_data.meal_supplements || {};
+                    const fmt = function (txt, col_idx) {
+                        const raw = txt || "&mdash;";
+                        const by_col = (meal_cfg.by_col && meal_cfg.by_col[String(col_idx)]) || [];
+                        const tags = by_col.slice();
+                        (meal_cfg.pattern_rules || []).forEach(function (rule) {
+                            if (rule.pattern && rule.label && new RegExp(rule.pattern, "i").test(raw)) {
+                                tags.unshift(rule.label);
+                            }
+                        });
+                        return raw + tags.map(function (lb) {
+                            return '<div class="meal-supp-line"><strong>' + lb + "</strong></div>";
+                        }).join("");
+                    };
                     rows_html +=
                         "<tr" + row_id + row_style + ">" +
                             "<td><strong>" + day.day + "</strong>" + today_badge + "</td>" +
-                            "<td>" + (day.breakfast || "&mdash;") + "</td>" +
-                            "<td>" + (day.mid_morning || "&mdash;") + "</td>" +
-                            "<td>" + (day.lunch || "&mdash;") + "</td>" +
-                            "<td>" + (day.snack || "&mdash;") + "</td>" +
-                            "<td>" + (day.dinner || "&mdash;") + "</td>" +
+                            '<td data-meal-label="Colazione">' + fmt(day.breakfast, 1) + "</td>" +
+                            '<td data-meal-label="Metà Mattina">' + fmt(day.mid_morning, 2) + "</td>" +
+                            '<td data-meal-label="Pranzo">' + fmt(day.lunch, 3) + "</td>" +
+                            '<td data-meal-label="Merenda">' + fmt(day.snack, 4) + "</td>" +
+                            '<td data-meal-label="Cena">' + fmt(day.dinner, 5) + "</td>" +
                         "</tr>";
                 }
             }
@@ -704,7 +718,9 @@ window.addEventListener("DOMContentLoaded", function () {
     LoadTrainingPlan();
 });
 (function InitRulesModalAndRenumber() {
+
     function normalizeLists(root) {
+        let rule_idx = 1;
         root.querySelectorAll("ul").forEach(function (ul) {
             const rows = Array.from(ul.children)
                 .filter(function (li) { return li.tagName === "LI"; })
@@ -712,7 +728,7 @@ window.addEventListener("DOMContentLoaded", function () {
                     const raw = li.innerHTML.trim();
                     const m = raw.match(/^<strong>([^<]+?):?<\/strong>\s*:?\s*([\s\S]+)$/i);
                     return m
-                        ? "<tr><td>" + m[1].replace(/:$/, "") + "</td><td>" + m[2] + "</td></tr>"
+                        ? "<tr><td>" + m[1].replace(/:$/, "").replace(/^Regola\s+\d+/i, function () { return "Regola " + (rule_idx++); }) + "</td><td>" + m[2] + "</td></tr>"
                         : '<tr><td colspan="2">' + raw + "</td></tr>";
                 });
             if (!rows.length) return;
@@ -780,7 +796,7 @@ window.addEventListener("DOMContentLoaded", function () {
             if (!ath) {
                 const idxRes = await fetch("data/athletes/index.json", { cache: "no-store" });
                 const idxData = idxRes.ok ? await idxRes.json() : null;
-                ath = (idxData && (idxData.default_athlete || (idxData.athletes && idxData.athletes[0] && idxData.athletes[0].id))) || "";
+                ath = (idxData && (idxData.default_athlete_id || (idxData.athletes && idxData.athletes[0] && idxData.athletes[0].id))) || "";
             }
             if (!ath) return null;
             try {
@@ -791,8 +807,22 @@ window.addEventListener("DOMContentLoaded", function () {
                 if (!sup) return null;
                 const rows = [];
                 supCfg.groups.forEach(function (g) {
-                    const list = Array.isArray(sup[g.key]) ? sup[g.key] : [];
-                    if (list.length) rows.push("<tr><td>" + g.label + "</td><td>" + list.join(" &bull; ") + "</td></tr>");
+                    const key_list = Array.isArray(g.keys) ? g.keys : [g.key];
+                    const list = [];
+                    key_list.forEach(function (k) {
+                        if (Array.isArray(sup[k])) list.push.apply(list, sup[k]);
+                    });
+                    if (list.length) {
+                        const cell_html = g.structured !== false
+                            ? list.map(function (item) {
+                                const m = String(item).match(/^([^(]+?)\s*\((.+)\)$/);
+                                return m
+                                    ? '<div class="rules-supp-item"><strong>' + m[1].trim() + "</strong><br>" + m[2].trim() + "</div>"
+                                    : '<div class="rules-supp-item">' + item + "</div>";
+                            }).join("")
+                            : list.join(" &bull; ");
+                        rows.push("<tr><td>" + g.label + "</td><td>" + cell_html + "</td></tr>");
+                    }
                 });
                 if (!rows.length) return null;
                 return rows.join("");
