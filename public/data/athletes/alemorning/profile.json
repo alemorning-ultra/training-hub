@@ -170,13 +170,13 @@
         }
     ],
     "current_status": {
-        "last_updated": "2026-12-16",
-        "current_phase": "PHASE_0_STOP_RUN (Level 2 Escalation: blocco totale gambe; step-down 7/10 con cedimento in discesa)",
+        "last_updated": "2026-12-17",
+        "current_phase": "PHASE_0_STOP_RUN (Level 2 Escalation: blocco totale gambe; step-down 7/10 con cedimento in zona profonda esterna)",
         "clinical_focus": "Stop totale corsa, rulli, GYM-A1 e RIPIEGO_ANCA. Calore dolce serale, reidratazione e stop alcolici. Step-down mattutino singolo 15-20 cm; sblocco solo con dolore <=1/10.",
         "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; Vitamina D3 + Acido Folico/Metilfolato invernale fino a prelievo 03/02/2027)",
         "pending_actions": [
-            "Mer 16 Dic: Riposo corsa + Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
-            "Gio 17 Dic: rientro corsa subordinato a step-down <=1/10 senza cedimento"
+            "Gio 17 Dic: Riposo corsa + Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
+            "Ven 18 Dic: rivalutazione step-down mattutino singolo 15-20 cm; sblocco solo con dolore <=1/10"
         ]
     },
     "clinical_gate": {

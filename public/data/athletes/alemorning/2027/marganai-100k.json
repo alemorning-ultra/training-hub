@@ -662,25 +662,11 @@
                     },
                     {
                         "date": "Gio 17 Dic",
-                        "run": "8 km collinare leggero asfalto 4:50\"-5:05\"/km eq., 150-200 m D+ (in piano se step-down >=2/10)",
-                        "shoe": "NB Rebel v5",
+                        "run": "Riposo corsa",
+                        "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10",
-                        "iso_date": "2026-12-17",
-                        "workout_spec": {
-                            "title": "S01-Gio 8 km collinare leg",
-                            "label": "",
-                            "sub_sport": "generic",
-                            "steps": [
-                                {
-                                    "type": "active",
-                                    "name": "8 km collinare leg",
-                                    "duration_type": "open",
-                                    "target_type": "open",
-                                    "label_duration": "8 km collinare leggero asfalto 4:50\"-5:05\"/km eq., 150-200 m D+ (in piano se step-down >=2/10)"
-                                }
-                            ]
-                        }
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
+                        "iso_date": "2026-12-17"
                     },
                     {
                         "date": "Ven 18 Dic",
@@ -2460,6 +2446,26 @@
             },
             "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
             "notes": "Sonno 6h28m (profondo 1h, leggero 5h3m, REM 25m, sveglio 13m; HRV 36 ms sotto range 38-62 ms, FC 52 bpm, resp 13.9 brpm, temp +0.5). Core 10' e calore serale 15 Dic eseguiti. Step-down 7/10 con cedimento in fase di discesa (area anterolaterale prossimale anca/coscia sx). Cammino in piano senza dolore; dolore profondo in area anterolaterale prossimale anca/coscia sx solo su rampe in discesa (passi corti). Assenti scatti, blocchi articolari, dolore notturno/a riposo, zoppia in piano e febbre."
+        },
+        {
+            "date": "2026-12-17",
+            "gate_status": "PHASE_0_STOP_RUN_LEVEL_2",
+            "biometrics": {
+                "pain_score": 7,
+                "giving_way": true,
+                "rpe": null,
+                "resting_hr": null,
+                "sleep_quality_1_5": 4
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": false
+            },
+            "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
+            "notes": "Sonno 7h48m (profondo 2h37m, leggero 3h34m, REM 1h37m, sveglio 18m). HRV notte 42 ms, media 7g 41 ms (Bassa), max 5m 72 ms. Step-down 7/10 con cedimento in zona profonda esterna anca sx come ieri. Piano 16 Dic applicato. Nessun dolore notturno o in camminata."
         }
     ]
 }
