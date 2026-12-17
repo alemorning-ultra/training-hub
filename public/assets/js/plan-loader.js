@@ -564,7 +564,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
             if (has_start && parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
                 const start_tod = start_dt.getHours() * 60 + start_dt.getMinutes();
                 const al_tod = parts[0] * 60 + parts[1];
-                t_m = al_tod >= start_tod ? (al_tod - start_tod) : (1440 - start_tod + al_tod);
+                t_m = (al_tod >= start_tod ? (al_tod - start_tod) : (1440 - start_tod + al_tod)) + (Math.max(0, Number(al.day_offset) || 0) * 1440);
             }
             sim_items.push({ t: t_m, prio: 0, opt: al.local_time + " SVEGLIA - " + al.garmin_label, meta: "SVEGLIA | " + al.local_time + " (+" + Math.round(t_m) + "')", label: al.garmin_label, note: "" });
         });

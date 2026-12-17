@@ -258,26 +258,31 @@ function BuildFitCourseBytes(gpx_text, strategy_data, dictionary_data) {
     const unit_key = exp.distance_unit || "km", scale = Number(unit_map[unit_key]) || 1000;
     const max_m = cps.reduce(function (mx, c) { return Math.max(mx, Number(c[unit_key] !== undefined ? c[unit_key] : c.km) || 0); }, 0) * scale || 1;
     const fit_ratio = max_m > total_m ? (total_m / max_m) : 1;
-    const wpts = Array.isArray(pts.waypoints) ? pts.waypoints : [];
+    const wpts = Array.isArray(pts.waypoints) ? pts.waypoints.map(function (w) { return Object.assign({}, w, { used: false }); }) : [];
+    const wpt_rad_m = Number(enc_cfg.waypoint_match_radius_m) || 150;
+    const rad_rad = Math.PI / 180;
+    const distM = function (a, b) {
+        const dlat = (b.lat - a.lat) * rad_rad, dlon = (b.lon - a.lon) * rad_rad;
+        const hv = Math.sin(dlat / 2) ** 2 + Math.cos(a.lat * rad_rad) * Math.cos(b.lat * rad_rad) * Math.sin(dlon / 2) ** 2;
+        return 6371000 * 2 * Math.atan2(Math.sqrt(hv), Math.sqrt(1 - hv));
+    };
+    const exact_hits = cps.map(function (cp) {
+        const code_up = String(cp.code || "").toUpperCase();
+        const lbl_up = String(cp.garmin_label || "").toUpperCase();
+        const hit = wpts.find(function (w) { return !w.used && w.name && (w.name === code_up || w.name === lbl_up); }) || null;
+        if (hit) hit.used = true;
+        return hit;
+    });
     let last_cp_ts = last_rec_ts;
     cps.forEach(function (cp, idx) {
         const raw_val = Number(cp[unit_key] !== undefined ? cp[unit_key] : cp.km) || 0;
         const tm = Math.min(total_m, raw_val * scale * fit_ratio);
-        const code_up = String(cp.code || "").toUpperCase();
-        const lbl_up = String(cp.garmin_label || "").toUpperCase();
-        const wpt_rad_m = Number(enc_cfg.waypoint_match_radius_m) || 150;
         const proj_pt = pts.find(function (p) { return p.dist_m >= tm; }) || pts[pts.length - 1];
-        const rad_rad = Math.PI / 180;
-        const distM = function (a, b) {
-            const dlat = (b.lat - a.lat) * rad_rad, dlon = (b.lon - a.lon) * rad_rad;
-            const hv = Math.sin(dlat / 2) ** 2 + Math.cos(a.lat * rad_rad) * Math.cos(b.lat * rad_rad) * Math.sin(dlon / 2) ** 2;
-            return 6371000 * 2 * Math.atan2(Math.sqrt(hv), Math.sqrt(1 - hv));
-        };
-        const wpt_hit = wpts.find(function (w) { return !w.used && w.name && (w.name === code_up || w.name === lbl_up); }) ||
+        const near_hit = exact_hits.at(idx) ? null :
             wpts.filter(function (w) { return !w.used && distM(proj_pt, w) <= wpt_rad_m; })
-                .sort(function (a, b) { return distM(proj_pt, a) - distM(proj_pt, b); }).at(0);
-        if (wpt_hit) wpt_hit.used = true;
-        const mp = wpt_hit || proj_pt;
+                .sort(function (a, b) { return distM(proj_pt, a) - distM(proj_pt, b); }).at(0) || null;
+        if (near_hit) near_hit.used = true;
+        const mp = exact_hits.at(idx) || near_hit || proj_pt;
         const cb = new ArrayBuffer(20 + lbl_max), cpv = new DataView(cb); cpv.setUint8(0, 3); cpv.setUint16(1, idx, true); cpv.setUint32(3, (last_cp_ts = Math.max(last_cp_ts + 1, base_ts + Math.round(tm))), true);
         cpv.setInt32(7, semi(mp.lat), true); cpv.setInt32(11, semi(mp.lon), true); cpv.setUint32(15, Math.round(tm * 100), true); const tp_meta = ((dictionary_data && dictionary_data.checkpoint_types) || {})[cp.type] || {}; cpv.setUint8(19, Number(tp_meta.fit_point_type) || 0);
         new Uint8Array(cb, 20, lbl_max).set(EncodeUtf8Bytes(cp.garmin_label || cp.code, lbl_max, true)); push(cb);
