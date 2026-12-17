@@ -81,7 +81,25 @@
                         "run": "10 km corsa facile Z2",
                         "shoe": "Scarpa Strada 1",
                         "gym": "&mdash;",
-                        "mobility": "&mdash;"
+                        "mobility": "&mdash;",
+                        "iso_date": "2027-01-02",
+                        "workout_spec": {
+                            "title": "S01-Mar 10km corsa facile",
+                            "label": "Corsa facile Z2",
+                            "sub_sport": "generic",
+                            "steps": [
+                                {
+                                    "type": "active",
+                                    "name": "10km",
+                                    "duration_type": "distance",
+                                    "duration_m": 10000,
+                                    "target_type": "pace",
+                                    "pace_min_km": "4:45",
+                                    "pace_max_km": "5:00"
+                                }
+                            ],
+                            "notes": ""
+                        }
                     }
                 ]
             }
@@ -90,7 +108,86 @@
     "daily_logs": [],
     "race_nutrition_strategy": {
         "section_title": "Strategia Nutrizione Gara",
+        "schema_version": "1.4.0",
+        "dictionary_version": "1.4.0",
         "status": "pending_coach_review",
-        "items": []
-    }
+        "race_ref": {
+            "race_id": "slug-gara",
+            "start_local": "2027-06-30T08:00:00+02:00",
+            "target_duration_min": [
+                240,
+                270
+            ],
+            "hourly_cho_target_g": [
+                60,
+                75
+            ],
+            "hourly_na_target_mg": [
+                500,
+                800
+            ]
+        },
+        "inventory_bindings": {
+            "source": "profile.race_fuel_inventory",
+            "read_only": true,
+            "unit_to_product": {
+                "GEL": "sample_gel_id",
+                "CARB_MIX_HALF": null,
+                "ELECTROLYTE_CAP": null,
+                "CAFFEINE_CAP": null
+            }
+        },
+        "export_profile": {
+            "course_fit_filename": "course.fit",
+            "track_name": "COURSE TRACK",
+            "fit_file_type": "COURSE",
+            "emit_message_index_on_course_points": true,
+            "require_timestamp_on_course_points": true,
+            "note_encoding": "SINGLE_MEMO_GLOB_MESG_145",
+            "note_hard_max_chars": 180,
+            "course_point_pre_alert_m": 175,
+            "distance_unit": "km"
+        },
+        "loadout_slots": [
+            {
+                "code": "F_H2O",
+                "role": "WATER_PRIMARY",
+                "capacity_ml": 500,
+                "start_state": "water"
+            },
+            {
+                "code": "F_CARB",
+                "role": "CARB_ACTIVE",
+                "capacity_ml": 500,
+                "start_state": "mixed_drink"
+            }
+        ],
+        "recurring_loop": {
+            "channel": "WATCH_RECURRING_TIMER",
+            "period_min": 60,
+            "disable_generic_nutrition_alerts": true,
+            "steps": [],
+            "native_timers": [
+                {
+                    "period_min": 60,
+                    "garmin_label": "GEL+SALT"
+                }
+            ]
+        },
+        "clock_alarms": [],
+        "start_kit": {
+            "water_flasks": 1,
+            "carb_flasks": 1,
+            "dry_backup_flasks": 0,
+            "gels": 0,
+            "salt_caps": [
+                0,
+                0
+            ],
+            "caffeine_doses_100mg": 0,
+            "food_portions": 0
+        },
+        "checkpoints": []
+    },
+    "reminders": []
 }

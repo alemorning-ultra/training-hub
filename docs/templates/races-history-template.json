@@ -35,7 +35,13 @@
                 "pos_overall",
                 "pos_category",
                 "avg_hr_bpm"
-            ]
+            ],
+            "event_format": "competitive",
+            "terrain_grade": "road",
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
+            "series_prev_date": null,
+            "series_delta_pct": null
         }
     ]
 }

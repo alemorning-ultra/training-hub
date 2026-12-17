@@ -27,7 +27,7 @@ Piattaforma modulare **100% data-driven** per la pianificazione atletica, fisiot
     |   |-- architecture-and-rules.md               # Documentazione tecnica, regole AI & protocolli operativi
     |   |-- templates/
     |       |-- ai-rules-template.md                # Template direttive comportamentali AI
-    |       |-- plan-template.json                  # Stampo JSON per nuove gare o cicli forever
+    |       |-- plan-template.json                  # Stampo JSON v1.4.0 per nuove gare o cicli forever
     |       |-- profile-template.json               # Stampo JSON per nuovi atleti
     |       |-- races-history-template.json         # Stampo JSON storico gare & dataset ML zero-PII
     |-- public/

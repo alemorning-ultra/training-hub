@@ -81,5 +81,16 @@
         "gymb1_unlocked": true,
         "recovery_deadline": null
     },
-    "race_fuel_inventory": []
+    "race_fuel_inventory": [
+        {
+            "id": "sample_gel_id",
+            "product": "Prodotto Gel Esempio",
+            "format": "gel 60 ml",
+            "cho_g": 40,
+            "ratio": "1:0.8",
+            "kcal": 158,
+            "sodium_mg": 12,
+            "caffeine_mg": 0
+        }
+    ]
 }

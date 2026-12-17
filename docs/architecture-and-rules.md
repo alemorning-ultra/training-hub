@@ -49,7 +49,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |-- templates/
     |       |-- ai-rules-template.md                # Template direttive comportamentali AI
     |       |-- plan-template.json                  # Stampo JSON per nuove gare o cicli forever
-    |       |-- profile-template.json               # Stampo JSON per nuovi atleti
+    |       |-- profile-template.json               # Stampo JSON per nuovi atleti (con race_fuel_inventory)
     |       |-- races-history-template.json         # Stampo JSON storico gare & dataset ML zero-PII
     |-- public/
 
