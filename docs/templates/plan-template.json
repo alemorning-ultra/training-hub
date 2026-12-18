@@ -189,5 +189,17 @@
         },
         "checkpoints": []
     },
-    "reminders": []
+    "reminders": [],
+    "clinical": {
+        "section_title": "1. Quadro Clinico",
+        "blocks": []
+    },
+    "nutrition": {
+        "section_title": "3. Piani Alimentari",
+        "tables": [],
+        "meal_supplements": {
+            "by_col": {},
+            "pattern_rules": []
+        }
+    }
 }

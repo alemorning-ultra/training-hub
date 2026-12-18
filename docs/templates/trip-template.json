@@ -1,0 +1,30 @@
+{
+    "schema_version": "training-hub-trip-v1",
+    "meta": {
+        "subtitle": "Sottotitolo logistico trasferta",
+        "fx_rates": {},
+        "sponsor_grant_eur_per_athlete": 0
+    },
+    "public_slots": {
+        "club_label": "Societa di appartenenza"
+    },
+    "participants": [
+        {
+            "id": "athlete_1",
+            "label": "Atleta 1"
+        }
+    ],
+    "sections": [
+        {
+            "type": "summary_grid",
+            "title": "Riepilogo Trasferta",
+            "items": [
+                {
+                    "label": "Evento",
+                    "value": "Nome evento e date"
+                }
+            ]
+        }
+    ],
+    "shared_expenses": []
+}

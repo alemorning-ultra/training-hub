@@ -3,10 +3,14 @@
     "personal_info": {
         "name": "Nome Cognome (o Alias)",
         "category": "Categoria (es. Senior / Master SM45)",
-        "club": "Societa Sportiva"
+        "club": "Societa Sportiva",
+        "age": 35,
+        "race_target_weight_kg": 68,
+        "morning_caffeine_habit": ""
     },
     "personal_bests": {
-        "10k": "00:00 (Gara)",
+        "6k_cross": "00:00 (Gara)",
+        "10k_road": "00:00 (Gara)",
         "half_marathon": "0:00:00 (Gara)",
         "trail": [
             "Gara Trail 1 (Distanza e D+)"
@@ -17,7 +21,8 @@
         "conditions": [],
         "pain_stop_threshold": "1-2/10",
         "blood_tests": [],
-        "iron_rules": []
+        "iron_rules": [],
+        "injury_history_and_load_triggers": []
     },
     "training_rules": {
         "paces": {
@@ -69,6 +74,10 @@
                 "style": "assertive",
                 "sycophancy_mode": false,
                 "strict_gates": true
+            },
+            "header_identity": {
+                "title": "Titolo Breve 2027",
+                "media": []
             }
         }
     ],
@@ -79,7 +88,8 @@
         "run_unlocked": true,
         "gyma1_unlocked": true,
         "gymb1_unlocked": true,
-        "recovery_deadline": null
+        "recovery_deadline": null,
+        "coaching_mode": "STRICT_CLINICAL_GUARD"
     },
     "race_fuel_inventory": [
         {
@@ -92,5 +102,12 @@
             "sodium_mg": 12,
             "caffeine_mg": 0
         }
-    ]
+    ],
+    "current_status": {
+        "last_updated": "YYYY-MM-DD",
+        "current_phase": "ACTIVE_CLEAR",
+        "clinical_focus": "",
+        "hematology_status": "",
+        "pending_actions": []
+    }
 }

@@ -51,6 +51,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |       |-- plan-template.json                  # Stampo JSON per nuove gare o cicli forever
     |       |-- profile-template.json               # Stampo JSON per nuovi atleti (con race_fuel_inventory)
     |       |-- races-history-template.json         # Stampo JSON storico gare & dataset ML zero-PII
+    |       |-- trip-template.json                  # Stampo JSON guida trasferta pubblica condivisibile
     |-- public/
 
     |   |-- data/project-config.json                # Config centrale multi-atleta (versione, PB, enum, modali)
@@ -208,3 +209,4 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Pulsante compatto export contesto `.brand-dev-btn` (`↓`, `28x28`, condiviso in `theme.css`) sulla stessa riga del titolo sia in `index.html` (`#download-dev-context-btn`) sia in `plan.html` (`#download-ai-context-btn`); rimosso il club tra parentesi da `#header-subtitle` in `dashboard-loader.js`.
 - Artefatti generati `public/data/training-hub-dev-context.txt` e `public/data/coach-bootstrap.json` esclusi da Git (`.gitignore`), rigenerati in locale da `sync-project.py` e in CI da `.github/workflows/deploy-pages.yml` (`python3 scripts/pack-dev-context.py`).
 - `ExportDevContext()` in `context-exporter.js`: allineato il messaggio di errore a `data/training-hub-dev-context.txt`.
+- Riallineati `docs/templates/profile-template.json` e `docs/templates/plan-template.json` e aggiunto `docs/templates/trip-template.json`.
