@@ -169,6 +169,9 @@
     .plan-top-actions .plan-nav-home { margin-right: auto; }
     .plan-top-actions .plan-nav-end { margin-left: auto; }
 
+    .brand-title { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+    .brand-dev-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; font-size: 0.85rem; line-height: 1; letter-spacing: 0; flex-shrink: 0; }
+
     .floating-bottom-bar { position: fixed; bottom: 14px; left: 0; right: 0; max-width: var(--container-max); margin: 0 auto; padding: 0 16px; display: flex; justify-content: flex-end; gap: 8px; z-index: 999; pointer-events: none; }
     .floating-bottom-bar > * { pointer-events: auto; background: var(--accent); color: var(--ink); border-color: var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55); padding: 7px 11px; font-size: 6.8pt; }
 

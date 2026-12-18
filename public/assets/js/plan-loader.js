@@ -75,12 +75,12 @@ function BindDownloadAiContextButton(athlete_id, season_year, race_slug, plan_da
                 await ExportPlanContext(athlete_id, season_year, race_slug, plan_data);
             }
             for (let k = 0; k < btns.length; k++) {
-                btns[k].textContent = "Scaricato!";
+                btns[k].textContent = "✓";
                 btns[k].classList.add("copied");
             }
             setTimeout(function () {
                 for (let k = 0; k < btns.length; k++) {
-                    btns[k].textContent = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.export_labels.plan) || "↓ Contesto Plan";
+                    btns[k].textContent = "↓";
                     btns[k].classList.remove("copied");
                 }
             }, 2200);

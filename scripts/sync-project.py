@@ -153,7 +153,7 @@ def build_ui_js(cfg):
             title_el.classList.remove("trip-title-display");
             title_el.textContent = full_t;
         }
-        const hdr = title_el.parentElement;
+        const hdr = (title_el.parentElement && title_el.parentElement.classList.contains("brand-title")) ? title_el.parentElement.parentElement : title_el.parentElement;
         if (!hdr) return;
         hdr.querySelectorAll(".trip-media-strip[data-header-identity]").forEach(function (n) { n.remove(); });
         const valid = (Array.isArray(media_items) ? media_items : []).filter(function (it) { return it && it.src; });

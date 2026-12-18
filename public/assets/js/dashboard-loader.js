@@ -495,8 +495,8 @@ function BindHistoryControls() {
             const ath_id = ath_sel ? ath_sel.value : FALLBACK_ATHLETE_ID;
             if (typeof ExportDevContext === "function") {
                 await ExportDevContext(ath_id);
-                dev_btn.textContent = "Scaricato!";
-                setTimeout(function () { dev_btn.textContent = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.export_labels.dev) || "↓ Contesto Dev"; }, 2200);
+                dev_btn.textContent = "✓";
+                setTimeout(function () { dev_btn.textContent = "↓"; }, 2200);
             }
         });
     }
