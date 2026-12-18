@@ -9,7 +9,7 @@ function FormatExportDateParts(now_date) {
     const ss = String(now_date.getSeconds()).padStart(2, "0");
     return {
         file_date: dd + "-" + mm + "-" + yyyy,
-        iso_date: yyyy + "-" + mm + "-" + dd,
+        iso_date: window.TrainingHubUI ? window.TrainingHubUI.GetLocalIsoDate(now_date) : (yyyy + "-" + mm + "-" + dd),
         iso_timestamp: yyyy + "-" + mm + "-" + dd + "T" + hh + ":" + min + ":" + ss
     };
 }
@@ -36,7 +36,12 @@ function SelectActiveScheduleWindow(weeks_list, today_iso) {
             break;
         }
     }
-    if (current_idx === -1) return weeks_list.slice(0, 3);
+    if (current_idx === -1) {
+        const last_wk = weeks_list[weeks_list.length - 1];
+        const last_days = (last_wk && last_wk.days) || [];
+        const last_iso = last_days.length ? last_days[last_days.length - 1].iso_date : "";
+        return (last_iso && today_iso > last_iso) ? weeks_list.slice(-3) : weeks_list.slice(0, 3);
+    }
     const start_idx = Math.max(0, current_idx - 1);
     const end_idx = Math.min(weeks_list.length, current_idx + 2);
     return weeks_list.slice(start_idx, end_idx);
@@ -103,11 +108,13 @@ async function ExportPlanContext(athlete_id, season_year, race_slug, plan_data) 
         clinical_protocol: plan_data.clinical || null,
         operational_protocol: plan_data.protocol || null,
         nutrition_tables: (plan_data.nutrition && plan_data.nutrition.tables) ? plan_data.nutrition.tables : [],
+        project_config: await FetchOptionalJson("data/project-config.json"),
         race_strategy_dictionary: await FetchOptionalJson("data/race-strategy-dictionary.v1.json"),
         race_nutrition_strategy: plan_data.race_nutrition_strategy || null,
         strength_routines: (plan_data.strength && plan_data.strength.routines) ? plan_data.strength.routines : [],
         active_schedule_weeks: SelectActiveScheduleWindow(all_weeks, now_parts.iso_date),
         today_schedule_row: today_summary,
+        reminders: Array.isArray(plan_data.reminders) ? plan_data.reminders : [],
         recent_daily_logs: (plan_data.daily_logs || []).slice(-7)
     };
 

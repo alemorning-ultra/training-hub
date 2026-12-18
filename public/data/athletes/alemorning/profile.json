@@ -169,6 +169,46 @@
                 "sycophancy_mode": false,
                 "strict_gates": true
             }
+        },
+        {
+            "plan_id": "sardinia-marathon",
+            "season_year": 2027,
+            "title": "Sardinia Marathon",
+            "race_date": "2027-04-11",
+            "distance_km": 42,
+            "elevation_d_plus": 300,
+            "status": "planned",
+            "file_path": "plan.html?athlete=alemorning&year=2027&race=sardinia-marathon",
+            "start_date": "2027-03-07",
+            "end_date": "2027-04-11",
+            "plan_type": "race",
+            "protocol_summary": "Bozza stagionale 2027",
+            "goal_summary": "Sardinia Marathon",
+            "coaching_profile": {
+                "style": "assertive",
+                "sycophancy_mode": false,
+                "strict_gates": true
+            }
+        },
+        {
+            "plan_id": "cape-town-85k",
+            "season_year": 2027,
+            "title": "Cape Town 85K",
+            "race_date": "2027-10-09",
+            "distance_km": 85,
+            "elevation_d_plus": 4500,
+            "status": "planned",
+            "file_path": "plan.html?athlete=alemorning&year=2027&race=cape-town-85k",
+            "start_date": "2027-04-12",
+            "end_date": "2027-10-10",
+            "plan_type": "race",
+            "protocol_summary": "Bozza stagionale 2027",
+            "goal_summary": "Cape Town 85K",
+            "coaching_profile": {
+                "style": "assertive",
+                "sycophancy_mode": false,
+                "strict_gates": true
+            }
         }
     ],
     "current_status": {

@@ -57,7 +57,7 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
     .week-header .fit-week-btn { justify-self: end; white-space: nowrap; }
     .mobile-jump-bar { display: flex; flex-wrap: nowrap; gap: 6px; padding: 10px 0; margin-bottom: 12px; border-bottom: 1px solid var(--border); overflow-x: auto; }
     .mobile-jump-bar .jump-pill { flex: 1 1 0; text-align: center; padding: 6px; font-size: 6.6pt; white-space: nowrap; }
-    .is-today-row, .is-today-row td { background: var(--surface-active); }
+    .is-today-row, .is-today-row td, .is-race-row, .is-race-row td { background: var(--surface-active); }
     h2:target, h3:target, .week-header:target, .card:target, .alert-box:target { background: var(--surface-active); border: 1px solid var(--accent); border-left: 3px solid var(--accent); }
     .floating-bottom-bar { position: fixed; bottom: 14px; left: 0; right: 0; max-width: var(--container-max); margin: 0 auto; padding: 0 16px; display: flex; justify-content: flex-end; gap: 8px; z-index: 999; pointer-events: none; }
     .floating-bottom-bar > * { pointer-events: auto; background: var(--bg); padding: 7px 10px; font-size: 6.8pt; }

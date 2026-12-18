@@ -101,6 +101,11 @@ window.TRAINING_HUB_UI = {
         "event_format": {
             "competitive": "Gara competitiva",
             "non_competitive": "Manifestazione non competitiva"
+        },
+        "plan_status": {
+            "active": "In Corso",
+            "planned": "Programmato",
+            "archived": "Archivio"
         }
     },
     "effort_model": {
@@ -295,10 +300,40 @@ window.TRAINING_HUB_UI = {
             "elevation_d_plus_m",
             "avg_hr_bpm"
         ]
+    },
+    "schedule_tokens": {
+        "stop_markers": [
+            "STOP TOTALE"
+        ],
+        "fallback_prefix": "RIPIEGO_",
+        "diet_default_table": "Tabella A",
+        "diet_secondary_table": "Tabella B",
+        "diet_carboload_table": "Tabella C",
+        "diet_carboload_weekdays": [
+            "gioved",
+            "venerd"
+        ]
     }
 };
 
 window.TrainingHubUI = {
+    GetWeekdayNameIt: function (ref_date) {
+        const d = ref_date instanceof Date ? ref_date : new Date();
+        const raw = new Intl.DateTimeFormat("it-IT", { weekday: "long" }).format(d);
+        return raw ? (raw.charAt(0).toUpperCase() + raw.slice(1)) : "";
+    },
+    GetLocalIsoDate: function (ref_date) {
+        const d = ref_date instanceof Date ? ref_date : new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    },
+    IsDateInPlanWindow: function (iso_date, meta_data) {
+        if (!meta_data || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso_date || ""))) return false;
+        if (meta_data.end_date === "forever" || meta_data.plan_type === "cyclic") return true;
+        if (meta_data.start_date && iso_date < meta_data.start_date) return false;
+        if (meta_data.end_date && iso_date > meta_data.end_date) return false;
+        return Boolean(meta_data.start_date || meta_data.end_date);
+    },
+
     FormatItalianDate: function (iso_date) {
         if (!iso_date) return '';
         const p = String(iso_date).split('-');

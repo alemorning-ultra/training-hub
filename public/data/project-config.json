@@ -102,6 +102,11 @@
         "event_format": {
             "competitive": "Gara competitiva",
             "non_competitive": "Manifestazione non competitiva"
+        },
+        "plan_status": {
+            "active": "In Corso",
+            "planned": "Programmato",
+            "archived": "Archivio"
         }
     },
     "effort_model": {
@@ -295,6 +300,19 @@
             "best_time_str",
             "elevation_d_plus_m",
             "avg_hr_bpm"
+        ]
+    },
+    "schedule_tokens": {
+        "stop_markers": [
+            "STOP TOTALE"
+        ],
+        "fallback_prefix": "RIPIEGO_",
+        "diet_default_table": "Tabella A",
+        "diet_secondary_table": "Tabella B",
+        "diet_carboload_table": "Tabella C",
+        "diet_carboload_weekdays": [
+            "gioved",
+            "venerd"
         ]
     }
 }

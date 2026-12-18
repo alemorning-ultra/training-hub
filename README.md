@@ -78,3 +78,11 @@ Per convenzioni di naming, standard di formattazione, protocolli AI e gestione d
 ## Storico Gare Multi-Atleta, Medagliere & Dataset ML
 * **Single Source of Truth:** Ogni atleta dispone del proprio file pseudonimizzato `public/data/athletes/<athlete-id>/races-history.json` (`training-hub-ml-races-v1`, zero PII).
 * **Dashboard & Filtri:** La dashboard (`public/index.html`) consente di filtrare le gare per atleta, stagione, ricerca testuale e badge KPI cliccabili (`Gare Disputate`, `Premiazioni`, `Ritiri (DNF)`), oltre a registrare nuove gare con calcolo automatico del carico cumulativo (`rolling_load`).
+- Piani 2027 (`status: "planned"`): `sardinia-marathon.json` e `cape-town-85k.json` in `public/data/athletes/<athlete-id>/2027/`.
+- Guardia finestra temporale (`GetLocalIsoDate`, `IsDateInPlanWindow` in `ui-config.js`) ed enum `plan_status` in `project-config.json`: nessun badge `OGGI` su piani futuri o conclusi.
+- Ancora fallback `Allenamenti` (`plan.html`, `plan-loader.js`): punta a `#today-workout` solo se presente nella finestra del piano, altrimenti ripiega su `#section-schedule`.
+- Configurazione `schedule_tokens` in `project-config.json`, `GetWeekdayNameIt` in `ui-config.js` e guardia `check_runtime_abstraction()` estesa a `race_fuel_inventory` e `gear_rotation`.
+- Runtime guidato da `schedule_tokens` e `race_enum_labels` (`plan-loader.js`, `dashboard-loader.js`); export `coach` (`context-exporter.js`) comprensivo di `project_config` per ripartenza AI autonoma al 100%.
+- `fallback_prefix` dinamico in `plan-loader.js`, `reminders` inclusi nell'export `coach` (`context-exporter.js`) con `iso_date` da `GetLocalIsoDate` e badge `.badge-planned` in `dashboard.css` / `dashboard-loader.js`.
+- Fix passo `FormatStepSummary` (`plan-loader.js`), classe `.is-race-row` distinta da `.is-today-row` (`training-plan.css`, `plan-loader.js`) e supporto query `?athlete=` in `dashboard-loader.js`.
+- Rimossi `\-` in `FormatStepSummary`, fallback fisso `fallback_prefix` e riferimenti dispositivo nei `title` `.FIT` (`plan-loader.js`) per portabilità multi-atleta/multi-piano da soli JSON.

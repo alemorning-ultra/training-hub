@@ -93,7 +93,9 @@ async function PopulateAthleteSelector() {
             athlete_select.appendChild(option);
         }
 
-        const default_id = index_data.default_athlete_id || (athletes_list[0] ? athletes_list[0].id : FALLBACK_ATHLETE_ID);
+        const req_id = new URLSearchParams(window.location.search).get("athlete") || "";
+        const valid_req = athletes_list.some(function (a) { return a.id === req_id; });
+        const default_id = valid_req ? req_id : (index_data.default_athlete_id || (athletes_list[0] ? athletes_list[0].id : FALLBACK_ATHLETE_ID));
         athlete_select.value = default_id;
         return default_id;
     } catch (error) {
@@ -162,10 +164,11 @@ function RenderPlansGrid(plans_list, selected_year) {
         const plan = filtered_plans[index];
         const is_forever = plan.end_date === "forever" || plan.plan_type === "cyclic";
         const is_active = plan.status === "active" || is_forever;
-        const badge_class = is_active ? "badge badge-active" : "badge badge-archive";
+        const badge_class = is_active ? "badge badge-active" : (plan.status === "planned" ? "badge badge-planned" : "badge badge-archive");
+        const st_lbl = window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("plan_status", plan.status || "archived") : (is_active ? "In Corso" : "Archivio");
         const badge_text = is_forever
             ? "Ciclico &bull; Dal " + FormatItalianDate(plan.start_date)
-            : (is_active ? "In Corso &bull; Stagione " + plan.season_year : "Archivio &bull; Stagione " + plan.season_year);
+            : (st_lbl + " &bull; Stagione " + plan.season_year);
 
         const date_range_text = is_forever
             ? "Dal " + FormatItalianDate(plan.start_date) + " &bull; Ciclo Settimanale Continuo"
@@ -463,7 +466,23 @@ function OpenRaceDetailModal(rec) {
     dlg.showModal();
 }
 
+function PopulateRaceFormEnums() {
+    const enums = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.race_enum_labels) || {};
+    const fill = function (sel_id, dict) {
+        const el = document.getElementById(sel_id);
+        if (!el || !dict) return;
+        const cur = el.value;
+        el.innerHTML = Object.entries(dict).map(function (kv) {
+            return '<option value="' + kv[0] + '">' + kv[1] + "</option>";
+        }).join("");
+        if (cur && dict[cur]) el.value = cur;
+    };
+    fill("rf-effort", enums.effort_type);
+    fill("rf-outcome", enums.outcome_category);
+}
+
 function BindHistoryControls() {
+    PopulateRaceFormEnums();
     const dev_btn = document.getElementById("download-dev-context-btn");
     if (dev_btn) {
         dev_btn.addEventListener("click", async function () {

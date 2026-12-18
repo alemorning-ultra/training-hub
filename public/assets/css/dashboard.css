@@ -45,6 +45,7 @@ footer {
 .badge, .prize-badge, .pos-badge-neutral, .dnf-badge, .dns-badge { display: inline-block; padding: 2px 7px; border-radius: var(--radius); font: 700 0.66rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .badge-active { color: var(--accent); border: 1px solid var(--accent); margin-bottom: 12px; }
 .badge-archive, .pos-badge-neutral, .dns-badge { color: var(--muted); border: 1px solid var(--border); }
+.badge-planned { color: var(--fit-text); background: var(--fit-bg); border: 1px solid var(--fit-border); margin-bottom: 12px; }
 .prize-gold, .prize-silver, .prize-bronze, .prize-other { background: var(--surface-active); color: var(--accent-hover); font-weight: 800; border: 1px solid var(--accent-hover); }
 .dnf-badge { color: var(--danger-text); border: 1px solid var(--danger-border); }
 .stat-pill { background: var(--surface); border: 1px solid var(--border); padding: 10px 12px; min-width: 0; }

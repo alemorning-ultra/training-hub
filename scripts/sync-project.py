@@ -32,9 +32,27 @@ def build_ui_js(cfg):
         "nutrition_meal_columns",
         "reminder_defaults",
         "completeness_rules",
+        "schedule_tokens",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = """window.TrainingHubUI = {
+    GetWeekdayNameIt: function (ref_date) {
+        const d = ref_date instanceof Date ? ref_date : new Date();
+        const raw = new Intl.DateTimeFormat("it-IT", { weekday: "long" }).format(d);
+        return raw ? (raw.charAt(0).toUpperCase() + raw.slice(1)) : "";
+    },
+    GetLocalIsoDate: function (ref_date) {
+        const d = ref_date instanceof Date ? ref_date : new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    },
+    IsDateInPlanWindow: function (iso_date, meta_data) {
+        if (!meta_data || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso_date || ""))) return false;
+        if (meta_data.end_date === "forever" || meta_data.plan_type === "cyclic") return true;
+        if (meta_data.start_date && iso_date < meta_data.start_date) return false;
+        if (meta_data.end_date && iso_date > meta_data.end_date) return false;
+        return Boolean(meta_data.start_date || meta_data.end_date);
+    },
+
     FormatItalianDate: function (iso_date) {
         if (!iso_date) return '';
         const p = String(iso_date).split('-');
@@ -346,6 +364,15 @@ def check_runtime_abstraction():
                 for pl in prof.get("plans", []):
                     if pl.get("plan_id"):
                         forbidden.append(pl["plan_id"])
+                for fuel in (prof.get("race_fuel_inventory") or []):
+                    for fk in ("id", "product"):
+                        fv = re.split(r"\s*\(", str(fuel.get(fk) or ""), maxsplit=1)[0].strip()
+                        if len(fv) >= 5:
+                            forbidden.append(fv)
+                for gear in (prof.get("gear_rotation") or []):
+                    gm = str(gear.get("model") or "").strip()
+                    if len(gm) >= 5:
+                        forbidden.append(gm)
                 for grp_vals in (prof.get("supplements") or {}).values():
                     for entry in (grp_vals or []):
                         head = re.split(r"\s*[\(,:]", str(entry), maxsplit=1)[0].strip()
