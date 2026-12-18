@@ -395,10 +395,21 @@ def check_runtime_abstraction():
             if re.search(rf'["\'][^"\']*\b{re.escape(token)}\b[^"\']*["\']', txt, flags=re.I):
                 raise SystemExit(f"Violazione astrazione: token '{token}' in {fp}")
 
+def check_docs_integrity():
+    required = ("trip.html", "trip-loader.js", "<race-slug>-trip.json", "<race-slug>-trip.local.json")
+    doc_p = os.path.join("docs", "architecture-and-rules.md")
+    txt = open(doc_p, "r", encoding="utf-8-sig").read()
+    for tok in required:
+        if tok not in txt:
+            raise SystemExit(f"DOCS_DRIFT: '{tok}' mancante in {doc_p}")
+    if "Esporta delta" in txt:
+        raise SystemExit(f"DOCS_DRIFT: riferimento obsoleto 'Esporta delta' in {doc_p}")
+
 def main():
     check_only = "--check" in sys.argv
     validate_all_json()
     check_runtime_abstraction()
+    check_docs_integrity()
     with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
     normalize_races_histories(check_only=check_only, effort_model=cfg.get("effort_model"), completeness_rules=cfg.get("completeness_rules"))

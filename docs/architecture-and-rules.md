@@ -68,8 +68,8 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
     |   |       |-- fit-workout-encoder.js          # Generatore binario Garmin .FIT (allenamenti & COURSE da .gpx con memo_glob)
-    |   |       |-- trip-loader.js                  # Motore guida trasferta data-driven e spese offline
     |   |       |-- plan-loader.js                  # Motore rendering piano JSON, popup Regole & Strategia Gara
+    |   |       |-- trip-loader.js                  # Motore guida trasferta data-driven e spese offline
     |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
     |   |-- data/
     |       |-- athletes/
@@ -79,6 +79,8 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |               |-- races-history.json          # Single source of truth storico gare (zero PII) & dataset ML
     |               |-- <year>/
     |                   |-- <race-slug>.json        # Piano dettagliato di preparazione gara o ciclo continuo
+    |                   |-- <race-slug>-trip.json   # Guida trasferta pubblica condivisibile (zero dati sensibili)
+    |                   |-- <race-slug>-trip.local.json # Overlay privato solo localhost (ignorato da Git)
     |-- scripts/
 
     |   |-- pack-dev-context.py                     # Generatore manifest e bundle testuali .txt (soglia 180 KB)
@@ -117,6 +119,10 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
         * *Core:* `Core 10'` (standard) oppure `Core 10' (solo Crunch corto + Plank frontale)` (durante stop gambe/anca).
         * *Upper:* `Upper 1` / `Upper 2` (standard) oppure `RIPIEGO_UPPER_1` / `RIPIEGO_UPPER_2` (solo su `OGGI` durante stop gambe).
         * *Mob & Terapia:* `MOB-10`, `Calore sera`.
+
+11. **Guide Trasferta Condivisibili (`TRIP_GUIDE_CONTRACT`):** Vista isolata `public/trip.html` + `public/assets/js/trip-loader.js` alimentata da `public/data/athletes/<athlete-id>/<year>/<race-slug>-trip.json` (pubblico, con `public_slots` generici) e overlay opzionale `<race-slug>-trip.local.json` (`overrides`, ignorato da Git e da `pack-dev-context.py`, caricato solo su `localhost`).
+    * **Tipi di sezione (`sections[].type`):** `media_strip` (nascosta se vuota), `summary_grid` (tabella `.prose-kv-table` a 2 colonne anche su mobile), `table` (con etichette `data-col-label` su mobile), `steps`, `bullets`, `template_box` e `checklist` (`scope: "personal" | "team"` in `localStorage`). Capitoli autonomi numerati `1.`, `2.`, ... con titoli privi di parentesi e auto-link `http(s)` / `mailto:`.
+    * **Spese, rimborsi ed export delta:** `meta.fx_rates`, `meta.sponsor_grant_eur_per_athlete`, `participants` e `shared_expenses` (`id`, `date`, `category`, `title`, `amount`, `currency`, `paid_by`, `split_between`, `reimbursement_status`, `funding_source`, `receipt_ref`, `visibility`). Barra `.trip-actions-grid` (`Condividi riepilogo`, `Salva dati`, `Esporta PDF`, `Azzera bozza`): l'export `training-hub-trip-update-v1` include `ai_merge_contract` ed esegue `StripPrivacyKeys` su `privacy_strip_fields`.
 
 ## 4. Direttive AI Tassative (Coach Kernel v7 & Continuita Sessione)
 
@@ -185,26 +191,5 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Anomalie dati aperte da chiudere: nessuna.
 - `EFFORT_TREND_MODEL`: i parametri del modello di sforzo senza FC (`lookback_days`, `reference_km`, `fatigue_exponent`, `d_plus_per_km_equiv`, `trail_grade_threshold_m_per_km`, `trail_terrain_factor`, `terrain_factors`, `trend_percentile`, `eligible_trend_efforts`, `detraining_steps`, `active_pain_factor`, `series_max_km_delta_ratio`, `labels`) risiedono esclusivamente in `public/data/project-config.json` (`effort_model`) e vengono applicati in modo causale (solo passato) da `apply_effort_trend` e `apply_series_comparison` in `scripts/sync-project.py`. `trend_threshold_pace` e riconvertito sul passo reale atteso del singolo percorso; `event_format` (`competitive` | `non_competitive`) e separato da `effort_type` (`competitive_max`, `training_controlled`, `pacer_duty`, `social_companion`, `dnf`, `dns`); solo le prove in `eligible_trend_efforts` completate senza dolore aggiornano il trend e il confronto serie (`series_prev_date`, `series_delta_pct`).
 - Piani 2027 (`status: "planned"`): `sardinia-marathon.json` e `cape-town-85k.json` in `public/data/athletes/<athlete-id>/2027/`.
-- Guardia finestra temporale (`GetLocalIsoDate`, `IsDateInPlanWindow` in `ui-config.js`) ed enum `plan_status` in `project-config.json`: nessun badge `OGGI` su piani futuri o conclusi.
-- Ancora fallback `Allenamenti` (`plan.html`, `plan-loader.js`): punta a `#today-workout` solo se presente nella finestra del piano, altrimenti ripiega su `#section-schedule`.
-- Configurazione `schedule_tokens` in `project-config.json`, `GetWeekdayNameIt` in `ui-config.js` e guardia `check_runtime_abstraction()` estesa a `race_fuel_inventory` e `gear_rotation`.
-- Runtime guidato da `schedule_tokens` e `race_enum_labels` (`plan-loader.js`, `dashboard-loader.js`); export `coach` (`context-exporter.js`) comprensivo di `project_config` per ripartenza AI autonoma al 100%.
-- `fallback_prefix` dinamico in `plan-loader.js`, `reminders` inclusi nell'export `coach` (`context-exporter.js`) con `iso_date` da `GetLocalIsoDate` e badge `.badge-planned` in `dashboard.css` / `dashboard-loader.js`.
-- Fix passo `FormatStepSummary` (`plan-loader.js`), classe `.is-race-row` distinta da `.is-today-row` (`training-plan.css`, `plan-loader.js`) e supporto query `?athlete=` in `dashboard-loader.js`.
-- Rimossi `\-` in `FormatStepSummary`, fallback fisso `fallback_prefix` e riferimenti dispositivo nei `title` `.FIT` (`plan-loader.js`) per portabilità multi-atleta/multi-piano da soli JSON.
-- `TRIP_GUIDE_CONTRACT`: vista `public/trip.html` + `public/assets/js/trip-loader.js` con `*-trip.json` pubblico (`public_slots`), overlay `*-trip.local.json` in `.gitignore` (solo `localhost`, escluso da `pack-dev-context.py`), checklist `personal`/`team`, spese offline-first in `localStorage` ed export `training-hub-trip-update-v1` con `ai_merge_contract`.
-- Pulsante condizionale `Guida Viaggio` (`#open-trip-guide-btn` in `plan.html`, `plan-loader.js`): visibile solo se esiste `<race-slug>-trip.json` per il piano attivo.
-- Pulsante `#open-trip-guide-btn` posizionato a destra accanto a `#plan-title` (`.plan-title-row` in `training-plan.css`) per evitare troncamenti in `.mobile-jump-bar` su mobile.
-- Header centrato con righe logiche `.sub-line` separate da `|` e padding superiore `8px` (`training-plan.css`, `plan-loader.js`, `trip-loader.js`).
-- `.plan-top-actions` con `flex-wrap: wrap` e azzeramento `margin-left` su mobile (`training-plan.css`) per impedire overflow orizzontale dei pulsanti.
-- Link cliccabili automatici (`AppendLinkedText` in `trip-loader.js`) per URL `http(s)` nelle guide trasferta.
-- Tabelle `.prose-kv-table` a 2 colonne reali anche su mobile (`training-plan.css`) e auto-linking `mailto:` + URL profondi in `AppendLinkedText` (`trip-loader.js`).
-- Etichette colonna automatiche su mobile (`data-col-label` in `trip-loader.js` e `td[data-col-label]::before` in `training-plan.css`) per rendere autoesplicative tutte le tabelle trasferta.
-- Titoli sezioni guide trasferta (`*-trip.json`): brevi e privi di note tra parentesi; unita e base di calcolo (es. totale gruppo vs quota a persona) vanno solo nelle intestazioni e celle di tabella.
-- Capitoli guide trasferta (`*-trip.json`): ogni sezione autonoma ha numerazione sequenziale intera (`1.`, `2.`, `3.`, ...), senza sottocapitoli `Na`/`Nb`.
-- Barra azioni guide trasferta (`.trip-actions-grid` 2x2 mobile / 4 colonne desktop, `Azzera bozza` per reset `localStorage`) e titolo `meta.title` privo di distanza/dislivello per squadre su distanze miste.
-- Classe `.trip-inline-link`, etichette italiane/pagatore/conversione EUR nella tabella spese (`trip-loader.js`) e `trip_html`/`trip_loader_js` in `context-exporter.js`.
-- Filtro ricorsivo effettivo `StripPrivacyKeys` su `privacy_strip_fields` in `BuildAiUpdatePayload` e guardia `try/catch` su `fetch`/`r.json()` in `trip-loader.js`.
-- Pulsanti `.trip-actions-grid` con `white-space: normal` e `min-width: 0` (`training-plan.css`) per evitare overflow del testo nelle 4 colonne.
-- Etichetta compatta `Esporta delta` in `trip.html` e `letter-spacing: 0.04em` su `.trip-actions-grid > *` (`training-plan.css`) per margine uniforme su 4 colonne.
-- Ordine operativo `.trip-actions-grid` in `trip.html`: `Condividi riepilogo`, `Salva dati`, `Esporta PDF`, `Azzera bozza`.
+- Finestra temporale (`GetLocalIsoDate`, `IsDateInPlanWindow`), `schedule_tokens`, `race_enum_labels`, `plan_status` e supporto `?athlete=` in `dashboard-loader.js`.
+- Guida trasferta (`TRIP_GUIDE_CONTRACT`, Sezione 3 punto 11) collegata da `#open-trip-guide-btn` in `plan.html` solo se esiste `<race-slug>-trip.json`.
