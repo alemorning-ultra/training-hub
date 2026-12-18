@@ -112,7 +112,7 @@ function RenderTripSections(data, slots, draft, key) {
                 im.onerror = function () { im.remove(); }; im.src = it.src; im.alt = ResolveTripSlots(it.alt || "", slots);
                 box.appendChild(im);
             });
-            root.appendChild(box);
+            const hdr = document.querySelector(".header"); (hdr && root.childNodes.length === 0 ? hdr : root).appendChild(box);
         } else { RenderExtraSec(root, sec, slots); RenderCardSec(root, sec, slots, draft, key); }
     });
 }
@@ -179,7 +179,17 @@ window.addEventListener("DOMContentLoaded", async function () {
         try { const lr = await fetch(b + "-trip.local.json", { cache: "no-store" }); if (lr.ok) Object.assign(s, (await lr.json()).overrides || {}); } catch (e) {}
     }
     const k = "trip:" + ctx.athlete + ":" + ctx.year + ":" + ctx.race, draft = LoadDraftState(k);
-    document.getElementById("trip-title").textContent = ResolveTripSlots(d.meta.title, s);
+    const t_el = document.getElementById("trip-title");
+    const full_t = ResolveTripSlots(d.meta.title, s).trim();
+    const m_t = full_t.match(/^(.*?)\s+(\d{2,4})$/);
+    t_el.textContent = "";
+    if (m_t) {
+        t_el.classList.add("trip-title-display");
+        t_el.appendChild(document.createTextNode(m_t[1] + " "));
+        t_el.appendChild(Mk("span", "title-year-outline", m_t[2].slice(-2)));
+    } else {
+        t_el.textContent = full_t;
+    }
     const sub = document.getElementById("trip-subtitle"); if (sub) { sub.innerHTML = ""; ResolveTripSlots(d.meta.subtitle || "", s).split("|").forEach(function (v) { if (v.trim()) sub.appendChild(Mk("span", "sub-line", v.trim())); }); }
     RenderTripSections(d, s, draft, k);
     RenderTripExpenses(ctx, d, s, draft, k);

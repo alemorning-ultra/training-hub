@@ -121,7 +121,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
         * *Mob & Terapia:* `MOB-10`, `Calore sera`.
 
 11. **Guide Trasferta Condivisibili (`TRIP_GUIDE_CONTRACT`):** Vista isolata `public/trip.html` + `public/assets/js/trip-loader.js` alimentata da `public/data/athletes/<athlete-id>/<year>/<race-slug>-trip.json` (pubblico, con `public_slots` generici) e overlay opzionale `<race-slug>-trip.local.json` (`overrides`, ignorato da Git e da `pack-dev-context.py`, caricato solo su `localhost`).
-    * **Tipi di sezione (`sections[].type`):** `media_strip` (nascosta se vuota), `summary_grid` (tabella `.prose-kv-table` a 2 colonne anche su mobile), `table` (con etichette `data-col-label` su mobile), `steps`, `bullets`, `template_box` e `checklist` (`scope: "personal" | "team"` in `localStorage`). Capitoli autonomi numerati `1.`, `2.`, ... con titoli privi di parentesi e auto-link `http(s)` / `mailto:`.
+    * **Tipi di sezione (`sections[].type`):** `media_strip` (nascosta se vuota; se prima sezione, agganciata centrata dentro `.header` sotto `#trip-title`), `summary_grid` (tabella `.prose-kv-table` a 2 colonne anche su mobile), `table` (con etichette `data-col-label` su mobile), `steps`, `bullets`, `template_box` e `checklist` (`scope: "personal" | "team"` in `localStorage`). Capitoli autonomi numerati `1.`, `2.`, ... con titoli privi di parentesi e auto-link `http(s)` / `mailto:`.
     * **Spese, rimborsi ed export delta:** `meta.fx_rates`, `meta.sponsor_grant_eur_per_athlete`, `participants` e `shared_expenses` (`id`, `date`, `category`, `title`, `amount`, `currency`, `paid_by`, `split_between`, `reimbursement_status`, `funding_source`, `receipt_ref`, `visibility`). Barra `.trip-actions-grid` (`Condividi riepilogo`, `Salva dati`, `Esporta PDF`, `Azzera bozza`): l'export `training-hub-trip-update-v1` include `ai_merge_contract` ed esegue `StripPrivacyKeys` su `privacy_strip_fields`.
 
 ## 4. Direttive AI Tassative (Coach Kernel v7 & Continuita Sessione)
@@ -193,3 +193,4 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Piani 2027 (`status: "planned"`): `sardinia-marathon.json` e `cape-town-85k.json` in `public/data/athletes/<athlete-id>/2027/`.
 - Finestra temporale (`GetLocalIsoDate`, `IsDateInPlanWindow`), `schedule_tokens`, `race_enum_labels`, `plan_status` e supporto `?athlete=` in `dashboard-loader.js`.
 - Guida trasferta (`TRIP_GUIDE_CONTRACT`, Sezione 3 punto 11) collegata da `#open-trip-guide-btn` in `plan.html` solo se esiste `<race-slug>-trip.json`.
+- Titolo guida trasferta con anno finale stilizzato via CSS puro (`.trip-title-display` e `.title-year-outline` in `training-plan.css` / `trip-loader.js`).

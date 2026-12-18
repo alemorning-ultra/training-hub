@@ -183,9 +183,12 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
 
 .trip-actions-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
 .trip-actions-grid > * { width: 100%; min-width: 0; margin: 0; padding: 7px 6px; letter-spacing: 0.04em; line-height: 1.25; white-space: normal; overflow-wrap: break-word; text-align: center; justify-content: center; }
-.trip-media-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; align-items: center; }
+.header:has(.trip-title-display) { padding: 8px 0 10px; margin-bottom: 10px; }
+.trip-title-display { text-transform: uppercase; letter-spacing: 0.04em; font-weight: 800; margin: 0; line-height: 1.1; }
+.title-year-outline { color: transparent; -webkit-text-stroke: 1.4px var(--text, #f4f1ea); margin-left: 2px; }
+.trip-media-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
 .trip-inline-link { color: var(--accent); }
-.trip-media-strip-img { width: 100%; max-height: 56px; object-fit: contain; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); padding: 2px; }
+.trip-media-strip-img { max-width: min(260px, 100%); max-height: 76px; width: auto; object-fit: contain; border-radius: 6px; }
 
 /* 4. Stampa A4 */
 @media print {
