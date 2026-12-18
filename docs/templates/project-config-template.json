@@ -1,0 +1,177 @@
+{
+    "schema_version": "",
+    "version": "",
+    "races_page_size": 0,
+    "pb_fields": [
+        {
+            "key": "",
+            "alt": "",
+            "label": ""
+        }
+    ],
+    "coach_only_block_titles": [
+        ""
+    ],
+    "export_labels": {
+        "dev": "",
+        "plan": ""
+    },
+    "button_selector": "",
+    "rules_modal": {
+        "title": "",
+        "include_patterns": [
+            ""
+        ],
+        "strip_intro_patterns": [
+            ""
+        ],
+        "title_overrides": {},
+        "supplements_sections": {
+            "title": "",
+            "groups": [
+                {
+                    "keys": [
+                        ""
+                    ],
+                    "label": "",
+                    "key": "",
+                    "structured": false
+                }
+            ],
+            "target_card_title": ""
+        }
+    },
+    "race_enum_labels": {
+        "effort_type": {
+            "competitive_max": "",
+            "training_controlled": "",
+            "pacer_duty": "",
+            "social_companion": "",
+            "dnf": "",
+            "dns": ""
+        },
+        "outcome_category": {
+            "completed": "",
+            "muscular_tendon_injury": "",
+            "ankle_sprain": "",
+            "hip_iliopsoas_flareup": "",
+            "iron_depletion": "",
+            "viral_gi_distress": "",
+            "mental_saturation": ""
+        },
+        "prize_scope": {
+            "overall": "",
+            "category": ""
+        },
+        "terrain_grade": {
+            "road": "",
+            "flow_trail": "",
+            "mixed_trail": "",
+            "technical_trail": "",
+            "extreme_sky": ""
+        },
+        "event_format": {
+            "competitive": "",
+            "non_competitive": ""
+        },
+        "plan_status": {
+            "active": "",
+            "planned": "",
+            "archived": ""
+        }
+    },
+    "effort_model": {
+        "lookback_days": 0,
+        "reference_km": 0.0,
+        "fatigue_exponent": 0.0,
+        "d_plus_per_km_equiv": 0.0,
+        "trail_grade_threshold_m_per_km": 0.0,
+        "trail_terrain_factor": 0.0,
+        "trend_percentile": 0.0,
+        "eligible_trend_efforts": [
+            ""
+        ],
+        "detraining_steps": [
+            {
+                "min_gap_days": 0,
+                "factor": 0.0
+            }
+        ],
+        "active_pain_factor": 0.0,
+        "labels": [
+            {
+                "min": 0.0,
+                "label": ""
+            }
+        ],
+        "terrain_factors": {
+            "road": 0.0,
+            "flow_trail": 0.0,
+            "mixed_trail": 0.0,
+            "technical_trail": 0.0,
+            "extreme_sky": 0.0
+        },
+        "series_max_km_delta_ratio": 0.0
+    },
+    "category_badges": {
+        "default_class": "",
+        "default_href": "",
+        "rules": [
+            {
+                "match": "",
+                "badge_class": "",
+                "href": ""
+            }
+        ],
+        "today_anchor_order": [
+            ""
+        ]
+    },
+    "nutrition_meal_columns": [
+        {
+            "label": "",
+            "width": ""
+        }
+    ],
+    "reminder_defaults": {
+        "blood_test_label": ""
+    },
+    "completeness_rules": {
+        "exempt_efforts": [
+            ""
+        ],
+        "core_fields": [
+            ""
+        ],
+        "secondary_fields": [
+            ""
+        ],
+        "partial_fields": [
+            ""
+        ]
+    },
+    "schedule_tokens": {
+        "stop_markers": [
+            ""
+        ],
+        "fallback_prefix": "",
+        "diet_default_table": "",
+        "diet_secondary_table": "",
+        "diet_carboload_table": "",
+        "diet_carboload_weekdays": [
+            ""
+        ]
+    },
+    "subtitle_strip_patterns": [
+        ""
+    ],
+    "trip_privacy_strip_fields": [
+        ""
+    ],
+    "repo_tree_roles": [
+        {
+            "pattern": "",
+            "role": ""
+        }
+    ]
+}

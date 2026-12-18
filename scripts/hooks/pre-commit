@@ -15,4 +15,4 @@ if [ -n "$STAGED_JSONS" ]; then
     done
 fi
 python3 scripts/sync-project.py || py scripts/sync-project.py
-git add public/assets/js/ui-config.js public/index.html public/plan.html public/trip.html docs/dev-context-manifest.json
+git add public/assets/js/ui-config.js public/index.html public/plan.html public/trip.html docs/dev-context-manifest.json docs/templates/*.json

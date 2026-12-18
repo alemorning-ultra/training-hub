@@ -18,11 +18,33 @@
     },
     "clinical_and_hematology": {
         "condition": "Nessuna nota clinica particolare",
-        "conditions": [],
         "pain_stop_threshold": "1-2/10",
-        "blood_tests": [],
-        "iron_rules": [],
-        "injury_history_and_load_triggers": []
+        "blood_tests": [
+            {
+                "date": "",
+                "status": "",
+                "notes": "",
+                "label": ""
+            }
+        ],
+        "iron_rules": [
+            ""
+        ],
+        "conditions": [
+            {
+                "title": "",
+                "status": "",
+                "notes": ""
+            }
+        ],
+        "injury_history_and_load_triggers": [
+            {
+                "date": "",
+                "event": "",
+                "diagnosis": "",
+                "root_cause": ""
+            }
+        ]
     },
     "training_rules": {
         "paces": {
@@ -32,8 +54,11 @@
             "quality_ceiling": "4:05\"-4:15\"/km"
         },
         "weekly_constraints": {
-            "running_days": 4,
+            "peak_volume_km": "",
             "gym_leg_days": "1-2 sedute/sett.",
+            "upper_body_days": "",
+            "core_daily": "",
+            "ankle_pro_days": "",
             "mobility_days": "2 sere/sett."
         },
         "fallback_rules": [
@@ -44,32 +69,37 @@
         {
             "model": "Scarpa Strada 1",
             "role": "Strada: Z2 e lavori quotidiani"
-        },
-        {
-            "model": "Scarpa Trail 1",
-            "role": "Trail: lunghi e gara"
         }
     ],
     "supplements": {
-        "keep": [],
-        "targeted": [],
-        "optional": [],
-        "cut": []
+        "keep": [
+            ""
+        ],
+        "targeted": [
+            ""
+        ],
+        "optional": [
+            ""
+        ],
+        "cut": [
+            ""
+        ]
     },
     "plans": [
         {
             "plan_id": "slug-gara-o-ciclo",
             "season_year": 2027,
             "title": "Titolo Gara o Ciclo Continuo",
-            "start_date": "2027-01-01",
-            "end_date": "2027-06-30",
-            "plan_type": "race",
+            "race_date": "",
             "distance_km": 42,
             "elevation_d_plus": 2000,
             "status": "active",
+            "file_path": "plan.html?athlete=nome-cognome-slug&year=2027&race=slug-gara-o-ciclo",
+            "start_date": "2027-01-01",
+            "end_date": "2027-06-30",
+            "plan_type": "race",
             "protocol_summary": "Descrizione sintetica protocollo",
             "goal_summary": "Obiettivo cronometrico o tecnico",
-            "file_path": "plan.html?athlete=nome-cognome-slug&year=2027&race=slug-gara-o-ciclo",
             "coaching_profile": {
                 "style": "assertive",
                 "sycophancy_mode": false,
@@ -77,30 +107,13 @@
             },
             "header_identity": {
                 "title": "Titolo Breve 2027",
-                "media": []
+                "media": [
+                    {
+                        "src": "",
+                        "alt": ""
+                    }
+                ]
             }
-        }
-    ],
-    "clinical_gate": {
-        "status": "ACTIVE_CLEAR",
-        "left_hip_stepdown_pain": 0,
-        "giving_way_active": false,
-        "run_unlocked": true,
-        "gyma1_unlocked": true,
-        "gymb1_unlocked": true,
-        "recovery_deadline": null,
-        "coaching_mode": "STRICT_CLINICAL_GUARD"
-    },
-    "race_fuel_inventory": [
-        {
-            "id": "sample_gel_id",
-            "product": "Prodotto Gel Esempio",
-            "format": "gel 60 ml",
-            "cho_g": 40,
-            "ratio": "1:0.8",
-            "kcal": 158,
-            "sodium_mg": 12,
-            "caffeine_mg": 0
         }
     ],
     "current_status": {
@@ -108,6 +121,32 @@
         "current_phase": "ACTIVE_CLEAR",
         "clinical_focus": "",
         "hematology_status": "",
-        "pending_actions": []
-    }
+        "pending_actions": [
+            ""
+        ]
+    },
+    "clinical_gate": {
+        "status": "ACTIVE_CLEAR",
+        "left_hip_stepdown_pain": 0,
+        "giving_way_active": false,
+        "run_unlocked": true,
+        "gyma1_unlocked": true,
+        "gymb1_unlocked": true,
+        "recovery_deadline": "",
+        "coaching_mode": "STRICT_CLINICAL_GUARD"
+    },
+    "race_fuel_inventory": [
+        {
+            "product": "Prodotto Gel Esempio",
+            "format": "gel 60 ml",
+            "cho_g": 40,
+            "ratio": "1:0.8",
+            "kcal": 158,
+            "sodium_mg": 12,
+            "caffeine_mg": 0,
+            "id": "sample_gel_id",
+            "shelf_life_after_opening": "",
+            "ean": ""
+        }
+    ]
 }

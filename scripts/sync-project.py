@@ -476,6 +476,103 @@ def check_docs_integrity():
     if "Esporta delta" in txt:
         raise SystemExit(f"DOCS_DRIFT: riferimento obsoleto 'Esporta delta' in {doc_p}")
 
+def placeholder_for(val):
+    if isinstance(val, bool):
+        return False
+    if isinstance(val, int):
+        return 0
+    if isinstance(val, float):
+        return 0.0
+    if isinstance(val, str):
+        return ""
+    if isinstance(val, list):
+        return [placeholder_for(val[0])] if val else []
+    if isinstance(val, dict):
+        return {k: placeholder_for(v) for k, v in val.items()}
+    return None
+
+def collect_schema_union(nodes):
+    dicts = [n for n in nodes if isinstance(n, dict)]
+    if dicts:
+        keys = []
+        for d in dicts:
+            for k in d.keys():
+                if k not in keys:
+                    keys.append(k)
+        return {k: collect_schema_union([d[k] for d in dicts if k in d]) for k in keys}
+    lists = [n for n in nodes if isinstance(n, list)]
+    if lists:
+        items = [it for lst in lists for it in lst]
+        return [collect_schema_union(items)] if items else []
+    for n in nodes:
+        if n is not None:
+            return placeholder_for(n)
+    return None
+
+def apply_schema_exact(existing_tpl, target_schema):
+    if isinstance(target_schema, dict):
+        base = existing_tpl if isinstance(existing_tpl, dict) else {}
+        return {k: apply_schema_exact(base.get(k), v) for k, v in target_schema.items()}
+    if isinstance(target_schema, list):
+        if not target_schema:
+            return []
+        base_item = existing_tpl[0] if isinstance(existing_tpl, list) and existing_tpl else None
+        return [apply_schema_exact(base_item, target_schema[0])]
+    if existing_tpl is not None and type(existing_tpl) is type(target_schema):
+        return existing_tpl
+    return target_schema
+
+def sync_templates_from_data(check_only=False):
+    ath_root = os.path.join("public", "data", "athletes")
+    tpl_dir = os.path.join("docs", "templates")
+    if not os.path.isdir(tpl_dir):
+        return
+    mapping = {
+        "profile-template.json": [],
+        "races-history-template.json": [],
+        "trip-template.json": [],
+        "plan-template.json": [],
+        "athletes-index-template.json": [os.path.join("public", "data", "athletes", "index.json")],
+    }
+    data_root = os.path.join("public", "data")
+    if os.path.isdir(data_root):
+        for name in sorted(os.listdir(data_root)):
+            if not name.endswith(".json") or name.endswith(".local.json") or name == "coach-bootstrap.json":
+                continue
+            stem = re.sub(r"\.v\d+$", "", name[:-5])
+            mapping.setdefault(f"{stem}-template.json", []).append(os.path.join(data_root, name))
+    if os.path.isdir(ath_root):
+        for cur, dirs, files in os.walk(ath_root):
+            dirs.sort()
+            for name in sorted(files):
+                if not name.endswith(".json") or name.endswith(".local.json"):
+                    continue
+                fp = os.path.join(cur, name)
+                if os.path.relpath(fp, ath_root).replace("\\", "/") == "index.json":
+                    continue
+                if name == "profile.json":
+                    mapping["profile-template.json"].append(fp)
+                elif name == "races-history.json":
+                    mapping["races-history-template.json"].append(fp)
+                elif name.endswith("-trip.json"):
+                    mapping["trip-template.json"].append(fp)
+                else:
+                    mapping["plan-template.json"].append(fp)
+    for tpl_name, src_files in mapping.items():
+        valid_srcs = [sf for sf in src_files if os.path.isfile(sf)]
+        if not valid_srcs:
+            continue
+        tpl_path = os.path.join(tpl_dir, tpl_name)
+        raw_tpl = open(tpl_path, "r", encoding="utf-8-sig").read() if os.path.isfile(tpl_path) else ""
+        existing = json.loads(raw_tpl) if raw_tpl.strip() else None
+        target_schema = collect_schema_union([json.load(open(sf, "r", encoding="utf-8-sig")) for sf in valid_srcs])
+        out = json.dumps(apply_schema_exact(existing, target_schema), ensure_ascii=False, indent=4) + "\n"
+        if raw_tpl.replace("\r\n", "\n") != out:
+            if check_only:
+                raise SystemExit(f"Template disallineato rispetto ai dati reali: {tpl_path}")
+            with open(tpl_path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(out)
+
 def main():
     check_only = "--check" in sys.argv
     validate_all_json()
@@ -484,6 +581,7 @@ def main():
     with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
     normalize_races_histories(check_only=check_only, effort_model=cfg.get("effort_model"), completeness_rules=cfg.get("completeness_rules"))
+    sync_templates_from_data(check_only=check_only)
     ver = cfg["version"]
     expected_js = build_ui_js(cfg)
     cur_js = open(UI_JS_PATH, "r", encoding="utf-8-sig").read() if os.path.isfile(UI_JS_PATH) else ""

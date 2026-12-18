@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-18T15:59:16",
-    "file_count": 39,
+    "updated_at": "2026-12-18T16:09:02",
+    "file_count": 42,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -10,8 +10,11 @@
         "README.md",
         "docs/architecture-and-rules.md",
         "docs/templates/ai-rules-template.md",
+        "docs/templates/athletes-index-template.json",
         "docs/templates/plan-template.json",
         "docs/templates/profile-template.json",
+        "docs/templates/project-config-template.json",
+        "docs/templates/race-strategy-dictionary-template.json",
         "docs/templates/races-history-template.json",
         "docs/templates/trip-template.json",
         "public/assets/css/dashboard.css",
@@ -76,12 +79,27 @@
             "role": "Template canonici JSON e direttive AI"
         },
         {
+            "path": "docs/templates/athletes-index-template.json",
+            "bundled_in_dev": true,
+            "role": "Template canonici JSON e direttive AI"
+        },
+        {
             "path": "docs/templates/plan-template.json",
             "bundled_in_dev": true,
             "role": "Template canonici JSON e direttive AI"
         },
         {
             "path": "docs/templates/profile-template.json",
+            "bundled_in_dev": true,
+            "role": "Template canonici JSON e direttive AI"
+        },
+        {
+            "path": "docs/templates/project-config-template.json",
+            "bundled_in_dev": true,
+            "role": "Template canonici JSON e direttive AI"
+        },
+        {
+            "path": "docs/templates/race-strategy-dictionary-template.json",
             "bundled_in_dev": true,
             "role": "Template canonici JSON e direttive AI"
         },

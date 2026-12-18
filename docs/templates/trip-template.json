@@ -2,11 +2,22 @@
     "schema_version": "training-hub-trip-v1",
     "meta": {
         "subtitle": "Sottotitolo logistico trasferta",
-        "fx_rates": {},
+        "fx_rates": {
+            "ZAR": 0.0,
+            "USD": 0.0
+        },
         "sponsor_grant_eur_per_athlete": 0
     },
     "public_slots": {
-        "club_label": "Societa di appartenenza"
+        "club_label": "Societa di appartenenza",
+        "club_en": "",
+        "origin_city": "",
+        "docs_status": "",
+        "passport_office": "",
+        "lost_office": "",
+        "motorizzazione": "",
+        "adapter_shop": "",
+        "flight_hub_note": ""
     },
     "participants": [
         {
@@ -21,9 +32,22 @@
             "items": [
                 {
                     "label": "Evento",
-                    "value": "Nome evento e date"
+                    "value": "Nome evento e date",
+                    "id": "",
+                    "scope": "",
+                    "placeholder": ""
                 }
-            ]
+            ],
+            "columns": [
+                ""
+            ],
+            "rows": [
+                [
+                    ""
+                ]
+            ],
+            "box_title": "",
+            "body": ""
         }
     ],
     "shared_expenses": []

@@ -13,18 +13,14 @@
                 "enabled": true,
                 "gate_mode": "performance_overload",
                 "check_triggers": [
-                    "rpe_mismatch",
-                    "hr_pace_decoupling",
-                    "sleep_recovery_score"
+                    "rpe_mismatch"
                 ],
                 "warning_signals": [
-                    "hr_drift_gt_5pct",
-                    "rpe_mismatch_2_points"
+                    "hr_drift_gt_5pct"
                 ],
                 "escalation_policy": "block_or_downgrade_before_progression",
                 "downgrade_protocol": [
-                    "level_1: cut_quality_to_z2",
-                    "level_2: drop_secondary_session"
+                    "level_1: cut_quality_to_z2"
                 ]
             },
             "enforce_invariant_directives": true
@@ -36,12 +32,52 @@
             {
                 "area": "Ritmi di Riferimento",
                 "details": "<strong>Z1:</strong> 5:10\"-5:30\"/km &bull; <strong>Z2:</strong> 4:45\"-5:00\"/km &bull; <strong>Medio:</strong> 4:20\"-4:30\"/km"
-            },
-            {
-                "area": "Scarpiera",
-                "details": "<strong>Scarpa Strada 1:</strong> lavori in piano &bull; <strong>Scarpa Trail 1:</strong> uscite su sentiero"
             }
         ]
+    },
+    "nutrition": {
+        "section_title": "3. Piani Alimentari",
+        "tables": [
+            {
+                "title": "",
+                "days": [
+                    {
+                        "day": "",
+                        "breakfast": "",
+                        "mid_morning": "",
+                        "lunch": "",
+                        "snack": "",
+                        "dinner": "",
+                        "full_row_text": ""
+                    }
+                ],
+                "type": "",
+                "intro": "",
+                "items": [
+                    ""
+                ],
+                "note": ""
+            }
+        ],
+        "meal_supplements": {
+            "by_col": {
+                "1": [
+                    ""
+                ],
+                "3": [
+                    ""
+                ],
+                "5": [
+                    ""
+                ]
+            },
+            "pattern_rules": [
+                {
+                    "pattern": "",
+                    "label": ""
+                }
+            ]
+        }
     },
     "strength": {
         "section_title": "2. Forza & Mobilita",
@@ -55,7 +91,10 @@
                         "dose": "3 &times; 8/lato (rec. 90\")",
                         "load": "Corpo libero o manubri",
                         "cues": "Ginocchio allineato al 2&deg; dito, spinta dal tallone.",
-                        "yt_id": "lG3MsPmEQQk"
+                        "yt_id": "lG3MsPmEQQk",
+                        "yt_for": "",
+                        "row_group": "",
+                        "yt_start": 0
                     }
                 ]
             }
@@ -71,41 +110,74 @@
                 "days": [
                     {
                         "date": "Lunedi",
+                        "iso_date": "",
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "GYM-BASE",
-                        "mobility": "MOB-10"
-                    },
-                    {
-                        "date": "Martedi",
-                        "run": "10 km corsa facile Z2",
-                        "shoe": "Scarpa Strada 1",
-                        "gym": "&mdash;",
-                        "mobility": "&mdash;",
-                        "iso_date": "2027-01-02",
+                        "mobility": "MOB-10",
+                        "is_race_day": false,
                         "workout_spec": {
-                            "title": "S01-Mar 10km corsa facile",
-                            "label": "Corsa facile Z2",
-                            "sub_sport": "generic",
+                            "title": "",
+                            "label": "",
+                            "sub_sport": "",
                             "steps": [
                                 {
-                                    "type": "active",
-                                    "name": "10km",
-                                    "duration_type": "distance",
-                                    "duration_m": 10000,
-                                    "target_type": "pace",
-                                    "pace_min_km": "4:45",
-                                    "pace_max_km": "5:00"
+                                    "type": "",
+                                    "name": "",
+                                    "duration_type": "",
+                                    "target_type": "",
+                                    "label_duration": "",
+                                    "duration_sec": 0,
+                                    "pace_min_km": "",
+                                    "pace_max_km": "",
+                                    "duration_m": 0,
+                                    "ui_suffix": "",
+                                    "repeat_count": 0,
+                                    "steps": [
+                                        {
+                                            "type": "",
+                                            "name": "",
+                                            "duration_type": "",
+                                            "duration_m": 0,
+                                            "target_type": "",
+                                            "pace_min_km": "",
+                                            "pace_max_km": "",
+                                            "duration_sec": 0,
+                                            "ui_suffix": ""
+                                        }
+                                    ]
                                 }
                             ],
                             "notes": ""
                         }
                     }
-                ]
+                ],
+                "warning": ""
             }
         ]
     },
-    "daily_logs": [],
+    "daily_logs": [
+        {
+            "date": "",
+            "gate_status": "",
+            "biometrics": {
+                "pain_score": 0,
+                "giving_way": false,
+                "rpe": 0,
+                "resting_hr": 0,
+                "sleep_quality_1_5": 0
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": false
+            },
+            "coach_decision": "",
+            "notes": ""
+        }
+    ],
     "race_nutrition_strategy": {
         "section_title": "Strategia Nutrizione Gara",
         "schema_version": "1.4.0",
@@ -115,16 +187,13 @@
             "race_id": "slug-gara",
             "start_local": "2027-06-30T08:00:00+02:00",
             "target_duration_min": [
-                240,
-                270
+                240
             ],
             "hourly_cho_target_g": [
-                60,
-                75
+                60
             ],
             "hourly_na_target_mg": [
-                500,
-                800
+                500
             ]
         },
         "inventory_bindings": {
@@ -132,10 +201,18 @@
             "read_only": true,
             "unit_to_product": {
                 "GEL": "sample_gel_id",
-                "CARB_MIX_HALF": null,
-                "ELECTROLYTE_CAP": null,
+                "CARB_MIX_HALF": "",
+                "ELECTROLYTE_CAP": "",
                 "CAFFEINE_CAP": null
-            }
+            },
+            "pending_purchase": [
+                {
+                    "unit": "",
+                    "spec": "",
+                    "required_qty": 0,
+                    "test_deadline": ""
+                }
+            ]
         },
         "export_profile": {
             "course_fit_filename": "course.fit",
@@ -145,7 +222,10 @@
             "require_timestamp_on_course_points": true,
             "note_encoding": "SINGLE_MEMO_GLOB_MESG_145",
             "note_hard_max_chars": 180,
+            "ignore_source_timestamps": false,
+            "synthetic_timestamp_mode": "",
             "course_point_pre_alert_m": 175,
+            "emit_hourly_distance_fallback_points": false,
             "distance_unit": "km"
         },
         "loadout_slots": [
@@ -154,19 +234,29 @@
                 "role": "WATER_PRIMARY",
                 "capacity_ml": 500,
                 "start_state": "water"
-            },
-            {
-                "code": "F_CARB",
-                "role": "CARB_ACTIVE",
-                "capacity_ml": 500,
-                "start_state": "mixed_drink"
             }
         ],
         "recurring_loop": {
             "channel": "WATCH_RECURRING_TIMER",
             "period_min": 60,
             "disable_generic_nutrition_alerts": true,
-            "steps": [],
+            "steps": [
+                {
+                    "offset_min": 0,
+                    "garmin_label": "",
+                    "intakes": [
+                        {
+                            "unit": "",
+                            "qty": 0,
+                            "slot": "",
+                            "volume_ml": [
+                                0
+                            ]
+                        }
+                    ],
+                    "override_rule": ""
+                }
+            ],
             "native_timers": [
                 {
                     "period_min": 60,
@@ -174,32 +264,106 @@
                 }
             ]
         },
-        "clock_alarms": [],
+        "clock_alarms": [
+            {
+                "channel": "",
+                "id": "",
+                "local_time": "",
+                "garmin_label": "",
+                "intakes": [
+                    {
+                        "unit": "",
+                        "dose_mg": 0,
+                        "slot": "",
+                        "volume_ml": [
+                            0
+                        ]
+                    }
+                ]
+            }
+        ],
+        "checkpoints": [
+            {
+                "channel": "",
+                "code": "",
+                "km": 0.0,
+                "type": "",
+                "garmin_label": "",
+                "garmin_note": "",
+                "actions": [
+                    {
+                        "action": "",
+                        "slot": "",
+                        "food_category": "",
+                        "cho_g": [
+                            0
+                        ]
+                    }
+                ],
+                "slot_states_on_exit": {
+                    "F_H2O": "",
+                    "F_CARB": "",
+                    "F_BKP_1": "",
+                    "F_BKP_2": "",
+                    "F_H2O_EXT": ""
+                },
+                "during_budget": {
+                    "gels": 0,
+                    "drink_halves": 0,
+                    "salt_caps": [
+                        0
+                    ],
+                    "alarm_refs": [
+                        ""
+                    ]
+                },
+                "dropbag_kit": {
+                    "dry_backup_flasks": 0,
+                    "gels": 0,
+                    "salt_caps": [
+                        0
+                    ],
+                    "caffeine_doses_100mg": 0
+                }
+            }
+        ],
         "start_kit": {
             "water_flasks": 1,
             "carb_flasks": 1,
             "dry_backup_flasks": 0,
             "gels": 0,
             "salt_caps": [
-                0,
                 0
             ],
             "caffeine_doses_100mg": 0,
             "food_portions": 0
-        },
-        "checkpoints": []
+        }
     },
-    "reminders": [],
+    "reminders": [
+        {
+            "date": "",
+            "text": ""
+        }
+    ],
     "clinical": {
         "section_title": "1. Quadro Clinico",
-        "blocks": []
-    },
-    "nutrition": {
-        "section_title": "3. Piani Alimentari",
-        "tables": [],
-        "meal_supplements": {
-            "by_col": {},
-            "pattern_rules": []
+        "blocks": [
+            {
+                "title": "",
+                "content": "",
+                "sub_items": [
+                    ""
+                ],
+                "audience": "",
+                "modal": ""
+            }
+        ],
+        "alert_box": {
+            "title": "",
+            "items": [
+                ""
+            ],
+            "modal": ""
         }
     }
 }

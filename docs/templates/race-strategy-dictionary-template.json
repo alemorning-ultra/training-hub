@@ -1,0 +1,147 @@
+{
+    "dictionary_version": "",
+    "target_device": "",
+    "display_constraints": {
+        "garmin_label_max_chars": 0,
+        "garmin_note_max_chars": 0,
+        "garmin_note_language": "",
+        "allowed_charset": ""
+    },
+    "slot_roles": {
+        "WATER_PRIMARY": {
+            "default_code": "",
+            "description": ""
+        },
+        "CARB_ACTIVE": {
+            "default_code": "",
+            "description": ""
+        },
+        "CARB_DRY_BACKUP": {
+            "default_code": "",
+            "description": ""
+        },
+        "WATER_EXTRA": {
+            "default_code": "",
+            "description": ""
+        }
+    },
+    "slot_states": [
+        ""
+    ],
+    "intake_units": {
+        "GEL": {
+            "token": "",
+            "delivery": ""
+        },
+        "ELECTROLYTE_CAP": {
+            "token": "",
+            "delivery": ""
+        },
+        "CAFFEINE_CAP": {
+            "token": "",
+            "delivery": ""
+        },
+        "CARB_MIX_HALF": {
+            "token": "",
+            "delivery": ""
+        },
+        "SMALL_SIP": {
+            "token": "",
+            "delivery": ""
+        },
+        "REAL_FOOD": {
+            "token": "",
+            "delivery": ""
+        }
+    },
+    "food_categories": {
+        "STARCH_DRY": "",
+        "STARCH_SOFT": "",
+        "WARM_BROTH": "",
+        "FLAT_COLA": ""
+    },
+    "checkpoint_types": {
+        "RH20": {
+            "prefix": "",
+            "allows_liquids": false,
+            "allows_real_food": false,
+            "allows_gear_swap": false,
+            "fit_point_type": 0
+        },
+        "RFOOD": {
+            "prefix": "",
+            "allows_liquids": false,
+            "allows_real_food": false,
+            "allows_gear_swap": false,
+            "fit_point_type": 0
+        },
+        "RFULL": {
+            "prefix": "",
+            "allows_liquids": false,
+            "allows_real_food": false,
+            "allows_gear_swap": false,
+            "fit_point_type": 0
+        },
+        "DROPBAG": {
+            "prefix": "",
+            "allows_liquids": false,
+            "allows_real_food": false,
+            "allows_gear_swap": false,
+            "fit_point_type": 0
+        },
+        "FINISH": {
+            "prefix": "",
+            "allows_liquids": false,
+            "allows_real_food": false,
+            "allows_gear_swap": false,
+            "fit_point_type": 0
+        }
+    },
+    "checkpoint_actions": {
+        "REFILL_WATER": {
+            "token": "",
+            "requires_slot": false
+        },
+        "ACTIVATE_DRY_BACKUP": {
+            "token": "",
+            "requires_slot": false
+        },
+        "EAT_FOOD": {
+            "token": "",
+            "requires_food_category": false
+        },
+        "DROPBAG_SWAP": {
+            "token": "",
+            "requires_slot": false
+        },
+        "ADD_EXTRA_WATER": {
+            "token": "",
+            "requires_slot": false
+        },
+        "DROP_EXTRA_WATER": {
+            "token": "",
+            "requires_slot": false
+        },
+        "STOP": {
+            "token": "",
+            "requires_slot": false
+        }
+    },
+    "trigger_channels": {
+        "COURSE_POINT": "",
+        "WATCH_RECURRING_TIMER": "",
+        "WATCH_CLOCK_ALARM": ""
+    },
+    "distance_unit_meters": {
+        "m": 0,
+        "km": 0,
+        "mi": 0.0
+    },
+    "fit_course_encoding": {
+        "memo_glob_mesg_num": 0,
+        "parent_mesg_num": 0,
+        "parent_field_num": 0,
+        "memo_max_bytes": 0,
+        "waypoint_match_radius_m": 0
+    }
+}
