@@ -208,6 +208,15 @@
                 "style": "assertive",
                 "sycophancy_mode": false,
                 "strict_gates": true
+            },
+            "header_identity": {
+                "title": "Cape Town 2027",
+                "media": [
+                    {
+                        "src": "assets/img/cape-town-2027/emblem.svg",
+                        "alt": "Emblema montagna costiera e fiamma"
+                    }
+                ]
             }
         }
     ],

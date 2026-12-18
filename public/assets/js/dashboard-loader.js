@@ -180,21 +180,27 @@ function RenderPlansGrid(plans_list, selected_year) {
             ? "<br>" + plan.distance_km + "&nbsp;km &bull; " + Number(plan.elevation_d_plus).toLocaleString("it-IT") + "&nbsp;m&nbsp;D+"
             : "";
 
-        const protocol_line = plan.protocol_summary
-            ? "<strong>Protocollo:</strong><br>" + plan.protocol_summary + "<br>"
-            : "";
-        const goal_line = plan.goal_summary
-            ? "<strong>Obiettivo:</strong><br>" + plan.goal_summary
-            : "<strong>Modalità:</strong><br>" + (is_forever ? "Mantenimento Ciclico Settimanale" : "Preparazione Finalizzata");
+        const stats_html = plan.file_path ? "" : (
+            '<div class="plan-stats">' +
+            (plan.protocol_summary ? "<strong>Protocollo:</strong><br>" + plan.protocol_summary + "<br>" : "") +
+            (plan.goal_summary ? "<strong>Obiettivo:</strong><br>" + plan.goal_summary : "") +
+            "</div>"
+        );
 
         const card = document.createElement("div");
         card.className = "plan-card";
         card.innerHTML =
             "<div>" +
                 '<span class="' + badge_class + '">' + badge_text + "</span>" +
-                "<h3>" + plan.title + "</h3>" +
+                (function () {
+                    const hid = plan.header_identity || {};
+                    const htitle = hid.title || plan.title;
+                    const hmedia = (Array.isArray(hid.media) ? hid.media : []).filter(function (m) { return m && m.src; });
+                    const imgs = hmedia.map(function (m) { return '<img class="plan-card-title-logo" src="' + m.src + '" alt="' + String(m.alt || "") + '">'; }).join("");
+                    return imgs ? '<h3 class="plan-card-title-with-logo"><span>' + htitle + "</span>" + imgs + "</h3>" : "<h3>" + htitle + "</h3>";
+                })() +
                 '<div class="plan-meta">' + date_range_text + distance_info + "</div>" +
-                '<div class="plan-stats">' + protocol_line + goal_line + "</div>" +
+                stats_html +
             "</div>" +
             '<a class="btn" href="' + plan.file_path + '">Apri Master Plan Completo &rarr;</a>';
 

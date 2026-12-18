@@ -219,11 +219,13 @@ window.addEventListener("DOMContentLoaded", async function () {
         try { const lr = await fetch(b + "-trip.local.json", { cache: "no-store" }); if (lr.ok) Object.assign(s, (await lr.json()).overrides || {}); } catch (e) {}
     }
     const k = "trip:" + ctx.athlete + ":" + ctx.year + ":" + ctx.race, draft = LoadDraftState(k);
+    let prof_id = {};
+    try { const pfr = await fetch("data/athletes/" + encodeURIComponent(ctx.athlete) + "/profile.json", { cache: "no-store" }); if (pfr.ok) { const pfd = await pfr.json(); const mp = (pfd.plans || []).find(function (p) { return p.plan_id === ctx.race && (!ctx.year || String(p.season_year) === String(ctx.year)); }); prof_id = (mp && mp.header_identity) || {}; } } catch (e) {}
     let parent_id = {};
     try { const pr = await fetch(b + ".json", { cache: "no-store" }); if (pr.ok) { const pd = await pr.json(); parent_id = (pd.meta && pd.meta.header_identity) || {}; } } catch (e) {}
     const child_id = (d.meta && d.meta.header_identity) || {};
-    const raw_title = child_id.title || parent_id.title || (d.meta && d.meta.title) || "";
-    const eff_media = Array.isArray(child_id.media) ? child_id.media : (Array.isArray(parent_id.media) ? parent_id.media : []);
+    const raw_title = child_id.title || parent_id.title || prof_id.title || (d.meta && d.meta.title) || "";
+    const eff_media = Array.isArray(child_id.media) ? child_id.media : (Array.isArray(parent_id.media) ? parent_id.media : (Array.isArray(prof_id.media) ? prof_id.media : []));
     const resolved_media = eff_media.map(function (it) { return { src: ResolveTripSlots(it.src || "", s), alt: ResolveTripSlots(it.alt || "", s) }; });
     if (window.TrainingHubUI && window.TrainingHubUI.RenderEventHeaderIdentity) {
         window.TrainingHubUI.RenderEventHeaderIdentity(document.getElementById("trip-title"), ResolveTripSlots(raw_title, s), resolved_media);

@@ -825,7 +825,11 @@ async function LoadTrainingPlan() {
         }
         const plan_data = await response.json();
 
-        const hdr_id = (plan_data.meta && plan_data.meta.header_identity) || {};
+        const prof_plans = (prof_json && Array.isArray(prof_json.plans)) ? prof_json.plans : [];
+        const match_plan = prof_plans.find(function (p) { return p.plan_id === race_slug && (!season_year || String(p.season_year) === String(season_year)); }) || {};
+        const prof_id = match_plan.header_identity || {};
+        const plan_id_ov = (plan_data.meta && plan_data.meta.header_identity) || {};
+        const hdr_id = { title: plan_id_ov.title || prof_id.title, media: Array.isArray(plan_id_ov.media) ? plan_id_ov.media : prof_id.media };
         const hdr_title = hdr_id.title || plan_data.meta.title;
         if (window.TrainingHubUI && window.TrainingHubUI.RenderEventHeaderIdentity) {
             window.TrainingHubUI.RenderEventHeaderIdentity(document.getElementById("plan-title"), hdr_title, hdr_id.media || []);
