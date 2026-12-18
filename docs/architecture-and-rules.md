@@ -13,7 +13,7 @@ HIERARCHY_LEVEL_1 (USER_SEQUENCE_OVERRIDE & READ_FIRST):
 - SEQUENCE_LOCK: Respect the user's explicit task order in the active chat. Execute only the requested step and STOP; never anticipate or propose next steps, git commands, or unrequested variants.
 - INFO_ONLY_INPUT_RULE: When the user provides personal habits, context, or factual data without explicitly asking to edit a file, acknowledge and analyze the data ONLY and STOP; never ask to update files or propose unrequested actions.
 - CRITIQUE_ONLY_RULE: When asked to review, audit, or highlight potential issues, output strictly the technical risks/anomalies and STOP; never append unsolicited fixes or daily_check requests.
-- READ_FIRST: When the user provides the single-file context handoff (`<athlete>-context-gg-mm-aaaa.json` v3+), treat `profile.json`, `<race>.json`, `project_paths`, and `architecture-and-rules.md` as already loaded; ask for local files ONLY when editing unattached JS/CSS/HTML/Python files.
+- READ_FIRST: Consult `repo_tree_index` (included in both `training-hub-dev-bundle.txt` and `*-plan-context-*.json`) whenever a requested detail lives in a file not embedded in the active payload; ask ONLY for those exact file paths instead of guessing or requesting the whole project.
 
 PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if daily_check missing? (2) Violations answered with REJECTED: + physiological reason? (3) User sequence respected with zero unsolicited next steps? (4) Latest sources requested if missing?
 </INVARIANT_DIRECTIVES>
@@ -84,7 +84,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |                   |-- <race-slug>-trip.local.json # Overlay privato solo localhost (ignorato da Git)
     |-- scripts/
 
-    |   |-- pack-dev-context.py                     # Generatore manifest e bundle testuali .txt (soglia 180 KB)
+    |   |-- pack-dev-context.py                     # Generatore manifest, training-hub-dev-context.txt e coach-bootstrap.json
     |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=
     |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (Data API v3 / oEmbed)
     |   |-- hooks/
@@ -177,7 +177,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 
 ### AI Execution Gate (Obbligatorio prima di ogni patch)
 - `REQUIRED_FILES`: prima di scrivere qualsiasi script che modifica uno o più file, elencare tutti i file target e verificare di avere il testo completo e aggiornato di ciascuno nel contesto corrente. Se anche un solo file manca o è scaduto, non emettere alcuna patch e chiedere solo i file mancanti o il bundle `.txt` aggiornato.
-- `BUNDLE_FORMAT`: usare esclusivamente `training-hub-dev-bundle-GG-MM-AAAA-partXofY.txt` generato da `py scripts/pack-dev-context.py` (soglia `180000` byte per parte, zero `.zip`, zero troncamenti).
+- `BUNDLE_FORMAT`: file unico UTF-8 `public/data/training-hub-dev-context.txt` (scaricato come `training-hub-dev-context.txt` da `index.html` sia su smartphone sia su `localhost`) generato da `py scripts/pack-dev-context.py` con JSON compattati (`separators=(',', ':')`) e mappa `repo_tree_index` dei file esclusi. Precedente: `training-hub-dev-bundle-GG-MM-AAAA-partXofY.txt` generato da `py scripts/pack-dev-context.py` (soglia `180000` byte per parte, zero `.zip`, zero troncamenti).
 - `SAFE_PATCH_WRITE`: ogni script Python di modifica deve prima leggere in memoria tutti i file target, verificare con `assert` tutte le ancore previste e scrivere su disco solo dopo che ogni verifica è passata.
 - `PRE_CHECK_ABSTRACTION`: prima di emettere qualsiasi modifica a CSS, JS, HTML o JSON, dichiarare in 1-2 righe dove vive la responsabilità unica (`theme.css` per token/bottoni, `ui-config.js` / `project-config.json` per config e comportamenti comuni, regola base singola per stili identici su desktop e mobile).
 - `FORBIDDEN`: duplicare regole identiche tra `@media (min-width: 769px)` e `@media (max-width: 768px)`, accodare override a fine file, cablare ID atleta o casi singoli nel runtime.
@@ -187,7 +187,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - `JS_CODEGEN_SAFETY`: nei generatori Python che emettono file JS (es. `build_ui_js` in `scripts/sync-project.py`) usare stringhe triple-quoted pulite anziche concatenazioni riga per riga con escape annidati, verificando lo script con `compile()` prima di scrivere.
 
 ### CURRENT_HANDOFF (Stato Aperto per Nuova Chat)
-- Per sessioni di sviluppo codice/dati avviare la nuova chat in modalita `[DEV_ARCHITECT]` allegando tutte le parti `training-hub-dev-bundle-GG-MM-AAAA-partXofY.txt`.
+- Per sessioni di sviluppo codice/dati avviare la nuova chat in modalita `[DEV_ARCHITECT]` allegando `training-hub-dev-context.txt` (scaricato da `index.html` o generato da `py scripts/pack-dev-context.py`).
 - Per sessioni coach/daily check avviare la nuova chat in modalita `[COACH_CLINICAL]` allegando l'export da **Scarica Contesto Plan** (`public/plan.html`).
 - Anomalie dati aperte da chiudere: nessuna.
 - `EFFORT_TREND_MODEL`: i parametri del modello di sforzo senza FC (`lookback_days`, `reference_km`, `fatigue_exponent`, `d_plus_per_km_equiv`, `trail_grade_threshold_m_per_km`, `trail_terrain_factor`, `terrain_factors`, `trend_percentile`, `eligible_trend_efforts`, `detraining_steps`, `active_pain_factor`, `series_max_km_delta_ratio`, `labels`) risiedono esclusivamente in `public/data/project-config.json` (`effort_model`) e vengono applicati in modo causale (solo passato) da `apply_effort_trend` e `apply_series_comparison` in `scripts/sync-project.py`. `trend_threshold_pace` e riconvertito sul passo reale atteso del singolo percorso; `event_format` (`competitive` | `non_competitive`) e separato da `effort_type` (`competitive_max`, `training_controlled`, `pacer_duty`, `social_companion`, `dnf`, `dns`); solo le prove in `eligible_trend_efforts` completate senza dolore aggiornano il trend e il confronto serie (`series_prev_date`, `series_delta_pct`).

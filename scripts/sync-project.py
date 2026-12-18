@@ -35,6 +35,7 @@ def build_ui_js(cfg):
         "schedule_tokens",
         "subtitle_strip_patterns",
         "trip_privacy_strip_fields",
+        "repo_tree_roles",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = r"""window.TrainingHubUI = {

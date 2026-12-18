@@ -81,7 +81,7 @@ function TriggerJsonFileDownload(payload_obj, file_name) {
 async function ExportPlanContext(athlete_id, season_year, race_slug, plan_data) {
     const now_parts = FormatExportDateParts(new Date());
     const profile_data = await FetchOptionalJson("data/athletes/" + athlete_id + "/profile.json");
-    const rules_md = await FetchOptionalText("../docs/architecture-and-rules.md");
+    const coach_boot = await FetchOptionalJson("data/coach-bootstrap.json");
     const today_row = document.getElementById("today-workout");
     const today_summary = today_row ? today_row.innerText.replace(/\s+/g, " ").trim() : "N/D";
     const all_weeks = (plan_data.schedule && plan_data.schedule.weeks) ? plan_data.schedule.weeks : [];
@@ -102,7 +102,8 @@ async function ExportPlanContext(athlete_id, season_year, race_slug, plan_data) 
             race_strategy_dictionary_json: "public/data/race-strategy-dictionary.v1.json",
             architecture_md: "docs/architecture-and-rules.md"
         },
-        directives_and_rules: ExtractCoachRulesFromMarkdown(rules_md),
+        directives_and_rules: (coach_boot && coach_boot.directives_and_rules) || null,
+        repo_tree_index: (coach_boot && Array.isArray(coach_boot.repo_tree_index)) ? coach_boot.repo_tree_index : [],
         profile: profile_data,
         plan_meta: plan_data.meta || null,
         clinical_protocol: plan_data.clinical || null,
@@ -119,58 +120,19 @@ async function ExportPlanContext(athlete_id, season_year, race_slug, plan_data) 
     };
 
     const slug_prefix = athlete_id;
-    TriggerJsonFileDownload(payload, slug_prefix + "-plan-context-" + now_parts.file_date + ".json");
+    TriggerJsonFileDownload(payload, "training-hub-plan-context-" + slug_prefix + "-" + now_parts.file_date + ".json");
 }
 
-async function ExportDevContext(athlete_id) {
-    const now_parts = FormatExportDateParts(new Date());
-    const [rules_md, athletes_idx, profile_data, races_data, tpl_plan, tpl_prof, tpl_races] = await Promise.all([
-        FetchOptionalText("../docs/architecture-and-rules.md"),
-        FetchOptionalJson("data/athletes/index.json"),
-        FetchOptionalJson("data/athletes/" + athlete_id + "/profile.json"),
-        FetchOptionalJson("data/athletes/" + athlete_id + "/races-history.json"),
-        FetchOptionalJson("../docs/templates/plan-template.json"),
-        FetchOptionalJson("../docs/templates/profile-template.json"),
-        FetchOptionalJson("../docs/templates/races-history-template.json")
-    ]);
-
-    const payload = {
-        context_version: "training-hub-dev-context-v4",
-        context_type: "dev",
-        exported_date: now_parts.iso_date,
-        exported_at: now_parts.iso_timestamp,
-        athlete_id: athlete_id,
-        project_paths: {
-            root_dir: "training-hub",
-            index_html: "public/index.html",
-            plan_html: "public/plan.html",
-            trip_html: "public/trip.html",
-            trip_loader_js: "public/assets/js/trip-loader.js",
-            theme_css: "public/assets/css/theme.css",
-            dashboard_css: "public/assets/css/dashboard.css",
-            training_plan_css: "public/assets/css/training-plan.css",
-            dashboard_loader_js: "public/assets/js/dashboard-loader.js",
-            sync_project_py: "scripts/sync-project.py",
-            plan_loader_js: "public/assets/js/plan-loader.js",
-            fit_workout_encoder_js: "public/assets/js/fit-workout-encoder.js",
-            project_config_json: "public/data/project-config.json",
-            race_strategy_dictionary_json: "public/data/race-strategy-dictionary.v1.json",
-            context_exporter_js: "public/assets/js/context-exporter.js",
-            profile_json: "public/data/athletes/" + athlete_id + "/profile.json",
-            races_history_json: "public/data/athletes/" + athlete_id + "/races-history.json",
-            architecture_md: "docs/architecture-and-rules.md"
-        },
-        architecture_and_rules_md: rules_md,
-        templates: {
-            plan_template: tpl_plan,
-            profile_template: tpl_prof,
-            races_history_template: tpl_races
-        },
-        athletes_index: athletes_idx,
-        profile: profile_data,
-        races_history: races_data
-    };
-
-    const slug_prefix = athlete_id;
-    TriggerJsonFileDownload(payload, slug_prefix + "-dev-context-" + now_parts.file_date + ".json");
+async function ExportDevContext() {
+    const raw_bundle = await FetchOptionalText("data/training-hub-dev-context.txt");
+    if (!raw_bundle) throw new Error("Bundle dev non trovato: data/dev-bundle.txt");
+    const blob = new Blob([raw_bundle], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "training-hub-dev-context.txt";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
 }

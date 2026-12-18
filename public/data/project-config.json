@@ -325,5 +325,59 @@
         "exact_address",
         "passport_no",
         "phone_private"
+    ],
+    "repo_tree_roles": [
+        {
+            "pattern": "public/data/athletes/*/profile.json",
+            "role": "Profilo atleta, PB, zone, scarpe, integratori, clinical_gate e piani"
+        },
+        {
+            "pattern": "public/data/athletes/*/races-history.json",
+            "role": "Storico gare completo, metriche sforzo e dataset ML"
+        },
+        {
+            "pattern": "public/data/athletes/*/*/*-trip.json",
+            "role": "Guida trasferta pubblica condivisibile e spese"
+        },
+        {
+            "pattern": "public/data/athletes/*/*/*.json",
+            "role": "Piano di preparazione completo (schede, diete, calendario, daily_logs, strategia gara)"
+        },
+        {
+            "pattern": "public/data/project-config.json",
+            "role": "Configurazione centrale UI, enum, badge, privacy e ruoli file"
+        },
+        {
+            "pattern": "public/data/race-strategy-dictionary.v1.json",
+            "role": "Dizionario globale strategia nutrizionale gara e vincoli COURSE .fit"
+        },
+        {
+            "pattern": "public/assets/css/*.css",
+            "role": "Fogli di stile tema condiviso, dashboard e vista piano/trasferta"
+        },
+        {
+            "pattern": "public/assets/js/*.js",
+            "role": "Moduli runtime JavaScript frontend"
+        },
+        {
+            "pattern": "public/assets/img/*",
+            "role": "Emblemi vettoriali SVG originali dei piani"
+        },
+        {
+            "pattern": "public/*.html",
+            "role": "Pagine web statiche (dashboard, piano, trasferta)"
+        },
+        {
+            "pattern": "docs/templates/*",
+            "role": "Template canonici JSON e direttive AI"
+        },
+        {
+            "pattern": "docs/architecture-and-rules.md",
+            "role": "Architettura tecnica, regole AI e direttive cliniche"
+        },
+        {
+            "pattern": "scripts/*",
+            "role": "Script Python di validazione, sincronizzazione e packaging"
+        }
     ]
 }

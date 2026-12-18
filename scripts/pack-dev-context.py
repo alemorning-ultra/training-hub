@@ -1,5 +1,7 @@
+import fnmatch
 import json
 import os
+import re
 from datetime import datetime
 
 ROOT_DIR = os.getcwd()
@@ -7,9 +9,17 @@ SCAN_DIRS = ["docs", "public", "scripts", os.path.join(".github", "workflows")]
 ROOT_FILES = ["README.md", ".editorconfig", ".gitignore", os.path.join("scripts", "hooks", "pre-commit")]
 ALLOWED_EXT = {".html", ".css", ".js", ".json", ".md", ".py", ".svg", ".yml", ".yaml"}
 SKIP_DIRS = {"__pycache__", ".git", "node_modules", ".venv", "venv"}
-MANIFEST_REL = os.path.join("docs", "dev-context-manifest.json")
-MAX_PART_BYTES = 180000
-BUNDLE_PREFIX = "training-hub-dev-bundle"
+MANIFEST_REL = "docs/dev-context-manifest.json"
+SINGLE_BUNDLE_REL = "public/data/training-hub-dev-context.txt"
+COACH_BOOT_REL = "public/data/coach-bootstrap.json"
+CFG_REL = "public/data/project-config.json"
+ATHLETE_DATA_RX = re.compile(r"^public/data/athletes/[^/]+/.+\.json$")
+
+def resolve_role(rel_path, rules):
+    for rule in rules:
+        if fnmatch.fnmatch(rel_path, rule.get("pattern", "")):
+            return rule.get("role", "")
+    return "File sorgente del repository"
 
 def collect_sources():
     found = []
@@ -29,27 +39,37 @@ def collect_sources():
                     continue
                 full = os.path.join(cur, name)
                 rel = os.path.relpath(full, ROOT_DIR).replace("\\", "/")
-                if rel != MANIFEST_REL.replace("\\", "/") and not name.lower().endswith(".local.json"):
-                    found.append(rel)
+                if rel in (MANIFEST_REL, SINGLE_BUNDLE_REL, COACH_BOOT_REL) or name.lower().endswith(".local.json"):
+                    continue
+                found.append(rel)
     return sorted(set(found))
 
 def clean_old_bundles():
     for name in os.listdir(ROOT_DIR):
-        is_old_txt = name.startswith(BUNDLE_PREFIX + "-") and name.endswith(".txt")
+        is_old_txt = name.startswith("training-hub-dev-bundle-") and name.endswith(".txt")
         is_old_zip = name.startswith("training-hub-dev-sources-") and name.endswith(".zip")
         if is_old_txt or is_old_zip:
             os.remove(os.path.join(ROOT_DIR, name))
 
 def main():
+    cfg = json.load(open(os.path.join(ROOT_DIR, CFG_REL), "r", encoding="utf-8-sig"))
+    role_rules = cfg.get("repo_tree_roles") or []
     sources = collect_sources()
-    stamp = datetime.now().strftime("%d-%m-%Y")
+    tree_index = [
+        {
+            "path": rel,
+            "bundled_in_dev": not bool(ATHLETE_DATA_RX.match(rel)),
+            "role": resolve_role(rel, role_rules),
+        }
+        for rel in sources
+    ]
     manifest = {
-        "schema_version": "training-hub-dev-manifest-v2",
-        "bundle_format": "utf8-txt-chunked",
-        "max_part_bytes": MAX_PART_BYTES,
+        "schema_version": "training-hub-dev-manifest-v3",
+        "bundle_format": "utf8-txt-single-minified-json",
         "updated_at": datetime.now().isoformat(timespec="seconds"),
         "file_count": len(sources),
         "sources": sources,
+        "repo_tree_index": tree_index,
     }
     manifest_full = os.path.join(ROOT_DIR, MANIFEST_REL)
     os.makedirs(os.path.dirname(manifest_full), exist_ok=True)
@@ -57,43 +77,39 @@ def main():
         json.dump(manifest, f, ensure_ascii=False, indent=4)
         f.write("\n")
 
-    all_rel = [MANIFEST_REL.replace("\\", "/")] + sources
-    parts = []
-    cur_chunks = []
-    cur_size = 0
-
-    for rel in all_rel:
-        full = os.path.join(ROOT_DIR, rel)
-        with open(full, "r", encoding="utf-8-sig") as f:
-            content = f.read().replace("\r\n", "\n")
-        block = f"=== FILE: {rel} ===\n{content.rstrip()}\n=== END FILE: {rel} ===\n\n"
-        block_size = len(block.encode("utf-8"))
-        if cur_chunks and cur_size + block_size > MAX_PART_BYTES:
-            parts.append("".join(cur_chunks))
-            cur_chunks = [block]
-            cur_size = block_size
+    chunks = [
+        "# TRAINING HUB SINGLE DEV BUNDLE\n"
+        f"# updated_at: {manifest['updated_at']} | total_repo_files: {len(sources)}\n\n"
+        "=== REPO_TREE_INDEX ===\n"
+        + json.dumps(tree_index, ensure_ascii=False, separators=(",", ":"))
+        + "\n=== END REPO_TREE_INDEX ===\n\n"
+    ]
+    for item in tree_index:
+        if not item["bundled_in_dev"]:
+            continue
+        rel = item["path"]
+        raw = open(os.path.join(ROOT_DIR, rel), "r", encoding="utf-8-sig").read().replace("\r\n", "\n")
+        if rel.endswith(".json"):
+            body = json.dumps(json.loads(raw), ensure_ascii=False, separators=(",", ":"))
         else:
-            cur_chunks.append(block)
-            cur_size += block_size
-
-    if cur_chunks:
-        parts.append("".join(cur_chunks))
+            body = raw.rstrip()
+        chunks.append(f"=== FILE: {rel} ===\n{body}\n=== END FILE: {rel} ===\n\n")
 
     clean_old_bundles()
-    written = []
-    total = len(parts)
-    for idx, body in enumerate(parts, 1):
-        out_name = f"{BUNDLE_PREFIX}-{stamp}-part{idx}of{total}.txt"
-        out_path = os.path.join(ROOT_DIR, out_name)
-        header = (
-            f"# TRAINING HUB DEV BUNDLE ({stamp}) - PARTE {idx}/{total}\n"
-            f"# File totali nel manifest: {len(all_rel)}\n\n"
-        )
-        with open(out_path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(header + body)
-        written.append(out_name)
-
-    print("OK:", ", ".join(written))
+    out_full = os.path.join(ROOT_DIR, SINGLE_BUNDLE_REL)
+    os.makedirs(os.path.dirname(out_full), exist_ok=True)
+    payload = "".join(chunks)
+    with open(out_full, "w", encoding="utf-8", newline="\n") as f:
+        f.write(payload)
+    rules_md = open(os.path.join(ROOT_DIR, "docs", "architecture-and-rules.md"), "r", encoding="utf-8-sig").read().replace("\r\n", "\n")
+    m_inv = re.search(r"<INVARIANT_DIRECTIVES>[\s\S]*?</INVARIANT_DIRECTIVES>", rules_md)
+    m_s3 = re.search(r"8\. \*\*Standard Esecuzione Esercizi Unilaterali[\s\S]*?(?=\n## 4\.)", rules_md)
+    m_s4 = re.search(r"## 4\. Direttive AI Tassative[\s\S]*?(?=\n## 5\.|$)", rules_md)
+    coach_rules = "\n\n".join(x.group(0).strip() for x in (m_inv, m_s3, m_s4) if x)
+    with open(os.path.join(ROOT_DIR, COACH_BOOT_REL), "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"directives_and_rules": coach_rules, "repo_tree_index": tree_index}, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
+    print(f"OK: {SINGLE_BUNDLE_REL} ({len(payload.encode('utf-8')) / 1024:.1f} KB)")
 
 if __name__ == "__main__":
     main()
