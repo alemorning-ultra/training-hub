@@ -80,7 +80,7 @@ function BindDownloadAiContextButton(athlete_id, season_year, race_slug, plan_da
             }
             setTimeout(function () {
                 for (let k = 0; k < btns.length; k++) {
-                    btns[k].textContent = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.export_labels.plan) || "Scarica Contesto Plan";
+                    btns[k].textContent = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.export_labels.plan) || "↓ Contesto Plan";
                     btns[k].classList.remove("copied");
                 }
             }, 2200);
@@ -825,9 +825,18 @@ async function LoadTrainingPlan() {
         }
         const plan_data = await response.json();
 
-        document.getElementById("plan-title").textContent = plan_data.meta.title;
+        const hdr_id = (plan_data.meta && plan_data.meta.header_identity) || {};
+        const hdr_title = hdr_id.title || plan_data.meta.title;
+        if (window.TrainingHubUI && window.TrainingHubUI.RenderEventHeaderIdentity) {
+            window.TrainingHubUI.RenderEventHeaderIdentity(document.getElementById("plan-title"), hdr_title, hdr_id.media || []);
+        } else {
+            document.getElementById("plan-title").textContent = hdr_title;
+        }
         const sub_el = document.getElementById("plan-subtitle");
-        sub_el.innerHTML = String(plan_data.meta.subtitle || "").split("|").map(function (s) {
+        const sub_parts = (window.TrainingHubUI && window.TrainingHubUI.StripDistanceSubtitle)
+            ? window.TrainingHubUI.StripDistanceSubtitle(plan_data.meta.subtitle || "")
+            : String(plan_data.meta.subtitle || "").split("|").map(function (s) { return s.trim(); }).filter(Boolean);
+        sub_el.innerHTML = sub_parts.map(function (s) {
             return '<span class="sub-line">' + s.trim() + "</span>";
         }).join("");
 

@@ -27,8 +27,8 @@ window.TRAINING_HUB_UI = {
         "STATO CLINICO & DIAGNOSTICO"
     ],
     "export_labels": {
-        "dev": "Scarica Contesto Dev",
-        "plan": "Scarica Contesto Plan"
+        "dev": "↓ Contesto Dev",
+        "plan": "↓ Contesto Plan"
     },
     "button_selector": "button, a.btn, a.plan-nav-btn, a.jump-pill, a.back-to-schedule-btn, a.back-to-top-btn, a.yt-btn",
     "rules_modal": {
@@ -408,6 +408,45 @@ window.TrainingHubUI = {
         document.addEventListener("mouseleave", function () {
             if (activeEl) { activeEl.classList.remove("btn-hover-on"); activeEl = null; }
         });
+    },
+    StripDistanceSubtitle: function (raw_sub) {
+        return String(raw_sub || "").split("|").map(function (s) { return s.trim(); }).filter(function (s) {
+            return s && !/\b\d+(?:[.,]\d+)?\s*(?:km|m\s*d\+)\b/i.test(s);
+        });
+    },
+    RenderEventHeaderIdentity: function (title_el, raw_title, media_items) {
+        if (!title_el) return;
+        const full_t = String(raw_title || "").trim();
+        const m_t = full_t.match(/^(.*?)\s+(\d{2,4})$/);
+        title_el.textContent = "";
+        if (m_t) {
+            title_el.classList.add("trip-title-display");
+            title_el.appendChild(document.createTextNode(m_t[1] + " "));
+            const sp = document.createElement("span");
+            sp.className = "title-year-outline";
+            sp.textContent = m_t[2].slice(-2);
+            title_el.appendChild(sp);
+        } else {
+            title_el.classList.remove("trip-title-display");
+            title_el.textContent = full_t;
+        }
+        const hdr = title_el.parentElement;
+        if (!hdr) return;
+        hdr.querySelectorAll(".trip-media-strip[data-header-identity]").forEach(function (n) { n.remove(); });
+        const valid = (Array.isArray(media_items) ? media_items : []).filter(function (it) { return it && it.src; });
+        if (!valid.length) return;
+        const box = document.createElement("div");
+        box.className = "trip-media-strip";
+        box.setAttribute("data-header-identity", "1");
+        valid.forEach(function (it) {
+            const im = document.createElement("img");
+            im.className = "trip-media-strip-img";
+            im.onerror = function () { im.remove(); };
+            im.src = it.src;
+            im.alt = String(it.alt || "");
+            box.appendChild(im);
+        });
+        hdr.appendChild(box);
     },
     BindModalGuard: function () {
         if (window.__th_modal_guard_bound) return;

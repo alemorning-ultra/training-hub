@@ -219,16 +219,14 @@ window.addEventListener("DOMContentLoaded", async function () {
         try { const lr = await fetch(b + "-trip.local.json", { cache: "no-store" }); if (lr.ok) Object.assign(s, (await lr.json()).overrides || {}); } catch (e) {}
     }
     const k = "trip:" + ctx.athlete + ":" + ctx.year + ":" + ctx.race, draft = LoadDraftState(k);
-    const t_el = document.getElementById("trip-title");
-    const full_t = ResolveTripSlots(d.meta.title, s).trim();
-    const m_t = full_t.match(/^(.*?)\s+(\d{2,4})$/);
-    t_el.textContent = "";
-    if (m_t) {
-        t_el.classList.add("trip-title-display");
-        t_el.appendChild(document.createTextNode(m_t[1] + " "));
-        t_el.appendChild(Mk("span", "title-year-outline", m_t[2].slice(-2)));
-    } else {
-        t_el.textContent = full_t;
+    let parent_id = {};
+    try { const pr = await fetch(b + ".json", { cache: "no-store" }); if (pr.ok) { const pd = await pr.json(); parent_id = (pd.meta && pd.meta.header_identity) || {}; } } catch (e) {}
+    const child_id = (d.meta && d.meta.header_identity) || {};
+    const raw_title = child_id.title || parent_id.title || (d.meta && d.meta.title) || "";
+    const eff_media = Array.isArray(child_id.media) ? child_id.media : (Array.isArray(parent_id.media) ? parent_id.media : []);
+    const resolved_media = eff_media.map(function (it) { return { src: ResolveTripSlots(it.src || "", s), alt: ResolveTripSlots(it.alt || "", s) }; });
+    if (window.TrainingHubUI && window.TrainingHubUI.RenderEventHeaderIdentity) {
+        window.TrainingHubUI.RenderEventHeaderIdentity(document.getElementById("trip-title"), ResolveTripSlots(raw_title, s), resolved_media);
     }
     const sub = document.getElementById("trip-subtitle"); if (sub) { sub.innerHTML = ""; ResolveTripSlots(d.meta.subtitle || "", s).split("|").forEach(function (v) { if (v.trim()) sub.appendChild(Mk("span", "sub-line", v.trim())); }); }
     RenderTripSections(d, s, draft, k);

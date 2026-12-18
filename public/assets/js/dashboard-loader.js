@@ -491,7 +491,7 @@ function BindHistoryControls() {
             if (typeof ExportDevContext === "function") {
                 await ExportDevContext(ath_id);
                 dev_btn.textContent = "Scaricato!";
-                setTimeout(function () { dev_btn.textContent = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.export_labels.dev) || "Scarica Contesto Dev"; }, 2200);
+                setTimeout(function () { dev_btn.textContent = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.export_labels.dev) || "↓ Contesto Dev"; }, 2200);
             }
         });
     }

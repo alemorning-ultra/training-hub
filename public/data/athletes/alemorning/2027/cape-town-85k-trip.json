@@ -1,7 +1,6 @@
 {
     "schema_version": "training-hub-trip-v1",
     "meta": {
-        "title": "Cape Town 2027",
         "subtitle": "",
         "fx_rates": {
             "ZAR": 18.96,
@@ -35,16 +34,6 @@
         }
     ],
     "sections": [
-        {
-            "type": "media_strip",
-            "title": "",
-            "items": [
-                {
-                    "src": "assets/img/cape-town-2027/emblem.svg",
-                    "alt": "Emblema montagna costiera e fiamma"
-                }
-            ]
-        },
         {
             "type": "summary_grid",
             "title": "Riepilogo Trasferta",

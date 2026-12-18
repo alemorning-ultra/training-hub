@@ -28,8 +28,8 @@
         "STATO CLINICO & DIAGNOSTICO"
     ],
     "export_labels": {
-        "dev": "Scarica Contesto Dev",
-        "plan": "Scarica Contesto Plan"
+        "dev": "↓ Contesto Dev",
+        "plan": "↓ Contesto Plan"
     },
     "button_selector": "button, a.btn, a.plan-nav-btn, a.jump-pill, a.back-to-schedule-btn, a.back-to-top-btn, a.yt-btn",
     "rules_modal": {

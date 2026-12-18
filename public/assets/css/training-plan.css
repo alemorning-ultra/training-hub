@@ -1,8 +1,8 @@
 /* 1. Layout base */
 @page { size: A4 portrait; margin: 12mm; }
 .container { max-width: var(--container-max); margin: 0 auto; padding: 16px; }
-.plan-top-actions { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-.plan-nav-btn, .plan-pdf-btn, .jump-download-ai { display: inline-flex; align-items: center; padding: 7px 12px; font-size: 7.2pt; white-space: nowrap; }
+.plan-top-actions { display: flex; align-items: stretch; gap: 6px; margin-bottom: 14px; flex-wrap: nowrap; }
+.plan-nav-btn, .plan-pdf-btn, .jump-download-ai { display: inline-flex; align-items: center; line-height: 1.2; padding: 7px 12px; font-size: 7.2pt; white-space: nowrap; }
 .jump-download-ai { margin-left: auto; }
 .header { padding: 14px 0; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
 .header { text-align: center; }
@@ -72,7 +72,8 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
 @media screen and (max-width: 768px) {
     .week-header { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; }
     .week-header .fit-week-btn { margin-top: 4px; }
-    .plan-top-actions > * { padding: 6px 8px; font-size: 6.4pt; margin-left: 0; }
+    .plan-top-actions { gap: 4px; }
+    .plan-top-actions > * { flex: 1 1 auto; min-width: 0; justify-content: center; text-align: center; padding: 6px 3px; font-size: 6.8pt; letter-spacing: 0.02em; margin-left: 0; }
     .trip-actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     table, thead, tbody, tr, td { display: block; width: 100%; }
     table.prose-kv-table { display: table; table-layout: fixed; width: 100%; }
