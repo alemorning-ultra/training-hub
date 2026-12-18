@@ -3,7 +3,7 @@
 .container { max-width: var(--container-max); margin: 0 auto; padding: 16px; }
 .plan-top-actions { display: flex; align-items: stretch; gap: 6px; margin-bottom: 14px; flex-wrap: nowrap; }
 .plan-nav-btn, .plan-pdf-btn, .jump-download-ai { display: inline-flex; align-items: center; line-height: 1.2; padding: 7px 12px; font-size: 7.2pt; white-space: nowrap; }
-.plan-top-actions > :first-child { margin-right: auto; }
+.plan-top-actions .plan-nav-home { margin-right: auto; }
 .header { padding: 14px 0; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
 .header { text-align: center; }
 .header h1 { margin: 0; font-size: 15.5pt; text-align: center; }

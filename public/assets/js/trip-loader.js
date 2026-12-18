@@ -35,7 +35,9 @@ function StripPrivacyKeys(val, blocked) {
 }
 function BuildAiUpdatePayload(ctx, draft) {
     const b = "public/data/athletes/" + ctx.athlete + "/" + ctx.year + "/" + ctx.race;
-    const strip_fields = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.trip_privacy_strip_fields) || [];
+    const raw_strip = window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.trip_privacy_strip_fields;
+    if (!Array.isArray(raw_strip) || !raw_strip.length) throw new Error("Configurazione trip_privacy_strip_fields mancante.");
+    const strip_fields = raw_strip;
     const blocked = new Set(strip_fields);
     const expenses = (draft.extra_expenses || []).filter(function (x) { return x && x.visibility !== "local"; });
     return {
