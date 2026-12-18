@@ -411,7 +411,7 @@ window.TrainingHubUI = {
     },
     StripDistanceSubtitle: function (raw_sub) {
         return String(raw_sub || "").split("|").map(function (s) { return s.trim(); }).filter(function (s) {
-            return s && !/\b\d+(?:[.,]\d+)?\s*(?:km|m\s*d\+)\b/i.test(s);
+            return s && !/\b\d+(?:[.,]\d+)?\s*(?:km|m\s*d\+)\b/i.test(s) && !/^(?:atleta:|revisione\s+v\d+|bozza\b|start\b)/i.test(s);
         });
     },
     RenderEventHeaderIdentity: function (title_el, raw_title, media_items) {

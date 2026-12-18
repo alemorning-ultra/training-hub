@@ -8,6 +8,7 @@
 .header { text-align: center; }
 .header h1 { margin: 0; font-size: 15.5pt; text-align: center; }
 .header .sub { margin: 8px 0 0; font: 7.8pt/1.45 var(--mono); color: var(--muted); }
+.header .sub:empty { display: none; margin: 0; }
 .header .sub-line { display: block; white-space: nowrap; }
 h2 { margin: 24px 0 10px; padding: 9px 12px; font-size: 10.2pt; text-transform: uppercase; letter-spacing: 0.05em; scroll-margin-top: 16px; }
 h3 { margin: 16px 0 6px; padding: 6px 10px; font-size: 9.5pt; scroll-margin-top: 16px; page-break-after: avoid; break-after: avoid; }
@@ -182,7 +183,7 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
 .header:has(.trip-title-display) { padding: 8px 0 10px; margin-bottom: 0; }
 .trip-title-display { text-transform: uppercase; letter-spacing: 0.04em; font-weight: 800; margin: 0; line-height: 1.1; }
 .title-year-outline { color: transparent; -webkit-text-stroke: 1.4px var(--text, #f4f1ea); margin-left: 2px; }
-.trip-media-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; align-items: center; }
+.trip-media-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 6px; align-items: center; }
 .trip-toc { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; margin: 0 0 8px; }
 .trip-toc-label { display: block; text-align: center; font: 700 0.68rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 #trip-sections > h2:first-child { margin-top: 8px; }

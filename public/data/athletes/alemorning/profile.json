@@ -168,6 +168,15 @@
                 "style": "assertive",
                 "sycophancy_mode": false,
                 "strict_gates": true
+            },
+            "header_identity": {
+                "title": "Marganai 2027",
+                "media": [
+                    {
+                        "src": "assets/img/marganai-2027/emblem.svg",
+                        "alt": "Emblema cresta montana e punta dorata"
+                    }
+                ]
             }
         },
         {
@@ -188,6 +197,15 @@
                 "style": "assertive",
                 "sycophancy_mode": false,
                 "strict_gates": true
+            },
+            "header_identity": {
+                "title": "Sardinia Marathon 2027",
+                "media": [
+                    {
+                        "src": "assets/img/sardinia-marathon-2027/emblem.svg",
+                        "alt": "Emblema torre in pietra e strada"
+                    }
+                ]
             }
         },
         {
