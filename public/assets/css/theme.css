@@ -163,6 +163,9 @@
         overscroll-behavior: contain;
     }
 
+    .floating-bottom-bar { position: fixed; bottom: 14px; left: 0; right: 0; max-width: var(--container-max); margin: 0 auto; padding: 0 16px; display: flex; justify-content: flex-end; gap: 8px; z-index: 999; pointer-events: none; }
+    .floating-bottom-bar > * { pointer-events: auto; background: var(--accent); color: var(--ink); border-color: var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55); padding: 7px 11px; font-size: 6.8pt; }
+
     button:disabled {
         opacity: 0.4;
         cursor: not-allowed;

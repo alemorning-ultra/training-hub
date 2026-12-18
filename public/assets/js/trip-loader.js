@@ -138,7 +138,7 @@ function RenderTripExpenses(ctx, d, slots, draft, key) {
     const card = Mk("div", "card");
     card.appendChild(Mk("p", "", parts.map(function (x) { const n = (paid[x.id] || 0) - (owed[x.id] || 0); return x.label + ": " + (n >= 0 ? "+" : "") + n.toFixed(2) + " EUR"; }).join(" | ")));
     card.appendChild(Mk("p", "", "Rimborso candidabile: " + cand.toFixed(2) + " / " + cap.toFixed(2) + " EUR"));
-    const f = Mk("form", "race-form-grid"), ti = Mk("input"), am = Mk("input"), cu = Mk("select"), pb = Mk("select"), rm = Mk("select"), fs = Mk("select"), rc = Mk("input"), bt = Mk("button", "ui-btn", "Aggiungi spesa");
+    const f = Mk("form", "trip-expense-form"), ti = Mk("input"), am = Mk("input"), cu = Mk("select"), pb = Mk("select"), rm = Mk("select"), fs = Mk("select"), rc = Mk("input"), bt = Mk("button", "ui-btn", "Aggiungi spesa");
     ti.required = true; ti.placeholder = "Descrizione spesa / gita"; am.type = "number"; am.step = "0.01"; am.required = true; am.placeholder = "Importo"; bt.type = "submit"; rc.placeholder = "Rif. ricevuta (Drive)";
     ["EUR"].concat(Object.keys(fx)).forEach(function (k) { const o = Mk("option", "", k); o.value = k; cu.appendChild(o); });
     parts.forEach(function (x) { const o = Mk("option", "", x.label); o.value = x.id; pb.appendChild(o); });
@@ -164,6 +164,45 @@ function RenderTripExpenses(ctx, d, slots, draft, key) {
         const fresh = LoadDraftState(key); RenderTripSections(d, slots, fresh, key); RenderTripExpenses(ctx, d, slots, fresh, key);
     };
 }
+function BuildTripSectionNav() {
+    const toc = document.getElementById("trip-toc");
+    const headings = Array.from(document.querySelectorAll("#trip-sections h2, #trip-expenses h2"));
+    let sel = null;
+    if (toc) {
+        toc.innerHTML = "";
+        toc.style.display = headings.length ? "" : "none";
+        sel = Mk("select", "watch-preview-select trip-toc-select");
+        sel.id = "trip-toc-select";
+        sel.setAttribute("aria-label", "Vai alla sezione");
+        const ph = Mk("option", "", "Vai alla sezione...");
+        ph.value = "";
+        sel.appendChild(ph);
+    }
+    headings.forEach(function (h2, idx) {
+        const clean = String(h2.textContent || "").replace(/^\s*\d+\.\s*/, "").trim();
+        const num = idx + 1;
+        const sec_id = "trip-sec-" + num;
+        h2.id = sec_id;
+        h2.textContent = num + ". " + clean;
+        if (sel) {
+            const opt = Mk("option", "", num + ". " + clean);
+            opt.value = sec_id;
+            sel.appendChild(opt);
+        }
+    });
+    if (toc && sel && headings.length) {
+        sel.onchange = function () {
+            if (!sel.value) return;
+            const target = document.getElementById(sel.value);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            sel.value = "";
+        };
+        const lbl = Mk("label", "trip-toc-label", "Indice");
+        lbl.setAttribute("for", "trip-toc-select");
+        toc.appendChild(lbl);
+        toc.appendChild(sel);
+    }
+}
 window.addEventListener("DOMContentLoaded", async function () {
     const q = new URLSearchParams(window.location.search);
     const ctx = { athlete: q.get("athlete") || "", year: q.get("year") || "", race: q.get("race") || "" };
@@ -176,6 +215,7 @@ window.addEventListener("DOMContentLoaded", async function () {
     } catch (e) { document.getElementById("trip-title").textContent = "Errore caricamento guida trasferta"; return; }
     const s = Object.assign({}, d.public_slots || {});
     if (IsLocalHostEnv()) {
+        const dash_lnk = document.getElementById("trip-dashboard-link"); if (dash_lnk) dash_lnk.style.display = "";
         try { const lr = await fetch(b + "-trip.local.json", { cache: "no-store" }); if (lr.ok) Object.assign(s, (await lr.json()).overrides || {}); } catch (e) {}
     }
     const k = "trip:" + ctx.athlete + ":" + ctx.year + ":" + ctx.race, draft = LoadDraftState(k);
@@ -193,4 +233,5 @@ window.addEventListener("DOMContentLoaded", async function () {
     const sub = document.getElementById("trip-subtitle"); if (sub) { sub.innerHTML = ""; ResolveTripSlots(d.meta.subtitle || "", s).split("|").forEach(function (v) { if (v.trim()) sub.appendChild(Mk("span", "sub-line", v.trim())); }); }
     RenderTripSections(d, s, draft, k);
     RenderTripExpenses(ctx, d, s, draft, k);
+    BuildTripSectionNav();
 });
