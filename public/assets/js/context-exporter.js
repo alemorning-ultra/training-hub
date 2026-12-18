@@ -125,7 +125,7 @@ async function ExportPlanContext(athlete_id, season_year, race_slug, plan_data) 
 
 async function ExportDevContext() {
     const raw_bundle = await FetchOptionalText("data/training-hub-dev-context.txt");
-    if (!raw_bundle) throw new Error("Bundle dev non trovato: data/dev-bundle.txt");
+    if (!raw_bundle) throw new Error("Bundle dev non trovato: data/training-hub-dev-context.txt");
     const blob = new Blob([raw_bundle], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");

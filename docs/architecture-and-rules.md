@@ -207,3 +207,4 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Centralizzati `subtitle_strip_patterns` e `trip_privacy_strip_fields` in `project-config.json`, rimosso `docs/architecture-and-rules.md` da `#plan-footer` e sostituito `setTimeout` con `window.__th_setup_plan_ui()` in `plan-loader.js`.
 - Home `index.html` con icona brand inline `.brand-mark` (`38x33`) accanto a `TRAINING HUB`, `#download-dev-context-btn` nella barra superiore `.plan-top-actions` (`.plan-nav-end`) e rimosso il club tra parentesi da `#header-subtitle` in `dashboard-loader.js`.
 - `scripts/hooks/pre-commit`: auto-stage di `public/data/training-hub-dev-context.txt` e `public/data/coach-bootstrap.json` dopo `sync-project.py`.
+- `ExportDevContext()` in `context-exporter.js`: allineato il messaggio di errore a `data/training-hub-dev-context.txt`.
