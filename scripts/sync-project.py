@@ -402,6 +402,11 @@ def check_docs_integrity():
     for tok in required:
         if tok not in txt:
             raise SystemExit(f"DOCS_DRIFT: '{tok}' mancante in {doc_p}")
+    assets_dir = os.path.join("public", "assets")
+    if os.path.isdir(assets_dir):
+        for entry in sorted(os.listdir(assets_dir)):
+            if os.path.isdir(os.path.join(assets_dir, entry)) and f"|-- {entry}/" not in txt:
+                raise SystemExit(f"DOCS_DRIFT: cartella 'public/assets/{entry}/' mancante in {doc_p}")
     if "Esporta delta" in txt:
         raise SystemExit(f"DOCS_DRIFT: riferimento obsoleto 'Esporta delta' in {doc_p}")
 

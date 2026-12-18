@@ -2,8 +2,8 @@
     "schema_version": "training-hub-dev-manifest-v2",
     "bundle_format": "utf8-txt-chunked",
     "max_part_bytes": 180000,
-    "updated_at": "2026-12-18T13:15:27",
-    "file_count": 35,
+    "updated_at": "2026-12-18T13:18:31",
+    "file_count": 36,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -17,6 +17,7 @@
         "public/assets/css/dashboard.css",
         "public/assets/css/theme.css",
         "public/assets/css/training-plan.css",
+        "public/assets/img/cape-town-2027/emblem.svg",
         "public/assets/js/app.js",
         "public/assets/js/context-exporter.js",
         "public/assets/js/dashboard-loader.js",

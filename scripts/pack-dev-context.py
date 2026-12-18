@@ -5,7 +5,7 @@ from datetime import datetime
 ROOT_DIR = os.getcwd()
 SCAN_DIRS = ["docs", "public", "scripts", os.path.join(".github", "workflows")]
 ROOT_FILES = ["README.md", ".editorconfig", ".gitignore", os.path.join("scripts", "hooks", "pre-commit")]
-ALLOWED_EXT = {".html", ".css", ".js", ".json", ".md", ".py", ".yml", ".yaml"}
+ALLOWED_EXT = {".html", ".css", ".js", ".json", ".md", ".py", ".svg", ".yml", ".yaml"}
 SKIP_DIRS = {"__pycache__", ".git", "node_modules", ".venv", "venv"}
 MANIFEST_REL = os.path.join("docs", "dev-context-manifest.json")
 MAX_PART_BYTES = 180000

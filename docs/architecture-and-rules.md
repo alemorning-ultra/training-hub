@@ -63,6 +63,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |   |   |-- theme.css                       # Token :root condivisi, bottoni, varianti colore & modali
     |   |   |   |-- dashboard.css                   # Stili dashboard, card KPI-filtro, tabella gare & badge
     |   |   |   |-- training-plan.css               # Stili vista piano allenamento & impaginazione stampa A4
+    |   |   |-- img/                                # Asset grafici vettoriali originali delle guide trasferta
     |   |   |-- js/
     |   |       |-- app.js                          # Logica interattiva vista piano, link YouTube & titolo PDF
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
