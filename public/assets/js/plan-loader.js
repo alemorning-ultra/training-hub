@@ -826,12 +826,24 @@ async function LoadTrainingPlan() {
         const plan_data = await response.json();
 
         document.getElementById("plan-title").textContent = plan_data.meta.title;
-        document.getElementById("plan-subtitle").textContent = plan_data.meta.subtitle;
+        const sub_el = document.getElementById("plan-subtitle");
+        sub_el.innerHTML = String(plan_data.meta.subtitle || "").split("|").map(function (s) {
+            return '<span class="sub-line">' + s.trim() + "</span>";
+        }).join("");
 
         RenderClinicalSection(plan_data.clinical);
         RenderProtocolSection(plan_data.protocol);
         RenderNutritionSection(plan_data.nutrition, plan_data.schedule, plan_data.meta);
         RenderRaceNutritionStrategySection(plan_data.race_nutrition_strategy);
+        const trip_btn = document.getElementById("open-trip-guide-btn");
+        if (trip_btn) {
+            const trip_url = "data/athletes/" + athlete_id + "/" + season_year + "/" + race_slug + "-trip.json";
+            fetch(trip_url, { method: "HEAD", cache: "no-store" }).then(function (r) {
+                if (!r.ok) return;
+                trip_btn.href = "trip.html?athlete=" + encodeURIComponent(athlete_id) + "&year=" + encodeURIComponent(season_year) + "&race=" + encodeURIComponent(race_slug);
+                trip_btn.style.display = "";
+            }).catch(function () {});
+        }
         RenderStrengthSection(plan_data.strength);
         const merged_reminders = Array.isArray(plan_data.reminders) ? plan_data.reminders.slice() : new Array();
         const rem_cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.reminder_defaults) || {};

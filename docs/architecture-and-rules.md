@@ -57,6 +57,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |-- data/race-strategy-dictionary.v1.json   # Dizionario globale strategie gara & vincoli COURSE .fit
     |   |-- index.html                              # Dashboard multi-atleta, piani, storico gare & medagliere
     |   |-- plan.html                               # Vista piano giornaliero/settimanale, export AI & PDF
+    |   |-- trip.html                               # Vista isolata guida trasferta condivisibile
     |   |-- assets/
     |   |   |-- css/
     |   |   |   |-- theme.css                       # Token :root condivisi, bottoni, varianti colore & modali
@@ -67,6 +68,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
     |   |       |-- fit-workout-encoder.js          # Generatore binario Garmin .FIT (allenamenti & COURSE da .gpx con memo_glob)
+    |   |       |-- trip-loader.js                  # Motore guida trasferta data-driven e spese offline
     |   |       |-- plan-loader.js                  # Motore rendering piano JSON, popup Regole & Strategia Gara
     |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
     |   |-- data/
@@ -190,3 +192,19 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - `fallback_prefix` dinamico in `plan-loader.js`, `reminders` inclusi nell'export `coach` (`context-exporter.js`) con `iso_date` da `GetLocalIsoDate` e badge `.badge-planned` in `dashboard.css` / `dashboard-loader.js`.
 - Fix passo `FormatStepSummary` (`plan-loader.js`), classe `.is-race-row` distinta da `.is-today-row` (`training-plan.css`, `plan-loader.js`) e supporto query `?athlete=` in `dashboard-loader.js`.
 - Rimossi `\-` in `FormatStepSummary`, fallback fisso `fallback_prefix` e riferimenti dispositivo nei `title` `.FIT` (`plan-loader.js`) per portabilità multi-atleta/multi-piano da soli JSON.
+- `TRIP_GUIDE_CONTRACT`: vista `public/trip.html` + `public/assets/js/trip-loader.js` con `*-trip.json` pubblico (`public_slots`), overlay `*-trip.local.json` in `.gitignore` (solo `localhost`, escluso da `pack-dev-context.py`), checklist `personal`/`team`, spese offline-first in `localStorage` ed export `training-hub-trip-update-v1` con `ai_merge_contract`.
+- Pulsante condizionale `Guida Viaggio` (`#open-trip-guide-btn` in `plan.html`, `plan-loader.js`): visibile solo se esiste `<race-slug>-trip.json` per il piano attivo.
+- Pulsante `#open-trip-guide-btn` posizionato a destra accanto a `#plan-title` (`.plan-title-row` in `training-plan.css`) per evitare troncamenti in `.mobile-jump-bar` su mobile.
+- Header centrato con righe logiche `.sub-line` separate da `|` e padding superiore `8px` (`training-plan.css`, `plan-loader.js`, `trip-loader.js`).
+- `.plan-top-actions` con `flex-wrap: wrap` e azzeramento `margin-left` su mobile (`training-plan.css`) per impedire overflow orizzontale dei pulsanti.
+- Link cliccabili automatici (`AppendLinkedText` in `trip-loader.js`) per URL `http(s)` nelle guide trasferta.
+- Tabelle `.prose-kv-table` a 2 colonne reali anche su mobile (`training-plan.css`) e auto-linking `mailto:` + URL profondi in `AppendLinkedText` (`trip-loader.js`).
+- Etichette colonna automatiche su mobile (`data-col-label` in `trip-loader.js` e `td[data-col-label]::before` in `training-plan.css`) per rendere autoesplicative tutte le tabelle trasferta.
+- Titoli sezioni guide trasferta (`*-trip.json`): brevi e privi di note tra parentesi; unita e base di calcolo (es. totale gruppo vs quota a persona) vanno solo nelle intestazioni e celle di tabella.
+- Capitoli guide trasferta (`*-trip.json`): ogni sezione autonoma ha numerazione sequenziale intera (`1.`, `2.`, `3.`, ...), senza sottocapitoli `Na`/`Nb`.
+- Barra azioni guide trasferta (`.trip-actions-grid` 2x2 mobile / 4 colonne desktop, `Azzera bozza` per reset `localStorage`) e titolo `meta.title` privo di distanza/dislivello per squadre su distanze miste.
+- Classe `.trip-inline-link`, etichette italiane/pagatore/conversione EUR nella tabella spese (`trip-loader.js`) e `trip_html`/`trip_loader_js` in `context-exporter.js`.
+- Filtro ricorsivo effettivo `StripPrivacyKeys` su `privacy_strip_fields` in `BuildAiUpdatePayload` e guardia `try/catch` su `fetch`/`r.json()` in `trip-loader.js`.
+- Pulsanti `.trip-actions-grid` con `white-space: normal` e `min-width: 0` (`training-plan.css`) per evitare overflow del testo nelle 4 colonne.
+- Etichetta compatta `Esporta delta` in `trip.html` e `letter-spacing: 0.04em` su `.trip-actions-grid > *` (`training-plan.css`) per margine uniforme su 4 colonne.
+- Ordine operativo `.trip-actions-grid` in `trip.html`: `Condividi riepilogo`, `Salva dati`, `Esporta PDF`, `Azzera bozza`.

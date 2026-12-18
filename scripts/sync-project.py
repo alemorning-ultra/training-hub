@@ -7,7 +7,7 @@ import sys
 
 CFG_PATH = os.path.join("public", "data", "project-config.json")
 UI_JS_PATH = os.path.join("public", "assets", "js", "ui-config.js")
-HTML_PATHS = [os.path.join("public", "index.html"), os.path.join("public", "plan.html")]
+HTML_PATHS = [os.path.join("public", "index.html"), os.path.join("public", "plan.html"), os.path.join("public", "trip.html")]
 
 def validate_all_json():
     for cur, dirs, files in os.walk("public"):
@@ -35,7 +35,7 @@ def build_ui_js(cfg):
         "schedule_tokens",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
-    helpers = """window.TrainingHubUI = {
+    helpers = r"""window.TrainingHubUI = {
     GetWeekdayNameIt: function (ref_date) {
         const d = ref_date instanceof Date ? ref_date : new Date();
         const raw = new Intl.DateTimeFormat("it-IT", { weekday: "long" }).format(d);
@@ -379,7 +379,7 @@ def check_runtime_abstraction():
                         if len(head) >= 5:
                             forbidden.append(head)
     forbidden = sorted(set(forbidden))
-    targets = [os.path.join("public", "index.html"), os.path.join("public", "plan.html")]
+    targets = [os.path.join("public", "index.html"), os.path.join("public", "plan.html"), os.path.join("public", "trip.html")]
     for sub in ("js", "css"):
         folder = os.path.join("public", "assets", sub)
         for name in sorted(os.listdir(folder)):

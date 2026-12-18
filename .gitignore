@@ -1,3 +1,4 @@
 .vscode/
 training-hub-dev-sources-*.zip
 training-hub-dev-bundle-*.txt
+*-trip.local.json

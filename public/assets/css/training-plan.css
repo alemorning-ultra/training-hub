@@ -1,12 +1,17 @@
 /* 1. Layout base */
 @page { size: A4 portrait; margin: 12mm; }
 .container { max-width: var(--container-max); margin: 0 auto; padding: 16px; }
-.plan-top-actions { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: nowrap; }
+.plan-top-actions { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
 .plan-nav-btn, .plan-pdf-btn, .jump-download-ai { display: inline-flex; align-items: center; padding: 7px 12px; font-size: 7.2pt; white-space: nowrap; }
 .jump-download-ai { margin-left: auto; }
 .header { padding: 14px 0; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
-.header h1 { margin: 0 0 4px; font-size: 15.5pt; }
-.header .sub { margin: 0; font: 7.8pt var(--mono); color: var(--muted); }
+.header { text-align: center; }
+.header h1 { margin: 0; font-size: 15.5pt; text-align: center; }
+.plan-title-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+.plan-title-row h1 { grid-column: 2; }
+.plan-title-row #open-trip-guide-btn { grid-column: 3; justify-self: end; }
+.header .sub { margin: 8px 0 0; font: 7.8pt/1.45 var(--mono); color: var(--muted); }
+.header .sub-line { display: block; white-space: nowrap; }
 h2 { margin: 24px 0 10px; padding: 9px 12px; font-size: 10.2pt; text-transform: uppercase; letter-spacing: 0.05em; scroll-margin-top: 16px; }
 h3 { margin: 16px 0 6px; padding: 6px 10px; font-size: 9.5pt; scroll-margin-top: 16px; page-break-after: avoid; break-after: avoid; }
 ul { margin: 4px 0 8px; padding-left: 18px; }
@@ -72,8 +77,14 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
 @media screen and (max-width: 768px) {
     .week-header { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; }
     .week-header .fit-week-btn { margin-top: 4px; }
-    .plan-top-actions > * { padding: 6px 8px; font-size: 6.4pt; }
+    .plan-top-actions > * { padding: 6px 8px; font-size: 6.4pt; margin-left: 0; }
+    .trip-actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     table, thead, tbody, tr, td { display: block; width: 100%; }
+    table.prose-kv-table { display: table; table-layout: fixed; width: 100%; }
+    table.prose-kv-table tbody { display: table-row-group; }
+    table.prose-kv-table tr { display: table-row; margin: 0; padding: 0; border: none; background: var(--surface); }
+    table.prose-kv-table td { display: table-cell; padding: 6px 8px; border: 1px solid var(--border); overflow-wrap: anywhere; vertical-align: top; }
+    table.prose-kv-table td:first-child { width: 32%; margin: 0; padding: 6px 8px; border: 1px solid var(--border); }
     thead { display: none; }
     tr { margin-bottom: 10px; border: 1px solid var(--border); padding: 10px 12px; background: var(--surface); }
     tr.is-today-row, tr:target, tr.active-target-group { border-color: var(--accent); border-left: 3px solid var(--accent); }
@@ -82,6 +93,8 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
     td:empty, td.empty-dash-cell { display: none; }
     td[data-meal-label] { border-top: 1px solid var(--border); padding-top: 8px; margin-top: 4px; }
     td[data-meal-label]::before { content: attr(data-meal-label); display: block; font: 700 6.8pt var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    td[data-col-label] { border-top: 1px solid var(--border); padding-top: 6px; margin-top: 3px; }
+    td[data-col-label]::before { content: attr(data-col-label); display: block; font: 700 6.8pt var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
 }
 
 .rules-modal { width: min(92vw, 760px); }
@@ -167,6 +180,12 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
     padding-bottom: 5px;
     margin-bottom: 5px;
 }
+
+.trip-actions-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.trip-actions-grid > * { width: 100%; min-width: 0; margin: 0; padding: 7px 6px; letter-spacing: 0.04em; line-height: 1.25; white-space: normal; overflow-wrap: break-word; text-align: center; justify-content: center; }
+.trip-media-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; align-items: center; }
+.trip-inline-link { color: var(--accent); }
+.trip-media-strip-img { width: 100%; max-height: 56px; object-fit: contain; border-radius: 4px; background: var(--surface); border: 1px solid var(--border); padding: 2px; }
 
 /* 4. Stampa A4 */
 @media print {

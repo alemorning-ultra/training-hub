@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guida Trasferta — Training Hub</title>
+<link rel="stylesheet" href="assets/css/theme.css?v=20261217bu">
+<link rel="stylesheet" href="assets/css/training-plan.css?v=20261217bu"></head>
+<body><div class="container" id="trip-root">
+<div class="no-print trip-actions-grid">
+<button type="button" id="trip-share-summary-btn" class="plan-nav-btn">Condividi riepilogo</button>
+<button type="button" id="trip-export-delta-btn" class="jump-download-ai" title="Scarica il file JSON con le modifiche condivise">Salva dati</button>
+<button type="button" class="plan-pdf-btn" onclick="window.print()">Esporta PDF</button>
+<button type="button" id="trip-reset-local-btn" class="plan-nav-btn" title="Cancella le spunte e bozze salvate solo su questo dispositivo">Azzera bozza</button></div>
+<div class="header"><h1 id="trip-title">Caricamento...</h1><p class="sub" id="trip-subtitle"></p></div>
+<div id="trip-sections"></div><div id="trip-expenses"></div></div>
+<script src="assets/js/ui-config.js?v=20261217bu"></script>
+<script src="assets/js/trip-loader.js?v=20261217bu"></script></body></html>

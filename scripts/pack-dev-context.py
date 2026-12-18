@@ -29,7 +29,7 @@ def collect_sources():
                     continue
                 full = os.path.join(cur, name)
                 rel = os.path.relpath(full, ROOT_DIR).replace("\\", "/")
-                if rel != MANIFEST_REL.replace("\\", "/"):
+                if rel != MANIFEST_REL.replace("\\", "/") and not name.lower().endswith(".local.json"):
                     found.append(rel)
     return sorted(set(found))
 

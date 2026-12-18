@@ -144,6 +144,8 @@ async function ExportDevContext(athlete_id) {
             root_dir: "training-hub",
             index_html: "public/index.html",
             plan_html: "public/plan.html",
+            trip_html: "public/trip.html",
+            trip_loader_js: "public/assets/js/trip-loader.js",
             theme_css: "public/assets/css/theme.css",
             dashboard_css: "public/assets/css/dashboard.css",
             training_plan_css: "public/assets/css/training-plan.css",
