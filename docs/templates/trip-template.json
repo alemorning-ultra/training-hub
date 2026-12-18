@@ -6,7 +6,38 @@
             "ZAR": 0.0,
             "USD": 0.0
         },
-        "sponsor_grant_eur_per_athlete": 0
+        "sponsor_grant_eur_per_athlete": 0,
+        "expenses_info_help": "",
+        "expenses_config": {
+            "club_fallback_label": "",
+            "borne_labels": {
+                "self": "",
+                "group": "",
+                "club": ""
+            },
+            "title_placeholder": "",
+            "amount_placeholder": "",
+            "receipt_placeholder": "",
+            "table_columns": [
+                ""
+            ],
+            "debts_title": "",
+            "section_title": "",
+            "submit_label": "",
+            "group_prefix": "",
+            "self_prefix": "",
+            "club_refund_prefix": "",
+            "residual_prefix": "",
+            "over_cap_prefix": "",
+            "field_labels": {
+                "description": "",
+                "amount": "",
+                "currency": "",
+                "payer": "",
+                "borne_by": "",
+                "receipt": ""
+            }
+        }
     },
     "public_slots": {
         "club_label": "Societa di appartenenza",
@@ -46,8 +77,24 @@
                     ""
                 ]
             ],
+            "sum_key": "",
+            "row_counts": [
+                0
+            ],
+            "count_label": "",
+            "currency": "",
+            "currency_prefix": "",
+            "bindings": [
+                {
+                    "row": 0,
+                    "col": 0,
+                    "sum_key": "",
+                    "mode": ""
+                }
+            ],
             "box_title": "",
-            "body": ""
+            "body": "",
+            "info_help": ""
         }
     ],
     "shared_expenses": []

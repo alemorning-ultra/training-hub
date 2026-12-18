@@ -10,6 +10,32 @@ Piattaforma web statica e data-driven per organizzare piani di preparazione endu
 * **Guide Trasferta Condivisibili:** Pagina dedicata e isolata per i compagni di squadra con checklist, riepilogo spese e separazione tra dati pubblici e riferimenti privati locali.
 * **Privacy by Design:** Nessun dato clinico sensibile o recapito privato nei file pubblici.
 
+* **Totali Dichiarativi Trasferta:** Conteggi e conversioni valutarie calcolati direttamente dai metadati JSON della sezione.
+
+* **Contabilita Trasferta a Due Assi:** Distinzione tra chi paga e chi sostiene la spesa (singolo, gruppo o plafond societario unico con evidenza di sforamento e rimborsi separati).
+
+* **Bonifici Minimi & Dettaglio per Ente:** Compensazione automatica tra partecipanti e apertura del dettaglio spese al clic su ciascuna riga.
+
+* **Modali Spese Paginate:** Elenco per singolo pagatore con paginazione a 10 voci e flussi di rimborso societario separati.
+
+* **Inserimento Rapido Spese:** Descrizione opzionale con etichetta automatica se lasciata vuota.
+
+* **Validazione Inline Modulo Spese:** Etichette esplicite su ogni campo e avviso inline sui campi obbligatori (ricevuta opzionale).
+
+* **Sezione Debiti e Rimborsi:** Tabella separata sotto i saldi con i trasferimenti dovuti tra partecipanti e dalla societa.
+
+* **Invio Spese Senza Salti di Pagina:** Validazione inline sul posto senza ricaricamenti o scorrimenti involontari.
+
+* **Messaggi Errore Spese Stabili:** Visibilita inline via classe CSS senza scorrimento automatico su campi parziali.
+
+* **Controllo Numerico Importi:** Accetta solo numeri positivi con virgola o punto (fino a 2 decimali) rifiutando caratteri non numerici.
+
+* **Cancellazione Rapida Input:** Pulsante `✕` condiviso su tutti i campi da tastiera.
+
+* **Modali Spese Compatte:** Righe a due colonne con descrizione, carico e importo allineato a destra.
+
+* **Supporto Atleta Singolo e Squadra:** Rendicontazione spese personali, collettive e con contributo societario opzionale configurata via JSON.
+
 ## Avvio Locale
 
 Avviare un server HTTP statico dalla root del repository con `py -m http.server 8000 --directory public` e aprire `http://localhost:8000/index.html`.

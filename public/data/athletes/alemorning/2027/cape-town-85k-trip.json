@@ -6,10 +6,45 @@
             "ZAR": 18.96,
             "USD": 1.08
         },
-        "sponsor_grant_eur_per_athlete": 1000
+        "sponsor_grant_eur_per_athlete": 1000,
+        "expenses_info_help": "Scegli chi paga e a carico di chi resta la spesa: personale (resta solo sul tuo dispositivo e mostra il totale individuale senza entrare nei conguagli), tutti gli atleti (divisa in parti uguali tra i partecipanti: «+» credito da ricevere, «-» quota da dare) oppure {{slot:club_label}} (attinge al plafond unico senza blocchi: se superato segnala lo sforamento; se anticipa un atleta resta evidenziato a parte il rimborso che gli spetta). Se paga direttamente {{slot:club_label}}, la spesa vale automaticamente per tutto il gruppo.",
+        "expenses_config": {
+            "club_fallback_label": "Societa",
+            "borne_labels": {
+                "self": "Personale",
+                "group": "Tutti gli atleti",
+                "club": "{{slot:club_label}}"
+            },
+            "title_placeholder": "Descrizione spesa",
+            "amount_placeholder": "Importo",
+            "receipt_placeholder": "Rif. ricevuta (Drive)",
+            "table_columns": [
+                "Voce",
+                "Pagato da",
+                "A carico di",
+                "Importo",
+                "Ricevuta"
+            ],
+            "debts_title": "Debiti e rimborsi",
+            "section_title": "Spese & Rendicontazione",
+            "submit_label": "Aggiungi spesa",
+            "group_prefix": "Gruppo: ",
+            "self_prefix": "Personali: ",
+            "club_refund_prefix": "Società: +",
+            "residual_prefix": "Residuo ",
+            "over_cap_prefix": "Extra +",
+            "field_labels": {
+                "description": "Descrizione *",
+                "amount": "Importo *",
+                "currency": "Valuta *",
+                "payer": "Chi paga *",
+                "borne_by": "A carico di *",
+                "receipt": "Ricevuta (opzionale)"
+            }
+        }
     },
     "public_slots": {
-        "club_label": "Societa di appartenenza",
+        "club_label": "Olympia Villacidro",
         "club_en": "Athletic Club (Italy)",
         "origin_city": "Citta di partenza",
         "docs_status": "Verificare validita passaporto e patente",
@@ -22,21 +57,21 @@
     "participants": [
         {
             "id": "atleta_1",
-            "label": "Atleta 1"
+            "label": "Alessandro Mattina"
         },
         {
             "id": "atleta_2",
-            "label": "Atleta 2"
+            "label": "Carlo Pisano"
         },
         {
             "id": "atleta_3",
-            "label": "Atleta 3"
+            "label": "Marco Marras"
         }
     ],
     "sections": [
         {
             "type": "summary_grid",
-            "title": "Riepilogo Trasferta",
+            "title": "Riepilogo",
             "items": [
                 {
                     "label": "Evento e hub",
@@ -44,7 +79,7 @@
                 },
                 {
                     "label": "Squadra e contributo",
-                    "value": "3 uomini ({{slot:club_label}}) — contributo 1.000 EUR / atleta + pettorale pagato"
+                    "value": "3 uomini ({{slot:club_label}}) — contributo 1.000 EUR / atleta + iscrizione gara"
                 },
                 {
                     "label": "Stato documenti",
@@ -58,7 +93,7 @@
         },
         {
             "type": "summary_grid",
-            "title": "1. Cronoprogramma",
+            "title": "Cronoprogramma",
             "items": [
                 {
                     "label": "Dic 2026 - Mar 2027",
@@ -84,7 +119,7 @@
         },
         {
             "type": "summary_grid",
-            "title": "2. Glossario Acronimi",
+            "title": "Glossario",
             "items": [
                 {
                     "label": "WMTRC / UCT",
@@ -122,7 +157,7 @@
         },
         {
             "type": "summary_grid",
-            "title": "3. Passaporto Elettronico & Patente",
+            "title": "Passaporto e patente",
             "items": [
                 {
                     "label": "1. Prenotazione",
@@ -148,7 +183,7 @@
         },
         {
             "type": "summary_grid",
-            "title": "4. Voli & Casa per 3",
+            "title": "Voli e casa",
             "items": [
                 {
                     "label": "Hub europeo comune",
@@ -170,7 +205,7 @@
         },
         {
             "type": "summary_grid",
-            "title": "5. Supermercati vicino casa",
+            "title": "Supermercati",
             "items": [
                 {
                     "label": "Pick n Pay e Checkers Rondebosch",
@@ -196,7 +231,7 @@
         },
         {
             "type": "summary_grid",
-            "title": "6. Polizza ultra trail, Farnesina, banca, dogana SARS e adattatore",
+            "title": "Polizza e dogana",
             "items": [
                 {
                     "label": "Polizza ultra trail",
@@ -222,7 +257,7 @@
         },
         {
             "type": "table",
-            "title": "7. eSIM dati per il Sudafrica",
+            "title": "eSIM dati",
             "columns": [
                 "Fornitore e link",
                 "Piani e durata",
@@ -246,7 +281,7 @@
         },
         {
             "type": "steps",
-            "title": "8. Uber + Bolt: guida operativa da zero",
+            "title": "Guida Uber/Bolt",
             "items": [
                 "Configurazione prima della partenza (tutti e 3): installa Uber e Bolt (riserva), collega una carta direttamente in Account -> Wallet (evita Apple Pay per Split Fare) e attiva il PIN di 4 cifre.",
                 "Arrivo a CPT: ritirati i bagagli sali al 2 piano (Partenze), attraversa il ponte verso Parkade 1 (P1) e scendi al piano terra nell'area gialla E-Hailing.",
@@ -257,20 +292,20 @@
         },
         {
             "type": "table",
-            "title": "9. Stima corse Uber/Bolt",
+            "title": "Stima corse Uber/Bolt",
             "columns": [
                 "Tratta (auto intera)",
                 "Totale gruppo (3 atleti)",
-                "Quota a persona (1/3)"
+                "Quota a persona"
             ],
             "rows": [
                 [
-                    "Arrivo CPT -> Rondebosch (UberXL, 1 corsa)",
+                    "CPT -> Alloggio (UberXL, 1 corsa)",
                     "R220-R320 (11,60-16,90 EUR) tot.",
                     "3,90-5,60 EUR / persona"
                 ],
                 [
-                    "Rientro casa -> CPT (UberXL, 1 corsa)",
+                    "Alloggio -> CPT (UberXL, 1 corsa)",
                     "R220-R320 (11,60-16,90 EUR) tot.",
                     "3,90-5,60 EUR / persona"
                 ],
@@ -285,19 +320,35 @@
                     "6,30-11,60 EUR / persona"
                 ],
                 [
-                    "Subtotale corse urbane base (esclusa gita)",
-                    "R880-R1.440 (46,41-75,95 EUR) tot.",
-                    "15,47-25,32 EUR / persona"
+                    "1 gita Penisola (giornata intera)",
+                    "R920-R1.260 (48,52-66,46 EUR) tot.",
+                    "16,17-22,15 EUR / persona"
+                ],
+                [
+                    "Totale corse",
+                    "R1.800-R2.700 (94,94-142,41 EUR) tot.",
+                    "31,65-47,47 EUR / persona"
                 ]
-            ]
+            ],
+            "sum_key": "rides",
+            "row_counts": [
+                1,
+                1,
+                2,
+                6,
+                1
+            ],
+            "count_label": "corse stimate",
+            "currency": "ZAR",
+            "currency_prefix": "R"
         },
         {
             "type": "table",
-            "title": "10. Confronto trasporti: Uber/Bolt + 1 gita vs Auto a noleggio",
+            "title": "Confronto trasporti",
             "columns": [
                 "Voce di confronto",
-                "Uber/Bolt + 1 gita (consigliata)",
-                "Auto a noleggio (Super Cover)"
+                "Uber/Bolt",
+                "Auto a noleggio"
             ],
             "rows": [
                 [
@@ -308,12 +359,12 @@
                 [
                     "Noleggio 6 gg + carburante",
                     "0,00 EUR",
-                    "164,60-216,80 EUR noleggio + ~36,90 EUR carburante"
+                    "164,60-216,80 EUR noleggio (Super Cover) + ~47,00-61,00 EUR carburante"
                 ],
                 [
-                    "Corse urbane + 1 gita Penisola",
+                    "Corse stimate (tutto incluso)",
                     "~R1.800-R2.700 (~95,00-142,00 EUR) tot.",
-                    "0,00 EUR (guida a sinistra in autonomia)"
+                    "Incluso in noleggio + carburante"
                 ],
                 [
                     "Cauzione bloccata su carta",
@@ -322,19 +373,33 @@
                 ],
                 [
                     "Totale gruppo (3 atleti)",
-                    "~95,00-142,00 EUR tot. gruppo",
-                    "~243,70-295,90 EUR tot. gruppo (patente incl.)"
+                    "94,94-142,41 EUR tot. gruppo",
+                    "~253,80-320,00 EUR tot. gruppo (patente incl.)"
                 ],
                 [
-                    "Quota a persona (1/3)",
-                    "~32,00-47,00 EUR / persona",
-                    "~81,20-98,60 EUR / persona"
+                    "Quota a persona",
+                    "31,65-47,47 EUR / persona",
+                    "~84,60-106,67 EUR / persona"
                 ]
+            ],
+            "bindings": [
+                {
+                    "row": 2,
+                    "col": 1,
+                    "sum_key": "rides",
+                    "mode": "group"
+                },
+                {
+                    "row": 5,
+                    "col": 1,
+                    "sum_key": "rides",
+                    "mode": "per_person"
+                }
             ]
         },
         {
             "type": "table",
-            "title": "11. Budget stimato Min-Max a persona",
+            "title": "Budget a persona",
             "columns": [
                 "Voce di spesa (a persona)",
                 "Min a persona (EUR)",
@@ -355,10 +420,10 @@
                     "A persona (biglietto unico + stiva)"
                 ],
                 [
-                    "Casa condivisa zona UCT (6 notti)",
+                    "Alloggio zona UCT (6 notti)",
                     "220,00",
                     "420,00",
-                    "Quota 1/3 a persona (660-1.260 EUR tot. 3)"
+                    "Min 660 EUR / Max 1.260 EUR divisi in 3"
                 ],
                 [
                     "Supermercato + 2-3 cene fuori",
@@ -367,10 +432,10 @@
                     "Quota a persona (Checkers / Pick n Pay)"
                 ],
                 [
-                    "Uber / Bolt (aeroporto + citta + UCT)",
+                    "Uber / Bolt (tutto incluso)",
                     "32,00",
                     "47,00",
-                    "Quota 1/3 a persona (~95-142 EUR tot. 3)"
+                    "Quota a persona (totale corse)"
                 ],
                 [
                     "Visite ed escursioni",
@@ -385,28 +450,36 @@
                     "A persona (copertura elisoccorso)"
                 ],
                 [
-                    "Totale lordo a persona",
+                    "Totale spese a persona",
                     "1.373,20",
                     "2.248,20",
-                    "A persona (pettorale gia coperto)"
+                    "Iscrizione gara gia coperta"
                 ],
                 [
                     "Contributo {{slot:club_label}}",
                     "-1.000,00",
                     "-1.000,00",
-                    "A persona (oltre iscrizione gara)"
+                    "1.000,00 EUR + iscrizione gara"
                 ],
                 [
                     "Residuo netto a persona",
                     "373,20",
                     "1.248,20",
-                    "A persona (esclusi gel/scarpe/extra)"
+                    "Totale spese meno contributo"
                 ]
+            ],
+            "bindings": [
+                {
+                    "row": 4,
+                    "col": 3,
+                    "sum_key": "rides",
+                    "mode": "per_person"
+                }
             ]
         },
         {
             "type": "table",
-            "title": "12. Bagaglio cabina vs stiva",
+            "title": "Bagagli",
             "columns": [
                 "Oggetto",
                 "Cabina",
@@ -460,7 +533,7 @@
         },
         {
             "type": "bullets",
-            "title": "13. Cibi vietati in dogana & bagaglio a mano anti-imprevisto",
+            "title": "Cibi e cabina",
             "items": [
                 "Vietati dall'Italia (rischio confisca e multe fino a R20.000): salumi, carne fresca/stagionata, formaggi e latticini, uova, miele e prodotti apistici, frutta/verdura fresca, semi, piante, erboristici sfusi non autorizzati e derivati cannabis.",
                 "Ammessi senza problemi: pasta secca confezionata, gel e polveri sigillate di fabbrica (in caso di dubbio dichiarare su SARS e passare dal canale rosso).",
@@ -469,7 +542,7 @@
         },
         {
             "type": "bullets",
-            "title": "14. Vestiario consigliato per ottobre",
+            "title": "Vestiario ottobre",
             "items": [
                 "Trail (84,5 km + richiami): 1 paio scarpe da gara rodate + 1 paio ricambio, 3-4 paia calze medie, pantaloncini + cosciale/lungo se nel kit obbligatorio, maglia corta + termica lunga in busta stagna.",
                 "Protezione quota (vento Cape Doctor): guscio impermeabile/antivento con cappuccio e cuciture nastrate, cappellino, buff, guanti leggeri antivento, crema solare alta e occhiali.",
@@ -479,7 +552,7 @@
         },
         {
             "type": "table",
-            "title": "15. Tour e ingressi a Citta del Capo",
+            "title": "Tour e ingressi",
             "columns": [
                 "Tour / Tappa",
                 "Costo (base esplicita)",
@@ -493,7 +566,7 @@
                 ],
                 [
                     "Tour privato Penisola del Capo (auto per 3)",
-                    "Totale 3 atleti: ~R3.500-R4.800 (184,60-253,20 EUR) | A persona (1/3): 61,50-84,40 EUR",
+                    "Totale 3 atleti: ~R3.500-R4.800 (184,60-253,20 EUR) | A persona: 61,50-84,40 EUR",
                     "Partenza da Rondebosch e ritmi liberi post-84,5 km."
                 ],
                 [
@@ -520,7 +593,7 @@
         },
         {
             "type": "bullets",
-            "title": "16. Viste, spiagge, richiami pre-gara e sicurezza",
+            "title": "Viste e sicurezza",
             "items": [
                 "Viste e spiagge: Devil's Peak e Table Mountain da Rondebosch Common e UCT; 10-20 min Uber per Kirstenbosch, Signal Hill e funivia; 15-20 min False Bay (Muizenberg, Kalk Bay, St James) e 20-25 min Atlantico (Sea Point Promenade, Clifton, Camps Bay).",
                 "Richiami e sicurezza: correre solo in piano (Sea Point Promenade o Rondebosch Common) in piena luce e in gruppo; niente telefono esposto sul bordo strada; evitare Cape Flats, CBD di notte, Bo-Kaap/Woodstock per dormire e svincoli N2 / Borcherds Quarry Rd e N2 / R300."
@@ -528,56 +601,87 @@
         },
         {
             "type": "template_box",
-            "title": "17. Certificato medico agonistico in inglese",
+            "title": "Certificato medico",
             "box_title": "MEDICAL FITNESS CERTIFICATE FOR COMPETITIVE TRAIL & ENDURANCE RUNNING",
             "body": "I, the undersigned Dr. ____________, registered Sports Medicine Physician (License / Registration No. ____________), hereby certify that I have medically examined Full Name: ____________, Date of Birth: __/__/____, Nationality: Italian, Passport No.: ____________, Club: {{slot:club_en}}. Based on the clinical evaluation and diagnostic tests performed in accordance with Italian competitive sports medicine regulations (idoneita medico-sportiva agonistica - Atletica Leggera), the athlete presents no medical contraindications to participate in competitive long-distance mountain and trail running events, including the 84.5 km Long Trail at the World Mountain and Trail Running Championships in Cape Town (October 2027). Examination Date: __/__/____ | Valid Until: __/__/____ | Place and Date: ____________ | Physician's Signature & Official Stamp: ____________"
         },
         {
             "type": "checklist",
-            "title": "18. Checklist operativa",
+            "title": "Checklist",
             "items": [
                 {
                     "id": "passport",
                     "scope": "personal",
-                    "label": "Passaporto elettronico rinnovato",
-                    "placeholder": "Stato pratica personale"
-                },
-                {
-                    "id": "esim",
-                    "scope": "personal",
-                    "label": "eSIM Sudafrica installata",
-                    "placeholder": "Piano dati scelto"
-                },
-                {
-                    "id": "flight",
-                    "scope": "team",
-                    "label": "1. Volo Germania e operativi",
-                    "value": "{{slot:flight_hub_note}}",
-                    "placeholder": "Citta DE, hub FRA/MUC/ZRH, date e orari"
-                },
-                {
-                    "id": "lodging",
-                    "scope": "team",
-                    "label": "2. Indirizzo casa (zona UCT)",
-                    "placeholder": "Rondebosch / Newlands / Claremont, check-in/out, market"
+                    "label": "Passaporto",
+                    "placeholder": "Stato pratica"
                 },
                 {
                     "id": "race_brief",
                     "scope": "team",
-                    "label": "3. Regolamento e traccia GPX",
-                    "placeholder": "Formula (convocazione vs Mass Participation 9-10 ott), GPX, bastoncini, kit"
+                    "label": "Gara e GPX",
+                    "placeholder": "Formula, GPX e kit"
                 },
                 {
-                    "id": "bib_pickup",
+                    "id": "race_entry",
+                    "scope": "personal",
+                    "label": "Iscrizione gara",
+                    "placeholder": "Conferma e quota pagata"
+                },
+                {
+                    "id": "flight",
                     "scope": "team",
-                    "label": "4. Ritiro pettorale e partenza",
-                    "placeholder": "Giorno/fascia ritiro, sede, orario start, Uber Reserve"
+                    "label": "Volo e hub",
+                    "value": "{{slot:flight_hub_note}}",
+                    "placeholder": "Hub e orari"
+                },
+                {
+                    "id": "med_cert",
+                    "scope": "personal",
+                    "label": "Certificato medico",
+                    "placeholder": "Copia inglese pronta"
+                },
+                {
+                    "id": "insurance",
+                    "scope": "personal",
+                    "label": "Polizza ultra trail",
+                    "placeholder": "Compagnia ed elisoccorso"
+                },
+                {
+                    "id": "ride_apps",
+                    "scope": "team",
+                    "label": "Uber e Bolt",
+                    "placeholder": "Wallet e PIN su 3 telefoni"
+                },
+                {
+                    "id": "bank_farnesina",
+                    "scope": "personal",
+                    "label": "Banca e Farnesina",
+                    "placeholder": "Extra-UE e registrazione"
+                },
+                {
+                    "id": "esim",
+                    "scope": "personal",
+                    "label": "eSIM",
+                    "placeholder": "Piano dati"
+                },
+                {
+                    "id": "sars",
+                    "scope": "personal",
+                    "label": "Dogana SARS",
+                    "placeholder": "Dichiarazione compilata"
+                },
+                {
+                    "id": "lodging",
+                    "scope": "team",
+                    "label": "Alloggio",
+                    "placeholder": "Prenotazione e check-in"
                 }
-            ]
+            ],
+            "info_help": "Ogni spunta e nota resta salvata solo sul tuo telefono. Quando completi qualcosa (es. passaporto, volo o alloggio), premi «Invia aggiornamento» in cima alla pagina e manda il messaggio ad Alessandro: lo caricherà lui online così lo vedrete tutti."
         },
         {
             "type": "bullets",
-            "title": "19. Link ufficiali & numeri di emergenza",
+            "title": "Link ed emergenze",
             "items": [
                 "Passaporto: https://passaportonline.poliziadistato.it/ | WMTRC 2027: https://capetown2027.com",
                 "Farnesina: https://www.dovesiamonelmondo.it/ | Scheda Sudafrica: https://www.viaggiaresicuri.it/schede_paese/pdf/ZAF.pdf",

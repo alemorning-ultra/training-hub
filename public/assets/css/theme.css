@@ -175,6 +175,12 @@
     .floating-bottom-bar { position: fixed; bottom: 14px; left: 0; right: 0; max-width: var(--container-max); margin: 0 auto; padding: 0 16px; display: flex; justify-content: flex-end; gap: 8px; z-index: 999; pointer-events: none; }
     .floating-bottom-bar > * { pointer-events: auto; background: var(--accent); color: var(--ink); border-color: var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55); padding: 7px 11px; font-size: 6.8pt; }
 
+    .clearable-input-wrap { position: relative; display: block; width: 100%; min-width: 0; }
+    .clearable-input-wrap > input { width: 100%; padding-right: 34px; }
+    .clear-input-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: none; align-items: center; justify-content: center; width: 24px; height: 24px; min-height: 0; padding: 0; line-height: 1; background: var(--bg); color: var(--muted); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; }
+    .clearable-input-wrap:has(input:not(:placeholder-shown)) > .clear-input-btn { display: inline-flex; }
+    .clear-input-btn:hover { color: var(--accent); border-color: var(--accent); }
+
     button:disabled {
         opacity: 0.4;
         cursor: not-allowed;

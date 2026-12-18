@@ -188,6 +188,48 @@ def build_ui_js(cfg):
         if (window.ResizeObserver) new ResizeObserver(sync).observe(document.documentElement);
         sync();
     },
+    AttachInputClearButtons: function () {
+        const enhance = function (root) {
+            const scope = root && root.querySelectorAll ? root : document;
+            scope.querySelectorAll('input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="tel"], input[type="number"], input:not([type])').forEach(function (inp) {
+                if (inp.disabled || inp.readOnly || inp.dataset.noClear === "1") return;
+                if (inp.parentElement && (inp.parentElement.classList.contains("clearable-input-wrap") || inp.parentElement.classList.contains("search-bar-wrap"))) return;
+                if (!inp.getAttribute("placeholder")) inp.setAttribute("placeholder", " ");
+                const wrap = document.createElement("span");
+                wrap.className = "clearable-input-wrap";
+                inp.parentNode.insertBefore(wrap, inp);
+                wrap.appendChild(inp);
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "no-print clear-input-btn";
+                btn.setAttribute("aria-label", "Cancella campo");
+                btn.title = "Cancella campo";
+                btn.textContent = "\u2715";
+                btn.onclick = function (ev) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    inp.value = "";
+                    inp.dispatchEvent(new Event("input", { bubbles: true }));
+                    inp.dispatchEvent(new Event("change", { bubbles: true }));
+                    inp.focus();
+                };
+                wrap.appendChild(btn);
+            });
+        };
+        if (window.__th_clear_bound) {
+            enhance(document);
+            return;
+        }
+        window.__th_clear_bound = true;
+        const start = function () {
+            enhance(document);
+            if (window.MutationObserver && document.body) {
+                new MutationObserver(function () { enhance(document); }).observe(document.body, { childList: true, subtree: true });
+            }
+        };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+        else start();
+    },
     BindModalGuard: function () {
         if (window.__th_modal_guard_bound) return;
         window.__th_modal_guard_bound = true;
@@ -197,6 +239,7 @@ def build_ui_js(cfg):
     }
 };
 window.TrainingHubUI.BindButtonHover();
+window.TrainingHubUI.AttachInputClearButtons();
 window.TrainingHubUI.BindModalGuard();
 window.TrainingHubUI.BindBackToTopVisibility();
 """
