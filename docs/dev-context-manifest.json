@@ -2,7 +2,7 @@
     "schema_version": "training-hub-dev-manifest-v2",
     "bundle_format": "utf8-txt-chunked",
     "max_part_bytes": 180000,
-    "updated_at": "2026-12-18T09:29:36",
+    "updated_at": "2026-12-18T09:37:42",
     "file_count": 30,
     "sources": [
         ".editorconfig",
