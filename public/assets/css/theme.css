@@ -164,6 +164,11 @@
         overscroll-behavior: contain;
     }
 
+.plan-top-actions { display: flex; align-items: stretch; gap: 6px; margin-bottom: 14px; flex-wrap: nowrap; }
+    .plan-nav-btn, .plan-pdf-btn, .jump-download-ai { display: inline-flex; align-items: center; line-height: 1.2; padding: 7px 12px; font-size: 7.2pt; white-space: nowrap; }
+    .plan-top-actions .plan-nav-home { margin-right: auto; }
+    .plan-top-actions .plan-nav-end { margin-left: auto; }
+
     .floating-bottom-bar { position: fixed; bottom: 14px; left: 0; right: 0; max-width: var(--container-max); margin: 0 auto; padding: 0 16px; display: flex; justify-content: flex-end; gap: 8px; z-index: 999; pointer-events: none; }
     .floating-bottom-bar > * { pointer-events: auto; background: var(--accent); color: var(--ink); border-color: var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55); padding: 7px 11px; font-size: 6.8pt; }
 

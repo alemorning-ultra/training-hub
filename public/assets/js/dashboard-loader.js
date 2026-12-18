@@ -220,8 +220,7 @@ async function LoadAthleteProfile(athlete_id) {
         if (subtitle_el) {
             subtitle_el.textContent =
                 current_profile_data.personal_info.name +
-                " • " + current_profile_data.personal_info.category +
-                " (" + current_profile_data.personal_info.club + ")";
+                " • " + current_profile_data.personal_info.category;
         }
 
         await LoadRacesHistory(athlete_id);

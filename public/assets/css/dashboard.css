@@ -9,6 +9,8 @@
     gap: 12px;
 }
 .header h1 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: 0.06em; font-weight: 700; }
+.brand-title { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.brand-mark { color: var(--accent); flex-shrink: 0; }
 .header p { margin: 0; color: var(--muted); font: 0.75rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
 .container { max-width: var(--container-max); margin: 0 auto; padding: 24px 16px; }
 footer {
@@ -89,7 +91,6 @@ footer {
 /* 3. Desktop (>= 769px) */
 @media (min-width: 769px) {
     .header-inner { position: relative; justify-content: center; }
-    .header-inner .btn-download-ai { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); }
     .filter-bar { justify-content: center; gap: 20px; }
     .filter-group { align-items: center; }
     .filter-group select { min-width: 190px; max-width: 260px; }
