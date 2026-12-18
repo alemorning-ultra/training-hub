@@ -204,3 +204,4 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - `.plan-card-title-with-logo` impostato a `display: flex; width: 100%` in `dashboard.css` per evitare l'affiancamento al badge su desktop.
 - Linee `.header` / `footer` vincolate a `var(--container-max)` e titolo `.history-toolbar` centrato in `dashboard.css`; `padding-bottom: 64px` centralizzato su `body` in `theme.css`.
 - `TrainingHubUI.BindBackToTopVisibility()` in `ui-config.js` (mostra `.back-to-top-btn` solo con scroll verticale attivo e `scrollY > 40`) e `.plan-top-actions > :first-child { margin-right: auto; }` in `training-plan.css`.
+- Centralizzati `subtitle_strip_patterns` e `trip_privacy_strip_fields` in `project-config.json`, rimosso `docs/architecture-and-rules.md` da `#plan-footer` e sostituito `setTimeout` con `window.__th_setup_plan_ui()` in `plan-loader.js`.

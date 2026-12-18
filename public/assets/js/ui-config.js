@@ -313,7 +313,18 @@ window.TRAINING_HUB_UI = {
             "gioved",
             "venerd"
         ]
-    }
+    },
+    "subtitle_strip_patterns": [
+        "\\b\\d+(?:[.,]\\d+)?\\s*(?:km|m\\s*d\\+)\\b",
+        "^(?:atleta:|revisione\\s+v\\d+|bozza\\b|start\\b)"
+    ],
+    "trip_privacy_strip_fields": [
+        "pnr",
+        "booking_code",
+        "exact_address",
+        "passport_no",
+        "phone_private"
+    ]
 };
 
 window.TrainingHubUI = {
@@ -411,7 +422,8 @@ window.TrainingHubUI = {
     },
     StripDistanceSubtitle: function (raw_sub) {
         return String(raw_sub || "").split("|").map(function (s) { return s.trim(); }).filter(function (s) {
-            return s && !/\b\d+(?:[.,]\d+)?\s*(?:km|m\s*d\+)\b/i.test(s) && !/^(?:atleta:|revisione\s+v\d+|bozza\b|start\b)/i.test(s);
+            const pats = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.subtitle_strip_patterns) || [];
+            return s && !pats.some(function (p) { return new RegExp(p, "i").test(s); });
         });
     },
     RenderEventHeaderIdentity: function (title_el, raw_title, media_items) {

@@ -873,12 +873,13 @@ async function LoadTrainingPlan() {
         if (footer_el) {
             footer_el.innerHTML =
                 "<strong>Architettura Dati &amp; Documentazione:</strong> Profilo atleta e regole operative centralizzati in " +
-                "<code>data/athletes/" + athlete_id + "/profile.json</code> e <code>docs/architecture-and-rules.md</code>.";
+                "<code>data/athletes/" + athlete_id + "/profile.json</code>.";
         }
 
         BindDownloadAiContextButton(athlete_id, season_year, race_slug, plan_data);
         BindFitDownloadButtons(plan_data.schedule.weeks || []);
 
+        if (typeof window.__th_setup_plan_ui === "function") window.__th_setup_plan_ui();
         if (typeof ResolveYoutubeLinks === "function") {
             ResolveYoutubeLinks();
         }
@@ -1098,5 +1099,5 @@ window.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    window.addEventListener("load", function () { setTimeout(setup, 250); });
+    window.__th_setup_plan_ui = setup;
 })();

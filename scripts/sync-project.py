@@ -33,6 +33,8 @@ def build_ui_js(cfg):
         "reminder_defaults",
         "completeness_rules",
         "schedule_tokens",
+        "subtitle_strip_patterns",
+        "trip_privacy_strip_fields",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = r"""window.TrainingHubUI = {
@@ -130,7 +132,8 @@ def build_ui_js(cfg):
     },
     StripDistanceSubtitle: function (raw_sub) {
         return String(raw_sub || "").split("|").map(function (s) { return s.trim(); }).filter(function (s) {
-            return s && !/\b\d+(?:[.,]\d+)?\s*(?:km|m\s*d\+)\b/i.test(s) && !/^(?:atleta:|revisione\s+v\d+|bozza\b|start\b)/i.test(s);
+            const pats = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.subtitle_strip_patterns) || [];
+            return s && !pats.some(function (p) { return new RegExp(p, "i").test(s); });
         });
     },
     RenderEventHeaderIdentity: function (title_el, raw_title, media_items) {
@@ -464,6 +467,11 @@ def check_docs_integrity():
         for entry in sorted(os.listdir(assets_dir)):
             if os.path.isdir(os.path.join(assets_dir, entry)) and f"|-- {entry}/" not in txt:
                 raise SystemExit(f"DOCS_DRIFT: cartella 'public/assets/{entry}/' mancante in {doc_p}")
+    js_dir = os.path.join("public", "assets", "js")
+    if os.path.isdir(js_dir):
+        for name in sorted(os.listdir(js_dir)):
+            if name.endswith(".js") and name not in txt:
+                raise SystemExit(f"DOCS_DRIFT: 'public/assets/js/{name}' mancante in {doc_p}")
     if "Esporta delta" in txt:
         raise SystemExit(f"DOCS_DRIFT: riferimento obsoleto 'Esporta delta' in {doc_p}")
 
