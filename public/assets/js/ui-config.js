@@ -448,6 +448,23 @@ window.TrainingHubUI = {
         });
         hdr.appendChild(box);
     },
+    BindBackToTopVisibility: function () {
+        if (window.__th_btt_bound) return;
+        window.__th_btt_bound = true;
+        const sync = function () {
+            const root = document.documentElement;
+            const scrollable = root.scrollHeight > window.innerHeight + 24;
+            const show = scrollable && window.scrollY > 40;
+            document.querySelectorAll(".back-to-top-btn").forEach(function (el) {
+                el.style.display = show ? "" : "none";
+            });
+        };
+        window.addEventListener("scroll", sync, { passive: true });
+        window.addEventListener("resize", sync);
+        window.addEventListener("load", sync);
+        if (window.ResizeObserver) new ResizeObserver(sync).observe(document.documentElement);
+        sync();
+    },
     BindModalGuard: function () {
         if (window.__th_modal_guard_bound) return;
         window.__th_modal_guard_bound = true;
@@ -458,3 +475,4 @@ window.TrainingHubUI = {
 };
 window.TrainingHubUI.BindButtonHover();
 window.TrainingHubUI.BindModalGuard();
+window.TrainingHubUI.BindBackToTopVisibility();

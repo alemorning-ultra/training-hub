@@ -201,3 +201,6 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Etichette export compatte `↓ Contesto Dev` / `↓ Contesto Plan` in `project-config.json` e `.plan-top-actions` su singola riga (`flex-wrap: nowrap`) in `training-plan.css`.
 - Card piani in `dashboard-loader.js`: omesso `.plan-stats` (`Protocollo` / `Obiettivo`) quando `plan.file_path` punta a una vista figlia.
 - Emblemi vettoriali `plans[].header_identity` attivi in `profile.json` per tutti i piani (`cape-town-2027/emblem.svg`, `marganai-2027/emblem.svg`, `sardinia-marathon-2027/emblem.svg`) con `.header .sub:empty` nascosto e `.trip-media-strip` compatto (`margin-top: 6px`) in `training-plan.css`.
+- `.plan-card-title-with-logo` impostato a `display: flex; width: 100%` in `dashboard.css` per evitare l'affiancamento al badge su desktop.
+- Linee `.header` / `footer` vincolate a `var(--container-max)` e titolo `.history-toolbar` centrato in `dashboard.css`; `padding-bottom: 64px` centralizzato su `body` in `theme.css`.
+- `TrainingHubUI.BindBackToTopVisibility()` in `ui-config.js` (mostra `.back-to-top-btn` solo con scroll verticale attivo e `scrollY > 40`) e `.plan-top-actions > :first-child { margin-right: auto; }` in `training-plan.css`.

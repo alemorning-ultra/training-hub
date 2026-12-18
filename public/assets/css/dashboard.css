@@ -1,5 +1,5 @@
 /* 1. Layout base */
-.header { padding: 22px 0 18px; border-bottom: 1px solid var(--border); }
+.header { max-width: calc(var(--container-max) - 32px); margin: 0 auto; padding: 22px 0 18px; border-bottom: 1px solid var(--border); }
 .header-inner {
     max-width: var(--container-max);
     margin: 0 auto;
@@ -12,9 +12,10 @@
 .header p { margin: 0; color: var(--muted); font: 0.75rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
 .container { max-width: var(--container-max); margin: 0 auto; padding: 24px 16px; }
 footer {
+    max-width: calc(var(--container-max) - 32px);
     text-align: center;
-    padding: 20px 16px;
-    margin-top: 44px;
+    padding: 20px 0;
+    margin: 44px auto 0;
     border-top: 1px solid var(--border);
     color: var(--muted);
     font: 0.7rem var(--mono);
@@ -39,7 +40,7 @@ footer {
 .plan-card { background: var(--surface); border: 1px solid var(--border); padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
 .plan-card:hover { border-color: var(--border-strong); }
 .plan-card h3 { margin: 0 0 6px; font-size: 1.2rem; }
-.plan-card-title-with-logo { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.plan-card-title-with-logo { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .plan-card-title-logo { max-height: 28px; width: auto; object-fit: contain; border-radius: 4px; }
 .plan-meta { font: 0.74rem var(--mono); color: var(--muted); margin-bottom: 12px; }
 .plan-stats { width: 100%; margin: 0 0 14px; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font: 0.78rem var(--mono); font-variant-numeric: tabular-nums; }
@@ -95,7 +96,9 @@ footer {
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .plan-card:has(.badge-active), .plan-card:only-child { grid-column: 1 / -1; }
     .plan-card:has(.badge-archive) { opacity: 0.86; }
-    .history-toolbar { flex-direction: row; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .history-toolbar { position: relative; flex-direction: row; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .history-actions { position: absolute; right: 0; bottom: 10px; }
+    .history-actions > button { white-space: nowrap; }
     .history-toolbar .section-title { margin: 0; padding: 0; border-bottom: none; }
     #races-kpi-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }
     #races-kpi-bar .stat-pill:nth-child(5) { grid-column: 1 / -1; }
