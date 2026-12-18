@@ -172,19 +172,19 @@
         }
     ],
     "current_status": {
-        "last_updated": "2026-12-17",
-        "current_phase": "PHASE_0_STOP_RUN (Level 2 Escalation: blocco totale gambe; step-down 7/10 con cedimento in zona profonda esterna)",
-        "clinical_focus": "Stop totale corsa, rulli, GYM-A1 e RIPIEGO_ANCA. Calore dolce serale, reidratazione e stop alcolici. Step-down mattutino singolo 15-20 cm; sblocco solo con dolore <=1/10.",
+        "last_updated": "2026-12-18",
+        "current_phase": "PHASE_0_STOP_RUN (Level 2: step-down 5/10 completato senza cedimento; blocco gambe confermato)",
+        "clinical_focus": "Stop corsa, rulli, GYM-A1, GYM-B1 e ANKLE-PRO. Consentiti Core 10' ridotto, RIPIEGO_UPPER_2 e calore serale. Rivalutazione step-down Sab 19 Dic.",
         "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; Vitamina D3 + Acido Folico/Metilfolato invernale fino a prelievo 03/02/2027)",
         "pending_actions": [
-            "Gio 17 Dic: Riposo corsa + Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
-            "Ven 18 Dic: rivalutazione step-down mattutino singolo 15-20 cm; sblocco solo con dolore <=1/10"
+            "Ven 18 Dic: Riposo corsa + Core 10' (solo Crunch corto + Plank frontale) + RIPIEGO_UPPER_2 + Calore sera",
+            "Sab 19 Dic: rivalutazione step-down mattutino singolo 15-20 cm; sblocco solo con dolore <=1/10"
         ]
     },
     "clinical_gate": {
         "status": "PHASE_0_STOP_RUN_LEVEL_2",
-        "left_hip_stepdown_pain": 7,
-        "giving_way_active": true,
+        "left_hip_stepdown_pain": 5,
+        "giving_way_active": false,
         "run_unlocked": false,
         "gyma1_unlocked": false,
         "gymb1_unlocked": false,
