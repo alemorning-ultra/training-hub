@@ -677,7 +677,7 @@
                     "placeholder": "Prenotazione e check-in"
                 }
             ],
-            "info_help": "Ogni spunta e nota resta salvata solo sul tuo telefono. Quando completi qualcosa (es. passaporto, volo o alloggio), premi «Invia aggiornamento» in cima alla pagina e manda il messaggio ad Alessandro: lo caricherà lui online così lo vedrete tutti."
+            "info_help": "Ogni spunta e nota resta salvata solo sul tuo telefono. Quando completi qualcosa (es. passaporto, volo o alloggio), premi «Invia aggiornamento» in cima alla pagina e manda il messaggio al referente del gruppo: lo caricherà lui online così lo vedrete tutti."
         },
         {
             "type": "bullets",
