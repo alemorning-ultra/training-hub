@@ -43,6 +43,9 @@ jobs:
             - name: Setup Pages
               uses: actions/configure-pages@v5
 
+            - name: Build dev context and coach bootstrap
+              run: python3 scripts/pack-dev-context.py
+
             - name: Upload artifact
               uses: actions/upload-pages-artifact@v4
               with:
