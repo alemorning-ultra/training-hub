@@ -166,7 +166,7 @@
                 "races_last_30d": 1
             },
             "prize_scope": "category",
-            "race_series_slug": "cagliari-vivicittà",
+            "race_series_slug": "cagliari-vivicitta",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -1416,7 +1416,7 @@
             "avg_pace": null,
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "Ritiro precauzionale al primo giro (10.5 km) a 7 giorni dall'XTERRA Sardegna 45k.",
+            "clinical_context": "Stop volontario / saturazione. Ritiro precauzionale al primo giro (10.5 km) a 7 giorni dall'XTERRA Sardegna 45k.",
             "rolling_load": {
                 "days_since_prev_race": 21,
                 "races_last_14d": 0,
@@ -1431,7 +1431,8 @@
             "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2024-10-13",
@@ -2506,7 +2507,7 @@
             "avg_pace": "4:38",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "Pacer ufficiale Mezza Maratona di Alghero.",
+            "clinical_context": "Servizio pacer / scopa. Pacer ufficiale Mezza Maratona di Alghero.",
             "rolling_load": {
                 "days_since_prev_race": 7,
                 "races_last_14d": 2,
@@ -2521,7 +2522,8 @@
             "relative_effort_index": 0.841,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2025-10-12",
@@ -2538,7 +2540,7 @@
             "avg_pace": null,
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "Distorsione bilaterale caviglie al km 5; stop su Monte Anaitto.",
+            "clinical_context": "Distorsione caviglia. Distorsione bilaterale al km 5; stop su Monte Anaitto.",
             "rolling_load": {
                 "days_since_prev_race": 7,
                 "races_last_14d": 2,
@@ -2554,7 +2556,8 @@
             "terrain_grade": "extreme_sky",
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2025-10-19",
@@ -2988,7 +2991,7 @@
             "avg_pace": "3:49",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "Stop volontario al km 3 per saturazione gare brevi tirate.",
+            "clinical_context": "Stop volontario / saturazione. Stop volontario al km 3 per saturazione gare brevi tirate.",
             "rolling_load": {
                 "days_since_prev_race": 5,
                 "races_last_14d": 2,
@@ -3003,7 +3006,8 @@
             "relative_effort_index": 0.757,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2026-01-11",
@@ -3055,7 +3059,7 @@
             "avg_pace": "4:10",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "Scavigliata al km 1.95; stop immediato per tutelare preparazione 100K.",
+            "clinical_context": "Distorsione caviglia. Scavigliata al km 1.95; stop immediato per tutelare preparazione 100K.",
             "rolling_load": {
                 "days_since_prev_race": 7,
                 "races_last_14d": 1,
@@ -3070,7 +3074,8 @@
             "relative_effort_index": 0.695,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2026-02-08",
@@ -3192,7 +3197,7 @@
             "avg_pace": "8:42",
             "avg_hr_bpm": null,
             "raced_with_active_pain": true,
-            "clinical_context": "Lesione soleo-tendine + bandelletta dal km 55 su dolore pre-gara (48h post-osteopata) sotto grandine; stop cautelativo.",
+            "clinical_context": "Infortunio muscolo / tendine. Lesione soleo-tendine e bandelletta dal km 55 su dolore pre-gara (48h post-osteopata) sotto grandine; stop cautelativo.",
             "rolling_load": {
                 "days_since_prev_race": 13,
                 "races_last_14d": 1,
@@ -3207,7 +3212,8 @@
             "relative_effort_index": 0.729,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2026-04-06",
@@ -3258,7 +3264,7 @@
             "avg_pace": "6:04",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "Test positivo in gara di rientro da infortunio post-Marganai (140 bpm medi).",
+            "clinical_context": "Test positivo in gara di rientro da infortunio post-Marganai.",
             "rolling_load": {
                 "days_since_prev_race": 27,
                 "races_last_14d": 0,
@@ -3277,7 +3283,8 @@
             "relative_effort_index": 0.647,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2026-05-17",
@@ -3848,7 +3855,7 @@
             "avg_pace": "10:38",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "Servizio scopa ufficiale Urban Trail di Castelsardo.",
+            "clinical_context": "Servizio pacer / scopa. Servizio scopa ufficiale Urban Trail di Castelsardo.",
             "prize_scope": null,
             "race_series_slug": "castelsardo-trail-urban",
             "rolling_load": {
@@ -3863,7 +3870,8 @@
             "relative_effort_index": 0.531,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2026-10-25",
@@ -3880,7 +3888,7 @@
             "avg_pace": "9:10",
             "avg_hr_bpm": null,
             "raced_with_active_pain": true,
-            "clinical_context": "Ritiro (DNF) nel Long Trail il giorno dopo il servizio scopa nell'Urban Trail; periodo di stanchezza.",
+            "clinical_context": "Infiammazione anca / ileopsoas. Ritiro (DNF) nel Long Trail il giorno dopo il servizio scopa nell'Urban Trail; periodo di stanchezza.",
             "rolling_load": {
                 "days_since_prev_race": 1,
                 "races_last_14d": 2,
@@ -3895,7 +3903,8 @@
             "relative_effort_index": 0.719,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2026-11-08",
@@ -3982,7 +3991,7 @@
             "avg_pace": "4:43",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "Servizio Pacer ufficiale 4:43/km.",
+            "clinical_context": "Servizio pacer / scopa. Servizio Pacer ufficiale 4:43/km.",
             "rolling_load": {
                 "days_since_prev_race": 14,
                 "races_last_14d": 1,
@@ -3997,7 +4006,8 @@
             "relative_effort_index": 0.939,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         }
     ]
 }
