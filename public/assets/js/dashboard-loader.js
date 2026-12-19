@@ -14,7 +14,7 @@ function ComputeDataCompleteness(rec) {
         (cr.core_fields || []).forEach(function (k) { if (!unavail.has(k) && is_blank(rec[k])) { missing.push(k); core_missing = true; } });
         (cr.secondary_fields || []).forEach(function (k) { if (!unavail.has(k) && is_blank(rec[k])) missing.push(k); });
     } else if (!exempt.has(eff) && (rec.event_format === 'non_competitive' || eff === 'non_competitive')) {
-        (cr.partial_fields || []).forEach(function (k) { if (is_blank(rec[k])) missing.push(k); });
+        (cr.partial_fields || []).forEach(function (k) { if (!unavail.has(k) && is_blank(rec[k])) missing.push(k); });
     }
     rec.incomplete_core_data = core_missing;
     rec.incomplete_secondary_data = !core_missing && missing.length > 0;

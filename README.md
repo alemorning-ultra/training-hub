@@ -39,3 +39,5 @@ Piattaforma web statica e data-driven per organizzare piani di preparazione endu
 ## Avvio Locale
 
 Avviare un server HTTP statico dalla root del repository con `py -m http.server 8000 --directory public` e aprire `http://localhost:8000/index.html`.
+
+* **Completezza Eventi Non Competitivi:** Esclusione di `unavailable_fields` e `not_applicable_fields` anche sui campi parziali (`partial_fields`).

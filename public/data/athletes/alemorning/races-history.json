@@ -1510,7 +1510,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "best_time_str",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "3:57",
