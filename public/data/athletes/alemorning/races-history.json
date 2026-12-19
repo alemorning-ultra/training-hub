@@ -1518,7 +1518,12 @@
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "non_competitive",
-            "audit_verified": true
+            "audit_verified": true,
+            "not_applicable_fields": [
+                "best_time_str",
+                "pos_overall",
+                "pos_category"
+            ]
         },
         {
             "date": "2024-11-10",
