@@ -248,3 +248,4 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - `scripts/import-garmin-activities.py` collega le gare su sottoinsieme ottimale `1..N` di tracce `run`/`trail_run` dello stesso giorno (tolleranza `15%` singola, `5%` multi-traccia), lasciando `linked_race_date: null` su riscaldamenti e defaticamenti.
 - `scripts/import-garmin-activities.py` converte le distanze `swim` da metri a km e valuta `linked_race_date` su finestra `0`, `-1`, `+1` giorni dando priorita al primo match valido.
 - Aggiunto `scripts/annual-review.py` per produrre report annuali ripetibili in `reports/annual/analisi-annuale-<YYYY>.txt` (escludendo `linked_race_date` nei 5 giorni post-trigger).
+- `scripts/import-garmin-activities.py` aggiunge i flag non distruttivi `hr_avg_suspect` (`run`/`trail_run` con `avg_pace <= 5:30` e `avg_hr_bpm < 110`) e `hr_max_suspect` (`max_hr_bpm > 205`) senza alterare i valori FC grezzi.

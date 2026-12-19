@@ -32,6 +32,15 @@ def parse_num(raw, as_int=False):
         return None
     return int(round(num)) if as_int else round(num, 2)
 
+def hr_flags(sport, avg_pace, avg_hr, max_hr):
+    max_sus = isinstance(max_hr, (int, float)) and max_hr > 205
+    avg_sus = False
+    if sport in ("run", "trail_run") and avg_pace and re.match(r"^\d+:\d{2}$", str(avg_pace)):
+        pm, ps = str(avg_pace).split(":")
+        if int(pm) * 60 + int(ps) <= 330 and isinstance(avg_hr, (int, float)) and avg_hr < 110:
+            avg_sus = True
+    return avg_sus, max_sus
+
 def map_sport(act_type, title):
     t_low = str(act_type or "").strip().lower()
     tit_low = str(title or "").strip().lower()
@@ -97,8 +106,10 @@ def main():
                 "moving_time_sec": eff_mov,
                 "elevation_d_plus_m": parse_num(row.get("Ascesa totale"), as_int=True),
                 "avg_pace": avg_pace,
-                "avg_hr_bpm": parse_num(row.get("FC Media"), as_int=True),
-                "max_hr_bpm": parse_num(row.get("FC max"), as_int=True),
+                "avg_hr_bpm": (avg_hr := parse_num(row.get("FC Media"), as_int=True)),
+                "max_hr_bpm": (max_hr := parse_num(row.get("FC max"), as_int=True)),
+                "hr_avg_suspect": hr_flags(sport, avg_pace, avg_hr, max_hr)[0],
+                "hr_max_suspect": hr_flags(sport, avg_pace, avg_hr, max_hr)[1],
                 "aerobic_te": parse_num(row.get("TE aerobico")),
                 "avg_cadence": None if sport == "strength" else parse_num(row.get("Cadenza pedalata media"), as_int=True),
                 "ground_contact_ms": parse_num(row.get("Tempo medio di contatto con il suolo"), as_int=True),

@@ -19,7 +19,9 @@
             "ground_contact_ms": 0,
             "vertical_osc_cm": 0.0,
             "avg_power_w": 0,
-            "linked_race_date": ""
+            "linked_race_date": "",
+            "hr_avg_suspect": false,
+            "hr_max_suspect": false
         }
     ],
     "meta": {
