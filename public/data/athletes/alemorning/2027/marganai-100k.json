@@ -700,25 +700,11 @@
                     },
                     {
                         "date": "Sab 19 Dic",
-                        "run": "Lungo Trail facile: 1h15'-1h30' (~11-13 km, 350-400 m D+) (asfalto/sterrato piano se step-down >=2/10)",
-                        "shoe": "Asics Trabuco Max 5",
+                        "run": "Riposo corsa",
+                        "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'",
-                        "iso_date": "2026-12-19",
-                        "workout_spec": {
-                            "title": "S01-Sab Lungo Trail facile",
-                            "label": "",
-                            "sub_sport": "trail",
-                            "steps": [
-                                {
-                                    "type": "active",
-                                    "name": "Lungo Trail facile",
-                                    "duration_type": "open",
-                                    "target_type": "open",
-                                    "label_duration": "Lungo Trail facile: 1h15'-1h30' (~11-13 km, 350-400 m D+) (asfalto/sterrato piano se step-down >=2/10)"
-                                }
-                            ]
-                        }
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
+                        "iso_date": "2026-12-19"
                     },
                     {
                         "date": "Dom 20 Dic",
@@ -2525,6 +2511,26 @@
             },
             "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
             "notes": "Sonno 7h45m (23:21-07:28; profondo 1h46m, leggero 4h31m, REM 1h28m, sveglio 22m). HRV notte 41 ms, media 7g 40 ms (Bassa), max 5m 62 ms. Step-down 5/10 completato per intero senza cedimento (giving_way: false). Aderenza Gio 17 Dic completata. Restrizione diurna (pranzo saltato e taglio carboidrati) da circa 2 settimane; cena societaria Mar 15 Dic (pizza, patatine e birra)."
+        },
+        {
+            "date": "2026-12-19",
+            "gate_status": "PHASE_0_STOP_RUN_LEVEL_2",
+            "biometrics": {
+                "pain_score": 5,
+                "giving_way": false,
+                "rpe": null,
+                "resting_hr": null,
+                "sleep_quality_1_5": 3
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": false
+            },
+            "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
+            "notes": "Sonno 6h8m (00:41-06:58; profondo 1h4m, leggero 4h4m, REM 1h, sveglio 9m). HRV notte 39 ms, media 7g 40 ms (Bassa), max 5m 76 ms. Step-down 5/10 (soggettivo 4.5, arrotondato per prudenza) completato senza ausilio (giving_way: false). Aderenza Ven 18 Dic ok."
         }
     ],
     "race_nutrition_strategy": {

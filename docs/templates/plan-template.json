@@ -125,9 +125,8 @@
                                     "type": "",
                                     "name": "",
                                     "duration_type": "",
-                                    "target_type": "",
-                                    "label_duration": "",
                                     "duration_sec": 0,
+                                    "target_type": "",
                                     "pace_min_km": "",
                                     "pace_max_km": "",
                                     "duration_m": 0,
@@ -145,7 +144,8 @@
                                             "duration_sec": 0,
                                             "ui_suffix": ""
                                         }
-                                    ]
+                                    ],
+                                    "label_duration": ""
                                 }
                             ],
                             "notes": ""

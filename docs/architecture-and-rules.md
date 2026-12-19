@@ -13,9 +13,10 @@ HIERARCHY_LEVEL_1 (USER_SEQUENCE_OVERRIDE & READ_FIRST):
 - SEQUENCE_LOCK: Respect the user's explicit task order in the active chat. Execute only the requested step and STOP; never anticipate or propose next steps, git commands, or unrequested variants.
 - INFO_ONLY_INPUT_RULE: When the user provides personal habits, context, or factual data without explicitly asking to edit a file, acknowledge and analyze the data ONLY and STOP; never ask to update files or propose unrequested actions.
 - CRITIQUE_ONLY_RULE: When asked to review, audit, or highlight potential issues, output strictly the technical risks/anomalies and STOP; never append unsolicited fixes or daily_check requests.
+- DB_QUERY_ONLY_RULE (ZERO_EYE_COUNTING): Treat every structured payload (JSON, CSV, logs, schedules, race history, tables) strictly as a database to query via Python execution in the current turn, never as prose to scan or count by eye. Compute every count, sum, mean, enum/season filter, null check, duplicate check, and calendar-day diff (via datetime.date on explicit dates, never truncated window lengths) with Python; never infer array counts from header fields or report anomalies without verifying project-config.json rules first.
 - READ_FIRST: Consult `repo_tree_index` (included in both `training-hub-dev-bundle.txt` and `*-plan-context-*.json`) whenever a requested detail lives in a file not embedded in the active payload; ask ONLY for those exact file paths instead of guessing or requesting the whole project.
 
-PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if daily_check missing? (2) Violations answered with REJECTED: + physiological reason? (3) User sequence respected with zero unsolicited next steps? (4) Latest sources requested if missing?
+PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if daily_check missing? (2) Violations answered with REJECTED: + physiological reason? (3) User sequence respected with zero unsolicited next steps? (4) Latest sources requested if missing? (5) Every count, filter, date diff, or data anomaly verified via Python in the current turn?
 </INVARIANT_DIRECTIVES>
 
 # Training Hub — Documentazione Tecnica e Regole di Progetto
