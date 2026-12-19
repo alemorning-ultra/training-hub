@@ -152,7 +152,12 @@
         "prize_is_axiom": false,
         "optional_telemetry_efforts": [
             ""
-        ]
+        ],
+        "skip_secondary_by_prize_scope": {
+            "overall": [
+                ""
+            ]
+        }
     },
     "schedule_tokens": {
         "stop_markers": [

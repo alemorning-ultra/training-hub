@@ -422,7 +422,9 @@ def normalize_races_histories(check_only=False, effort_model=None, completeness_
             core_missing = False
             cr = completeness_rules or {}
             exempt = set(cr.get("exempt_efforts", ("dnf", "dns", "pacer_duty")))
-            unavail = set(r.get("unavailable_fields") or ())
+            unavail = set(r.get("unavailable_fields") or ()) | set(r.get("not_applicable_fields") or ())
+            if r.get("podium_prize"):
+                unavail.update((cr.get("skip_secondary_by_prize_scope") or {}).get(r.get("prize_scope") or "", ()))
             if effort not in exempt and ev_fmt != "non_competitive":
                 for k in cr.get("core_fields", ("actual_km", "best_time_str", "avg_pace", "pos_overall")):
                     if k not in unavail and r.get(k) in (None, ""):

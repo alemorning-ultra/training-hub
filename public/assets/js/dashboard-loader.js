@@ -6,6 +6,10 @@ function ComputeDataCompleteness(rec) {
     let core_missing = false;
     const is_blank = function (v) { return v === null || v === undefined || v === ''; };
     const unavail = new Set(Array.isArray(rec.unavailable_fields) ? rec.unavailable_fields : []);
+    if (Array.isArray(rec.not_applicable_fields)) rec.not_applicable_fields.forEach(function (k) { unavail.add(k); });
+    if (rec.podium_prize && cr.skip_secondary_by_prize_scope && Array.isArray(cr.skip_secondary_by_prize_scope[rec.prize_scope])) {
+        cr.skip_secondary_by_prize_scope[rec.prize_scope].forEach(function (k) { unavail.add(k); });
+    }
     if (!exempt.has(eff) && rec.event_format !== 'non_competitive' && eff !== 'non_competitive') {
         (cr.core_fields || []).forEach(function (k) { if (!unavail.has(k) && is_blank(rec[k])) { missing.push(k); core_missing = true; } });
         (cr.secondary_fields || []).forEach(function (k) { if (!unavail.has(k) && is_blank(rec[k])) missing.push(k); });

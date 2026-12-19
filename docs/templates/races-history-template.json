@@ -37,8 +37,11 @@
             "series_prev_date": "",
             "series_delta_pct": 0.0,
             "event_format": "competitive",
-            "terrain_grade": "road",
             "audit_verified": false,
+            "not_applicable_fields": [
+                ""
+            ],
+            "terrain_grade": "road",
             "unavailable_fields": [
                 ""
             ]

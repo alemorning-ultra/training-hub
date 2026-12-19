@@ -341,18 +341,21 @@
                 "races_last_30d": 2
             },
             "prize_scope": null,
-            "race_series_slug": "ellighes-uttiosos",
+            "race_series_slug": "elighes-uttiosos",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "8:30",
             "relative_effort_index": 1.082,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true,
+            "not_applicable_fields": [
+                "pos_category"
+            ]
         },
         {
             "date": "2023-06-02",
@@ -588,7 +591,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "7:32",
@@ -638,7 +640,7 @@
             "race_name": "Oliena Sky Trail Supramonte",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": 21,
+            "pos_overall": 22,
             "pos_category": null,
             "podium_prize": false,
             "actual_km": 17.0,
@@ -658,7 +660,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "8:22",
@@ -666,7 +667,11 @@
             "terrain_grade": "extreme_sky",
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true,
+            "not_applicable_fields": [
+                "pos_category"
+            ]
         },
         {
             "date": "2023-10-29",
@@ -709,8 +714,8 @@
             "race_name": "Corri Molentargius",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": 16,
-            "pos_category": null,
+            "pos_overall": 21,
+            "pos_category": 6,
             "podium_prize": false,
             "actual_km": 11.93,
             "elevation_d_plus_m": 54,
@@ -729,14 +734,14 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "3:56",
             "relative_effort_index": 0.987,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2023-11-12",
@@ -850,7 +855,7 @@
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 12,
-            "pos_category": null,
+            "pos_category": 5,
             "podium_prize": false,
             "actual_km": 20.93,
             "elevation_d_plus_m": 700,
@@ -869,14 +874,14 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "6:00",
             "relative_effort_index": 0.736,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2024-02-11",
@@ -973,14 +978,17 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "7:05",
             "relative_effort_index": 1.068,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true,
+            "not_applicable_fields": [
+                "pos_category"
+            ]
         },
         {
             "date": "2024-03-17",
@@ -1008,14 +1016,17 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "7:52",
             "relative_effort_index": 0.717,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "not_applicable_fields": [
+                "pos_category"
+            ],
+            "audit_verified": true
         },
         {
             "date": "2024-04-13",
@@ -1043,14 +1054,17 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "8:26",
             "relative_effort_index": 0.948,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "not_applicable_fields": [
+                "pos_category"
+            ],
+            "audit_verified": true
         },
         {
             "date": "2024-04-21",
@@ -1088,7 +1102,7 @@
             "event_format": "competitive"
         },
         {
-            "date": "2024-05-02",
+            "date": "2024-05-01",
             "season": "Anno 2023-24",
             "race_name": "Trail Castelsardo",
             "effort_type": "competitive_max",
@@ -1104,7 +1118,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 11,
+                "days_since_prev_race": 10,
                 "races_last_14d": 1,
                 "races_last_30d": 2
             },
@@ -1138,7 +1152,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 10,
+                "days_since_prev_race": 11,
                 "races_last_14d": 1,
                 "races_last_30d": 3
             },
@@ -1157,12 +1171,12 @@
             "event_format": "competitive"
         },
         {
-            "date": "2024-05-24",
+            "date": "2024-05-26",
             "season": "Anno 2023-24",
-            "race_name": "Ellighes Uttiosos",
+            "race_name": "Elighes Uttiosos Spring Trail",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
-            "pos_overall": 26,
+            "pos_overall": 8,
             "pos_category": null,
             "podium_prize": false,
             "actual_km": 26.37,
@@ -1173,23 +1187,26 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 12,
+                "days_since_prev_race": 14,
                 "races_last_14d": 1,
                 "races_last_30d": 2
             },
             "prize_scope": null,
-            "race_series_slug": "ellighes-uttiosos",
+            "race_series_slug": "elighes-uttiosos",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:10",
-            "relative_effort_index": 0.993,
+            "trend_threshold_pace": "7:57",
+            "relative_effort_index": 1.101,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "not_applicable_fields": [
+                "pos_category"
+            ],
+            "audit_verified": true
         },
         {
             "date": "2024-06-02",
@@ -1208,7 +1225,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 9,
+                "days_since_prev_race": 7,
                 "races_last_14d": 1,
                 "races_last_30d": 2
             },
@@ -1373,7 +1390,7 @@
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 21,
-            "pos_category": null,
+            "pos_category": 10,
             "podium_prize": false,
             "actual_km": 30.31,
             "elevation_d_plus_m": 1600,
@@ -1392,14 +1409,14 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "8:38",
             "relative_effort_index": 1.076,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2024-10-06",
@@ -1460,7 +1477,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "7:29",
@@ -1624,7 +1640,7 @@
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 20,
-            "pos_category": null,
+            "pos_category": 11,
             "podium_prize": false,
             "actual_km": 50.0,
             "elevation_d_plus_m": 2300,
@@ -1643,14 +1659,14 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "9:38",
             "relative_effort_index": 0.991,
             "series_prev_date": "2024-02-11",
             "series_delta_pct": 25.97,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2025-02-23",
@@ -1713,7 +1729,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "9:09",
@@ -1721,7 +1736,10 @@
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
-            "audit_verified": true
+            "audit_verified": true,
+            "not_applicable_fields": [
+                "pos_category"
+            ]
         },
         {
             "date": "2025-04-06",
@@ -2255,7 +2273,7 @@
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 25,
-            "pos_category": null,
+            "pos_category": 6,
             "podium_prize": false,
             "actual_km": 6.52,
             "elevation_d_plus_m": 120,
@@ -2274,14 +2292,14 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "4:36",
             "relative_effort_index": 1.059,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2025-08-17",
@@ -2450,7 +2468,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "6:52",
@@ -2623,7 +2640,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "6:23",
@@ -2662,7 +2678,7 @@
             ],
             "trend_threshold_pace": "6:35",
             "relative_effort_index": 0.94,
-            "series_prev_date": "2024-05-02",
+            "series_prev_date": "2024-05-01",
             "series_delta_pct": -33.12,
             "event_format": "competitive"
         },
@@ -2760,7 +2776,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "5:02",
@@ -2830,7 +2845,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "4:49",
@@ -2865,7 +2879,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
@@ -3106,7 +3119,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "7:16",
@@ -3141,14 +3153,17 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "7:05",
             "relative_effort_index": 0.976,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "not_applicable_fields": [
+                "pos_category"
+            ],
+            "audit_verified": true
         },
         {
             "date": "2026-03-01",
@@ -3176,7 +3191,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "5:44",
@@ -3366,7 +3380,7 @@
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 24,
-            "pos_category": null,
+            "pos_category": 10,
             "podium_prize": false,
             "actual_km": 52.97,
             "elevation_d_plus_m": 2683,
@@ -3385,14 +3399,14 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "7:08",
             "relative_effort_index": 1.005,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2026-06-28",
@@ -3625,7 +3639,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "5:07",
@@ -3764,7 +3777,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "7:44",
@@ -3772,7 +3784,11 @@
             "terrain_grade": "extreme_sky",
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "not_applicable_fields": [
+                "pos_category"
+            ],
+            "audit_verified": true
         },
         {
             "date": "2026-10-04",
@@ -3781,7 +3797,7 @@
             "effort_type": "competitive_max",
             "outcome_category": "hip_iliopsoas_flareup",
             "pos_overall": 56,
-            "pos_category": null,
+            "pos_category": 23,
             "podium_prize": false,
             "actual_km": 17.29,
             "elevation_d_plus_m": 714,
@@ -3800,7 +3816,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "5:19",

@@ -304,7 +304,12 @@ window.TRAINING_HUB_UI = {
         "optional_telemetry_efforts": [
             "dnf",
             "dns"
-        ]
+        ],
+        "skip_secondary_by_prize_scope": {
+            "overall": [
+                "pos_category"
+            ]
+        }
     },
     "schedule_tokens": {
         "stop_markers": [
