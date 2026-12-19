@@ -5,10 +5,11 @@ function ComputeDataCompleteness(rec) {
     const missing = [];
     let core_missing = false;
     const is_blank = function (v) { return v === null || v === undefined || v === ''; };
+    const unavail = new Set(Array.isArray(rec.unavailable_fields) ? rec.unavailable_fields : []);
     if (!exempt.has(eff) && rec.event_format !== 'non_competitive' && eff !== 'non_competitive') {
-        (cr.core_fields || []).forEach(function (k) { if (is_blank(rec[k])) { missing.push(k); core_missing = true; } });
-        (cr.secondary_fields || []).forEach(function (k) { if (is_blank(rec[k])) missing.push(k); });
-    } else if (eff === 'dnf' || rec.event_format === 'non_competitive' || eff === 'non_competitive') {
+        (cr.core_fields || []).forEach(function (k) { if (!unavail.has(k) && is_blank(rec[k])) { missing.push(k); core_missing = true; } });
+        (cr.secondary_fields || []).forEach(function (k) { if (!unavail.has(k) && is_blank(rec[k])) missing.push(k); });
+    } else if (!exempt.has(eff) && (rec.event_format === 'non_competitive' || eff === 'non_competitive')) {
         (cr.partial_fields || []).forEach(function (k) { if (is_blank(rec[k])) missing.push(k); });
     }
     rec.incomplete_core_data = core_missing;

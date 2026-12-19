@@ -1424,12 +1424,8 @@
             "prize_scope": null,
             "race_series_slug": "assemini-mezza",
             "incomplete_core_data": false,
-            "incomplete_secondary_data": true,
-            "missing_fields": [
-                "best_time_str",
-                "elevation_d_plus_m",
-                "avg_hr_bpm"
-            ],
+            "incomplete_secondary_data": false,
+            "missing_fields": [],
             "trend_threshold_pace": "4:38",
             "relative_effort_index": null,
             "series_prev_date": null,
@@ -1530,18 +1526,20 @@
             },
             "prize_scope": null,
             "race_series_slug": "corre-nureci",
-            "incomplete_core_data": true,
-            "incomplete_secondary_data": false,
+            "incomplete_core_data": false,
+            "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_overall",
-                "pos_category",
                 "avg_hr_bpm"
             ],
             "trend_threshold_pace": "7:25",
             "relative_effort_index": 1.181,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "unavailable_fields": [
+                "pos_overall",
+                "pos_category"
+            ]
         },
         {
             "date": "2024-12-01",
@@ -1742,11 +1740,8 @@
             "prize_scope": null,
             "race_series_slug": "sulcis",
             "incomplete_core_data": false,
-            "incomplete_secondary_data": true,
-            "missing_fields": [
-                "elevation_d_plus_m",
-                "avg_hr_bpm"
-            ],
+            "incomplete_secondary_data": false,
+            "missing_fields": [],
             "trend_threshold_pace": "5:06",
             "relative_effort_index": 0.951,
             "series_prev_date": null,
@@ -2541,11 +2536,8 @@
             "prize_scope": null,
             "race_series_slug": "oliena-sky-trail",
             "incomplete_core_data": false,
-            "incomplete_secondary_data": true,
-            "missing_fields": [
-                "best_time_str",
-                "avg_hr_bpm"
-            ],
+            "incomplete_secondary_data": false,
+            "missing_fields": [],
             "trend_threshold_pace": "9:21",
             "relative_effort_index": null,
             "terrain_grade": "extreme_sky",
@@ -2993,11 +2985,8 @@
             "prize_scope": null,
             "race_series_slug": "curri-pirri-santu-stevini",
             "incomplete_core_data": false,
-            "incomplete_secondary_data": true,
-            "missing_fields": [
-                "best_time_str",
-                "avg_hr_bpm"
-            ],
+            "incomplete_secondary_data": false,
+            "missing_fields": [],
             "trend_threshold_pace": "2:53",
             "relative_effort_index": 0.757,
             "series_prev_date": null,
@@ -3063,11 +3052,8 @@
             "prize_scope": null,
             "race_series_slug": "cross-pabillonis",
             "incomplete_core_data": false,
-            "incomplete_secondary_data": true,
-            "missing_fields": [
-                "best_time_str",
-                "avg_hr_bpm"
-            ],
+            "incomplete_secondary_data": false,
+            "missing_fields": [],
             "trend_threshold_pace": "2:54",
             "relative_effort_index": 0.695,
             "series_prev_date": null,
@@ -3203,11 +3189,8 @@
             "prize_scope": null,
             "race_series_slug": "marganai-trail",
             "incomplete_core_data": false,
-            "incomplete_secondary_data": true,
-            "missing_fields": [
-                "best_time_str",
-                "avg_hr_bpm"
-            ],
+            "incomplete_secondary_data": false,
+            "missing_fields": [],
             "trend_threshold_pace": "6:20",
             "relative_effort_index": 0.729,
             "series_prev_date": null,
@@ -3893,10 +3876,8 @@
             "prize_scope": null,
             "race_series_slug": "castelsardo-trail",
             "incomplete_core_data": false,
-            "incomplete_secondary_data": true,
-            "missing_fields": [
-                "avg_hr_bpm"
-            ],
+            "incomplete_secondary_data": false,
+            "missing_fields": [],
             "trend_threshold_pace": "6:35",
             "relative_effort_index": 0.719,
             "series_prev_date": null,

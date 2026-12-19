@@ -148,6 +148,10 @@
         ],
         "partial_fields": [
             ""
+        ],
+        "prize_is_axiom": false,
+        "optional_telemetry_efforts": [
+            ""
         ]
     },
     "schedule_tokens": {

@@ -299,6 +299,11 @@ window.TRAINING_HUB_UI = {
             "best_time_str",
             "elevation_d_plus_m",
             "avg_hr_bpm"
+        ],
+        "prize_is_axiom": true,
+        "optional_telemetry_efforts": [
+            "dnf",
+            "dns"
         ]
     },
     "schedule_tokens": {

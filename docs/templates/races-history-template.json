@@ -37,7 +37,10 @@
             "series_prev_date": "",
             "series_delta_pct": 0.0,
             "event_format": "competitive",
-            "terrain_grade": "road"
+            "terrain_grade": "road",
+            "unavailable_fields": [
+                ""
+            ]
         }
     ]
 }
