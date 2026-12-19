@@ -1567,8 +1567,8 @@
             "race_name": "Cagliari Respira",
             "effort_type": "competitive_max",
             "outcome_category": "iron_depletion",
-            "pos_overall": 536,
-            "pos_category": null,
+            "pos_overall": 471,
+            "pos_category": 70,
             "podium_prize": false,
             "actual_km": 21.1,
             "elevation_d_plus_m": null,
@@ -1587,7 +1587,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
@@ -3273,7 +3272,7 @@
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 36,
-            "pos_category": null,
+            "pos_category": 7,
             "podium_prize": false,
             "actual_km": 14.28,
             "elevation_d_plus_m": null,
@@ -3292,7 +3291,6 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
-                "pos_category",
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
