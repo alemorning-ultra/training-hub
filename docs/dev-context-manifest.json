@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-19T16:42:03",
-    "file_count": 42,
+    "updated_at": "2026-12-19T17:40:37",
+    "file_count": 44,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -36,6 +36,7 @@
         "public/data/athletes/alemorning/2027/sardinia-marathon.json",
         "public/data/athletes/alemorning/profile.json",
         "public/data/athletes/alemorning/races-history.json",
+        "public/data/athletes/alemorning/workouts-history.json",
         "public/data/athletes/index.json",
         "public/data/project-config.json",
         "public/data/race-strategy-dictionary.v1.json",
@@ -43,6 +44,7 @@
         "public/plan.html",
         "public/trip.html",
         "scripts/hooks/pre-commit",
+        "scripts/import-garmin-activities.py",
         "scripts/pack-dev-context.py",
         "scripts/sync-project.py",
         "scripts/sync-youtube-shorts.py"
@@ -209,6 +211,11 @@
             "role": "Storico gare completo, metriche sforzo e dataset ML"
         },
         {
+            "path": "public/data/athletes/alemorning/workouts-history.json",
+            "bundled_in_dev": false,
+            "role": "File sorgente del repository"
+        },
+        {
             "path": "public/data/athletes/index.json",
             "bundled_in_dev": true,
             "role": "File sorgente del repository"
@@ -240,6 +247,11 @@
         },
         {
             "path": "scripts/hooks/pre-commit",
+            "bundled_in_dev": true,
+            "role": "Script Python di validazione, sincronizzazione e packaging"
+        },
+        {
+            "path": "scripts/import-garmin-activities.py",
             "bundled_in_dev": true,
             "role": "Script Python di validazione, sincronizzazione e packaging"
         },

@@ -244,3 +244,5 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Wizard gare: `validateStep(2)` blocca l'avanzamento se mancano i campi obbligatori coerenti con `completeness_rules` (marcati con `*`).
 - Wizard gare: controlli di coerenza incrociata su `pos_category > pos_overall`, `prize_scope` vs posizione e `avg_pace` vs `best_time_str / actual_km`.
 - Wizard gare: genera `season` (`Anno YYYY-YY`), `race_series_slug`, `audit_verified`, `rolling_load` e `avg_pace` arrotondato al secondo.
+- Aggiunto `scripts/import-garmin-activities.py` per importare CSV Garmin Connect in `public/data/athletes/<athlete-id>/workouts-history.json` (solo data `YYYY-MM-DD`, hash SHA-256 troncato, scarto titoli/orari e link `linked_race_date`).
+- `scripts/import-garmin-activities.py` collega le gare su sottoinsieme ottimale `1..N` di tracce `run`/`trail_run` dello stesso giorno (tolleranza `15%` singola, `5%` multi-traccia), lasciando `linked_race_date: null` su riscaldamenti e defaticamenti.
