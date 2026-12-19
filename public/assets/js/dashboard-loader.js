@@ -489,10 +489,35 @@ function PopulateRaceFormEnums() {
     };
     fill("rf-effort", enums.effort_type);
     fill("rf-outcome", enums.outcome_category);
+    fill("rf-format", enums.event_format);
+    fill("rf-terrain", enums.terrain_grade);
 }
 
 function BindHistoryControls() {
     PopulateRaceFormEnums();
+    const rf_sum = document.querySelector(".race-form-box summary");
+    const rf_help = window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.race_form_info_help;
+    if (rf_sum && rf_help && !rf_sum.querySelector(".trip-info-btn")) {
+        const ib = document.createElement("button");
+        ib.type = "button";
+        ib.className = "no-print trip-info-btn";
+        ib.textContent = "i";
+        ib.setAttribute("aria-label", "Legenda inserimento gara");
+        ib.setAttribute("aria-expanded", "false");
+        const ip = document.createElement("div");
+        ip.className = "no-print trip-info-panel";
+        ip.textContent = rf_help;
+        ip.hidden = true;
+        ib.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const open = ip.hidden;
+            ip.hidden = !open;
+            ib.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        rf_sum.appendChild(ib);
+        rf_sum.parentNode.insertBefore(ip, rf_sum.nextSibling);
+    }
     const dev_btn = document.getElementById("download-dev-context-btn");
     if (dev_btn) {
         dev_btn.addEventListener("click", async function () {
@@ -531,7 +556,9 @@ function BindHistoryControls() {
                 date: d_val,
                 season: "Anno " + d_val.slice(0, 4),
                 race_name: CleanRaceTitle(document.getElementById("rf-name").value.trim()),
+                event_format: document.getElementById("rf-format").value,
                 effort_type: document.getElementById("rf-effort").value,
+                terrain_grade: document.getElementById("rf-terrain").value,
                 outcome_category: document.getElementById("rf-outcome").value,
                 pos_overall: parseInt(document.getElementById("rf-pos-all").value, 10) || null,
                 pos_category: parseInt(document.getElementById("rf-pos-cat").value, 10) || null,

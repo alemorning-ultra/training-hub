@@ -65,6 +65,8 @@
         },
         "terrain_grade": {
             "road": "",
+            "urban_trail": "",
+            "cross": "",
             "flow_trail": "",
             "mixed_trail": "",
             "technical_trail": "",
@@ -106,12 +108,23 @@
         ],
         "terrain_factors": {
             "road": 0.0,
+            "urban_trail": 0.0,
+            "cross": 0.0,
             "flow_trail": 0.0,
             "mixed_trail": 0.0,
             "technical_trail": 0.0,
             "extreme_sky": 0.0
         },
-        "series_max_km_delta_ratio": 0.0
+        "series_max_km_delta_ratio": 0.0,
+        "domain_groups": {
+            "road": [
+                ""
+            ],
+            "offroad": [
+                ""
+            ]
+        },
+        "default_terrain_grade": ""
     },
     "category_badges": {
         "default_class": "",
@@ -182,5 +195,6 @@
             "pattern": "",
             "role": ""
         }
-    ]
+    ],
+    "race_form_info_help": ""
 }

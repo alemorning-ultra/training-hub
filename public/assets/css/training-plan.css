@@ -188,14 +188,11 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
 .trip-toc-label { display: block; text-align: center; font: 700 0.68rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 #trip-sections > h2:first-child { margin-top: 8px; }
 .trip-toc .trip-toc-select { margin: 0; }
-.trip-info-btn { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 8px; padding: 0; border-radius: 50%; border: 1px solid #3b82f6; background: rgba(59, 130, 246, 0.16); color: #60a5fa; font: 700 0.68rem/1 var(--sans); font-style: italic; cursor: pointer; vertical-align: middle; }
-.trip-info-btn:hover { background: rgba(59, 130, 246, 0.3); color: #93c5fd; }
 .trip-clickable-row { cursor: pointer; }
 .trip-clickable-row td:first-child { text-decoration: underline; text-underline-offset: 3px; }
 .trip-clickable-row:hover td { background: var(--surface-active); }
 .trip-club-sub { display: block; color: var(--muted); white-space: nowrap; }
 .trip-over-cap { display: block; color: var(--danger-text); font-weight: 700; white-space: nowrap; }
-.trip-info-panel { margin: 4px 0 10px; padding: 8px 10px; border: 1px solid rgba(59, 130, 246, 0.45); border-left: 3px solid #3b82f6; background: rgba(59, 130, 246, 0.08); color: var(--text); font: 0.75rem/1.45 var(--sans); border-radius: var(--radius); }
 .trip-check-label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .trip-check-label input[type="checkbox"] { accent-color: var(--accent); margin: 0; flex-shrink: 0; }
 .trip-field-input { width: 100%; min-width: 0; padding: 6px 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font: 0.78rem var(--sans); }

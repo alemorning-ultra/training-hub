@@ -36,6 +36,7 @@ def build_ui_js(cfg):
         "subtitle_strip_patterns",
         "trip_privacy_strip_fields",
         "repo_tree_roles",
+        "race_form_info_help",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = r"""window.TrainingHubUI = {
@@ -289,10 +290,9 @@ def compute_effort_pace_sec(rec, model):
         raw_eq_pace = (pace_sec * float(km)) / eq_km
     terrain_factors = model.get("terrain_factors") or {}
     t_grade = rec.get("terrain_grade")
-    if t_grade and t_grade in terrain_factors:
-        raw_eq_pace /= float(terrain_factors[t_grade])
-    elif (d_val / float(km)) >= grade_thr:
-        raw_eq_pace /= terrain_factor
+    eff_grade = t_grade or model.get("default_terrain_grade", "road")
+    if eff_grade in terrain_factors:
+        raw_eq_pace /= float(terrain_factors[eff_grade])
     return raw_eq_pace * ((ref_km / eq_km) ** (fatigue_exp - 1.0))
 
 def apply_effort_trend(races, parsed_dates, model):
@@ -306,7 +306,11 @@ def apply_effort_trend(races, parsed_dates, model):
     for idx, r in enumerate(races):
         cur_d = parsed_dates[idx]
         eff_pace = compute_effort_pace_sec(r, model)
-        window = sorted(p for d, p in history if 0 < (cur_d - d).days <= lookback)
+        dom_groups = model.get("domain_groups") or {}
+        cur_grade = r.get("terrain_grade") or model.get("default_terrain_grade", "road")
+        cur_dom = next((dg for dg, gs in dom_groups.items() if cur_grade in gs), cur_grade)
+        dom_win = sorted(p for d, p, dm in history if dm == cur_dom and 0 < (cur_d - d).days <= lookback)
+        window = dom_win if dom_win else sorted(p for d, p, _ in history if 0 < (cur_d - d).days <= lookback)
         if window:
             q_idx = min(len(window) - 1, max(0, int(round((len(window) - 1) * pct))))
             base_thr = window[q_idx]
@@ -327,12 +331,8 @@ def apply_effort_trend(races, parsed_dates, model):
             eq_km = km_val + (d_val / d_plus_div)
             t_factors = model.get("terrain_factors") or {}
             t_grade = r.get("terrain_grade")
-            if t_grade and t_grade in t_factors:
-                t_mult = float(t_factors[t_grade])
-            elif (d_val / km_val) >= float(model.get("trail_grade_threshold_m_per_km", 25.0)):
-                t_mult = float(model.get("trail_terrain_factor", 1.0))
-            else:
-                t_mult = 1.0
+            eff_grade = t_grade or model.get("default_terrain_grade", "road")
+            t_mult = float(t_factors.get(eff_grade, 1.0))
             course_thr_sec = (adj_thr / ((ref_km / eq_km) ** (fatigue_exp - 1.0))) * t_mult * (eq_km / km_val)
             r["trend_threshold_pace"] = format_pace(course_thr_sec)
             r["relative_effort_index"] = round(adj_thr / eff_pace, 3) if eff_pace else None
@@ -347,7 +347,7 @@ def apply_effort_trend(races, parsed_dates, model):
             and r.get("outcome_category") == "completed"
             and not r.get("raced_with_active_pain")
         ):
-            history.append((cur_d, eff_pace))
+            history.append((cur_d, eff_pace, cur_dom))
 
 def apply_series_comparison(races, parsed_dates, model):
     eligible_types = set(model.get("eligible_trend_efforts", ["competitive_max"]))

@@ -94,6 +94,8 @@
         },
         "terrain_grade": {
             "road": "Strada / asfalto",
+            "urban_trail": "Urban trail (asfalto / scale)",
+            "cross": "Cross / campestre",
             "flow_trail": "Trail scorrevole",
             "mixed_trail": "Trail misto",
             "technical_trail": "Trail tecnico",
@@ -113,10 +115,10 @@
         "lookback_days": 90,
         "reference_km": 10.0,
         "fatigue_exponent": 1.06,
-        "d_plus_per_km_equiv": 100.0,
+        "d_plus_per_km_equiv": 130.0,
         "trail_grade_threshold_m_per_km": 25.0,
-        "trail_terrain_factor": 1.12,
-        "trend_percentile": 0.25,
+        "trail_terrain_factor": 1.0,
+        "trend_percentile": 0.5,
         "eligible_trend_efforts": [
             "competitive_max"
         ],
@@ -155,12 +157,28 @@
         ],
         "terrain_factors": {
             "road": 1.0,
-            "flow_trail": 1.06,
-            "mixed_trail": 1.12,
-            "technical_trail": 1.22,
-            "extreme_sky": 1.32
+            "urban_trail": 1.01,
+            "cross": 1.05,
+            "flow_trail": 1.03,
+            "mixed_trail": 1.06,
+            "technical_trail": 1.12,
+            "extreme_sky": 1.18
         },
-        "series_max_km_delta_ratio": 0.15
+        "series_max_km_delta_ratio": 0.15,
+        "domain_groups": {
+            "road": [
+                "road",
+                "urban_trail"
+            ],
+            "offroad": [
+                "cross",
+                "flow_trail",
+                "mixed_trail",
+                "technical_trail",
+                "extreme_sky"
+            ]
+        },
+        "default_terrain_grade": "road"
     },
     "category_badges": {
         "default_class": "badge-default",
@@ -389,5 +407,6 @@
             "pattern": "scripts/*",
             "role": "Script Python di validazione, sincronizzazione e packaging"
         }
-    ]
+    ],
+    "race_form_info_help": "Scegli il fondo fisico reale, non il dislivello: gare su asfalto con tornanti o salite importanti (es. 800 m D+) restano su Strada / asfalto, perche i metri D+ vengono gia pesati nei km equivalenti. Usa i livelli trail/sky solo per sterrato, singletrack o pietraia; lascia vuoti i piazzamenti non previsti e usa il crono GPS reale."
 }

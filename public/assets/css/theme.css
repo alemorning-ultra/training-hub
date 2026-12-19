@@ -181,6 +181,10 @@
     .clearable-input-wrap:has(input:not(:placeholder-shown)) > .clear-input-btn { display: inline-flex; }
     .clear-input-btn:hover { color: var(--accent); border-color: var(--accent); }
 
+    .trip-info-btn { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 8px; padding: 0; border-radius: 50%; border: 1px solid #3b82f6; background: rgba(59, 130, 246, 0.16); color: #60a5fa; font: 700 0.68rem/1 var(--sans); font-style: italic; cursor: pointer; vertical-align: middle; }
+    .trip-info-btn:hover { background: rgba(59, 130, 246, 0.3); color: #93c5fd; }
+    .trip-info-panel { margin: 4px 0 10px; padding: 8px 10px; border: 1px solid rgba(59, 130, 246, 0.45); border-left: 3px solid #3b82f6; background: rgba(59, 130, 246, 0.08); color: var(--text); font: 0.75rem/1.45 var(--sans); border-radius: var(--radius); }
+
     button:disabled {
         opacity: 0.4;
         cursor: not-allowed;

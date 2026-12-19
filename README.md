@@ -41,3 +41,6 @@ Piattaforma web statica e data-driven per organizzare piani di preparazione endu
 Avviare un server HTTP statico dalla root del repository con `py -m http.server 8000 --directory public` e aprire `http://localhost:8000/index.html`.
 
 * **Completezza Eventi Non Competitivi:** Esclusione di `unavailable_fields` e `not_applicable_fields` anche sui campi parziali (`partial_fields`).
+* **Modello Sforzo per Dominio:** Separazione causale `road` / `offroad` con mediana mobile e peso singolo sul dislivello.
+* **Legenda Inserimento Gara:** Pulsante informativo `i` condiviso (`.trip-info-btn`) alimentato da `race_form_info_help` in `project-config.json`.
+* **Superfici Gara Estese:** Distinzione tra `road`, `urban_trail`, `cross` e livelli trail/sky anche nel modulo di inserimento.
