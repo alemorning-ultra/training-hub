@@ -77,7 +77,7 @@
         {
             "date": "2023-02-26",
             "season": "Anno 2022-23",
-            "race_name": "Oristano Mezza Maratona del Giudicato",
+            "race_name": "Mezza Maratona del Giudicato Oristano",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 124,
@@ -252,7 +252,7 @@
         {
             "date": "2023-05-07",
             "season": "Anno 2022-23",
-            "race_name": "Cagliari Karalis 10",
+            "race_name": "Karalis 10",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 44,
@@ -360,7 +360,7 @@
         {
             "date": "2023-06-02",
             "season": "Anno 2022-23",
-            "race_name": "Corsa sul Lago Villacidro",
+            "race_name": "Lago di Corsa Villacidro",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 102,
@@ -448,7 +448,7 @@
                 "races_last_30d": 2
             },
             "prize_scope": null,
-            "race_series_slug": "esterzili-trail",
+            "race_series_slug": "esterzili-in-corsa",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -781,7 +781,7 @@
         {
             "date": "2023-11-19",
             "season": "Anno 2022-23",
-            "race_name": "Maratonina Città di Uta",
+            "race_name": "Mezza Maratona di Uta",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 39,
@@ -1104,7 +1104,7 @@
         {
             "date": "2024-05-01",
             "season": "Anno 2023-24",
-            "race_name": "Trail Castelsardo",
+            "race_name": "Trail dell'Amicizia Castelsardo",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 11,
@@ -1315,7 +1315,7 @@
         {
             "date": "2024-08-24",
             "season": "Anno 2023-24",
-            "race_name": "Dal Mare alla Montagna",
+            "race_name": "Villanova dal Mare alla Montagna",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 107,
@@ -1350,7 +1350,7 @@
         {
             "date": "2024-09-07",
             "season": "Anno 2023-24",
-            "race_name": "Urban Trail",
+            "race_name": "Urban Trail Cagliari",
             "effort_type": "competitive_max",
             "outcome_category": "iron_depletion",
             "pos_overall": 165,
@@ -1420,7 +1420,7 @@
         {
             "date": "2024-10-06",
             "season": "Anno 2023-24",
-            "race_name": "Mezza Maratona della Ceramica Assemini",
+            "race_name": "Mezza Maratona di Assemini",
             "effort_type": "dnf",
             "outcome_category": "mental_saturation",
             "pos_overall": null,
@@ -1672,7 +1672,7 @@
         {
             "date": "2025-02-23",
             "season": "Anno 2024-25",
-            "race_name": "Correndo a is Cioffus Ix Trail di Capoterra",
+            "race_name": "Trail di Capoterra",
             "effort_type": "competitive_max",
             "outcome_category": "iron_depletion",
             "pos_overall": 23,
@@ -2127,7 +2127,7 @@
         {
             "date": "2025-07-05",
             "season": "Anno 2024-25",
-            "race_name": "Villanova Monteleone",
+            "race_name": "Villanova dal Mare alla Montagna",
             "effort_type": "competitive_max",
             "outcome_category": "viral_gi_distress",
             "pos_overall": 134,
@@ -2146,7 +2146,7 @@
                 "races_last_30d": 3
             },
             "prize_scope": null,
-            "race_series_slug": "monteleone-villanova",
+            "race_series_slug": "mare-montagna-villanova",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -3542,7 +3542,7 @@
         {
             "date": "2026-08-23",
             "season": "Anno 2025-26",
-            "race_name": "Villanova Monteleone",
+            "race_name": "Villanova dal Mare alla Montagna",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
             "pos_overall": 14,
@@ -3561,7 +3561,7 @@
                 "races_last_30d": 2
             },
             "prize_scope": "category",
-            "race_series_slug": "monteleone-villanova",
+            "race_series_slug": "mare-montagna-villanova",
             "incomplete_core_data": false,
             "incomplete_secondary_data": true,
             "missing_fields": [
@@ -3569,8 +3569,8 @@
             ],
             "trend_threshold_pace": "5:14",
             "relative_effort_index": 1.091,
-            "series_prev_date": null,
-            "series_delta_pct": null,
+            "series_prev_date": "2024-08-24",
+            "series_delta_pct": -23.29,
             "event_format": "competitive"
         },
         {
@@ -3857,7 +3857,7 @@
         {
             "date": "2026-10-24",
             "season": "Anno 2025-26",
-            "race_name": "Urban Trail di Castelsardo",
+            "race_name": "Urban Trail Castelsardo",
             "effort_type": "pacer_duty",
             "outcome_category": "completed",
             "pos_overall": null,
@@ -3890,7 +3890,7 @@
         {
             "date": "2026-10-25",
             "season": "Anno 2025-26",
-            "race_name": "Trail di Castelsardo",
+            "race_name": "Trail dell'Amicizia Castelsardo",
             "effort_type": "dnf",
             "outcome_category": "hip_iliopsoas_flareup",
             "pos_overall": null,
