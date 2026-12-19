@@ -2155,7 +2155,7 @@
             "audit_verified": true
         },
         {
-            "date": "2025-07-13",
+            "date": "2025-07-12",
             "season": "Anno 2024-25",
             "race_name": "Codrongianos Corre",
             "effort_type": "competitive_max",
@@ -2171,7 +2171,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 8,
+                "days_since_prev_race": 7,
                 "races_last_14d": 1,
                 "races_last_30d": 4
             },
@@ -2206,8 +2206,8 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 14,
-                "races_last_14d": 1,
+                "days_since_prev_race": 15,
+                "races_last_14d": 0,
                 "races_last_30d": 2
             },
             "prize_scope": null,
@@ -2225,7 +2225,7 @@
             "audit_verified": true
         },
         {
-            "date": "2025-08-03",
+            "date": "2025-08-02",
             "season": "Anno 2024-25",
             "race_name": "Vigne e Cultura Sant’antonio di Santadi (arbus)",
             "effort_type": "competitive_max",
@@ -2241,7 +2241,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 7,
+                "days_since_prev_race": 6,
                 "races_last_14d": 1,
                 "races_last_30d": 3
             },
@@ -2276,7 +2276,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 7,
+                "days_since_prev_race": 8,
                 "races_last_14d": 2,
                 "races_last_30d": 3
             },
@@ -2312,7 +2312,7 @@
             "clinical_context": "Disturbo GI / virale. Episodio di dissenteria acuta in gara con rallentamento.",
             "rolling_load": {
                 "days_since_prev_race": 7,
-                "races_last_14d": 2,
+                "races_last_14d": 1,
                 "races_last_30d": 3
             },
             "prize_scope": null,
@@ -2709,40 +2709,6 @@
         {
             "date": "2025-11-08",
             "season": "Anno 2024-25",
-            "race_name": "Corri Uri",
-            "effort_type": "competitive_max",
-            "outcome_category": "completed",
-            "pos_overall": 9,
-            "pos_category": 2,
-            "podium_prize": true,
-            "actual_km": 7.23,
-            "elevation_d_plus_m": 168,
-            "best_time_str": "30:04",
-            "avg_pace": "4:10",
-            "avg_hr_bpm": null,
-            "raced_with_active_pain": false,
-            "clinical_context": "",
-            "rolling_load": {
-                "days_since_prev_race": 6,
-                "races_last_14d": 3,
-                "races_last_30d": 5
-            },
-            "prize_scope": "category",
-            "race_series_slug": "corri-uri",
-            "incomplete_core_data": false,
-            "incomplete_secondary_data": true,
-            "missing_fields": [
-                "avg_hr_bpm"
-            ],
-            "trend_threshold_pace": "4:15",
-            "relative_effort_index": 1.021,
-            "series_prev_date": null,
-            "series_delta_pct": null,
-            "event_format": "competitive"
-        },
-        {
-            "date": "2025-11-09",
-            "season": "Anno 2024-25",
             "race_name": "Putifigari Corre",
             "effort_type": "competitive_max",
             "outcome_category": "completed",
@@ -2757,9 +2723,9 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 1,
+                "days_since_prev_race": 6,
                 "races_last_14d": 3,
-                "races_last_30d": 6
+                "races_last_30d": 5
             },
             "prize_scope": "overall",
             "race_series_slug": "corre-putifigari",
@@ -2768,11 +2734,47 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:02",
-            "relative_effort_index": 1.181,
+            "trend_threshold_pace": "5:08",
+            "relative_effort_index": 1.206,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
+        },
+        {
+            "date": "2025-11-09",
+            "season": "Anno 2024-25",
+            "race_name": "Corri Uri",
+            "effort_type": "competitive_max",
+            "outcome_category": "completed",
+            "pos_overall": 9,
+            "pos_category": 2,
+            "podium_prize": true,
+            "actual_km": 7.23,
+            "elevation_d_plus_m": 168,
+            "best_time_str": "30:04",
+            "avg_pace": "4:10",
+            "avg_hr_bpm": null,
+            "raced_with_active_pain": false,
+            "clinical_context": "",
+            "rolling_load": {
+                "days_since_prev_race": 1,
+                "races_last_14d": 3,
+                "races_last_30d": 6
+            },
+            "prize_scope": "category",
+            "race_series_slug": "corri-uri",
+            "incomplete_core_data": false,
+            "incomplete_secondary_data": true,
+            "missing_fields": [
+                "avg_hr_bpm"
+            ],
+            "trend_threshold_pace": "3:46",
+            "relative_effort_index": 0.904,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2025-11-16",
@@ -3396,7 +3398,7 @@
             "audit_verified": true
         },
         {
-            "date": "2026-06-28",
+            "date": "2026-06-27",
             "season": "Anno 2025-26",
             "race_name": "Trail Capo Mannu",
             "effort_type": "competitive_max",
@@ -3412,7 +3414,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 21,
+                "days_since_prev_race": 20,
                 "races_last_14d": 0,
                 "races_last_30d": 2
             },
@@ -3423,11 +3425,12 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:46",
-            "relative_effort_index": 0.954,
+            "trend_threshold_pace": "4:38",
+            "relative_effort_index": 0.927,
             "series_prev_date": "2024-06-29",
             "series_delta_pct": -8.07,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2026-07-19",
@@ -3446,7 +3449,7 @@
             "raced_with_active_pain": false,
             "clinical_context": "",
             "rolling_load": {
-                "days_since_prev_race": 21,
+                "days_since_prev_race": 22,
                 "races_last_14d": 0,
                 "races_last_30d": 1
             },
