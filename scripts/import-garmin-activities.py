@@ -1,3 +1,4 @@
+from datetime import date, timedelta
 from itertools import combinations
 import csv
 import hashlib
@@ -77,7 +78,8 @@ def main():
                 continue
             iso_date = raw_dt[:10]
             sport = map_sport(row.get("Tipo di attività"), row.get("Titolo"))
-            dist_km = parse_num(row.get("Distanza")) or 0.0
+            raw_dist = parse_num(row.get("Distanza")) or 0.0
+            dist_km = round(raw_dist / 1000.0, 2) if sport == "swim" else raw_dist
             dur_sec = parse_sec(row.get("Tempo")) or 0
             mov_sec = parse_sec(row.get("Tempo in movimento")) or 0
             eff_mov = mov_sec if mov_sec > 0 else dur_sec
@@ -116,22 +118,29 @@ def main():
         r_dt, r_km = rc.get("date"), rc.get("actual_km")
         if not (r_dt and isinstance(r_km, (int, float)) and r_km > 0):
             continue
-        pool = [w for w in by_day.get(r_dt, []) if w.get("linked_race_date") is None]
-        if not pool:
-            continue
+        r_obj = date.fromisoformat(r_dt)
+        cand_dates = [r_dt, (r_obj - timedelta(days=1)).isoformat(), (r_obj + timedelta(days=1)).isoformat()]
         target = float(r_km)
-        best = None
-        for k in range(1, min(len(pool), 6) + 1):
-            tol = 0.15 if k == 1 else 0.05
-            for comb in combinations(pool, k):
-                tot = sum(x["distance_km"] for x in comb)
-                rel = abs(tot - target) / max(tot, target)
-                if rel <= tol:
-                    score = (round(rel, 4), k)
-                    if best is None or score < best[0]:
-                        best = (score, comb)
-        if best is not None:
-            for w in best[1]:
+        matched = None
+        for cd in cand_dates:
+            pool = [w for w in by_day.get(cd, []) if w.get("linked_race_date") is None]
+            if not pool:
+                continue
+            best = None
+            for k in range(1, min(len(pool), 6) + 1):
+                tol = 0.15 if k == 1 else 0.05
+                for comb in combinations(pool, k):
+                    tot = sum(x["distance_km"] for x in comb)
+                    rel = abs(tot - target) / max(tot, target)
+                    if rel <= tol:
+                        score = (round(rel, 4), k)
+                        if best is None or score < best[0]:
+                            best = (score, comb)
+            if best is not None:
+                matched = best[1]
+                break
+        if matched is not None:
+            for w in matched:
                 w["linked_race_date"] = r_dt
 
     payload = {

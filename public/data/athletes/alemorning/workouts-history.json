@@ -847,7 +847,7 @@
             "ground_contact_ms": 312,
             "vertical_osc_cm": 7.0,
             "avg_power_w": 134,
-            "linked_race_date": null
+            "linked_race_date": "2024-03-17"
         },
         {
             "source_hash": "d1d4769b0a49",
@@ -4447,7 +4447,7 @@
             "ground_contact_ms": 285,
             "vertical_osc_cm": 9.5,
             "avg_power_w": 248,
-            "linked_race_date": null
+            "linked_race_date": "2024-10-06"
         },
         {
             "source_hash": "9e083469433d",
@@ -9631,7 +9631,7 @@
             "ground_contact_ms": 268,
             "vertical_osc_cm": 9.9,
             "avg_power_w": 289,
-            "linked_race_date": null
+            "linked_race_date": "2025-09-06"
         },
         {
             "source_hash": "49f2a7a36063",
@@ -15157,7 +15157,7 @@
             "ground_contact_ms": 257,
             "vertical_osc_cm": 7.6,
             "avg_power_w": 194,
-            "linked_race_date": null
+            "linked_race_date": "2026-06-07"
         },
         {
             "source_hash": "3c0b95defbdb",
@@ -16453,7 +16453,7 @@
             "ground_contact_ms": 245,
             "vertical_osc_cm": 9.6,
             "avg_power_w": 366,
-            "linked_race_date": null
+            "linked_race_date": "2026-07-19"
         },
         {
             "source_hash": "38cf032e2630",
@@ -17032,10 +17032,10 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "bdf018006e99",
+            "source_hash": "78d8d3a9b647",
             "date": "2026-08-05",
             "sport": "swim",
-            "distance_km": 508.0,
+            "distance_km": 0.51,
             "duration_sec": 854,
             "moving_time_sec": 835,
             "elevation_d_plus_m": null,
@@ -17104,6 +17104,24 @@
             "linked_race_date": null
         },
         {
+            "source_hash": "713c110f05f9",
+            "date": "2026-08-06",
+            "sport": "swim",
+            "distance_km": 1.0,
+            "duration_sec": 1598,
+            "moving_time_sec": 1596,
+            "elevation_d_plus_m": null,
+            "avg_pace": null,
+            "avg_hr_bpm": 126,
+            "max_hr_bpm": 144,
+            "aerobic_te": 2.8,
+            "avg_cadence": null,
+            "ground_contact_ms": null,
+            "vertical_osc_cm": null,
+            "avg_power_w": null,
+            "linked_race_date": null
+        },
+        {
             "source_hash": "877afef31978",
             "date": "2026-08-06",
             "sport": "ride",
@@ -17115,24 +17133,6 @@
             "avg_hr_bpm": 103,
             "max_hr_bpm": 119,
             "aerobic_te": 0.3,
-            "avg_cadence": null,
-            "ground_contact_ms": null,
-            "vertical_osc_cm": null,
-            "avg_power_w": null,
-            "linked_race_date": null
-        },
-        {
-            "source_hash": "8db97d08495f",
-            "date": "2026-08-06",
-            "sport": "swim",
-            "distance_km": 1004.0,
-            "duration_sec": 1598,
-            "moving_time_sec": 1596,
-            "elevation_d_plus_m": null,
-            "avg_pace": null,
-            "avg_hr_bpm": 126,
-            "max_hr_bpm": 144,
-            "aerobic_te": 2.8,
             "avg_cadence": null,
             "ground_contact_ms": null,
             "vertical_osc_cm": null,
@@ -17284,10 +17284,10 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "80adad4475ed",
+            "source_hash": "c7ddb92baa49",
             "date": "2026-08-12",
             "sport": "swim",
-            "distance_km": 1045.0,
+            "distance_km": 1.04,
             "duration_sec": 1750,
             "moving_time_sec": 1737,
             "elevation_d_plus_m": null,
@@ -17428,10 +17428,10 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "7bd0c5791281",
+            "source_hash": "9a94fce46ea4",
             "date": "2026-08-15",
             "sport": "swim",
-            "distance_km": 1004.0,
+            "distance_km": 1.0,
             "duration_sec": 2001,
             "moving_time_sec": 1946,
             "elevation_d_plus_m": null,
@@ -17482,10 +17482,10 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "8c83850c4ac7",
+            "source_hash": "5db554a670dc",
             "date": "2026-08-17",
             "sport": "swim",
-            "distance_km": 2004.0,
+            "distance_km": 2.0,
             "duration_sec": 3360,
             "moving_time_sec": 3309,
             "elevation_d_plus_m": null,
@@ -17572,10 +17572,10 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "b17513e12d7f",
+            "source_hash": "c7b0550df13c",
             "date": "2026-08-18",
             "sport": "swim",
-            "distance_km": 1023.0,
+            "distance_km": 1.02,
             "duration_sec": 1905,
             "moving_time_sec": 1874,
             "elevation_d_plus_m": null,
@@ -17583,6 +17583,24 @@
             "avg_hr_bpm": 119,
             "max_hr_bpm": 135,
             "aerobic_te": 2.2,
+            "avg_cadence": null,
+            "ground_contact_ms": null,
+            "vertical_osc_cm": null,
+            "avg_power_w": null,
+            "linked_race_date": null
+        },
+        {
+            "source_hash": "0ffe151451a8",
+            "date": "2026-08-19",
+            "sport": "swim",
+            "distance_km": 1.5,
+            "duration_sec": 2691,
+            "moving_time_sec": 2687,
+            "elevation_d_plus_m": null,
+            "avg_pace": null,
+            "avg_hr_bpm": 123,
+            "max_hr_bpm": 149,
+            "aerobic_te": 2.9,
             "avg_cadence": null,
             "ground_contact_ms": null,
             "vertical_osc_cm": null,
@@ -17626,24 +17644,6 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "bcb5ae1e4ccd",
-            "date": "2026-08-19",
-            "sport": "swim",
-            "distance_km": 1502.0,
-            "duration_sec": 2691,
-            "moving_time_sec": 2687,
-            "elevation_d_plus_m": null,
-            "avg_pace": null,
-            "avg_hr_bpm": 123,
-            "max_hr_bpm": 149,
-            "aerobic_te": 2.9,
-            "avg_cadence": null,
-            "ground_contact_ms": null,
-            "vertical_osc_cm": null,
-            "avg_power_w": null,
-            "linked_race_date": null
-        },
-        {
             "source_hash": "d5be68431011",
             "date": "2026-08-19",
             "sport": "strength",
@@ -17680,6 +17680,24 @@
             "linked_race_date": null
         },
         {
+            "source_hash": "23b1398d8f14",
+            "date": "2026-08-20",
+            "sport": "swim",
+            "distance_km": 0.6,
+            "duration_sec": 993,
+            "moving_time_sec": 988,
+            "elevation_d_plus_m": null,
+            "avg_pace": null,
+            "avg_hr_bpm": 119,
+            "max_hr_bpm": 131,
+            "aerobic_te": 2.0,
+            "avg_cadence": null,
+            "ground_contact_ms": null,
+            "vertical_osc_cm": null,
+            "avg_power_w": null,
+            "linked_race_date": null
+        },
+        {
             "source_hash": "4ec4649a5892",
             "date": "2026-08-20",
             "sport": "run",
@@ -17695,24 +17713,6 @@
             "ground_contact_ms": 254,
             "vertical_osc_cm": 10.6,
             "avg_power_w": 328,
-            "linked_race_date": null
-        },
-        {
-            "source_hash": "74d5c1f4b704",
-            "date": "2026-08-20",
-            "sport": "swim",
-            "distance_km": 605.0,
-            "duration_sec": 993,
-            "moving_time_sec": 988,
-            "elevation_d_plus_m": null,
-            "avg_pace": null,
-            "avg_hr_bpm": 119,
-            "max_hr_bpm": 131,
-            "aerobic_te": 2.0,
-            "avg_cadence": null,
-            "ground_contact_ms": null,
-            "vertical_osc_cm": null,
-            "avg_power_w": null,
             "linked_race_date": null
         },
         {
@@ -17767,7 +17767,7 @@
             "ground_contact_ms": 250,
             "vertical_osc_cm": 10.0,
             "avg_power_w": 375,
-            "linked_race_date": null
+            "linked_race_date": "2026-08-23"
         },
         {
             "source_hash": "3825f394ca5b",
@@ -17860,16 +17860,16 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "17438d934799",
+            "source_hash": "2d8f3e7ea134",
             "date": "2026-08-25",
             "sport": "swim",
-            "distance_km": 2012.0,
-            "duration_sec": 3363,
-            "moving_time_sec": 3302,
+            "distance_km": 1.01,
+            "duration_sec": 1914,
+            "moving_time_sec": 1913,
             "elevation_d_plus_m": null,
             "avg_pace": null,
-            "avg_hr_bpm": 115,
-            "max_hr_bpm": 135,
+            "avg_hr_bpm": 121,
+            "max_hr_bpm": 130,
             "aerobic_te": 2.3,
             "avg_cadence": null,
             "ground_contact_ms": null,
@@ -17878,16 +17878,16 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "7b931dda2e69",
+            "source_hash": "3a5708acf0f6",
             "date": "2026-08-25",
             "sport": "swim",
-            "distance_km": 1014.0,
-            "duration_sec": 1914,
-            "moving_time_sec": 1913,
+            "distance_km": 2.01,
+            "duration_sec": 3363,
+            "moving_time_sec": 3302,
             "elevation_d_plus_m": null,
             "avg_pace": null,
-            "avg_hr_bpm": 121,
-            "max_hr_bpm": 130,
+            "avg_hr_bpm": 115,
+            "max_hr_bpm": 135,
             "aerobic_te": 2.3,
             "avg_cadence": null,
             "ground_contact_ms": null,
@@ -17932,10 +17932,10 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "51adbb52d111",
+            "source_hash": "21797f7f0833",
             "date": "2026-08-26",
             "sport": "swim",
-            "distance_km": 1021.0,
+            "distance_km": 1.02,
             "duration_sec": 2112,
             "moving_time_sec": 2111,
             "elevation_d_plus_m": null,
@@ -18184,24 +18184,6 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "3f66313c8df9",
-            "date": "2026-08-31",
-            "sport": "swim",
-            "distance_km": 2007.0,
-            "duration_sec": 3260,
-            "moving_time_sec": 3255,
-            "elevation_d_plus_m": null,
-            "avg_pace": null,
-            "avg_hr_bpm": 124,
-            "max_hr_bpm": 152,
-            "aerobic_te": 2.7,
-            "avg_cadence": null,
-            "ground_contact_ms": null,
-            "vertical_osc_cm": null,
-            "avg_power_w": null,
-            "linked_race_date": null
-        },
-        {
             "source_hash": "46760d0b7d06",
             "date": "2026-08-31",
             "sport": "run",
@@ -18214,6 +18196,24 @@
             "max_hr_bpm": 120,
             "aerobic_te": 1.1,
             "avg_cadence": 173,
+            "ground_contact_ms": null,
+            "vertical_osc_cm": null,
+            "avg_power_w": null,
+            "linked_race_date": null
+        },
+        {
+            "source_hash": "5016fc3372d1",
+            "date": "2026-08-31",
+            "sport": "swim",
+            "distance_km": 2.01,
+            "duration_sec": 3260,
+            "moving_time_sec": 3255,
+            "elevation_d_plus_m": null,
+            "avg_pace": null,
+            "avg_hr_bpm": 124,
+            "max_hr_bpm": 152,
+            "aerobic_te": 2.7,
+            "avg_cadence": null,
             "ground_contact_ms": null,
             "vertical_osc_cm": null,
             "avg_power_w": null,
@@ -18418,24 +18418,6 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "48b8e442dd71",
-            "date": "2026-09-04",
-            "sport": "swim",
-            "distance_km": 1003.0,
-            "duration_sec": 1655,
-            "moving_time_sec": 1641,
-            "elevation_d_plus_m": null,
-            "avg_pace": null,
-            "avg_hr_bpm": 119,
-            "max_hr_bpm": 154,
-            "aerobic_te": 2.3,
-            "avg_cadence": null,
-            "ground_contact_ms": null,
-            "vertical_osc_cm": null,
-            "avg_power_w": null,
-            "linked_race_date": null
-        },
-        {
             "source_hash": "a5f830327eab",
             "date": "2026-09-04",
             "sport": "run",
@@ -18472,6 +18454,24 @@
             "linked_race_date": null
         },
         {
+            "source_hash": "dc03c88634c1",
+            "date": "2026-09-04",
+            "sport": "swim",
+            "distance_km": 1.0,
+            "duration_sec": 1655,
+            "moving_time_sec": 1641,
+            "elevation_d_plus_m": null,
+            "avg_pace": null,
+            "avg_hr_bpm": 119,
+            "max_hr_bpm": 154,
+            "aerobic_te": 2.3,
+            "avg_cadence": null,
+            "ground_contact_ms": null,
+            "vertical_osc_cm": null,
+            "avg_power_w": null,
+            "linked_race_date": null
+        },
+        {
             "source_hash": "4239caaa6784",
             "date": "2026-09-05",
             "sport": "trail_run",
@@ -18487,7 +18487,7 @@
             "ground_contact_ms": 261,
             "vertical_osc_cm": 8.7,
             "avg_power_w": 224,
-            "linked_race_date": null
+            "linked_race_date": "2026-09-06"
         },
         {
             "source_hash": "b45a784188f0",
@@ -18508,24 +18508,6 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "059d1331e0e7",
-            "date": "2026-09-07",
-            "sport": "swim",
-            "distance_km": 2006.0,
-            "duration_sec": 3382,
-            "moving_time_sec": 3358,
-            "elevation_d_plus_m": null,
-            "avg_pace": null,
-            "avg_hr_bpm": 117,
-            "max_hr_bpm": 142,
-            "aerobic_te": 2.4,
-            "avg_cadence": null,
-            "ground_contact_ms": null,
-            "vertical_osc_cm": null,
-            "avg_power_w": null,
-            "linked_race_date": null
-        },
-        {
             "source_hash": "a70753c46c1b",
             "date": "2026-09-07",
             "sport": "run",
@@ -18541,6 +18523,24 @@
             "ground_contact_ms": 258,
             "vertical_osc_cm": 8.5,
             "avg_power_w": 248,
+            "linked_race_date": null
+        },
+        {
+            "source_hash": "a71c8104e827",
+            "date": "2026-09-07",
+            "sport": "swim",
+            "distance_km": 2.01,
+            "duration_sec": 3382,
+            "moving_time_sec": 3358,
+            "elevation_d_plus_m": null,
+            "avg_pace": null,
+            "avg_hr_bpm": 117,
+            "max_hr_bpm": 142,
+            "aerobic_te": 2.4,
+            "avg_cadence": null,
+            "ground_contact_ms": null,
+            "vertical_osc_cm": null,
+            "avg_power_w": null,
             "linked_race_date": null
         },
         {
@@ -18634,24 +18634,6 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "346fd807154e",
-            "date": "2026-09-09",
-            "sport": "swim",
-            "distance_km": 2003.0,
-            "duration_sec": 3718,
-            "moving_time_sec": 3699,
-            "elevation_d_plus_m": null,
-            "avg_pace": null,
-            "avg_hr_bpm": 113,
-            "max_hr_bpm": 129,
-            "aerobic_te": 2.1,
-            "avg_cadence": null,
-            "ground_contact_ms": null,
-            "vertical_osc_cm": null,
-            "avg_power_w": null,
-            "linked_race_date": null
-        },
-        {
             "source_hash": "3a52b1ea0bb0",
             "date": "2026-09-09",
             "sport": "walk",
@@ -18682,6 +18664,24 @@
             "max_hr_bpm": 99,
             "aerobic_te": 0.2,
             "avg_cadence": 109,
+            "ground_contact_ms": null,
+            "vertical_osc_cm": null,
+            "avg_power_w": null,
+            "linked_race_date": null
+        },
+        {
+            "source_hash": "c3cdfc741fa7",
+            "date": "2026-09-09",
+            "sport": "swim",
+            "distance_km": 2.0,
+            "duration_sec": 3718,
+            "moving_time_sec": 3699,
+            "elevation_d_plus_m": null,
+            "avg_pace": null,
+            "avg_hr_bpm": 113,
+            "max_hr_bpm": 129,
+            "aerobic_te": 2.1,
+            "avg_cadence": null,
             "ground_contact_ms": null,
             "vertical_osc_cm": null,
             "avg_power_w": null,
@@ -18760,6 +18760,24 @@
             "linked_race_date": null
         },
         {
+            "source_hash": "12e20ddc0ff3",
+            "date": "2026-09-11",
+            "sport": "swim",
+            "distance_km": 1.0,
+            "duration_sec": 1957,
+            "moving_time_sec": 1934,
+            "elevation_d_plus_m": null,
+            "avg_pace": null,
+            "avg_hr_bpm": 118,
+            "max_hr_bpm": 133,
+            "aerobic_te": 2.1,
+            "avg_cadence": null,
+            "ground_contact_ms": null,
+            "vertical_osc_cm": null,
+            "avg_power_w": null,
+            "linked_race_date": null
+        },
+        {
             "source_hash": "1d9aed65f4a4",
             "date": "2026-09-11",
             "sport": "walk",
@@ -18772,24 +18790,6 @@
             "max_hr_bpm": 102,
             "aerobic_te": 0.2,
             "avg_cadence": 115,
-            "ground_contact_ms": null,
-            "vertical_osc_cm": null,
-            "avg_power_w": null,
-            "linked_race_date": null
-        },
-        {
-            "source_hash": "8564b010f79d",
-            "date": "2026-09-11",
-            "sport": "swim",
-            "distance_km": 1003.0,
-            "duration_sec": 1957,
-            "moving_time_sec": 1934,
-            "elevation_d_plus_m": null,
-            "avg_pace": null,
-            "avg_hr_bpm": 118,
-            "max_hr_bpm": 133,
-            "aerobic_te": 2.1,
-            "avg_cadence": null,
             "ground_contact_ms": null,
             "vertical_osc_cm": null,
             "avg_power_w": null,
@@ -18994,10 +18994,10 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "c95c7e02636c",
+            "source_hash": "e118761e12d5",
             "date": "2026-09-14",
             "sport": "swim",
-            "distance_km": 2003.0,
+            "distance_km": 2.0,
             "duration_sec": 3490,
             "moving_time_sec": 3489,
             "elevation_d_plus_m": null,
@@ -19102,10 +19102,10 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "5c5443d26760",
+            "source_hash": "7b43da4c93c5",
             "date": "2026-09-16",
             "sport": "swim",
-            "distance_km": 2004.0,
+            "distance_km": 2.0,
             "duration_sec": 3622,
             "moving_time_sec": 3609,
             "elevation_d_plus_m": null,
@@ -19228,6 +19228,24 @@
             "linked_race_date": null
         },
         {
+            "source_hash": "0aa0319793c8",
+            "date": "2026-09-18",
+            "sport": "swim",
+            "distance_km": 1.0,
+            "duration_sec": 1886,
+            "moving_time_sec": 1884,
+            "elevation_d_plus_m": null,
+            "avg_pace": null,
+            "avg_hr_bpm": 126,
+            "max_hr_bpm": 153,
+            "aerobic_te": 2.5,
+            "avg_cadence": null,
+            "ground_contact_ms": null,
+            "vertical_osc_cm": null,
+            "avg_power_w": null,
+            "linked_race_date": null
+        },
+        {
             "source_hash": "3052cad75357",
             "date": "2026-09-18",
             "sport": "walk",
@@ -19261,24 +19279,6 @@
             "ground_contact_ms": 256,
             "vertical_osc_cm": 10.6,
             "avg_power_w": 324,
-            "linked_race_date": null
-        },
-        {
-            "source_hash": "795a4cffab09",
-            "date": "2026-09-18",
-            "sport": "swim",
-            "distance_km": 1003.0,
-            "duration_sec": 1886,
-            "moving_time_sec": 1884,
-            "elevation_d_plus_m": null,
-            "avg_pace": null,
-            "avg_hr_bpm": 126,
-            "max_hr_bpm": 153,
-            "aerobic_te": 2.5,
-            "avg_cadence": null,
-            "ground_contact_ms": null,
-            "vertical_osc_cm": null,
-            "avg_power_w": null,
             "linked_race_date": null
         },
         {
@@ -19390,10 +19390,10 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "314eda6ed197",
+            "source_hash": "49a66aa5a5c9",
             "date": "2026-09-21",
             "sport": "swim",
-            "distance_km": 2004.0,
+            "distance_km": 2.0,
             "duration_sec": 3337,
             "moving_time_sec": 3336,
             "elevation_d_plus_m": null,
@@ -19498,10 +19498,10 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "231122c3a035",
+            "source_hash": "0b107b695a5c",
             "date": "2026-09-23",
             "sport": "swim",
-            "distance_km": 2038.0,
+            "distance_km": 2.04,
             "duration_sec": 3368,
             "moving_time_sec": 3352,
             "elevation_d_plus_m": null,
@@ -19678,6 +19678,24 @@
             "linked_race_date": null
         },
         {
+            "source_hash": "d1b5e000f2f2",
+            "date": "2026-09-25",
+            "sport": "swim",
+            "distance_km": 1.04,
+            "duration_sec": 1909,
+            "moving_time_sec": 1908,
+            "elevation_d_plus_m": null,
+            "avg_pace": null,
+            "avg_hr_bpm": 116,
+            "max_hr_bpm": 145,
+            "aerobic_te": 2.2,
+            "avg_cadence": null,
+            "ground_contact_ms": null,
+            "vertical_osc_cm": null,
+            "avg_power_w": null,
+            "linked_race_date": null
+        },
+        {
             "source_hash": "d7610e141495",
             "date": "2026-09-25",
             "sport": "run",
@@ -19714,24 +19732,6 @@
             "linked_race_date": null
         },
         {
-            "source_hash": "fed5a928d7d0",
-            "date": "2026-09-25",
-            "sport": "swim",
-            "distance_km": 1041.0,
-            "duration_sec": 1909,
-            "moving_time_sec": 1908,
-            "elevation_d_plus_m": null,
-            "avg_pace": null,
-            "avg_hr_bpm": 116,
-            "max_hr_bpm": 145,
-            "aerobic_te": 2.2,
-            "avg_cadence": null,
-            "ground_contact_ms": null,
-            "vertical_osc_cm": null,
-            "avg_power_w": null,
-            "linked_race_date": null
-        },
-        {
             "source_hash": "90e7f4873126",
             "date": "2026-09-27",
             "sport": "trail_run",
@@ -19747,7 +19747,7 @@
             "ground_contact_ms": 284,
             "vertical_osc_cm": 7.3,
             "avg_power_w": 132,
-            "linked_race_date": null
+            "linked_race_date": "2026-09-26"
         },
         {
             "source_hash": "278bcfbf8e90",
