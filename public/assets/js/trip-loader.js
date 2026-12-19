@@ -461,7 +461,7 @@ window.addEventListener("DOMContentLoaded", async function () {
     } catch (e) { document.getElementById("trip-title").textContent = "Errore caricamento guida trasferta"; return; }
     const s = Object.assign({}, d.public_slots || {});
     if (IsLocalHostEnv()) {
-        const dash_lnk = document.getElementById("trip-dashboard-link"); if (dash_lnk) dash_lnk.style.display = "";
+        const dash_lnk = document.getElementById("trip-dashboard-link"); if (dash_lnk) { if (ctx.athlete && ctx.year && ctx.race) { dash_lnk.href = "plan.html?athlete=" + encodeURIComponent(ctx.athlete) + "&year=" + encodeURIComponent(ctx.year) + "&race=" + encodeURIComponent(ctx.race); dash_lnk.textContent = "\u2190 Master Plan"; } dash_lnk.style.display = ""; }
         try { const lr = await fetch(b + "-trip.local.json", { cache: "no-store" }); if (lr.ok) Object.assign(s, (await lr.json()).overrides || {}); } catch (e) {}
     }
     const k = "trip:" + ctx.athlete + ":" + ctx.year + ":" + ctx.race, draft = LoadDraftState(k);

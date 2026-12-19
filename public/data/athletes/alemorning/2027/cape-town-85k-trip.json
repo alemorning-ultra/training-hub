@@ -52,20 +52,23 @@
         "lost_office": "Sportello smarrimenti del comando di polizia competente",
         "motorizzazione": "Ufficio Motorizzazione Civile competente",
         "adapter_shop": "Negozi di elettronica o bricolage della propria zona",
-        "flight_hub_note": "Concordare hub (FRA / MUC / ZRH) e orari (senza PNR)"
+        "flight_hub_note": "Concordare hub (FRA / MUC / ZRH) e orari (senza PNR)",
+        "participant_1_label": "Atleta 1",
+        "participant_2_label": "Atleta 2",
+        "participant_3_label": "Atleta 3"
     },
     "participants": [
         {
             "id": "atleta_1",
-            "label": "Alessandro Mattina"
+            "label": "{{slot:participant_1_label}}"
         },
         {
             "id": "atleta_2",
-            "label": "Carlo Pisano"
+            "label": "{{slot:participant_2_label}}"
         },
         {
             "id": "atleta_3",
-            "label": "Marco Marras"
+            "label": "{{slot:participant_3_label}}"
         }
     ],
     "sections": [
@@ -191,7 +194,7 @@
                 },
                 {
                     "label": "Biglietto unico (PNR)",
-                    "value": "Prenota {{slot:origin_flight}} su unico biglietto (stesso PNR, mai due separati), scalo >= 2h30-3h e bagaglio da stiva incluso (se scalo UK landside serve ETA)."
+                    "value": "Prenota {{slot:origin_city}} su unico biglietto (stesso PNR, mai due separati), scalo >= 2h30-3h e bagaglio da stiva incluso (se scalo UK landside serve ETA)."
                 },
                 {
                     "label": "Casa con cucina (UCT)",

@@ -48,7 +48,10 @@
         "lost_office": "",
         "motorizzazione": "",
         "adapter_shop": "",
-        "flight_hub_note": ""
+        "flight_hub_note": "",
+        "participant_1_label": "",
+        "participant_2_label": "",
+        "participant_3_label": ""
     },
     "participants": [
         {

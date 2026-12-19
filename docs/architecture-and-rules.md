@@ -86,6 +86,8 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |                   |-- <race-slug>-trip.local.json # Overlay privato solo localhost (ignorato da Git)
     |-- scripts/
 
+    |   |-- annual-review.py                        # Report annuale incrociato gare + allenamenti in reports/annual/
+    |   |-- import-garmin-activities.py             # Importazione idempotente zero-PII CSV Garmin Connect
     |   |-- pack-dev-context.py                     # Generatore manifest, training-hub-dev-context.txt e coach-bootstrap.json
     |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=
     |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (Data API v3 / oEmbed)
@@ -199,7 +201,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Titolo guida trasferta con anno finale stilizzato via CSS puro (`.trip-title-display` e `.title-year-outline` in `training-plan.css` / `trip-loader.js`).
 - Numerazione dinamica `1..N`, selettore a riga singola `#trip-toc` (`<label>` centrata `Indice` + `<select>`), pulsante flottante `Inizio ↑` e form `.trip-expense-form` su tema scuro in `trip.html` / `trip-loader.js` / `training-plan.css`.
 - Barra flottante `.floating-bottom-bar` (`Inizio ↑`, `--accent` / `--ink` con ombra di stacco) centralizzata in `theme.css` e condivisa tra `index.html`, `plan.html` e `trip.html`.
-- Collegamento `#trip-dashboard-link` verso `index.html` come primo elemento di `.trip-actions-grid` (`repeat(auto-fit, minmax(0, 1fr))` su singola riga desktop) in `trip.html`, mostrato da `trip-loader.js` solo su `IsLocalHostEnv()`.
+- Collegamento `#trip-dashboard-link` in `trip.html` mostrato da `trip-loader.js` solo su `IsLocalHostEnv()`: punta al piano padre `plan.html?athlete=...&year=...&race=...` (`← Master Plan`) quando i 3 parametri sono presenti, con fallback su `index.html` (`← Dashboard`).
 - Etichette export compatte `↓ Contesto Dev` / `↓ Contesto Plan` in `project-config.json` e `.plan-top-actions` su singola riga (`flex-wrap: nowrap`) in `training-plan.css`.
 - Card piani in `dashboard-loader.js`: omesso `.plan-stats` (`Protocollo` / `Obiettivo`) quando `plan.file_path` punta a una vista figlia.
 - Emblemi vettoriali `plans[].header_identity` attivi in `profile.json` per tutti i piani (`cape-town-2027/emblem.svg`, `marganai-2027/emblem.svg`, `sardinia-marathon-2027/emblem.svg`) con `.header .sub:empty` nascosto e `.trip-media-strip` compatto (`margin-top: 6px`) in `training-plan.css`.
@@ -249,3 +251,4 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - `scripts/import-garmin-activities.py` converte le distanze `swim` da metri a km e valuta `linked_race_date` su finestra `0`, `-1`, `+1` giorni dando priorita al primo match valido.
 - Aggiunto `scripts/annual-review.py` per produrre report annuali ripetibili in `reports/annual/analisi-annuale-<YYYY>.txt` (escludendo `linked_race_date` nei 5 giorni post-trigger).
 - `scripts/import-garmin-activities.py` aggiunge i flag non distruttivi `hr_avg_suspect` (`run`/`trail_run` con `avg_pace <= 5:30` e `avg_hr_bpm < 110`) e `hr_max_suspect` (`max_hr_bpm > 205`) senza alterare i valori FC grezzi.
+- `check_data_contracts()` in `scripts/sync-project.py` valida i segnaposto `{{slot:...}}` nei `*-trip.json`, i vincoli ASCII/lunghezza di `race-strategy-dictionary.v1.json` nei piani gara e la presenza degli script `.py` nell'albero della Sezione 2.

@@ -381,7 +381,7 @@
                     },
                     {
                         "name": "UPPER 2 (Ven) — 4. Hammer Curl (Presa Martello)",
-                        "dose": "3 &times; 12/lato (rec. 45\")",
+                        "dose": "3 &times; 12/lato (pausa lati 0-10\", rec. 45\")",
                         "load": "2 Manubri componibili 10-12 kg/lato (seduto su panca o in piedi)",
                         "cues": "Setup: presa neutra (palmi verso le cosce, pollici avanti come sui bastoncini). Esecuzione: fletti i gomiti portando i manubri alle spalle, poi scendi lento fino a estensione completa. Controllo: polsi dritti e schiena ferma.",
                         "yt_id": "6qmFOofPmP0",
@@ -2523,7 +2523,7 @@
                 "code": "RFULL_2",
                 "km": 45.0,
                 "type": "DROPBAG",
-                "garmin_label": "SWAP BAG+H20",
+                "garmin_label": "SWAP BAG+H2O",
                 "garmin_note": "RFULL_2 BORSA: CAMBIA 2 F_BKP + 6 GEL + 18 SALT + FOOD 30G BRODO",
                 "actions": [
                     {

@@ -523,6 +523,40 @@ def check_docs_integrity():
                 raise SystemExit(f"DOCS_DRIFT: 'public/assets/js/{name}' mancante in {doc_p}")
     if "Esporta delta" in txt:
         raise SystemExit(f"DOCS_DRIFT: riferimento obsoleto 'Esporta delta' in {doc_p}")
+    scripts_dir = "scripts"
+    if os.path.isdir(scripts_dir):
+        for name in sorted(os.listdir(scripts_dir)):
+            if name.endswith(".py") and f"|-- {name}" not in txt:
+                raise SystemExit(f"DOCS_DRIFT: 'scripts/{name}' mancante nell'albero di {doc_p}")
+
+def check_data_contracts():
+    dict_p = os.path.join("public", "data", "race-strategy-dictionary.v1.json")
+    dict_data = json.load(open(dict_p, "r", encoding="utf-8-sig")) if os.path.isfile(dict_p) else {}
+    dc = dict_data.get("display_constraints") or {}
+    max_lbl = int(dc.get("garmin_label_max_chars") or 12)
+    max_note = int(dc.get("garmin_note_max_chars") or 180)
+    ascii_rx = re.compile(r"^[A-Z0-9 +/_:\-]+$")
+    ath_root = os.path.join("public", "data", "athletes")
+    for cur, _, files in os.walk(ath_root):
+        for name in sorted(files):
+            if not name.endswith(".json") or name.endswith(".local.json"):
+                continue
+            fp = os.path.join(cur, name)
+            data = json.load(open(fp, "r", encoding="utf-8-sig"))
+            if name.endswith("-trip.json"):
+                slots = set((data.get("public_slots") or {}).keys())
+                for tok in sorted(set(re.findall(r"\{\{slot:([a-z0-9_-]+)\}\}", json.dumps(data.get("sections") or [])))):
+                    if tok not in slots:
+                        raise SystemExit(f"TRIP_SLOT_MISSING: '{{{{slot:{tok}}}}}' in {fp}")
+            rns = data.get("race_nutrition_strategy")
+            if isinstance(rns, dict):
+                for cp in (rns.get("checkpoints") or []):
+                    lbl = str(cp.get("garmin_label") or "")
+                    note = str(cp.get("garmin_note") or "")
+                    if len(lbl) > max_lbl or (lbl and not ascii_rx.match(lbl)):
+                        raise SystemExit(f"GARMIN_LABEL_INVALID: '{lbl}' in {fp}")
+                    if len(note) > max_note or (note and not ascii_rx.match(note)):
+                        raise SystemExit(f"GARMIN_NOTE_INVALID: '{cp.get('code')}' in {fp}")
 
 def placeholder_for(val):
     if isinstance(val, bool):
@@ -626,6 +660,7 @@ def main():
     validate_all_json()
     check_runtime_abstraction()
     check_docs_integrity()
+    check_data_contracts()
     with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
     normalize_races_histories(check_only=check_only, effort_model=cfg.get("effort_model"), completeness_rules=cfg.get("completeness_rules"))
