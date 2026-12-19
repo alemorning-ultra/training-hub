@@ -46,3 +46,5 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Superfici Gara Estese:** Distinzione tra `road`, `urban_trail`, `cross` e livelli trail/sky anche nel modulo di inserimento.
 * **Schema Gare Ortogonale:** Separazione tra `effort_type` (ruolo), `finish_status` (`finished`/`dnf`/`dns`), `issue_onset`, `injury_zone`, `race_anomalies` e `notes` descrittivo.
 * **Dettaglio Gara Ordinato:** Campi raggruppati per contesto, percorso, prestazione, carico e stato fisico con traduzione automatica degli enumerativi.
+* **Stato Fisico & Sistemico Unificato:** Rimozione del campo ridondante `outcome_category` a favore della coppia ortogonale `issue_onset` + `injury_zone` (incluso `systemic_mental`).
+* **Wizard Inserimento Gara:** Procedura guidata a 4 passi con navigazione Avanti/Indietro, chip multi-selezione (incluso toggle dolore e voce `Altro / aggiungi nuovo`), stato `declining`, validazione inline e blocco avanzamento sui campi obbligatori e controlli incrociati per passo e salvataggio allo step finale con calcolo automatico di stagione, slug serie e passo arrotondato.

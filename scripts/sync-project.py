@@ -344,7 +344,7 @@ def apply_effort_trend(races, parsed_dates, model):
         if (
             eff_pace
             and r.get("effort_type") in eligible_types
-            and r.get("finish_status", "finished") == "finished" and r.get("outcome_category") == "completed"
+            and r.get("finish_status", "finished") == "finished" and r.get("issue_onset") not in ("pre_race", "in_race")
             and not r.get("raced_with_active_pain")
         ):
             history.append((cur_d, eff_pace, cur_dom))
@@ -364,7 +364,7 @@ def apply_series_comparison(races, parsed_dates, model):
             and km > 0
             and bool(eff_pace)
             and r.get("effort_type") in eligible_types
-            and r.get("finish_status", "finished") == "finished" and r.get("outcome_category") == "completed"
+            and r.get("finish_status", "finished") == "finished" and r.get("issue_onset") not in ("pre_race", "in_race")
         )
         r["series_prev_date"] = None
         r["series_delta_pct"] = None

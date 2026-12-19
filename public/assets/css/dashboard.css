@@ -87,6 +87,20 @@ footer {
 .stat-pill-filter.is-active span, .stat-pill-filter.is-active strong { color: var(--accent); }
 .section-title, .plan-card, .plan-card > div, .stat-pill { width: 100%; text-align: center; }
 .plan-card { align-items: center; }
+.race-wizard { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; color-scheme: dark; }
+.race-wiz-progress { font: 700 0.68rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.race-wiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.race-wiz-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.race-wiz-field-full { grid-column: 1 / -1; }
+.race-wiz-label { font: 700 0.65rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.race-wiz-field input, .race-wiz-field select { width: 100%; min-width: 0; min-height: 36px; padding: 8px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.84rem; color-scheme: dark; }
+.race-wiz-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.race-wiz-chip { padding: 7px 11px; font: 700 0.68rem var(--mono); letter-spacing: 0.04em; }
+.race-wiz-chip.is-selected { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.race-wiz-error { display: none; padding: 8px 10px; border: 1px solid var(--danger-border); border-left: 3px solid var(--danger-text); background: var(--bg); color: var(--danger-text); font: 0.78rem var(--sans); }
+.race-wiz-error.is-visible { display: block; }
+.race-wiz-nav { display: flex; justify-content: space-between; gap: 10px; padding-top: 4px; }
+.race-wiz-nav > button { min-height: 36px; padding: 8px 14px; font-size: 0.7rem; }
 /* 3. Desktop (>= 769px) */
 @media (min-width: 769px) {
     .header-inner { position: relative; justify-content: center; }

@@ -238,3 +238,9 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Enum `terrain_grade` esteso con `urban_trail` (dominio `road`) e `cross` (dominio `offroad`), esposto in `#new-race-form` (`rf-format`, `rf-terrain`).
 - Separati `effort_type` (4 ruoli), `finish_status` (`finished`/`dnf`/`dns`), `issue_onset`, `injury_zone` (array), `race_anomalies` (array) e `notes` (rinominato da `clinical_context`, escluso dai filtri).
 - Modale dettaglio gara (`OpenRaceDetailModal` in `public/assets/js/dashboard-loader.js`) ordinata nei 5 blocchi logici con `Ruolo / impegno` sotto `Stato arrivo`, traduzione enum `issue_onset`, `injury_zone` e `race_anomalies` ed esclusione di `Esito` quando `completed`.
+- Rimosso `outcome_category` da `project-config.json`, `races-history.json`, `#new-race-form` e `OpenRaceDetailModal`: ogni evento clinico o mentale (`systemic_mental`) e espresso dalla coppia `issue_onset` + `injury_zone`.
+- Modulo `#new-race-form` convertito in wizard guidato a 4 passi (`.race-wizard` su `<div>` senza submit nativi né scroll) con navigazione `Indietro`/`Avanti`, valore `declining` in `issue_onset`, validazione per campo e salvataggio solo allo step 4.
+- Wizard gare: etichetta `Altro / aggiungi nuovo` su `issue_onset`, `injury_zone` e `race_anomalies` e toggle dolore convertito in chip `.race-wiz-chip`.
+- Wizard gare: `validateStep(2)` blocca l'avanzamento se mancano i campi obbligatori coerenti con `completeness_rules` (marcati con `*`).
+- Wizard gare: controlli di coerenza incrociata su `pos_category > pos_overall`, `prize_scope` vs posizione e `avg_pace` vs `best_time_str / actual_km`.
+- Wizard gare: genera `season` (`Anno YYYY-YY`), `race_series_slug`, `audit_verified`, `rolling_load` e `avg_pace` arrotondato al secondo.

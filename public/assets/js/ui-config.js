@@ -76,15 +76,6 @@ window.TRAINING_HUB_UI = {
             "pacer_duty": "Pacer / scopa",
             "social_companion": "Accompagnatore"
         },
-        "outcome_category": {
-            "completed": "Completata (Finisher)",
-            "muscular_tendon_injury": "Infortunio muscolo / tendine",
-            "ankle_sprain": "Distorsione caviglia",
-            "hip_iliopsoas_flareup": "Infiammazione anca / ileopsoas",
-            "iron_depletion": "Deplezione ferro / emoglobina",
-            "viral_gi_distress": "Disturbo gastrointestinale / virale",
-            "mental_saturation": "Stop volontario / saturazione"
-        },
         "prize_scope": {
             "overall": "Assoluta",
             "category": "Categoria"
@@ -113,10 +104,11 @@ window.TRAINING_HUB_UI = {
             "dns": "Non partito (DNS)"
         },
         "issue_onset": {
-            "pre_race": "Attivo alla partenza",
-            "in_race": "Sopraggiunto in gara",
-            "post_recovery": "Fase di recupero / rientro",
-            "other": "Altro (solo nota)"
+            "pre_race": "Problema attivo alla partenza",
+            "in_race": "Spuntato durante la gara",
+            "declining": "In calo / peggioramento",
+            "post_recovery": "In recupero / valori in risalita",
+            "other": "Altro / aggiungi nuovo"
         },
         "injury_zone": {
             "hip_iliopsoas": "Anca / ileopsoas",
@@ -125,15 +117,16 @@ window.TRAINING_HUB_UI = {
             "ankle_foot": "Caviglia / piede",
             "hamstring_quad": "Coscia (femorale / quadricipite)",
             "low_back_pelvis": "Zona lombare / bacino",
-            "systemic_iron": "Sistemico: ferro / emoglobina",
-            "systemic_gi": "Sistemico: GI / virale",
-            "other": "Altro (solo nota)"
+            "systemic_iron": "Ferro / emoglobina",
+            "systemic_gi": "Stomaco / intestino / virale",
+            "systemic_mental": "Testa / saturazione mentale",
+            "other": "Altro / aggiungi nuovo"
         },
         "race_anomalies": {
             "course_issue": "Errore di percorso / km extra",
             "rescue_stop": "Fermata per soccorso",
             "pacing_experience": "Prima esperienza / gestione ritmo",
-            "other": "Altro (solo nota)"
+            "other": "Altro / aggiungi nuovo"
         }
     },
     "effort_model": {

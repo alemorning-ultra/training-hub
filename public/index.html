@@ -40,28 +40,7 @@
         <div class="search-bar-wrap"><input type="text" id="race-search-input" class="search-race-input" oninput="OnRaceSearchChange()" placeholder="&#128269; Cerca gara per nome (es. Marganai, Uta, 10k)..."><button type="button" id="clear-race-search-btn" class="clear-search-btn" onclick="ClearRaceSearch()" aria-label="Cancella ricerca">&#10005;</button></div>
         <details class="race-form-box">
             <summary>+ Registra Nuova Gara Terminata (Aggiorna Dataset ML)</summary>
-            <form id="new-race-form" class="race-form-grid">
-                <input type="date" id="rf-date" required title="Data gara">
-                <input type="text" id="rf-name" placeholder="Nome gara (es. Trail del Marganai 100k)" required>
-                <select id="rf-effort"><option value="competitive_max">Gara Tirata (Massimale)</option><option value="pacer_duty">Servizio Pacer / Scopa</option><option value="social_companion">Accompagnamento / Non Comp.</option><option value="dnf">Ritiro (DNF)</option></select>
-                <select id="rf-format" title="Formato evento"></select>
-                <select id="rf-terrain" title="Fondo / tecnicità"></select>
-                <select id="rf-finish" title="Stato arrivo"></select>
-                <select id="rf-onset" title="Insorgenza problema"></select>
-                <select id="rf-zone" title="Zona / distretto"></select>
-                <select id="rf-anomaly" title="Anomalia gara"></select>
-                <select id="rf-outcome"><option value="completed">Completata (Finisher)</option><option value="muscular_tendon_injury">Infortunio Muscolo/Tendine</option><option value="ankle_sprain">Distorsione Caviglia</option><option value="hip_iliopsoas_flareup">Infiammazione Anca/Ileopsoas</option><option value="iron_depletion">Deplezione Ferro/Emoglobina</option><option value="viral_gi_distress">Disturbo GI / Virale</option><option value="mental_saturation">Stop Volontario / Saturazione</option></select>
-                <input type="number" step="0.01" id="rf-km" placeholder="Distanza GPS (km)">
-                <input type="number" id="rf-dplus" placeholder="Dislivello D+ (m)">
-                <input type="text" id="rf-time" placeholder="Tempo reale (HH:MM:SS)">
-                <input type="text" id="rf-pace" placeholder="Passo medio (MM:SS)">
-                <input type="number" id="rf-pos-all" placeholder="Pos. Assoluta (opzionale)">
-                <input type="number" id="rf-pos-cat" placeholder="Pos. Categoria (opzionale)">
-                <select id="rf-prize-scope" title="Tipo premiazione"><option value="none">Nessuna premiazione</option><option value="overall">Premio Assoluto &#127942;</option><option value="category">Premio Categoria &#127942;</option></select>
-                <label class="chk-lbl"><input type="checkbox" id="rf-pain"> Dolore attivo pre-gara</label>
-                <input type="text" id="rf-note" placeholder="Note tecniche / sensazioni / contesto clinico" style="grid-column: 1 / -1;">
-                <button type="submit" class="btn" style="grid-column: 1 / -1;">Aggiungi Gara &amp; Scarica JSON Aggiornato &darr;</button>
-            </form>
+            <div id="new-race-form" class="race-wizard"></div>
         </details>
         <div class="table-wrap"><table class="races-table"><thead><tr><th>Data</th><th>Gara</th><th>Distanza / D+</th><th>Tempo / Passo</th><th>Piazzamento</th></tr></thead><tbody id="races-tbody"></tbody></table></div>
     </div>

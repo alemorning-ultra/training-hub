@@ -9,7 +9,6 @@
             "season": "Anno YYYY-YY",
             "race_name": "Nome Canonico Gara 10k",
             "effort_type": "competitive_max",
-            "outcome_category": "completed",
             "pos_overall": 0,
             "pos_category": 0,
             "podium_prize": false,

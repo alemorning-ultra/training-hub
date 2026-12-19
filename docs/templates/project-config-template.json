@@ -48,15 +48,6 @@
             "pacer_duty": "",
             "social_companion": ""
         },
-        "outcome_category": {
-            "completed": "",
-            "muscular_tendon_injury": "",
-            "ankle_sprain": "",
-            "hip_iliopsoas_flareup": "",
-            "iron_depletion": "",
-            "viral_gi_distress": "",
-            "mental_saturation": ""
-        },
         "prize_scope": {
             "overall": "",
             "category": ""
@@ -87,6 +78,7 @@
         "issue_onset": {
             "pre_race": "",
             "in_race": "",
+            "declining": "",
             "post_recovery": "",
             "other": ""
         },
@@ -99,6 +91,7 @@
             "low_back_pelvis": "",
             "systemic_iron": "",
             "systemic_gi": "",
+            "systemic_mental": "",
             "other": ""
         },
         "race_anomalies": {

@@ -476,7 +476,6 @@ function OpenRaceDetailModal(rec) {
         ["Sforzo relativo", rec.relative_effort_index !== null && rec.relative_effort_index !== undefined ? (window.TrainingHubUI ? window.TrainingHubUI.FormatRelativeEffort(rec.relative_effort_index, rec.trend_threshold_pace) : String(rec.relative_effort_index)) : null],
         ["Confronto serie", rec.series_prev_date && rec.series_delta_pct !== null && rec.series_delta_pct !== undefined ? (window.TrainingHubUI ? window.TrainingHubUI.FormatSeriesDelta(rec.series_prev_date, rec.series_delta_pct) : (rec.series_delta_pct + "%")) : null],
         ["Carico recente", rec.rolling_load ? ("Ultima gara: " + (rec.rolling_load.days_since_prev_race !== null && rec.rolling_load.days_since_prev_race !== undefined ? rec.rolling_load.days_since_prev_race + " gg fa" : "N/D") + " • Ultime 2 sett.: " + rec.rolling_load.races_last_14d + (rec.rolling_load.races_last_14d === 1 ? " gara" : " gare") + " • Ultimo mese: " + rec.rolling_load.races_last_30d + (rec.rolling_load.races_last_30d === 1 ? " gara" : " gare")) : null],
-        ["Esito", rec.outcome_category && rec.outcome_category !== "completed" ? fmtEnum("outcome_category", rec.outcome_category) : null],
         ["Insorgenza", fmtEnum("issue_onset", rec.issue_onset)],
         ["Zona / distretto", fmtEnumList("injury_zone", rec.injury_zone)],
         ["Dolore attivo", rec.raced_with_active_pain ? "Sì" : "No"],
@@ -492,31 +491,333 @@ function OpenRaceDetailModal(rec) {
 }
 
 function PopulateRaceFormEnums() {
+    InitRaceEntryWizard();
+}
+
+function InitRaceEntryWizard() {
+    const host = document.getElementById("new-race-form");
+    if (!host) return;
     const enums = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.race_enum_labels) || {};
-    const fill = function (sel_id, dict) {
-        const el = document.getElementById(sel_id);
-        if (!el || !dict) return;
-        const cur = el.value;
-        el.innerHTML = Object.entries(dict).map(function (kv) {
-            return '<option value="' + kv[0] + '">' + kv[1] + "</option>";
-        }).join("");
-        if (cur && dict[cur]) el.value = cur;
+    const emptyState = function () {
+        return {
+            step: 1, date: "", race_name: "", event_format: "competitive",
+            effort_type: "competitive_max", finish_status: "finished",
+            terrain_grade: "road", actual_km: "", elevation_d_plus_m: "",
+            best_time_str: "", avg_pace: "", pos_overall: "", pos_category: "",
+            prize_scope: "none", issue_onset: "", injury_zone: [],
+            raced_with_active_pain: false, race_anomalies: [], notes: "", error: ""
+        };
     };
-    fill("rf-effort", enums.effort_type);
-    fill("rf-outcome", enums.outcome_category);
-    fill("rf-format", enums.event_format);
-    fill("rf-terrain", enums.terrain_grade);
-    fill("rf-finish", enums.finish_status);
-    const fillOpt = function (id, dict, empty_lbl) {
-        const el = document.getElementById(id);
-        if (!el || !dict) return;
-        el.innerHTML = '<option value="">' + empty_lbl + "</option>" + Object.entries(dict).map(function (kv) {
-            return '<option value="' + kv[0] + '">' + kv[1] + "</option>";
-        }).join("");
+    const st = emptyState();
+    const mk = function (tag, cls, txt) {
+        const el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (txt !== undefined) el.textContent = txt;
+        return el;
     };
-    fillOpt("rf-onset", enums.issue_onset, "Nessun problema / insorgenza");
-    fillOpt("rf-zone", enums.injury_zone, "Nessun distretto");
-    fillOpt("rf-anomaly", enums.race_anomalies, "Nessuna anomalia");
+    const wrapField = function (lbl, ctrl, full) {
+        const box = mk("div", full ? "race-wiz-field race-wiz-field-full" : "race-wiz-field");
+        box.appendChild(mk("span", "race-wiz-label", lbl));
+        box.appendChild(ctrl);
+        return box;
+    };
+    const mkSelect = function (dict, cur, empty_lbl, onChg) {
+        const sel = mk("select");
+        if (empty_lbl !== null) {
+            const o0 = mk("option", "", empty_lbl);
+            o0.value = "";
+            sel.appendChild(o0);
+        }
+        Object.entries(dict || {}).forEach(function (kv) {
+            const o = mk("option", "", kv[1]);
+            o.value = kv[0];
+            sel.appendChild(o);
+        });
+        sel.value = cur;
+        sel.addEventListener("change", function () { onChg(sel.value); });
+        return sel;
+    };
+    const mkInput = function (val, ph, onInp, inp_mode) {
+        const inp = mk("input");
+        inp.type = "text";
+        inp.autocomplete = "off";
+        if (inp_mode) inp.inputMode = inp_mode;
+        inp.placeholder = ph || "";
+        inp.value = val;
+        inp.addEventListener("input", function () { onInp(inp.value); });
+        return inp;
+    };
+    const toggleArr = function (arr, key) {
+        const idx = arr.indexOf(key);
+        if (idx >= 0) arr.splice(idx, 1);
+        else arr.push(key);
+    };
+    const isValidTime = function (v) {
+        return !v || /^(?:(\d{1,2}):)?([0-5]?\d):([0-5]\d)$/.test(v);
+    };
+    const isValidPace = function (v) {
+        return !v || /^\d{1,2}:[0-5]\d$/.test(v);
+    };
+    const isValidDec = function (v) {
+        return !v || (/^\d+(?:[.,]\d{1,2})?$/.test(v) && Number(v.replace(",", ".")) > 0);
+    };
+    const isValidNonNegInt = function (v) {
+        return !v || /^\d+$/.test(v);
+    };
+    const isValidPosInt = function (v) {
+        return !v || (/^\d+$/.test(v) && parseInt(v, 10) >= 1);
+    };
+    const validateStep = function (step_num) {
+        const errs = [];
+        if (step_num === 1) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(st.date.trim())) errs.push("Inserisci una data valida (AAAA-MM-GG).");
+            if (st.race_name.trim().length < 2) errs.push("Inserisci il nome della gara (almeno 2 caratteri).");
+            if (!st.event_format || !st.effort_type || !st.finish_status) errs.push("Seleziona formato, ruolo e stato arrivo.");
+        } else if (step_num === 2 && st.finish_status !== "dns") {
+            const need_full = st.finish_status === "finished" && st.effort_type !== "pacer_duty" && st.event_format !== "non_competitive";
+            const need_partial = st.finish_status === "finished" && st.effort_type !== "pacer_duty" && st.event_format === "non_competitive";
+            const km_s = st.actual_km.trim();
+            const dp_s = st.elevation_d_plus_m.trim();
+            const tm_s = st.best_time_str.trim();
+            const pc_s = st.avg_pace.trim();
+            const pa_s = st.pos_overall.trim();
+            if ((need_full || need_partial) && !km_s) errs.push("Distanza GPS obbligatoria.");
+            else if (!isValidDec(km_s)) errs.push("Distanza GPS non valida (numero > 0, max 2 decimali).");
+            if ((need_full || need_partial) && dp_s === "") errs.push("Dislivello D+ obbligatorio.");
+            else if (!isValidNonNegInt(dp_s)) errs.push("Dislivello D+ non valido (intero >= 0).");
+            if ((need_full || need_partial) && !tm_s) errs.push("Tempo obbligatorio.");
+            else if (!isValidTime(tm_s)) errs.push("Tempo non valido (usa MM:SS oppure HH:MM:SS).");
+            if (need_full && !pc_s) errs.push("Passo medio obbligatorio.");
+            else if (!isValidPace(pc_s)) errs.push("Passo medio non valido (usa MM:SS).");
+            if (need_full && !pa_s) errs.push("Posizione assoluta obbligatoria.");
+            else if (!isValidPosInt(pa_s)) errs.push("Posizione assoluta non valida (intero >= 1).");
+            if (!isValidPosInt(st.pos_category.trim())) errs.push("Posizione categoria non valida (intero >= 1).");
+            const pc_cat_s = st.pos_category.trim();
+            if (isValidPosInt(pa_s) && isValidPosInt(pc_cat_s) && pa_s && pc_cat_s && parseInt(pc_cat_s, 10) > parseInt(pa_s, 10)) {
+                errs.push("Posizione categoria non puo essere peggiore della posizione assoluta.");
+            }
+            if (st.prize_scope === "overall" && !pa_s) errs.push("Premio assoluto richiede la posizione assoluta.");
+            if (st.prize_scope === "category" && !pc_cat_s) errs.push("Premio categoria richiede la posizione categoria.");
+            if (km_s && tm_s && pc_s && isValidDec(km_s) && isValidTime(tm_s) && isValidPace(pc_s)) {
+                const tp = tm_s.split(":").map(Number);
+                const t_sec = tp.length === 3 ? (tp[0] * 3600 + tp[1] * 60 + tp[2]) : (tp[0] * 60 + tp[1]);
+                const pp = pc_s.split(":").map(Number);
+                const p_sec = pp[0] * 60 + pp[1];
+                const calc_sec = t_sec / parseFloat(km_s.replace(",", "."));
+                if (Math.abs(calc_sec - p_sec) > 5) errs.push("Passo medio incoerente con tempo e distanza GPS.");
+            }
+        } else if (step_num === 3 && st.finish_status !== "dns") {
+            if (st.issue_onset && st.issue_onset !== "other" && !st.injury_zone.length) {
+                errs.push("Seleziona almeno una zona o fattore limitante.");
+            }
+        } else if (step_num === 4) {
+            const needs_note = st.issue_onset === "other" || st.injury_zone.indexOf("other") >= 0 || st.race_anomalies.indexOf("other") >= 0;
+            if (needs_note && !st.notes.trim()) errs.push("Compila il campo note quando selezioni Altro.");
+        }
+        return errs;
+    };
+    const saveRace = function () {
+        for (let s = 1; s <= 4; s++) {
+            const errs = validateStep(s);
+            if (errs.length) {
+                st.step = s;
+                st.error = errs.join(" · ");
+                render();
+                return;
+            }
+        }
+        if (!current_races_payload) return;
+        const clean_zones = st.issue_onset && st.issue_onset !== "other"
+            ? st.injury_zone.filter(function (z) { return z !== "other"; })
+            : [];
+        const clean_anoms = st.race_anomalies.filter(function (a) { return a !== "other"; });
+        const km_v = st.actual_km.trim();
+        const dp_v = st.elevation_d_plus_m.trim();
+        const iso_d = st.date.trim();
+        const d_parts = iso_d.split("-").map(Number);
+        const start_yr = (d_parts[1] === 12 && d_parts[2] >= 7) ? d_parts[0] : (d_parts[0] - 1);
+        const season_lbl = "Anno " + start_yr + "-" + String(start_yr + 1).slice(-2);
+        const clean_title = CleanRaceTitle(st.race_name.trim());
+        const slug_stop = new Set(["a", "al", "alla", "con", "da", "dal", "dei", "del", "della", "di", "e", "il", "in", "is", "la", "po"]);
+        const slug_toks = Array.from(new Set(
+            clean_title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .split(/[^a-z0-9]+/).filter(function (t) { return t && !slug_stop.has(t); })
+        )).sort();
+        const km_num = km_v ? parseFloat(km_v.replace(",", ".")) : null;
+        const time_clean = st.best_time_str.trim() || null;
+        const exact_pace = ComputeFallbackPace(time_clean, km_num) || (st.avg_pace.trim() || null);
+        const new_rec = {
+            date: iso_d,
+            season: season_lbl,
+            race_name: clean_title,
+            effort_type: st.effort_type,
+            pos_overall: st.pos_overall.trim() ? parseInt(st.pos_overall.trim(), 10) : null,
+            pos_category: st.pos_category.trim() ? parseInt(st.pos_category.trim(), 10) : null,
+            podium_prize: st.prize_scope !== "none",
+            actual_km: km_num,
+            elevation_d_plus_m: dp_v !== "" ? parseInt(dp_v, 10) : null,
+            best_time_str: time_clean,
+            avg_pace: exact_pace,
+            avg_hr_bpm: null,
+            raced_with_active_pain: Boolean(st.issue_onset && st.raced_with_active_pain),
+            rolling_load: { days_since_prev_race: null, races_last_14d: 0, races_last_30d: 0 },
+            prize_scope: st.prize_scope === "none" ? null : st.prize_scope,
+            race_series_slug: slug_toks.join("-") || "gara",
+            trend_threshold_pace: null,
+            relative_effort_index: null,
+            series_prev_date: null,
+            series_delta_pct: null,
+            event_format: st.event_format,
+            audit_verified: true,
+            terrain_grade: st.terrain_grade,
+            finish_status: st.finish_status,
+            issue_onset: (st.issue_onset && st.issue_onset !== "other") ? st.issue_onset : null,
+            injury_zone: clean_zones,
+            race_anomalies: clean_anoms,
+            notes: st.notes.trim()
+        };
+        ComputeDataCompleteness(new_rec);
+        current_races_payload.races.push(new_rec);
+        current_races_payload.races.sort(function (a, b) { return a.date.localeCompare(b.date); });
+        current_races_payload.total_races = current_races_payload.races.length;
+        current_races_payload.prized_races = current_races_payload.races.filter(function (x) { return x.podium_prize; }).length;
+        RenderRacesHistoryTable(document.getElementById("year-select").value);
+        const blob = new Blob([JSON.stringify(current_races_payload, null, 4) + "\n"], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = (current_races_payload.athlete_id || "athlete") + "-races-history.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        Object.assign(st, emptyState());
+        render();
+    };
+    const render = function () {
+        host.innerHTML = "";
+        const titles = [
+            "Passo 1 di 4 — Gara e assetto",
+            "Passo 2 di 4 — Percorso e risultato",
+            "Passo 3 di 4 — Stato fisico e fattori",
+            "Passo 4 di 4 — Imprevisti e note"
+        ];
+        host.appendChild(mk("div", "race-wiz-progress", titles[st.step - 1]));
+        const grid = mk("div", "race-wiz-grid");
+        if (st.step === 1) {
+            const d_inp = mk("input");
+            d_inp.type = "date";
+            d_inp.value = st.date;
+            d_inp.addEventListener("change", function () { st.date = d_inp.value; });
+            grid.appendChild(wrapField("Data gara *", d_inp, false));
+            grid.appendChild(wrapField("Nome gara *", mkInput(st.race_name, "Es. Trail del Marganai", function (v) { st.race_name = v; }), false));
+            grid.appendChild(wrapField("Formato evento", mkSelect(enums.event_format, st.event_format, null, function (v) { st.event_format = v; }), false));
+            grid.appendChild(wrapField("Ruolo / impegno", mkSelect(enums.effort_type, st.effort_type, null, function (v) { st.effort_type = v; }), false));
+            grid.appendChild(wrapField("Stato arrivo", mkSelect(enums.finish_status, st.finish_status, null, function (v) { st.finish_status = v; }), false));
+        } else if (st.step === 2) {
+            grid.appendChild(wrapField("Fondo / tecnicità", mkSelect(enums.terrain_grade, st.terrain_grade, null, function (v) { st.terrain_grade = v; }), false));
+            const req_full = st.finish_status === "finished" && st.effort_type !== "pacer_duty" && st.event_format !== "non_competitive";
+            const req_base = st.finish_status === "finished" && st.effort_type !== "pacer_duty";
+            const star_b = req_base ? " *" : "";
+            const star_f = req_full ? " *" : "";
+            grid.appendChild(wrapField("Distanza GPS (km)" + star_b, mkInput(st.actual_km, "Es. 21.1", function (v) { st.actual_km = v; }, "decimal"), false));
+            grid.appendChild(wrapField("Dislivello D+ (m)" + star_b, mkInput(st.elevation_d_plus_m, "Es. 450", function (v) { st.elevation_d_plus_m = v; }, "numeric"), false));
+            grid.appendChild(wrapField("Tempo (MM:SS o HH:MM:SS)" + star_b, mkInput(st.best_time_str, "Es. 1:28:40", function (v) { st.best_time_str = v; }), false));
+            grid.appendChild(wrapField("Passo medio (MM:SS)" + star_f, mkInput(st.avg_pace, "Es. 4:12", function (v) { st.avg_pace = v; }), false));
+            grid.appendChild(wrapField("Pos. assoluta" + star_f, mkInput(st.pos_overall, req_full ? "Es. 25" : "Opzionale", function (v) { st.pos_overall = v; }, "numeric"), false));
+            grid.appendChild(wrapField("Pos. categoria", mkInput(st.pos_category, "Opzionale", function (v) { st.pos_category = v; }, "numeric"), false));
+            const prize_dict = Object.assign({ none: "Nessuna premiazione" }, enums.prize_scope || {});
+            grid.appendChild(wrapField("Premiazione", mkSelect(prize_dict, st.prize_scope, null, function (v) { st.prize_scope = v; }), false));
+        } else if (st.step === 3) {
+            grid.appendChild(wrapField("Stato fisico / andamento", mkSelect(enums.issue_onset, st.issue_onset, "Nessun problema fisico", function (v) {
+                st.issue_onset = v;
+                if (!v || v === "other") {
+                    st.injury_zone = [];
+                    st.raced_with_active_pain = false;
+                } else if (v === "in_race") {
+                    st.raced_with_active_pain = false;
+                }
+                st.error = "";
+                render();
+            }), true));
+            if (st.issue_onset && st.issue_onset !== "other") {
+                const chips = mk("div", "race-wiz-chips");
+                Object.entries(enums.injury_zone || {}).forEach(function (kv) {
+                    const b = mk("button", "ui-btn race-wiz-chip" + (st.injury_zone.indexOf(kv[0]) >= 0 ? " is-selected" : ""), kv[1]);
+                    b.type = "button";
+                    b.addEventListener("click", function () {
+                        toggleArr(st.injury_zone, kv[0]);
+                        st.error = "";
+                        render();
+                    });
+                    chips.appendChild(b);
+                });
+                grid.appendChild(wrapField("Zone o fattori limitanti (scelta multipla) *", chips, true));
+                const has_anat = st.injury_zone.some(function (z) { return z.indexOf("systemic_") !== 0 && z !== "other"; });
+                if (has_anat && st.issue_onset !== "in_race") {
+                    const p_wrap = mk("div", "race-wiz-chips");
+                    const p_btn = mk("button", "ui-btn race-wiz-chip" + (st.raced_with_active_pain ? " is-selected" : ""), "Dolore attivo alla partenza");
+                    p_btn.type = "button";
+                    p_btn.setAttribute("aria-pressed", String(st.raced_with_active_pain));
+                    p_btn.addEventListener("click", function () {
+                        st.raced_with_active_pain = !st.raced_with_active_pain;
+                        render();
+                    });
+                    p_wrap.appendChild(p_btn);
+                    grid.appendChild(wrapField("Dolore alla partenza", p_wrap, true));
+                }
+            }
+        } else {
+            const a_chips = mk("div", "race-wiz-chips");
+            Object.entries(enums.race_anomalies || {}).forEach(function (kv) {
+                const b = mk("button", "ui-btn race-wiz-chip" + (st.race_anomalies.indexOf(kv[0]) >= 0 ? " is-selected" : ""), kv[1]);
+                b.type = "button";
+                b.addEventListener("click", function () {
+                    toggleArr(st.race_anomalies, kv[0]);
+                    st.error = "";
+                    render();
+                });
+                a_chips.appendChild(b);
+            });
+            grid.appendChild(wrapField("Imprevisti di gara (opzionale, scelta multipla)", a_chips, true));
+            grid.appendChild(wrapField("Note libere (escluse da filtri e analisi)", mkInput(st.notes, "Dettaglio facoltativo (obbligatorio se hai scelto Altro / aggiungi nuovo)", function (v) { st.notes = v; }), true));
+        }
+        host.appendChild(grid);
+        const err_el = mk("div", "race-wiz-error" + (st.error ? " is-visible" : ""), st.error);
+        err_el.setAttribute("role", "alert");
+        host.appendChild(err_el);
+        const nav = mk("div", "race-wiz-nav");
+        const back_btn = mk("button", "btn-secondary", "← Indietro");
+        back_btn.type = "button";
+        back_btn.style.visibility = st.step > 1 ? "visible" : "hidden";
+        back_btn.addEventListener("click", function () {
+            st.error = "";
+            st.step = (st.step === 4 && st.finish_status === "dns") ? 1 : Math.max(1, st.step - 1);
+            render();
+        });
+        nav.appendChild(back_btn);
+        if (st.step < 4) {
+            const next_btn = mk("button", "btn", "Avanti →");
+            next_btn.type = "button";
+            next_btn.addEventListener("click", function () {
+                const errs = validateStep(st.step);
+                if (errs.length) {
+                    st.error = errs.join(" · ");
+                    render();
+                    return;
+                }
+                st.error = "";
+                st.step = (st.step === 1 && st.finish_status === "dns") ? 4 : Math.min(4, st.step + 1);
+                render();
+            });
+            nav.appendChild(next_btn);
+        } else {
+            const save_btn = mk("button", "btn", "Salva e scarica JSON ↓");
+            save_btn.type = "button";
+            save_btn.addEventListener("click", saveRace);
+            nav.appendChild(save_btn);
+        }
+        host.appendChild(nav);
+    };
+    render();
 }
 
 function BindHistoryControls() {
@@ -571,58 +872,6 @@ function BindHistoryControls() {
             panel.style.display = is_open ? "none" : "block";
             toggle_btn.textContent = is_open ? "Mostra Storico Gare" : "Nascondi Storico Gare";
             if (!is_open) RenderRacesHistoryTable(document.getElementById("year-select").value);
-        });
-    }
-    if (form) {
-        form.addEventListener("submit", function (ev) {
-            ev.preventDefault();
-            if (!current_races_payload) return;
-            const d_val = document.getElementById("rf-date").value;
-            const fin_v = document.getElementById("rf-finish").value || "finished";
-            const onset_v = document.getElementById("rf-onset").value || null;
-            const zone_v = document.getElementById("rf-zone").value || null;
-            const anom_v = document.getElementById("rf-anomaly").value || null;
-            const note_v = document.getElementById("rf-note").value.trim();
-            if ((onset_v === "other" || zone_v === "other" || anom_v === "other") && !note_v) {
-                alert("Specifica una nota quando selezioni Altro."); return;
-            }
-            const new_rec = {
-                date: d_val,
-                season: "Anno " + d_val.slice(0, 4),
-                race_name: CleanRaceTitle(document.getElementById("rf-name").value.trim()),
-                event_format: document.getElementById("rf-format").value,
-                effort_type: document.getElementById("rf-effort").value,
-                terrain_grade: document.getElementById("rf-terrain").value,
-                outcome_category: document.getElementById("rf-outcome").value,
-                pos_overall: parseInt(document.getElementById("rf-pos-all").value, 10) || null,
-                pos_category: parseInt(document.getElementById("rf-pos-cat").value, 10) || null,
-                prize_scope: document.getElementById("rf-prize-scope").value === "none" ? null : document.getElementById("rf-prize-scope").value,
-                podium_prize: document.getElementById("rf-prize-scope").value !== "none",
-                actual_km: parseFloat(document.getElementById("rf-km").value) || null,
-                elevation_d_plus_m: parseInt(document.getElementById("rf-dplus").value, 10) || null,
-                best_time_str: document.getElementById("rf-time").value.trim() || null,
-                avg_pace: document.getElementById("rf-pace").value.trim() || null,
-                avg_hr_bpm: null,
-                raced_with_active_pain: document.getElementById("rf-pain").checked,
-                finish_status: fin_v,
-                issue_onset: onset_v === "other" ? null : onset_v,
-                injury_zone: (zone_v && zone_v !== "other") ? [zone_v] : [],
-                race_anomalies: (anom_v && anom_v !== "other") ? [anom_v] : [],
-                notes: note_v,
-            };
-            ComputeDataCompleteness(new_rec);
-            current_races_payload.races.push(new_rec);
-            current_races_payload.races.sort(function (a, b) { return a.date.localeCompare(b.date); });
-            current_races_payload.total_races = current_races_payload.races.length;
-            current_races_payload.prized_races = current_races_payload.races.filter(function (x) { return x.podium_prize; }).length;
-            RenderRacesHistoryTable(document.getElementById("year-select").value);
-            const blob = new Blob([JSON.stringify(current_races_payload, null, 4) + "\n"], { type: "application/json" });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = (current_races_payload.athlete_id || "athlete") + "-races-history.json";
-            document.body.appendChild(a); a.click(); document.body.removeChild(a);
-
-            form.reset();
         });
     }
 }
