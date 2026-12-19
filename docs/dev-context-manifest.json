@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-19T17:48:39",
-    "file_count": 44,
+    "updated_at": "2026-12-19T18:26:25",
+    "file_count": 45,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -43,6 +43,7 @@
         "public/index.html",
         "public/plan.html",
         "public/trip.html",
+        "scripts/annual-review.py",
         "scripts/hooks/pre-commit",
         "scripts/import-garmin-activities.py",
         "scripts/pack-dev-context.py",
@@ -244,6 +245,11 @@
             "path": "public/trip.html",
             "bundled_in_dev": true,
             "role": "Pagine web statiche (dashboard, piano, trasferta)"
+        },
+        {
+            "path": "scripts/annual-review.py",
+            "bundled_in_dev": true,
+            "role": "Script Python di validazione, sincronizzazione e packaging"
         },
         {
             "path": "scripts/hooks/pre-commit",

@@ -1,0 +1,22 @@
+REPORT ANNUALE GARE E ALLENAMENTI — 2026 (alemorning)
+Gare disputate: 29 (competitive_max: 25) | Premi: 14 (48.3% disp / 56.0% comp) | DNF: 3 | Partenze con dolore: 5
+Attivita Garmin nell'anno: 592 | Per sport: {'run': 214, 'strength': 116, 'walk': 84, 'virtual_ride': 79, 'rehab_mobility': 35, 'trail_run': 32, 'swim': 22, 'ride': 9, 'other': 1}
+
+1. ANDAMENTO MENSILE (DEDUPLICATO SU linked_race_date)
+  2026-01: km=441.0 | D+= 9629m | forza=   0m ( 0) | cross=   0m | rehab=   0m
+  2026-02: km=389.6 | D+=10369m | forza=   0m ( 0) | cross=   0m | rehab=   0m
+  2026-03: km=316.7 | D+= 7337m | forza=   0m ( 0) | cross=   0m | rehab=  47m
+  2026-04: km= 71.3 | D+=  828m | forza=   0m ( 0) | cross= 749m | rehab= 965m
+  2026-05: km=261.1 | D+= 6110m | forza= 369m ( 8) | cross=1657m | rehab=1137m
+  2026-06: km=276.3 | D+= 5214m | forza= 716m (12) | cross= 933m | rehab=  71m
+  2026-07: km=279.6 | D+= 5552m | forza=1066m (16) | cross=1368m | rehab=  50m
+  2026-08: km=274.9 | D+= 5987m | forza= 611m (16) | cross= 622m | rehab=   0m
+  2026-09: km=299.0 | D+= 7111m | forza= 962m (18) | cross= 530m | rehab=   0m
+  2026-10: km=281.7 | D+= 4184m | forza= 917m (18) | cross=1054m | rehab=   0m
+  2026-11: km=267.7 | D+= 1474m | forza=1174m (22) | cross= 784m | rehab=   0m
+  2026-12: km= 48.8 | D+=  151m | forza= 231m ( 6) | cross=  90m | rehab=   0m
+
+2. TRIGGER PRE_RACE (ANCORATI ALLA GARA PRECEDENTE)
+  Esordio 2026-03-14 Trail del Marganai (calf_achilles, knee_itb) <- Trigger 2026-03-01 Villasimius Nature Trail | 14g pre: veloce=0.0km, ripido=54.8km, GCT=254.9ms, eff=2.35W/bpm | 5g post: corsa=70.0km, forza=0m, rehab=0m
+  Esordio 2026-04-06 Half Marathon Asinara (hip_iliopsoas) <- Trigger 2026-03-14 Trail del Marganai | 14g pre: veloce=0.0km, ripido=116.5km, GCT=257.0ms, eff=2.31W/bpm | 5g post: corsa=12.3km, forza=0m, rehab=0m
+  Esordio 2026-10-04 Trail de is Cuccureddus (hip_iliopsoas) <- Trigger 2026-09-26 Oliena Sky Trail | 14g pre: veloce=24.7km, ripido=0.0km, GCT=252.1ms, eff=2.19W/bpm | 5g post: corsa=31.9km, forza=165m, rehab=0m

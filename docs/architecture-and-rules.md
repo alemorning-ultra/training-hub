@@ -247,3 +247,4 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Aggiunto `scripts/import-garmin-activities.py` per importare CSV Garmin Connect in `public/data/athletes/<athlete-id>/workouts-history.json` (solo data `YYYY-MM-DD`, hash SHA-256 troncato, scarto titoli/orari e link `linked_race_date`).
 - `scripts/import-garmin-activities.py` collega le gare su sottoinsieme ottimale `1..N` di tracce `run`/`trail_run` dello stesso giorno (tolleranza `15%` singola, `5%` multi-traccia), lasciando `linked_race_date: null` su riscaldamenti e defaticamenti.
 - `scripts/import-garmin-activities.py` converte le distanze `swim` da metri a km e valuta `linked_race_date` su finestra `0`, `-1`, `+1` giorni dando priorita al primo match valido.
+- Aggiunto `scripts/annual-review.py` per produrre report annuali ripetibili in `reports/annual/analisi-annuale-<YYYY>.txt` (escludendo `linked_race_date` nei 5 giorni post-trigger).
