@@ -72,12 +72,10 @@
     },
     "race_enum_labels": {
         "effort_type": {
-            "competitive_max": "Ritmo massimale",
-            "training_controlled": "Ritmo di allenamento / gestito",
-            "pacer_duty": "Servizio pacer / scopa",
-            "social_companion": "Accompagnamento",
-            "dnf": "Ritiro (DNF)",
-            "dns": "Non partito (DNS)"
+            "competitive_max": "Gara (ritmo massimale)",
+            "training_controlled": "Allenamento (ritmo gestito)",
+            "pacer_duty": "Pacer / scopa",
+            "social_companion": "Accompagnatore"
         },
         "outcome_category": {
             "completed": "Completata (Finisher)",
@@ -109,6 +107,34 @@
             "active": "In Corso",
             "planned": "Programmato",
             "archived": "Archivio"
+        },
+        "finish_status": {
+            "finished": "Completata (Finisher)",
+            "dnf": "Ritiro (DNF)",
+            "dns": "Non partito (DNS)"
+        },
+        "issue_onset": {
+            "pre_race": "Attivo alla partenza",
+            "in_race": "Sopraggiunto in gara",
+            "post_recovery": "Fase di recupero / rientro",
+            "other": "Altro (solo nota)"
+        },
+        "injury_zone": {
+            "hip_iliopsoas": "Anca / ileopsoas",
+            "calf_achilles": "Polpaccio / soleo / Achille",
+            "knee_itb": "Ginocchio / bandelletta ITB",
+            "ankle_foot": "Caviglia / piede",
+            "hamstring_quad": "Coscia (femorale / quadricipite)",
+            "low_back_pelvis": "Zona lombare / bacino",
+            "systemic_iron": "Sistemico: ferro / emoglobina",
+            "systemic_gi": "Sistemico: GI / virale",
+            "other": "Altro (solo nota)"
+        },
+        "race_anomalies": {
+            "course_issue": "Errore di percorso / km extra",
+            "rescue_stop": "Fermata per soccorso",
+            "pacing_experience": "Prima esperienza / gestione ritmo",
+            "other": "Altro (solo nota)"
         }
     },
     "effort_model": {
@@ -298,8 +324,6 @@
     },
     "completeness_rules": {
         "exempt_efforts": [
-            "dnf",
-            "dns",
             "pacer_duty"
         ],
         "core_fields": [
@@ -328,7 +352,11 @@
             "overall": [
                 "pos_category"
             ]
-        }
+        },
+        "exempt_finish_statuses": [
+            "dnf",
+            "dns"
+        ]
     },
     "schedule_tokens": {
         "stop_markers": [

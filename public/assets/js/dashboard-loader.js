@@ -1,6 +1,8 @@
 function ComputeDataCompleteness(rec) {
     const cr = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.completeness_rules) || {};
     const exempt = new Set(cr.exempt_efforts || []);
+    const exempt_fin = new Set(cr.exempt_finish_statuses || []);
+    const fin_st = rec.finish_status || "finished";
     const eff = rec.effort_type;
     const missing = [];
     let core_missing = false;
@@ -10,10 +12,10 @@ function ComputeDataCompleteness(rec) {
     if (rec.podium_prize && cr.skip_secondary_by_prize_scope && Array.isArray(cr.skip_secondary_by_prize_scope[rec.prize_scope])) {
         cr.skip_secondary_by_prize_scope[rec.prize_scope].forEach(function (k) { unavail.add(k); });
     }
-    if (!exempt.has(eff) && rec.event_format !== 'non_competitive' && eff !== 'non_competitive') {
+    if (!exempt.has(eff) && !exempt_fin.has(fin_st) && rec.event_format !== 'non_competitive' && eff !== 'non_competitive') {
         (cr.core_fields || []).forEach(function (k) { if (!unavail.has(k) && is_blank(rec[k])) { missing.push(k); core_missing = true; } });
         (cr.secondary_fields || []).forEach(function (k) { if (!unavail.has(k) && is_blank(rec[k])) missing.push(k); });
-    } else if (!exempt.has(eff) && (rec.event_format === 'non_competitive' || eff === 'non_competitive')) {
+    } else if (!exempt.has(eff) && !exempt_fin.has(fin_st) && (rec.event_format === 'non_competitive' || eff === 'non_competitive')) {
         (cr.partial_fields || []).forEach(function (k) { if (!unavail.has(k) && is_blank(rec[k])) missing.push(k); });
     }
     rec.incomplete_core_data = core_missing;
@@ -297,14 +299,14 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
 
     const filtered = base_filtered.filter(function (r) {
         if (active_races_filter === "prizes") return Boolean(r.podium_prize);
-        if (active_races_filter === "dnf") return r.effort_type === "dnf";
+        if (active_races_filter === "dnf") return r.finish_status === "dnf";
         return true;
     });
 
-    const run_base = base_filtered.filter(function (r) { return r.effort_type !== "dns"; });
-    const run_filtered = filtered.filter(function (r) { return r.effort_type !== "dns"; });
+    const run_base = base_filtered.filter(function (r) { return r.finish_status !== "dns"; });
+    const run_filtered = filtered.filter(function (r) { return r.finish_status !== "dns"; });
     const prizes_cnt = run_base.filter(function (r) { return r.podium_prize; }).length;
-    const dnf_cnt = run_base.filter(function (r) { return r.effort_type === "dnf"; }).length;
+    const dnf_cnt = run_base.filter(function (r) { return r.finish_status === "dnf"; }).length;
     const tot_km = run_filtered.reduce(function (acc, r) { return acc + (Number(r.actual_km) || 0); }, 0);
     const tot_dplus = run_filtered.reduce(function (acc, r) { return acc + (Number(r.elevation_d_plus_m) || 0); }, 0);
     if (kpi_bar) {
@@ -332,12 +334,12 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
         const r = page_items[i];
         const tr = document.createElement("tr");
         if (r.podium_prize) tr.className = "race-row-prize";
-        else if (r.effort_type === "dnf") tr.className = "race-row-dnf";
+        else if (r.finish_status === "dnf") tr.className = "race-row-dnf";
 
         let pos_html = "&mdash;";
-        if (r.effort_type === "dns") {
+        if (r.finish_status === "dns") {
             pos_html = '<span class="dns-badge">DNS</span>';
-        } else if (r.effort_type === "dnf") {
+        } else if (r.finish_status === "dnf") {
             pos_html = '<span class="dnf-badge">DNF</span>';
         } else if (r.pos_overall || r.pos_category || r.podium_prize) {
             const badges = [];
@@ -360,7 +362,7 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
         }
 
         const dist_txt = (r.actual_km ? r.actual_km + " km" : "N/D") + (r.elevation_d_plus_m ? " &bull; " + r.elevation_d_plus_m + " m D+" : "");
-        const eff_pace = r.avg_pace || (r.effort_type !== "dnf" ? ComputeFallbackPace(r.best_time_str, r.actual_km) : null);
+        const eff_pace = r.avg_pace || (r.finish_status !== "dnf" ? ComputeFallbackPace(r.best_time_str, r.actual_km) : null);
         const time_txt = (r.best_time_str || "N/D") + (eff_pace ? " (" + eff_pace + "/km)" : "");
         tr.innerHTML =
             "<td><strong>" + FormatItalianDate(r.date) + "</strong></td>" +
@@ -448,25 +450,38 @@ function OpenRaceDetailModal(rec) {
         document.body.appendChild(dlg);
         dlg.querySelector("#close-race-detail-btn").addEventListener("click", function () { dlg.close(); });
     }
+    const fmtEnum = function (grp, val) {
+        if (!val) return null;
+        return window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel(grp, val) : String(val);
+    };
+    const fmtEnumList = function (grp, arr) {
+        if (!Array.isArray(arr) || !arr.length) return null;
+        return arr.map(function (item) { return fmtEnum(grp, item); }).filter(Boolean).join(", ");
+    };
+    const fin_status = rec.finish_status || "finished";
     const rows = [
         ["Data", FormatItalianDate(rec.date)],
         ["Stagione", rec.season],
-        ["Formato evento", rec.event_format ? (window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("event_format", rec.event_format) : rec.event_format) : null],
-        ["Tipo sforzo", window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("effort_type", rec.effort_type) : rec.effort_type],
-        ["Esito", window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("outcome_category", rec.outcome_category) : rec.outcome_category],
+        ["Formato evento", fmtEnum("event_format", rec.event_format)],
+        ["Fondo / tecnicità", fmtEnum("terrain_grade", rec.terrain_grade)],
         ["Distanza", rec.actual_km !== null && rec.actual_km !== undefined ? rec.actual_km + " km" : null],
-        ["Fondo / Tecnicità", rec.terrain_grade ? (window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("terrain_grade", rec.terrain_grade) : rec.terrain_grade) : null],
         ["Dislivello D+", rec.elevation_d_plus_m !== null && rec.elevation_d_plus_m !== undefined ? rec.elevation_d_plus_m + " m" : null],
+        ["Stato arrivo", fmtEnum("finish_status", fin_status)],
+        ["Ruolo / impegno", fmtEnum("effort_type", rec.effort_type)],
         ["Tempo", rec.best_time_str],
         ["Passo medio", rec.avg_pace ? rec.avg_pace + "/km" : null],
         ["FC media", rec.avg_hr_bpm ? rec.avg_hr_bpm + " bpm" : null],
         ["Pos. assoluta", rec.pos_overall ? (rec.podium_prize && rec.prize_scope === "overall" ? BuildPrizeBadgeHtml(rec.pos_overall, "Ass.") : rec.pos_overall) : null, Boolean(rec.podium_prize && rec.prize_scope === "overall")],
         ["Pos. categoria", rec.pos_category ? (rec.podium_prize && rec.prize_scope === "category" ? BuildPrizeBadgeHtml(rec.pos_category, "Cat.") : rec.pos_category) : null, Boolean(rec.podium_prize && rec.prize_scope === "category")],
-        ["Dolore attivo", rec.raced_with_active_pain ? "Sì" : "No"],
         ["Sforzo relativo", rec.relative_effort_index !== null && rec.relative_effort_index !== undefined ? (window.TrainingHubUI ? window.TrainingHubUI.FormatRelativeEffort(rec.relative_effort_index, rec.trend_threshold_pace) : String(rec.relative_effort_index)) : null],
         ["Confronto serie", rec.series_prev_date && rec.series_delta_pct !== null && rec.series_delta_pct !== undefined ? (window.TrainingHubUI ? window.TrainingHubUI.FormatSeriesDelta(rec.series_prev_date, rec.series_delta_pct) : (rec.series_delta_pct + "%")) : null],
         ["Carico recente", rec.rolling_load ? ("Ultima gara: " + (rec.rolling_load.days_since_prev_race !== null && rec.rolling_load.days_since_prev_race !== undefined ? rec.rolling_load.days_since_prev_race + " gg fa" : "N/D") + " • Ultime 2 sett.: " + rec.rolling_load.races_last_14d + (rec.rolling_load.races_last_14d === 1 ? " gara" : " gare") + " • Ultimo mese: " + rec.rolling_load.races_last_30d + (rec.rolling_load.races_last_30d === 1 ? " gara" : " gare")) : null],
-        ["Note / Contesto", rec.clinical_context || null]
+        ["Esito", rec.outcome_category && rec.outcome_category !== "completed" ? fmtEnum("outcome_category", rec.outcome_category) : null],
+        ["Insorgenza", fmtEnum("issue_onset", rec.issue_onset)],
+        ["Zona / distretto", fmtEnumList("injury_zone", rec.injury_zone)],
+        ["Dolore attivo", rec.raced_with_active_pain ? "Sì" : "No"],
+        ["Anomalie gara", fmtEnumList("race_anomalies", rec.race_anomalies)],
+        ["Note", rec.notes || null]
     ].filter(function (pair) { return pair[1] !== null && pair[1] !== undefined && pair[1] !== ""; });
     dlg.querySelector("#race-detail-title").textContent = CleanRaceTitle(rec.race_name) || "Dettaglio Gara";
     dlg.querySelector("#race-detail-body").innerHTML =
@@ -491,6 +506,17 @@ function PopulateRaceFormEnums() {
     fill("rf-outcome", enums.outcome_category);
     fill("rf-format", enums.event_format);
     fill("rf-terrain", enums.terrain_grade);
+    fill("rf-finish", enums.finish_status);
+    const fillOpt = function (id, dict, empty_lbl) {
+        const el = document.getElementById(id);
+        if (!el || !dict) return;
+        el.innerHTML = '<option value="">' + empty_lbl + "</option>" + Object.entries(dict).map(function (kv) {
+            return '<option value="' + kv[0] + '">' + kv[1] + "</option>";
+        }).join("");
+    };
+    fillOpt("rf-onset", enums.issue_onset, "Nessun problema / insorgenza");
+    fillOpt("rf-zone", enums.injury_zone, "Nessun distretto");
+    fillOpt("rf-anomaly", enums.race_anomalies, "Nessuna anomalia");
 }
 
 function BindHistoryControls() {
@@ -552,6 +578,14 @@ function BindHistoryControls() {
             ev.preventDefault();
             if (!current_races_payload) return;
             const d_val = document.getElementById("rf-date").value;
+            const fin_v = document.getElementById("rf-finish").value || "finished";
+            const onset_v = document.getElementById("rf-onset").value || null;
+            const zone_v = document.getElementById("rf-zone").value || null;
+            const anom_v = document.getElementById("rf-anomaly").value || null;
+            const note_v = document.getElementById("rf-note").value.trim();
+            if ((onset_v === "other" || zone_v === "other" || anom_v === "other") && !note_v) {
+                alert("Specifica una nota quando selezioni Altro."); return;
+            }
             const new_rec = {
                 date: d_val,
                 season: "Anno " + d_val.slice(0, 4),
@@ -570,7 +604,11 @@ function BindHistoryControls() {
                 avg_pace: document.getElementById("rf-pace").value.trim() || null,
                 avg_hr_bpm: null,
                 raced_with_active_pain: document.getElementById("rf-pain").checked,
-                clinical_context: document.getElementById("rf-note").value.trim(),
+                finish_status: fin_v,
+                issue_onset: onset_v === "other" ? null : onset_v,
+                injury_zone: (zone_v && zone_v !== "other") ? [zone_v] : [],
+                race_anomalies: (anom_v && anom_v !== "other") ? [anom_v] : [],
+                notes: note_v,
             };
             ComputeDataCompleteness(new_rec);
             current_races_payload.races.push(new_rec);

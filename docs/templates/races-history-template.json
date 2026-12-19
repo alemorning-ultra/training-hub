@@ -19,7 +19,6 @@
             "avg_pace": "4:00",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
             "rolling_load": {
                 "days_since_prev_race": 0,
                 "races_last_14d": 0,
@@ -39,6 +38,15 @@
             "event_format": "competitive",
             "audit_verified": false,
             "terrain_grade": "road",
+            "finish_status": "",
+            "issue_onset": "",
+            "injury_zone": [
+                ""
+            ],
+            "race_anomalies": [
+                ""
+            ],
+            "notes": "",
             "not_applicable_fields": [
                 ""
             ],

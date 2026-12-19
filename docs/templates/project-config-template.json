@@ -46,9 +46,7 @@
             "competitive_max": "",
             "training_controlled": "",
             "pacer_duty": "",
-            "social_companion": "",
-            "dnf": "",
-            "dns": ""
+            "social_companion": ""
         },
         "outcome_category": {
             "completed": "",
@@ -80,6 +78,34 @@
             "active": "",
             "planned": "",
             "archived": ""
+        },
+        "finish_status": {
+            "finished": "",
+            "dnf": "",
+            "dns": ""
+        },
+        "issue_onset": {
+            "pre_race": "",
+            "in_race": "",
+            "post_recovery": "",
+            "other": ""
+        },
+        "injury_zone": {
+            "hip_iliopsoas": "",
+            "calf_achilles": "",
+            "knee_itb": "",
+            "ankle_foot": "",
+            "hamstring_quad": "",
+            "low_back_pelvis": "",
+            "systemic_iron": "",
+            "systemic_gi": "",
+            "other": ""
+        },
+        "race_anomalies": {
+            "course_issue": "",
+            "rescue_stop": "",
+            "pacing_experience": "",
+            "other": ""
         }
     },
     "effort_model": {
@@ -170,7 +196,10 @@
             "overall": [
                 ""
             ]
-        }
+        },
+        "exempt_finish_statuses": [
+            ""
+        ]
     },
     "schedule_tokens": {
         "stop_markers": [

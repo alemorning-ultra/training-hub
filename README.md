@@ -44,3 +44,5 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Modello Sforzo per Dominio:** Separazione causale `road` / `offroad` con mediana mobile e peso singolo sul dislivello.
 * **Legenda Inserimento Gara:** Pulsante informativo `i` condiviso (`.trip-info-btn`) alimentato da `race_form_info_help` in `project-config.json`.
 * **Superfici Gara Estese:** Distinzione tra `road`, `urban_trail`, `cross` e livelli trail/sky anche nel modulo di inserimento.
+* **Schema Gare Ortogonale:** Separazione tra `effort_type` (ruolo), `finish_status` (`finished`/`dnf`/`dns`), `issue_onset`, `injury_zone`, `race_anomalies` e `notes` descrittivo.
+* **Dettaglio Gara Ordinato:** Campi raggruppati per contesto, percorso, prestazione, carico e stato fisico con traduzione automatica degli enumerativi.

@@ -339,12 +339,12 @@ def apply_effort_trend(races, parsed_dates, model):
         else:
             r["trend_threshold_pace"] = None
             r["relative_effort_index"] = None
-        if r.get("effort_type") != "dns" and isinstance(r.get("actual_km"), (int, float)) and r["actual_km"] > 0:
+        if r.get("finish_status", "finished") != "dns" and isinstance(r.get("actual_km"), (int, float)) and r["actual_km"] > 0:
             last_active_date = cur_d
         if (
             eff_pace
             and r.get("effort_type") in eligible_types
-            and r.get("outcome_category") == "completed"
+            and r.get("finish_status", "finished") == "finished" and r.get("outcome_category") == "completed"
             and not r.get("raced_with_active_pain")
         ):
             history.append((cur_d, eff_pace, cur_dom))
@@ -364,7 +364,7 @@ def apply_series_comparison(races, parsed_dates, model):
             and km > 0
             and bool(eff_pace)
             and r.get("effort_type") in eligible_types
-            and r.get("outcome_category") == "completed"
+            and r.get("finish_status", "finished") == "finished" and r.get("outcome_category") == "completed"
         )
         r["series_prev_date"] = None
         r["series_delta_pct"] = None
@@ -421,11 +421,13 @@ def normalize_races_histories(check_only=False, effort_model=None, completeness_
             missing = []
             core_missing = False
             cr = completeness_rules or {}
-            exempt = set(cr.get("exempt_efforts", ("dnf", "dns", "pacer_duty")))
+            exempt = set(cr.get("exempt_efforts", ("pacer_duty",)))
+            exempt_fin = set(cr.get("exempt_finish_statuses", ("dnf", "dns")))
+            fin_st = r.get("finish_status") or "finished"
             unavail = set(r.get("unavailable_fields") or ()) | set(r.get("not_applicable_fields") or ())
             if r.get("podium_prize"):
                 unavail.update((cr.get("skip_secondary_by_prize_scope") or {}).get(r.get("prize_scope") or "", ()))
-            if effort not in exempt and ev_fmt != "non_competitive":
+            if effort not in exempt and fin_st not in exempt_fin and ev_fmt != "non_competitive":
                 for k in cr.get("core_fields", ("actual_km", "best_time_str", "avg_pace", "pos_overall")):
                     if k not in unavail and r.get(k) in (None, ""):
                         missing.append(k)
@@ -433,7 +435,7 @@ def normalize_races_histories(check_only=False, effort_model=None, completeness_
                 for k in cr.get("secondary_fields", ("pos_category", "elevation_d_plus_m", "avg_hr_bpm")):
                     if k not in unavail and r.get(k) in (None, ""):
                         missing.append(k)
-            elif ev_fmt == "non_competitive" and effort not in exempt:
+            elif ev_fmt == "non_competitive" and effort not in exempt and fin_st not in exempt_fin:
                 for k in cr.get("partial_fields", ("actual_km", "best_time_str", "elevation_d_plus_m", "avg_hr_bpm")):
                     if k not in unavail and r.get(k) in (None, ""):
                         missing.append(k)
