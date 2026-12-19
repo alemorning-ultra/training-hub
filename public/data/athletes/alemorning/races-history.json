@@ -1503,7 +1503,8 @@
             "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
-            "event_format": "non_competitive"
+            "event_format": "non_competitive",
+            "audit_verified": true
         },
         {
             "date": "2024-11-10",
@@ -1691,7 +1692,7 @@
             "season": "Anno 2024-25",
             "race_name": "Trail del Marganai",
             "effort_type": "competitive_max",
-            "outcome_category": "completed",
+            "outcome_category": "iron_depletion",
             "pos_overall": 37,
             "pos_category": null,
             "podium_prize": false,
@@ -1701,7 +1702,7 @@
             "avg_pace": "12:47",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "Finisher 100K integrale (corsa piu' lunga).",
+            "clinical_context": "Deplezione ferro/emoglobina. Finisher 100K integrale (corsa piu' lunga).",
             "rolling_load": {
                 "days_since_prev_race": 13,
                 "races_last_14d": 1,
@@ -1717,9 +1718,10 @@
             ],
             "trend_threshold_pace": "9:09",
             "relative_effort_index": 0.715,
-            "series_prev_date": "2024-03-17",
-            "series_delta_pct": 15.2,
-            "event_format": "competitive"
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2025-04-06",
@@ -1819,8 +1821,8 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:19",
-            "relative_effort_index": 1.684,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
             "series_prev_date": "2024-05-12",
             "series_delta_pct": 0.44,
             "event_format": "competitive"
@@ -1994,8 +1996,8 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:17",
-            "relative_effort_index": 0.965,
+            "trend_threshold_pace": "3:56",
+            "relative_effort_index": 0.889,
             "series_prev_date": "2024-06-02",
             "series_delta_pct": 1.17,
             "event_format": "competitive"
@@ -2905,7 +2907,8 @@
             "relative_effort_index": 0.854,
             "series_prev_date": "2023-12-03",
             "series_delta_pct": -10.52,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2025-12-13",
@@ -3324,7 +3327,7 @@
             "date": "2026-06-02",
             "season": "Anno 2025-26",
             "race_name": "Lago di Corsa Villacidro",
-            "effort_type": "competitive_max",
+            "effort_type": "training_controlled",
             "outcome_category": "completed",
             "pos_overall": 185,
             "pos_category": 37,
@@ -3351,9 +3354,10 @@
             ],
             "trend_threshold_pace": "3:57",
             "relative_effort_index": 0.858,
-            "series_prev_date": "2025-06-02",
-            "series_delta_pct": 3.87,
-            "event_format": "competitive"
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2026-06-07",
@@ -3384,8 +3388,8 @@
                 "pos_category",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:43",
-            "relative_effort_index": 1.088,
+            "trend_threshold_pace": "7:08",
+            "relative_effort_index": 1.005,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive"
@@ -3589,8 +3593,8 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "2:57",
-            "relative_effort_index": 0.774,
+            "trend_threshold_pace": "2:53",
+            "relative_effort_index": 0.755,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive"
@@ -3955,8 +3959,8 @@
             "best_time_str": "1:28:47",
             "avg_pace": "4:12",
             "avg_hr_bpm": null,
-            "raced_with_active_pain": false,
-            "clinical_context": "Tempo ottenuto dalla somma di due spezzoni Garmin per blocco orologio in gara.",
+            "raced_with_active_pain": true,
+            "clinical_context": "",
             "rolling_load": {
                 "days_since_prev_race": 14,
                 "races_last_14d": 1,
@@ -3970,11 +3974,12 @@
                 "elevation_d_plus_m",
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:04",
-            "relative_effort_index": 0.966,
+            "trend_threshold_pace": "4:16",
+            "relative_effort_index": 1.014,
             "series_prev_date": "2023-11-19",
             "series_delta_pct": 2.56,
-            "event_format": "competitive"
+            "event_format": "competitive",
+            "audit_verified": true
         },
         {
             "date": "2026-12-06",
@@ -4002,8 +4007,8 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "4:26",
-            "relative_effort_index": 0.939,
+            "trend_threshold_pace": "3:53",
+            "relative_effort_index": 0.822,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
