@@ -1,7 +1,7 @@
 {
     "schema_version": "training-hub-ml-races-v1",
     "athlete_id": "alemorning",
-    "total_races": 115,
+    "total_races": 116,
     "prized_races": 41,
     "races": [
         {
@@ -489,7 +489,7 @@
             "avg_pace": "6:37",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Sforzo massimale fino a pochi km dall'arrivo; fermata per soccorso con perdita di molti minuti.",
             "rolling_load": {
                 "days_since_prev_race": 48,
                 "races_last_14d": 0,
@@ -620,7 +620,7 @@
             "date": "2023-10-01",
             "season": "Anno 2022-23",
             "race_name": "Alghero Half Marathon",
-            "effort_type": "competitive_max",
+            "effort_type": "pacer_duty",
             "outcome_category": "completed",
             "pos_overall": 110,
             "pos_category": 21,
@@ -631,7 +631,7 @@
             "avg_pace": "4:35",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Servizio pacer / scopa. Pacer ufficiale Mezza Maratona di Alghero.",
             "rolling_load": {
                 "days_since_prev_race": 7,
                 "races_last_14d": 1,
@@ -640,10 +640,8 @@
             "prize_scope": null,
             "race_series_slug": "alghero",
             "incomplete_core_data": false,
-            "incomplete_secondary_data": true,
-            "missing_fields": [
-                "avg_hr_bpm"
-            ],
+            "incomplete_secondary_data": false,
+            "missing_fields": [],
             "trend_threshold_pace": "3:53",
             "relative_effort_index": 0.847,
             "series_prev_date": null,
@@ -667,7 +665,7 @@
             "avg_pace": "8:56",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Sforzo massimale; errore di percorso nel finale con circa 3 km extra.",
             "rolling_load": {
                 "days_since_prev_race": 6,
                 "races_last_14d": 2,
@@ -827,8 +825,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:53",
-            "relative_effort_index": 0.946,
+            "trend_threshold_pace": "3:36",
+            "relative_effort_index": 0.879,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -863,8 +861,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:28",
-            "relative_effort_index": 1.064,
+            "trend_threshold_pace": "4:14",
+            "relative_effort_index": 1.006,
             "series_prev_date": "2022-12-04",
             "series_delta_pct": -5.28,
             "event_format": "competitive",
@@ -886,7 +884,7 @@
             "avg_pace": "8:09",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Perso piu volte il percorso; sforzo massimale.",
             "rolling_load": {
                 "days_since_prev_race": 7,
                 "races_last_14d": 1,
@@ -922,7 +920,7 @@
             "avg_pace": "8:08",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Poca esperienza sulla distanza; sforzo massimale.",
             "rolling_load": {
                 "days_since_prev_race": 63,
                 "races_last_14d": 0,
@@ -940,7 +938,8 @@
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
-            "terrain_grade": "technical_trail"
+            "terrain_grade": "technical_trail",
+            "audit_verified": true
         },
         {
             "date": "2024-02-18",
@@ -1032,7 +1031,7 @@
             "avg_pace": "10:58",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Prima ultra; gestione gara migliorabile ma sforzo massimale.",
             "rolling_load": {
                 "days_since_prev_race": 21,
                 "races_last_14d": 0,
@@ -1163,7 +1162,8 @@
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
-            "terrain_grade": "technical_trail"
+            "terrain_grade": "technical_trail",
+            "audit_verified": true
         },
         {
             "date": "2024-05-12",
@@ -1281,7 +1281,7 @@
             "season": "Anno 2023-24",
             "race_name": "Capo Mannu Sunset",
             "effort_type": "competitive_max",
-            "outcome_category": "completed",
+            "outcome_category": "iron_depletion",
             "pos_overall": 25,
             "pos_category": 6,
             "podium_prize": false,
@@ -1291,7 +1291,7 @@
             "avg_pace": "5:35",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Deplezione ferro/emoglobina.",
             "rolling_load": {
                 "days_since_prev_race": 27,
                 "races_last_14d": 0,
@@ -1306,17 +1306,18 @@
             ],
             "trend_threshold_pace": "6:38",
             "relative_effort_index": 1.19,
-            "series_prev_date": "2023-06-24",
-            "series_delta_pct": 14.28,
+            "series_prev_date": null,
+            "series_delta_pct": null,
             "event_format": "competitive",
-            "terrain_grade": "flow_trail"
+            "terrain_grade": "flow_trail",
+            "audit_verified": true
         },
         {
             "date": "2024-07-06",
             "season": "Anno 2023-24",
             "race_name": "Staffetta del Porto",
             "effort_type": "competitive_max",
-            "outcome_category": "completed",
+            "outcome_category": "iron_depletion",
             "pos_overall": 15,
             "pos_category": 11,
             "podium_prize": false,
@@ -1326,7 +1327,7 @@
             "avg_pace": "4:39",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Deplezione ferro/emoglobina.",
             "rolling_load": {
                 "days_since_prev_race": 7,
                 "races_last_14d": 1,
@@ -1352,7 +1353,7 @@
             "season": "Anno 2023-24",
             "race_name": "Villanova dal Mare alla Montagna",
             "effort_type": "competitive_max",
-            "outcome_category": "completed",
+            "outcome_category": "iron_depletion",
             "pos_overall": 107,
             "pos_category": 18,
             "podium_prize": false,
@@ -1362,7 +1363,7 @@
             "avg_pace": "6:13",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Deplezione ferro/emoglobina.",
             "rolling_load": {
                 "days_since_prev_race": 49,
                 "races_last_14d": 0,
@@ -1377,8 +1378,8 @@
             ],
             "trend_threshold_pace": "6:18",
             "relative_effort_index": 1.013,
-            "series_prev_date": "2023-08-19",
-            "series_delta_pct": -6.08,
+            "series_prev_date": null,
+            "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
             "terrain_grade": "road"
@@ -1411,8 +1412,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:02",
-            "relative_effort_index": 0.918,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -1424,7 +1425,7 @@
             "season": "Anno 2023-24",
             "race_name": "Trail di San Benedetto",
             "effort_type": "competitive_max",
-            "outcome_category": "completed",
+            "outcome_category": "iron_depletion",
             "pos_overall": 21,
             "pos_category": 10,
             "podium_prize": false,
@@ -1434,7 +1435,7 @@
             "avg_pace": "8:01",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Deplezione ferro/emoglobina.",
             "rolling_load": {
                 "days_since_prev_race": 8,
                 "races_last_14d": 1,
@@ -1447,13 +1448,47 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:57",
-            "relative_effort_index": 0.992,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
             "terrain_grade": "technical_trail"
+        },
+        {
+            "date": "2024-10-06",
+            "season": "Anno 2023-24",
+            "race_name": "Alghero Half Marathon",
+            "effort_type": "pacer_duty",
+            "outcome_category": "completed",
+            "pos_overall": 310,
+            "pos_category": 27,
+            "podium_prize": false,
+            "actual_km": 21.1,
+            "elevation_d_plus_m": 0,
+            "best_time_str": "2:00:43",
+            "avg_pace": "5:43",
+            "avg_hr_bpm": null,
+            "raced_with_active_pain": false,
+            "clinical_context": "Servizio pacer / scopa. Pacer ufficiale delle 2h Mezza Maratona di Alghero.",
+            "rolling_load": {
+                "days_since_prev_race": 21,
+                "races_last_14d": 0,
+                "races_last_30d": 2
+            },
+            "prize_scope": null,
+            "race_series_slug": "alghero",
+            "incomplete_core_data": false,
+            "incomplete_secondary_data": false,
+            "missing_fields": [],
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
+            "series_prev_date": null,
+            "series_delta_pct": null,
+            "event_format": "competitive",
+            "audit_verified": true,
+            "terrain_grade": "road"
         },
         {
             "date": "2024-10-06",
@@ -1472,16 +1507,16 @@
             "raced_with_active_pain": false,
             "clinical_context": "Stop volontario / saturazione. Ritiro precauzionale al primo giro (10.5 km) a 7 giorni dall'XTERRA Sardegna 45k.",
             "rolling_load": {
-                "days_since_prev_race": 21,
-                "races_last_14d": 0,
-                "races_last_30d": 2
+                "days_since_prev_race": 0,
+                "races_last_14d": 1,
+                "races_last_30d": 3
             },
             "prize_scope": null,
             "race_series_slug": "assemini-mezza",
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "4:57",
+            "trend_threshold_pace": null,
             "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
@@ -1494,7 +1529,7 @@
             "season": "Anno 2023-24",
             "race_name": "XTERRA Sardegna",
             "effort_type": "competitive_max",
-            "outcome_category": "completed",
+            "outcome_category": "iron_depletion",
             "pos_overall": 2,
             "pos_category": null,
             "podium_prize": true,
@@ -1504,11 +1539,11 @@
             "avg_pace": "8:23",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Deplezione ferro/emoglobina.",
             "rolling_load": {
                 "days_since_prev_race": 7,
-                "races_last_14d": 1,
-                "races_last_30d": 2
+                "races_last_14d": 2,
+                "races_last_30d": 3
             },
             "prize_scope": "overall",
             "race_series_slug": "sardegna-xterra",
@@ -1517,12 +1552,13 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:36",
-            "relative_effort_index": 0.907,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
-            "terrain_grade": "technical_trail"
+            "terrain_grade": "technical_trail",
+            "audit_verified": true
         },
         {
             "date": "2024-11-09",
@@ -1552,7 +1588,7 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:44",
+            "trend_threshold_pace": null,
             "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
@@ -1593,8 +1629,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:15",
-            "relative_effort_index": 0.996,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -1633,8 +1669,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:29",
-            "relative_effort_index": 1.07,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -1646,7 +1682,7 @@
             "season": "Anno 2023-24",
             "race_name": "Curri a Pirri po Santu Stevini",
             "effort_type": "competitive_max",
-            "outcome_category": "completed",
+            "outcome_category": "iron_depletion",
             "pos_overall": 82,
             "pos_category": 12,
             "podium_prize": false,
@@ -1656,7 +1692,7 @@
             "avg_pace": "4:38",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Deplezione ferro/emoglobina.",
             "rolling_load": {
                 "days_since_prev_race": 25,
                 "races_last_14d": 0,
@@ -1669,10 +1705,10 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:43",
-            "relative_effort_index": 1.232,
-            "series_prev_date": "2022-12-26",
-            "series_delta_pct": 9.19,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
+            "series_prev_date": null,
+            "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
             "terrain_grade": "road"
@@ -1682,7 +1718,7 @@
             "season": "Anno 2024-25",
             "race_name": "Trail delle Miniere",
             "effort_type": "competitive_max",
-            "outcome_category": "completed",
+            "outcome_category": "iron_depletion",
             "pos_overall": 20,
             "pos_category": 11,
             "podium_prize": false,
@@ -1692,7 +1728,7 @@
             "avg_pace": "9:43",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Deplezione ferro/emoglobina.",
             "rolling_load": {
                 "days_since_prev_race": 45,
                 "races_last_14d": 0,
@@ -1705,10 +1741,10 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "8:35",
-            "relative_effort_index": 0.884,
-            "series_prev_date": "2024-02-11",
-            "series_delta_pct": 24.77,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
+            "series_prev_date": null,
+            "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
             "terrain_grade": "technical_trail"
@@ -1741,8 +1777,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "9:48",
-            "relative_effort_index": 1.227,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -1777,8 +1813,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "10:19",
-            "relative_effort_index": 0.806,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -1814,8 +1850,8 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "7:08",
-            "relative_effort_index": 1.332,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -1850,8 +1886,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:14",
-            "relative_effort_index": 0.987,
+            "trend_threshold_pace": null,
+            "relative_effort_index": null,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2006,7 +2042,7 @@
             "date": "2025-06-01",
             "season": "Anno 2024-25",
             "race_name": "Urban Trail Costa Rei",
-            "effort_type": "competitive_max",
+            "effort_type": "training_controlled",
             "outcome_category": "completed",
             "pos_overall": 58,
             "pos_category": 14,
@@ -2017,7 +2053,7 @@
             "avg_pace": "4:45",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Un giro forte e un giro a ritmo di allenamento.",
             "rolling_load": {
                 "days_since_prev_race": 7,
                 "races_last_14d": 3,
@@ -2030,12 +2066,13 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:58",
-            "relative_effort_index": 1.045,
+            "trend_threshold_pace": "5:04",
+            "relative_effort_index": 1.066,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
-            "terrain_grade": "urban_trail"
+            "terrain_grade": "flow_trail",
+            "audit_verified": true
         },
         {
             "date": "2025-06-02",
@@ -2137,8 +2174,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:01",
-            "relative_effort_index": 0.923,
+            "trend_threshold_pace": "4:04",
+            "relative_effort_index": 0.934,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2173,8 +2210,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:06",
-            "relative_effort_index": 1.062,
+            "trend_threshold_pace": "4:09",
+            "relative_effort_index": 1.075,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2283,8 +2320,8 @@
             ],
             "trend_threshold_pace": "4:17",
             "relative_effort_index": 1.085,
-            "series_prev_date": "2024-07-06",
-            "series_delta_pct": -15.13,
+            "series_prev_date": null,
+            "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
             "terrain_grade": "road"
@@ -2317,8 +2354,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:03",
-            "relative_effort_index": 1.062,
+            "trend_threshold_pace": "4:04",
+            "relative_effort_index": 1.064,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2353,8 +2390,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:41",
-            "relative_effort_index": 1.079,
+            "trend_threshold_pace": "4:50",
+            "relative_effort_index": 1.112,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2534,8 +2571,8 @@
             ],
             "trend_threshold_pace": "6:22",
             "relative_effort_index": 0.983,
-            "series_prev_date": "2024-09-15",
-            "series_delta_pct": -18.03,
+            "series_prev_date": null,
+            "series_delta_pct": null,
             "event_format": "competitive",
             "terrain_grade": "technical_trail"
         },
@@ -2942,7 +2979,7 @@
             "avg_pace": "6:11",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Sforzo massimale; errore di segnalazione percorso con circa 5 km extra rispetto al primo.",
             "rolling_load": {
                 "days_since_prev_race": 7,
                 "races_last_14d": 2,
@@ -3356,7 +3393,7 @@
             "date": "2026-05-03",
             "season": "Anno 2025-26",
             "race_name": "Corsa Monte Arcosu",
-            "effort_type": "competitive_max",
+            "effort_type": "training_controlled",
             "outcome_category": "completed",
             "pos_overall": 36,
             "pos_category": 7,
@@ -3416,8 +3453,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:58",
-            "relative_effort_index": 0.99,
+            "trend_threshold_pace": "6:56",
+            "relative_effort_index": 0.862,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -3523,10 +3560,10 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:31",
-            "relative_effort_index": 1.102,
-            "series_prev_date": "2024-06-29",
-            "series_delta_pct": -8.53,
+            "trend_threshold_pace": "5:01",
+            "relative_effort_index": 1.004,
+            "series_prev_date": "2023-06-24",
+            "series_delta_pct": 4.53,
             "event_format": "competitive",
             "audit_verified": true,
             "terrain_grade": "flow_trail"
@@ -3559,8 +3596,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:21",
-            "relative_effort_index": 1.334,
+            "trend_threshold_pace": "6:03",
+            "relative_effort_index": 1.271,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -3666,8 +3703,8 @@
             ],
             "trend_threshold_pace": "5:08",
             "relative_effort_index": 1.072,
-            "series_prev_date": "2024-08-24",
-            "series_delta_pct": -23.23,
+            "series_prev_date": "2023-08-19",
+            "series_delta_pct": -27.89,
             "event_format": "competitive",
             "terrain_grade": "road"
         },
@@ -4042,7 +4079,7 @@
             "avg_pace": "4:18",
             "avg_hr_bpm": null,
             "raced_with_active_pain": false,
-            "clinical_context": "",
+            "clinical_context": "Sforzo massimale in fase di recupero post-infortunio Oliena.",
             "rolling_load": {
                 "days_since_prev_race": 14,
                 "races_last_14d": 1,
