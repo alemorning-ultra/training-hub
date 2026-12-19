@@ -466,13 +466,13 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:55",
-            "relative_effort_index": 0.941,
+            "trend_threshold_pace": "5:04",
+            "relative_effort_index": 0.968,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
-            "terrain_grade": "road"
+            "terrain_grade": "flow_trail"
         },
         {
             "date": "2023-08-19",
@@ -502,8 +502,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:34",
-            "relative_effort_index": 0.992,
+            "trend_threshold_pace": "6:11",
+            "relative_effort_index": 0.934,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -538,8 +538,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:14",
-            "relative_effort_index": 1.35,
+            "trend_threshold_pace": "5:55",
+            "relative_effort_index": 1.525,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -573,13 +573,13 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:45",
-            "relative_effort_index": 1.151,
+            "trend_threshold_pace": "3:50",
+            "relative_effort_index": 0.93,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
-            "terrain_grade": "road"
+            "terrain_grade": "urban_trail"
         },
         {
             "date": "2023-09-24",
@@ -609,8 +609,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:13",
-            "relative_effort_index": 1.139,
+            "trend_threshold_pace": "7:00",
+            "relative_effort_index": 1.106,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -644,8 +644,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:55",
-            "relative_effort_index": 0.855,
+            "trend_threshold_pace": "3:53",
+            "relative_effort_index": 0.847,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -755,13 +755,13 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:35",
-            "relative_effort_index": 1.149,
+            "trend_threshold_pace": "4:10",
+            "relative_effort_index": 1.043,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
-            "terrain_grade": "road"
+            "terrain_grade": "cross"
         },
         {
             "date": "2023-11-12",
@@ -827,8 +827,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:59",
-            "relative_effort_index": 0.972,
+            "trend_threshold_pace": "3:53",
+            "relative_effort_index": 0.946,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -863,8 +863,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:21",
-            "relative_effort_index": 1.033,
+            "trend_threshold_pace": "4:28",
+            "relative_effort_index": 1.064,
             "series_prev_date": "2022-12-04",
             "series_delta_pct": -5.28,
             "event_format": "competitive",
@@ -899,8 +899,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:02",
-            "relative_effort_index": 0.742,
+            "trend_threshold_pace": "5:39",
+            "relative_effort_index": 0.694,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -1158,12 +1158,12 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:34",
-            "relative_effort_index": 0.887,
+            "trend_threshold_pace": "6:57",
+            "relative_effort_index": 0.937,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
-            "terrain_grade": "mixed_trail"
+            "terrain_grade": "technical_trail"
         },
         {
             "date": "2024-05-12",
@@ -1229,8 +1229,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "9:24",
-            "relative_effort_index": 1.302,
+            "trend_threshold_pace": "8:54",
+            "relative_effort_index": 1.232,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -1517,12 +1517,12 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:12",
-            "relative_effort_index": 0.858,
+            "trend_threshold_pace": "7:36",
+            "relative_effort_index": 0.907,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
-            "terrain_grade": "mixed_trail"
+            "terrain_grade": "technical_trail"
         },
         {
             "date": "2024-11-09",
@@ -1669,8 +1669,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:03",
-            "relative_effort_index": 1.302,
+            "trend_threshold_pace": "5:43",
+            "relative_effort_index": 1.232,
             "series_prev_date": "2022-12-26",
             "series_delta_pct": 9.19,
             "event_format": "competitive",
@@ -1814,13 +1814,13 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "6:25",
-            "relative_effort_index": 1.2,
+            "trend_threshold_pace": "6:37",
+            "relative_effort_index": 1.236,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
-            "terrain_grade": "road"
+            "terrain_grade": "flow_trail"
         },
         {
             "date": "2025-04-13",
@@ -2353,13 +2353,13 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:33",
-            "relative_effort_index": 1.048,
+            "trend_threshold_pace": "4:41",
+            "relative_effort_index": 1.079,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
-            "terrain_grade": "road"
+            "terrain_grade": "flow_trail"
         },
         {
             "date": "2025-08-17",
@@ -2389,8 +2389,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:27",
-            "relative_effort_index": 0.927,
+            "trend_threshold_pace": "5:03",
+            "relative_effort_index": 0.859,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2461,8 +2461,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:58",
-            "relative_effort_index": 1.09,
+            "trend_threshold_pace": "4:59",
+            "relative_effort_index": 1.092,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2496,8 +2496,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:51",
-            "relative_effort_index": 1.01,
+            "trend_threshold_pace": "3:55",
+            "relative_effort_index": 1.026,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2532,8 +2532,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:29",
-            "relative_effort_index": 1.003,
+            "trend_threshold_pace": "6:22",
+            "relative_effort_index": 0.983,
             "series_prev_date": "2024-09-15",
             "series_delta_pct": -18.03,
             "event_format": "competitive",
@@ -2601,8 +2601,8 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "4:03",
-            "relative_effort_index": 0.874,
+            "trend_threshold_pace": "4:01",
+            "relative_effort_index": 0.865,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2635,7 +2635,7 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "7:41",
+            "trend_threshold_pace": "7:34",
             "relative_effort_index": null,
             "terrain_grade": "extreme_sky",
             "series_prev_date": null,
@@ -2671,8 +2671,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:03",
-            "relative_effort_index": 0.827,
+            "trend_threshold_pace": "4:07",
+            "relative_effort_index": 0.84,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2707,8 +2707,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:29",
-            "relative_effort_index": 1.1,
+            "trend_threshold_pace": "5:35",
+            "relative_effort_index": 1.118,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2742,12 +2742,12 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:13",
-            "relative_effort_index": 0.886,
+            "trend_threshold_pace": "6:27",
+            "relative_effort_index": 0.92,
             "series_prev_date": "2024-05-01",
             "series_delta_pct": -21.83,
             "event_format": "competitive",
-            "terrain_grade": "mixed_trail"
+            "terrain_grade": "technical_trail"
         },
         {
             "date": "2025-11-02",
@@ -2777,12 +2777,12 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:20",
-            "relative_effort_index": 1.07,
+            "trend_threshold_pace": "4:27",
+            "relative_effort_index": 1.099,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
-            "terrain_grade": "road"
+            "terrain_grade": "flow_trail"
         },
         {
             "date": "2025-11-08",
@@ -2812,13 +2812,13 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:29",
-            "relative_effort_index": 1.054,
+            "trend_threshold_pace": "4:53",
+            "relative_effort_index": 1.149,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
-            "terrain_grade": "road"
+            "terrain_grade": "flow_trail"
         },
         {
             "date": "2025-11-09",
@@ -2848,13 +2848,13 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:11",
-            "relative_effort_index": 1.007,
+            "trend_threshold_pace": "4:41",
+            "relative_effort_index": 1.128,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
-            "terrain_grade": "road"
+            "terrain_grade": "cross"
         },
         {
             "date": "2025-11-16",
@@ -2884,8 +2884,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:57",
-            "relative_effort_index": 0.995,
+            "trend_threshold_pace": "4:30",
+            "relative_effort_index": 0.906,
             "series_prev_date": "2023-11-12",
             "series_delta_pct": -5.05,
             "event_format": "competitive",
@@ -2920,8 +2920,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:12",
-            "relative_effort_index": 1.123,
+            "trend_threshold_pace": "4:43",
+            "relative_effort_index": 1.017,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2955,8 +2955,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:42",
-            "relative_effort_index": 0.92,
+            "trend_threshold_pace": "5:09",
+            "relative_effort_index": 0.834,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -2991,8 +2991,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:54",
-            "relative_effort_index": 0.986,
+            "trend_threshold_pace": "4:10",
+            "relative_effort_index": 1.054,
             "series_prev_date": "2023-12-03",
             "series_delta_pct": -6.03,
             "event_format": "competitive",
@@ -3027,8 +3027,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:20",
-            "relative_effort_index": 0.972,
+            "trend_threshold_pace": "4:38",
+            "relative_effort_index": 1.04,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -3063,8 +3063,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:19",
-            "relative_effort_index": 1.025,
+            "trend_threshold_pace": "4:26",
+            "relative_effort_index": 1.055,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -3096,8 +3096,8 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "3:27",
-            "relative_effort_index": 0.905,
+            "trend_threshold_pace": "3:30",
+            "relative_effort_index": 0.919,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -3132,8 +3132,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:28",
-            "relative_effort_index": 1.181,
+            "trend_threshold_pace": "3:43",
+            "relative_effort_index": 0.985,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -3166,8 +3166,8 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "3:52",
-            "relative_effort_index": 0.929,
+            "trend_threshold_pace": "3:44",
+            "relative_effort_index": 0.898,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -3487,13 +3487,13 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:23",
-            "relative_effort_index": 1.039,
+            "trend_threshold_pace": "7:48",
+            "relative_effort_index": 1.098,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
-            "terrain_grade": "mixed_trail"
+            "terrain_grade": "technical_trail"
         },
         {
             "date": "2026-06-27",
@@ -3629,12 +3629,12 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:01",
-            "relative_effort_index": 0.933,
+            "trend_threshold_pace": "4:53",
+            "relative_effort_index": 1.135,
             "series_prev_date": "2025-08-10",
             "series_delta_pct": -0.8,
             "event_format": "competitive",
-            "terrain_grade": "road"
+            "terrain_grade": "flow_trail"
         },
         {
             "date": "2026-08-23",
@@ -3664,8 +3664,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "5:09",
-            "relative_effort_index": 1.076,
+            "trend_threshold_pace": "5:08",
+            "relative_effort_index": 1.072,
             "series_prev_date": "2024-08-24",
             "series_delta_pct": -23.23,
             "event_format": "competitive",
@@ -3699,8 +3699,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "3:30",
-            "relative_effort_index": 0.917,
+            "trend_threshold_pace": "3:29",
+            "relative_effort_index": 0.914,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -3735,8 +3735,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:46",
-            "relative_effort_index": 1.059,
+            "trend_threshold_pace": "5:58",
+            "relative_effort_index": 0.933,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -3877,8 +3877,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "7:05",
-            "relative_effort_index": 0.665,
+            "trend_threshold_pace": "7:39",
+            "relative_effort_index": 0.718,
             "terrain_grade": "extreme_sky",
             "series_prev_date": null,
             "series_delta_pct": null,
@@ -3985,8 +3985,8 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "5:23",
-            "relative_effort_index": 0.506,
+            "trend_threshold_pace": "5:01",
+            "relative_effort_index": 0.472,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -4019,13 +4019,13 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "6:45",
-            "relative_effort_index": 0.736,
+            "trend_threshold_pace": "7:08",
+            "relative_effort_index": 0.777,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
             "audit_verified": true,
-            "terrain_grade": "mixed_trail"
+            "terrain_grade": "technical_trail"
         },
         {
             "date": "2026-11-08",
@@ -4055,13 +4055,13 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:17",
-            "relative_effort_index": 0.997,
+            "trend_threshold_pace": "4:37",
+            "relative_effort_index": 1.075,
             "series_prev_date": "2023-11-05",
             "series_delta_pct": 7.59,
             "event_format": "competitive",
             "audit_verified": true,
-            "terrain_grade": "road"
+            "terrain_grade": "cross"
         },
         {
             "date": "2026-11-22",
@@ -4125,8 +4125,8 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "4:32",
-            "relative_effort_index": 0.962,
+            "trend_threshold_pace": "4:23",
+            "relative_effort_index": 0.931,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
