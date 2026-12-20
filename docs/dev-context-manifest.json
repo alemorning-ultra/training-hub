@@ -1,7 +1,7 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-20T11:59:38",
+    "updated_at": "2026-12-20T12:00:44",
     "file_count": 46,
     "sources": [
         ".editorconfig",
