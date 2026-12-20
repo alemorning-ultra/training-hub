@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-20T12:03:28",
-    "file_count": 46,
+    "updated_at": "2026-12-20T12:05:55",
+    "file_count": 47,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -47,6 +47,7 @@
         "scripts/annual-review.py",
         "scripts/hooks/pre-commit",
         "scripts/import-garmin-activities.py",
+        "scripts/inject-cache-bust.py",
         "scripts/pack-dev-context.py",
         "scripts/sync-project.py",
         "scripts/sync-youtube-shorts.py"
@@ -264,6 +265,11 @@
         },
         {
             "path": "scripts/import-garmin-activities.py",
+            "bundled_in_dev": true,
+            "role": "Script Python di validazione, sincronizzazione e packaging"
+        },
+        {
+            "path": "scripts/inject-cache-bust.py",
             "bundled_in_dev": true,
             "role": "Script Python di validazione, sincronizzazione e packaging"
         },
