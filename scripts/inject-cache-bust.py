@@ -1,19 +1,18 @@
 import os
-import re
+from pathlib import Path
 
-def main():
-    sha = os.environ["GITHUB_SHA"][:7]
-    pat = re.compile(r"\.(css|js)(\?v=[a-zA-Z0-9_-]+)?" + chr(34))
-    for root, _, files in os.walk("."):
-        if ".git" in root:
-            continue
-        for name in files:
-            if name.endswith(".html"):
-                path = os.path.join(root, name)
-                txt = open(path, encoding="utf-8").read()
-                txt = pat.sub(lambda m: f".{m.group(1)}?v={sha}" + chr(34), txt)
-                with open(path, "w", encoding="utf-8", newline="\n") as f:
-                    f.write(txt)
-
-if __name__ == "__main__":
-    main()
+sha = os.environ["GITHUB_SHA"][:7]
+for path in Path("public").rglob("*.html"):
+    txt = path.read_text(encoding="utf-8")
+    out = []
+    for line in txt.splitlines(keepends=True):
+        if ("href=" in line or "src=" in line) and (".css" in line or ".js" in line):
+            for ext in (".css", ".js"):
+                marker = ext + "?v="
+                if marker in line:
+                    head, tail = line.split(marker, 1)
+                    quote_idx = tail.find('"')
+                    if quote_idx != -1:
+                        line = head + marker + sha + tail[quote_idx:]
+        out.append(line)
+    path.write_text("".join(out), encoding="utf-8")
