@@ -17,7 +17,7 @@ function FormatExportDateParts(now_date) {
 function ExtractCoachRulesFromMarkdown(rules_md) {
     if (!rules_md) return null;
     const inv_match = rules_md.match(/<INVARIANT_DIRECTIVES>[\s\S]*?<\/INVARIANT_DIRECTIVES>/);
-    const sec3_match = rules_md.match(/8\. \*\*Standard Esecuzione Esercizi Unilaterali[\s\S]*?(?=\n## 4\.)/);
+    const sec3_match = rules_md.match(/8\. \*\*Standard Esecuzione Esercizi Unilaterali[\s\S]*?(?=\n11\. \*\*Guide Trasferta Condivisibili|\n## 4\.)/);
     const sec4_match = rules_md.match(/## 4\. Direttive AI Tassative[\s\S]*?(?=\n## 5\.|$)/);
     return [
         inv_match ? inv_match[0].trim() : "",
@@ -114,6 +114,7 @@ async function ExportPlanContext(athlete_id, season_year, race_slug, plan_data) 
         race_nutrition_strategy: plan_data.race_nutrition_strategy || null,
         strength_routines: (plan_data.strength && plan_data.strength.routines) ? plan_data.strength.routines : [],
         active_schedule_weeks: SelectActiveScheduleWindow(all_weeks, now_parts.iso_date),
+        effective_prescription_source: "clinical_gate_overrides_schedule",
         today_schedule_row: today_summary,
         reminders: Array.isArray(plan_data.reminders) ? plan_data.reminders : [],
         recent_daily_logs: (plan_data.daily_logs || []).slice(-7)

@@ -411,7 +411,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
         dlg.className = "app-modal";
         dlg.innerHTML =
             '<div class="app-modal-head"><strong id="race-strategy-modal-title"></strong>' +
-            '<button type="button" class="ui-btn" id="close-race-strategy-modal-btn" style="padding:5px 10px;font-size:0.66rem;">Chiudi</button></div>' +
+            '<button type="button" class="ui-btn" id="close-race-strategy-modal-btn">Chiudi</button></div>' +
             '<div class="app-modal-body" id="race-strategy-modal-body"></div>';
         document.body.appendChild(dlg);
         dlg.querySelector("#close-race-strategy-modal-btn").addEventListener("click", function () { dlg.close(); });
@@ -1027,7 +1027,7 @@ window.addEventListener("DOMContentLoaded", function () {
         dlg.className = "rules-modal";
         dlg.innerHTML =
             '<div class="rules-modal-head"><strong>' + (cfg.title || "Regole") + "</strong>" +
-            '<button type="button" class="ui-btn" id="close-rules-modal-btn" style="padding:5px 10px;font-size:6.8pt;">Chiudi</button></div>' +
+            '<button type="button" class="ui-btn" id="close-rules-modal-btn">Chiudi</button></div>' +
             '<div class="rules-modal-body" id="rules-modal-body"></div>';
         document.body.appendChild(dlg);
         dlg.querySelector("#close-rules-modal-btn").addEventListener("click", function () { dlg.close(); });

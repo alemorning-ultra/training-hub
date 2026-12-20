@@ -445,7 +445,7 @@ function OpenRaceDetailModal(rec) {
         dlg.className = "app-modal";
         dlg.innerHTML =
             '<div class="app-modal-head"><strong id="race-detail-title">Dettaglio Gara</strong>' +
-            '<button type="button" class="ui-btn" id="close-race-detail-btn" style="padding:5px 10px;font-size:0.66rem;">Chiudi</button></div>' +
+            '<button type="button" class="ui-btn" id="close-race-detail-btn">Chiudi</button></div>' +
             '<div class="app-modal-body" id="race-detail-body"></div>';
         document.body.appendChild(dlg);
         dlg.querySelector("#close-race-detail-btn").addEventListener("click", function () { dlg.close(); });
@@ -848,10 +848,8 @@ function BindHistoryControls() {
     const dev_btn = document.getElementById("download-dev-context-btn");
     if (dev_btn) {
         dev_btn.addEventListener("click", async function () {
-            const ath_sel = document.getElementById("athlete-select");
-            const ath_id = ath_sel ? ath_sel.value : FALLBACK_ATHLETE_ID;
             if (typeof ExportDevContext === "function") {
-                await ExportDevContext(ath_id);
+                await ExportDevContext();
                 dev_btn.textContent = "✓";
                 setTimeout(function () { dev_btn.textContent = "↓"; }, 2200);
             }

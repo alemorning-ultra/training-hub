@@ -270,11 +270,9 @@ def compute_effort_pace_sec(rec, model):
     km = rec.get("actual_km")
     if not isinstance(km, (int, float)) or km <= 0:
         return None
-    d_plus_div = float(model.get("d_plus_per_km_equiv", 100.0))
+    d_plus_div = float(model.get("d_plus_per_km_equiv", 130.0))
     ref_km = float(model.get("reference_km", 10.0))
     fatigue_exp = float(model.get("fatigue_exponent", 1.06))
-    grade_thr = float(model.get("trail_grade_threshold_m_per_km", 25.0))
-    terrain_factor = float(model.get("trail_terrain_factor", 1.0))
     d_plus = rec.get("elevation_d_plus_m")
     d_val = float(d_plus) if isinstance(d_plus, (int, float)) and d_plus > 0 else 0.0
     eq_km = float(km) + (d_val / d_plus_div)
@@ -297,7 +295,7 @@ def compute_effort_pace_sec(rec, model):
 
 def apply_effort_trend(races, parsed_dates, model):
     lookback = int(model.get("lookback_days", 90))
-    pct = float(model.get("trend_percentile", 0.25))
+    pct = float(model.get("trend_percentile", 0.5))
     eligible_types = set(model.get("eligible_trend_efforts", ["competitive_max"]))
     steps = sorted(model.get("detraining_steps", []), key=lambda s: int(s["min_gap_days"]))
     pain_factor = float(model.get("active_pain_factor", 1.0))
@@ -325,7 +323,7 @@ def apply_effort_trend(races, parsed_dates, model):
             km_val = float(r["actual_km"])
             d_plus = r.get("elevation_d_plus_m")
             d_val = float(d_plus) if isinstance(d_plus, (int, float)) and d_plus > 0 else 0.0
-            d_plus_div = float(model.get("d_plus_per_km_equiv", 100.0))
+            d_plus_div = float(model.get("d_plus_per_km_equiv", 130.0))
             ref_km = float(model.get("reference_km", 10.0))
             fatigue_exp = float(model.get("fatigue_exponent", 1.06))
             eq_km = km_val + (d_val / d_plus_div)
@@ -612,6 +610,7 @@ def sync_templates_from_data(check_only=False):
     mapping = {
         "profile-template.json": [],
         "races-history-template.json": [],
+        "workouts-history-template.json": [],
         "trip-template.json": [],
         "plan-template.json": [],
         "athletes-index-template.json": [os.path.join("public", "data", "athletes", "index.json")],
@@ -636,6 +635,8 @@ def sync_templates_from_data(check_only=False):
                     mapping["profile-template.json"].append(fp)
                 elif name == "races-history.json":
                     mapping["races-history-template.json"].append(fp)
+                elif name == "workouts-history.json":
+                    mapping["workouts-history-template.json"].append(fp)
                 elif name.endswith("-trip.json"):
                     mapping["trip-template.json"].append(fp)
                 else:
