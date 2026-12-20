@@ -14,5 +14,5 @@ if [ -n "$STAGED_JSONS" ]; then
         git add "$FILE"
     done
 fi
-python3 scripts/sync-project.py || py scripts/sync-project.py
+if command -v py >/dev/null 2>&1; then py scripts/sync-project.py; else python3 scripts/sync-project.py; fi
 git add public/assets/js/ui-config.js public/index.html public/plan.html public/trip.html docs/dev-context-manifest.json docs/templates/*.json

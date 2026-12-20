@@ -93,7 +93,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=
     |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (Data API v3 / oEmbed)
     |   |-- hooks/
-    |       |-- pre-commit                          # Git pre-commit hook (copiare in .git/hooks/pre-commit)
+    |       |-- pre-commit                          # Git pre-commit hook py/python3 (copiare in .git/hooks/pre-commit)
     |-- .editorconfig                               # Standard formattazione (4 spazi, UTF-8, LF)
     |-- .gitignore                                  # Esclusioni repository Git
     |-- README.md                                   # Documentazione generale del progetto
