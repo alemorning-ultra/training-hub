@@ -708,28 +708,11 @@
                     },
                     {
                         "date": "Dom 20 Dic",
-                        "run": "Recupero attivo: 35' (~6,5 km) corsa facile piano 5:05\"-5:20\"/km",
-                        "shoe": "NB Rebel v5",
+                        "run": "Riposo corsa",
+                        "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'",
-                        "iso_date": "2026-12-20",
-                        "workout_spec": {
-                            "title": "S01-Dom Rec 35min",
-                            "label": "Recupero attivo",
-                            "sub_sport": "generic",
-                            "steps": [
-                                {
-                                    "type": "active",
-                                    "name": "35m Facile",
-                                    "duration_type": "time",
-                                    "duration_sec": 2100,
-                                    "target_type": "pace",
-                                    "pace_min_km": "5:05",
-                                    "pace_max_km": "5:20"
-                                }
-                            ],
-                            "notes": "(~6,5 km) corsa facile piano"
-                        }
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
+                        "iso_date": "2026-12-20"
                     }
                 ]
             },
@@ -2531,6 +2514,26 @@
             },
             "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
             "notes": "Sonno 6h8m (00:41-06:58; profondo 1h4m, leggero 4h4m, REM 1h, sveglio 9m). HRV notte 39 ms, media 7g 40 ms (Bassa), max 5m 76 ms. Step-down 5/10 (soggettivo 4.5, arrotondato per prudenza) completato senza ausilio (giving_way: false). Aderenza Ven 18 Dic ok."
+        },
+        {
+            "date": "2026-12-20",
+            "gate_status": "PHASE_0_STOP_RUN_LEVEL_2",
+            "biometrics": {
+                "pain_score": 4,
+                "giving_way": false,
+                "rpe": null,
+                "resting_hr": 46,
+                "sleep_quality_1_5": 3
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": false
+            },
+            "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
+            "notes": "Sonno 7h58m (23:20-07:55; profondo 2h2m, leggero 5h10m, REM 46m insufficiente, sveglio 37m). FC riposo 46 bpm (alta 60 bpm). HRV notte 39 ms, media 7g 39 ms (Bassa), max 5m 62 ms. Step-down 4/10 senza cedimento (giving_way: false)."
         }
     ],
     "race_nutrition_strategy": {

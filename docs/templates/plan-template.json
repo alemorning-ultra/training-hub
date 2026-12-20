@@ -150,11 +150,8 @@
                                     "type": "",
                                     "name": "",
                                     "duration_type": "",
-                                    "duration_sec": 0,
-                                    "target_type": "",
-                                    "pace_min_km": "",
-                                    "pace_max_km": "",
                                     "duration_m": 0,
+                                    "target_type": "",
                                     "ui_suffix": "",
                                     "repeat_count": 0,
                                     "steps": [
@@ -170,7 +167,10 @@
                                             "ui_suffix": ""
                                         }
                                     ],
-                                    "label_duration": ""
+                                    "pace_min_km": "",
+                                    "pace_max_km": "",
+                                    "label_duration": "",
+                                    "duration_sec": 0
                                 }
                             ],
                             "notes": ""
