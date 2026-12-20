@@ -41,10 +41,9 @@ def hr_flags(sport, avg_pace, avg_hr, max_hr):
             avg_sus = True
     return avg_sus, max_sus
 
-def map_sport(act_type, title):
+def map_sport(act_type):
     t_low = str(act_type or "").strip().lower()
-    tit_low = str(title or "").strip().lower()
-    if "trail" in t_low or "oliena 50k" in tit_low:
+    if "trail" in t_low:
         return "trail_run"
     if "corsa" in t_low or "run" in t_low:
         return "run"
@@ -56,11 +55,19 @@ def map_sport(act_type, title):
         return "ride"
     if "camminata" in t_low or "walk" in t_low or "escursion" in t_low or "hik" in t_low:
         return "walk"
-    if "rehab" in t_low or "rehab" in tit_low or "mobilit" in t_low or "mobility" in tit_low:
+    if "rehab" in t_low or "mobilit" in t_low or "mobility" in t_low:
         return "rehab_mobility"
-    if "forza" in t_low or "strength" in t_low or "strength" in tit_low:
+    if "forza" in t_low or "strength" in t_low:
         return "strength"
     return "other"
+
+def resolve_race_sport(terrain_grade, domain_groups, default_grade):
+    grade = terrain_grade or default_grade
+    if grade in (domain_groups.get("offroad") or ()):
+        return "trail_run"
+    if grade in (domain_groups.get("road") or ()):
+        return "run"
+    return None
 
 def main():
     if len(sys.argv) < 2:
@@ -74,6 +81,10 @@ def main():
     races = []
     if races_path.is_file():
         races = json.loads(races_path.read_text(encoding="utf-8-sig")).get("races", [])
+    cfg_path = Path("public/data/project-config.json")
+    eff_model = json.loads(cfg_path.read_text(encoding="utf-8-sig")).get("effort_model", {}) if cfg_path.is_file() else {}
+    domain_groups = eff_model.get("domain_groups") or {}
+    default_grade = eff_model.get("default_terrain_grade", "road")
 
     existing = {}
     if out_path.is_file():
@@ -86,7 +97,7 @@ def main():
             if not re.match(r"^\d{4}-\d{2}-\d{2}", raw_dt):
                 continue
             iso_date = raw_dt[:10]
-            sport = map_sport(row.get("Tipo di attività"), row.get("Titolo"))
+            sport = map_sport(row.get("Tipo di attività"))
             raw_dist = parse_num(row.get("Distanza")) or 0.0
             dist_km = round(raw_dist / 1000.0, 2) if sport == "swim" else raw_dist
             dur_sec = parse_sec(row.get("Tempo")) or 0
@@ -151,8 +162,11 @@ def main():
                 matched = best[1]
                 break
         if matched is not None:
+            race_sport = resolve_race_sport(rc.get("terrain_grade"), domain_groups, default_grade)
             for w in matched:
                 w["linked_race_date"] = r_dt
+                if race_sport:
+                    w["sport"] = race_sport
 
     payload = {
         "schema_version": "training-hub-ml-workouts-v1",

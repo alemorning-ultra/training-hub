@@ -88,7 +88,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |-- scripts/
 
     |   |-- annual-review.py                        # Report annuale incrociato gare + allenamenti in reports/annual/
-    |   |-- import-garmin-activities.py             # Importazione idempotente zero-PII CSV Garmin Connect
+    |   |-- import-garmin-activities.py             # Importazione idempotente zero-PII CSV Garmin Connect e dominio gara
     |   |-- inject-cache-bust.py                    # Iniezione hash commit nei tag CSS/JS in CI (senza regex)
     |   |-- pack-dev-context.py                     # Generatore manifest, training-hub-dev-context.txt e coach-bootstrap.json
     |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=
