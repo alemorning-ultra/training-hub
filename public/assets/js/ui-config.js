@@ -336,7 +336,10 @@ window.TRAINING_HUB_UI = {
             "close": "Chiudi",
             "prev": "← Prec",
             "next": "Succ →",
-            "page_prefix": "Pag. "
+            "page_prefix": "Pag. ",
+            "from_prefix": "Dal ",
+            "due_prefix": " • Entro ",
+            "local_checked_pending_db": "Spuntato in locale • Da confermare nel DB"
         }
     },
     "completeness_rules": {

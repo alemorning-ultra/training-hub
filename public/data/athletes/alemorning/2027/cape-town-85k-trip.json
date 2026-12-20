@@ -1,6 +1,7 @@
 {
     "schema_version": "training-hub-trip-v1",
     "meta": {
+        "status": "active",
         "subtitle": "",
         "fx_rates": {
             "ZAR": 18.96,
@@ -616,68 +617,90 @@
                     "id": "passport",
                     "scope": "personal",
                     "label": "Passaporto",
-                    "placeholder": "Stato pratica"
+                    "placeholder": "Stato pratica",
+                    "start_date": "2026-12-01",
+                    "due_date": "2027-03-31"
                 },
                 {
                     "id": "race_brief",
                     "scope": "team",
                     "label": "Gara e GPX",
-                    "placeholder": "Formula, GPX e kit"
+                    "placeholder": "Formula, GPX e kit",
+                    "start_date": "2026-12-01",
+                    "due_date": "2027-03-31"
                 },
                 {
                     "id": "race_entry",
                     "scope": "personal",
                     "label": "Iscrizione gara",
-                    "placeholder": "Conferma e quota pagata"
+                    "placeholder": "Conferma e quota pagata",
+                    "start_date": "2026-12-01",
+                    "due_date": "2027-03-31"
                 },
                 {
                     "id": "flight",
                     "scope": "team",
                     "label": "Volo e hub",
                     "value": "{{slot:flight_hub_note}}",
-                    "placeholder": "Hub e orari"
+                    "placeholder": "Hub e orari",
+                    "start_date": "2027-04-01",
+                    "due_date": "2027-06-30"
                 },
                 {
                     "id": "med_cert",
                     "scope": "personal",
                     "label": "Certificato medico",
-                    "placeholder": "Copia inglese pronta"
+                    "placeholder": "Copia inglese pronta",
+                    "start_date": "2027-04-01",
+                    "due_date": "2027-06-30"
                 },
                 {
                     "id": "insurance",
                     "scope": "personal",
                     "label": "Polizza ultra trail",
-                    "placeholder": "Compagnia ed elisoccorso"
+                    "placeholder": "Compagnia ed elisoccorso",
+                    "start_date": "2027-07-01",
+                    "due_date": "2027-08-31"
                 },
                 {
                     "id": "ride_apps",
                     "scope": "team",
                     "label": "Uber e Bolt",
-                    "placeholder": "Wallet e PIN su 3 telefoni"
+                    "placeholder": "Wallet e PIN su 3 telefoni",
+                    "start_date": "2027-07-01",
+                    "due_date": "2027-08-31"
                 },
                 {
                     "id": "bank_farnesina",
                     "scope": "personal",
                     "label": "Banca e Farnesina",
-                    "placeholder": "Extra-UE e registrazione"
+                    "placeholder": "Extra-UE e registrazione",
+                    "start_date": "2027-09-09",
+                    "due_date": "2027-09-30"
                 },
                 {
                     "id": "esim",
                     "scope": "personal",
                     "label": "eSIM",
-                    "placeholder": "Piano dati"
+                    "placeholder": "Piano dati",
+                    "start_date": "2027-10-04",
+                    "due_date": "2027-10-08"
                 },
                 {
                     "id": "sars",
                     "scope": "personal",
                     "label": "Dogana SARS",
-                    "placeholder": "Dichiarazione compilata"
+                    "placeholder": "Dichiarazione compilata",
+                    "start_date": "2027-10-08",
+                    "due_date": "2027-10-09"
                 },
                 {
                     "id": "lodging",
                     "scope": "team",
                     "label": "Alloggio",
-                    "placeholder": "Prenotazione e check-in"
+                    "placeholder": "Prenotazione e check-in",
+                    "start_date": "2027-04-01",
+                    "due_date": "2027-06-30"
                 }
             ],
             "info_help": "Ogni spunta e nota resta salvata solo sul tuo telefono. Quando completi qualcosa (es. passaporto, volo o alloggio), premi «Invia aggiornamento» in cima alla pagina e manda il messaggio al referente del gruppo: lo caricherà lui online così lo vedrete tutti."

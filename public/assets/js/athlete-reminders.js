@@ -21,11 +21,12 @@ async function CollectAthleteReminders(athlete_id, profile_data, races_payload) 
     const today_iso = window.TrainingHubUI ? window.TrainingHubUI.GetLocalIsoDate() : "";
     const fmtDate = function (iso) { return window.TrainingHubUI ? window.TrainingHubUI.FormatItalianDate(iso) : String(iso || ""); };
     ((profile_data.clinical_and_hematology && profile_data.clinical_and_hematology.blood_tests) || []).forEach(function (bt) {
-        if (bt && bt.status === "scheduled" && bt.date && (!today_iso || bt.date >= today_iso)) {
-            items.push({ category: cats.health || "", title: bt.label || cfg.blood_test_label || "", meta: fmtDate(bt.date) + (bt.notes ? " • " + bt.notes : ""), sort_date: bt.date });
+        if (bt && bt.status === "scheduled" && bt.date) {
+            items.push({ category: cats.health || "", title: bt.label || cfg.blood_test_label || "", meta: fmtDate(bt.date) + (bt.notes ? " • " + bt.notes : ""), sort_date: bt.date, is_overdue: Boolean(today_iso && bt.date < today_iso), is_future: false });
         }
     });
-    const plans = (profile_data.plans || []).filter(function (p) { return p && p.status === "active"; }).slice(0, 1);
+    const all_plans = (profile_data.plans || []).filter(function (p) { return p && p.status !== "archived"; });
+    const plans = all_plans.filter(function (p) { return p.status === "active"; }).slice(0, 1);
     let max_active_log = "";
     const seen = new Set();
     for (let i = 0; i < plans.length; i++) {
@@ -40,7 +41,7 @@ async function CollectAthleteReminders(athlete_id, profile_data, races_payload) 
                     const k = [pp.unit || "", pp.spec || "", pp.test_deadline || ""].join("|");
                     if (seen.has(k)) return;
                     seen.add(k);
-                    items.push({ category: cats.nutrition || "", title: (pp.required_qty ? pp.required_qty + "x " : "") + (pp.unit || "") + (pp.spec ? " — " + pp.spec : ""), meta: pp.test_deadline ? (lbl.test_by_prefix + fmtDate(pp.test_deadline)) : lbl.to_buy, sort_date: pp.test_deadline || "9999-12-31" });
+                    items.push({ category: cats.nutrition || "", title: (pp.required_qty ? pp.required_qty + "x " : "") + (pp.unit || "") + (pp.spec ? " — " + pp.spec : ""), meta: pp.test_deadline ? (lbl.test_by_prefix + fmtDate(pp.test_deadline)) : lbl.to_buy, sort_date: pp.test_deadline || "9999-12-31", is_overdue: Boolean(today_iso && pp.test_deadline && pp.test_deadline < today_iso), is_future: false });
                 });
             });
             (pdata.daily_logs || []).forEach(function (lg) {
@@ -48,14 +49,24 @@ async function CollectAthleteReminders(athlete_id, profile_data, races_payload) 
                 if (((Number(la.run_km) || 0) > 0 || (Number(la.cross_training_min) || 0) > 0 || la.strength_done) && lg.date && lg.date > max_active_log) max_active_log = lg.date;
             });
         }
+    }
+    for (let j = 0; j < all_plans.length; j++) {
+        const pl = all_plans[j], yr = String(pl.season_year || ""), slug = String(pl.plan_id || "");
+        if (!yr || !slug) continue;
+        const base = "data/athletes/" + encodeURIComponent(athlete_id) + "/" + encodeURIComponent(yr) + "/" + encodeURIComponent(slug);
         const tdata = await FetchOptionalJson(base + "-trip.json");
-        if (tdata) {
+        if (tdata && tdata.meta && tdata.meta.status === "active") {
             const dr = ReadLocalTripDraft(athlete_id, yr, slug), ev = (pl.header_identity && pl.header_identity.title) || pl.title || slug;
             (tdata.sections || []).forEach(function (sec) {
                 if (!sec || sec.type !== "checklist") return;
                 (sec.items || []).forEach(function (it) {
                     const sc = it.scope === "personal" ? "personal" : "team", sv = dr[sc] && dr[sc][it.id];
-                    if (!(sv ? Boolean(sv.checked) : Boolean(it.checked))) items.push({ category: sc === "personal" ? (cats.trip_personal || "") : (cats.trip_team || ""), title: ev + ": " + (it.label || it.id), meta: pl.race_date ? (lbl.race_prefix + fmtDate(pl.race_date)) : "", sort_date: pl.race_date || "9999-12-31" });
+                    const st_d = it.start_date || "", due_d = it.due_date || "";
+                    if (Boolean(it.checked)) return;
+                    const span = (st_d ? (lbl.from_prefix + fmtDate(st_d)) : "") + (due_d ? ((st_d ? lbl.due_prefix : lbl.due_prefix.replace(/^\s*•\s*/, "")) + fmtDate(due_d)) : "");
+                    const base_m = span || (pl.race_date ? (lbl.race_prefix + fmtDate(pl.race_date)) : "");
+                    const meta_m = (sv && sv.checked) ? (base_m ? base_m + " • " + lbl.local_checked_pending_db : lbl.local_checked_pending_db) : base_m;
+                    items.push({ category: sc === "personal" ? (cats.trip_personal || "") : (cats.trip_team || ""), title: ev + ": " + (it.label || it.id), meta: meta_m, sort_date: st_d || due_d || pl.race_date || "9999-12-31", is_overdue: Boolean(today_iso && due_d && due_d < today_iso), is_future: Boolean(st_d && today_iso && st_d > today_iso) });
                 });
             });
         }
@@ -99,7 +110,8 @@ function OpenRemindersModal(page_num) {
     const cur_page = Math.min(total_pages, Math.max(1, Number(page_num) || 1)), start = (cur_page - 1) * page_size;
     current_athlete_reminders.slice(start, start + page_size).forEach(function (it) {
         const tr = BuildEl("tr"), td = BuildEl("td"), t = String(it.title || "");
-        td.append(BuildEl("span", "reminders-ticker-badge", it.category), BuildEl("strong", "reminders-modal-title", t ? (t.charAt(0).toUpperCase() + t.slice(1)) : ""));
+        const ov = it.is_overdue ? " is-overdue" : "";
+        td.append(BuildEl("span", "reminders-ticker-badge" + ov, it.category), BuildEl("strong", "reminders-modal-title" + ov, t ? (t.charAt(0).toUpperCase() + t.slice(1)) : ""));
         if (it.meta) td.appendChild(BuildEl("span", "race-note-sub", it.meta));
         tr.appendChild(td); tbody.appendChild(tr);
     });
@@ -117,16 +129,17 @@ function RenderRemindersTicker() {
     const bar = document.getElementById("reminders-ticker-bar");
     if (!bar) return;
     if (reminder_ticker_timer) { clearInterval(reminder_ticker_timer); reminder_ticker_timer = null; }
-    if (!current_athlete_reminders.length) { bar.style.display = "none"; bar.innerHTML = ""; return; }
+    const active_items = current_athlete_reminders.filter(function (it) { return !it.is_future; });
+    if (!active_items.length) { bar.style.display = "none"; bar.innerHTML = ""; return; }
     const cfg = GetReminderConfig(); bar.style.display = ""; bar.innerHTML = "";
     const row = BuildEl("div", "reminders-ticker-row"), content = BuildEl("div", "reminders-ticker-content"), track = BuildEl("div", "reminders-ticker-track");
-    track.style.animationDuration = Math.max(18, current_athlete_reminders.length * 5) + "s";
+    track.style.animationDuration = Math.max(36, active_items.length * 10) + "s";
     for (let copy = 0; copy < 2; copy++) {
         const grp = BuildEl("div", "reminders-ticker-group");
         if (copy === 1) grp.setAttribute("aria-hidden", "true");
-        current_athlete_reminders.forEach(function (it) {
-            const item_el = BuildEl("span", "reminders-ticker-item");
-            item_el.append(BuildEl("span", "reminders-ticker-badge", it.category), BuildEl("span", "", it.title + (it.meta ? " — " + it.meta : "")));
+        active_items.forEach(function (it) {
+            const ov = it.is_overdue ? " is-overdue" : "", item_el = BuildEl("span", "reminders-ticker-item" + ov);
+            item_el.append(BuildEl("span", "reminders-ticker-badge" + ov, it.category), BuildEl("span", "", it.title + (it.meta ? " — " + it.meta : "")));
             grp.appendChild(item_el);
         });
         track.appendChild(grp);

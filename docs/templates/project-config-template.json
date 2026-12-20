@@ -190,7 +190,10 @@
             "close": "",
             "prev": "",
             "next": "",
-            "page_prefix": ""
+            "page_prefix": "",
+            "from_prefix": "",
+            "due_prefix": "",
+            "local_checked_pending_db": ""
         }
     },
     "completeness_rules": {

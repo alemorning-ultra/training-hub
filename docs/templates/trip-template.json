@@ -1,6 +1,7 @@
 {
     "schema_version": "training-hub-trip-v1",
     "meta": {
+        "status": "",
         "subtitle": "Sottotitolo logistico trasferta",
         "fx_rates": {
             "ZAR": 0.0,
@@ -69,7 +70,9 @@
                     "value": "Nome evento e date",
                     "id": "",
                     "scope": "",
-                    "placeholder": ""
+                    "placeholder": "",
+                    "start_date": "",
+                    "due_date": ""
                 }
             ],
             "columns": [
