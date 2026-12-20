@@ -26,7 +26,7 @@ jobs:
 
             - name: Inject automatic commit hash for cache busting
               run: |
-                  python3 -c '
+                  python3 - <<'EOF'
                   import os, re
                   sha = os.environ["GITHUB_SHA"][:7]
                   for root, _, files in os.walk("."):
@@ -36,10 +36,11 @@ jobs:
                           if f.endswith(".html"):
                               p = os.path.join(root, f)
                               txt = open(p, encoding="utf-8").read()
-                              txt = re.sub(r"\.(css|js)(\?v=[a-zA-Z0-9_-]+)?\"", r".\1?v=" + sha + chr(34), txt)
+                              pat = r"\.(css|js)(\?v=[a-zA-Z0-9_-]+)?" + chr(34)
+                              rep = r".\1?v=" + sha + chr(34)
+                              txt = re.sub(pat, rep, txt)
                               open(p, "w", encoding="utf-8").write(txt)
-                  '
-
+                  EOF
             - name: Setup Pages
               uses: actions/configure-pages@v5
 
