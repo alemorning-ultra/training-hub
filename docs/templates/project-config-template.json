@@ -166,7 +166,32 @@
         }
     ],
     "reminder_defaults": {
-        "blood_test_label": ""
+        "blood_test_label": "",
+        "page_size": 0,
+        "ticker_heading": "",
+        "open_all_label": "",
+        "modal_title": "",
+        "categories": {
+            "health": "",
+            "nutrition": "",
+            "trip_personal": "",
+            "trip_team": "",
+            "garmin": "",
+            "races": ""
+        },
+        "labels": {
+            "test_by_prefix": "",
+            "to_buy": "",
+            "race_prefix": "",
+            "garmin_sync_title": "",
+            "garmin_until_prefix": "",
+            "garmin_last_prefix": "",
+            "missing_core_prefix": "",
+            "close": "",
+            "prev": "",
+            "next": "",
+            "page_prefix": ""
+        }
     },
     "completeness_rules": {
         "exempt_efforts": [

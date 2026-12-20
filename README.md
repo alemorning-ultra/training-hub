@@ -6,6 +6,7 @@ Piattaforma web statica e data-driven per organizzare piani di preparazione endu
 
 * **Piani Multi-Atleta & Stagioni:** Vista giornaliera e settimanale separata dai dati, estendibile a nuove gare o cicli continui senza interventi sul motore.
 * **Storico Gare & Analisi:** Consultazione per stagione, ricerca rapida, filtri su podi e ritiri e registrazione di nuove prove.
+* **Promemoria Atleta Scorrevoli:** Barra compatta in dashboard guidata da `reminder_defaults` e `reminder_defaults.labels` (solo piano `active`) e modale paginata.
 * **Esportazione Allenamenti & Percorsi:** Generazione lato client di file compatibili con dispositivi GPS da polso e stampa impaginata in PDF.
 * **Guide Trasferta Condivisibili:** Pagina dedicata e isolata per i compagni di squadra con checklist, riepilogo spese e separazione tra dati pubblici e riferimenti privati locali.
 * **Privacy by Design:** Nessun dato clinico sensibile o recapito privato nei file pubblici.

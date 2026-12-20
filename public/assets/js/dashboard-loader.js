@@ -235,6 +235,7 @@ async function LoadAthleteProfile(athlete_id) {
         
         RenderPlansGrid(current_profile_data.plans || [], DEFAULT_SEASON_YEAR);
         RenderRacesHistoryTable(DEFAULT_SEASON_YEAR);
+        if (typeof RefreshAthleteReminders === 'function') await RefreshAthleteReminders(athlete_id, current_profile_data, current_races_payload);
     } catch (error) {
         const grid_container = document.getElementById("plans-grid");
         if (grid_container) {

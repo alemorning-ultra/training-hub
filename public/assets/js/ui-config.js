@@ -312,7 +312,32 @@ window.TRAINING_HUB_UI = {
         }
     ],
     "reminder_defaults": {
-        "blood_test_label": "controllo ematico programmato"
+        "blood_test_label": "controllo ematico programmato",
+        "page_size": 10,
+        "ticker_heading": "Da fare",
+        "open_all_label": "Tutti",
+        "modal_title": "Promemoria",
+        "categories": {
+            "health": "Salute",
+            "nutrition": "Nutrizione Gara",
+            "trip_personal": "Viaggio (Personale)",
+            "trip_team": "Viaggio (Squadra)",
+            "garmin": "Garmin CSV",
+            "races": "Archivio Gare"
+        },
+        "labels": {
+            "test_by_prefix": "Test entro ",
+            "to_buy": "Da acquistare",
+            "race_prefix": "Gara ",
+            "garmin_sync_title": "Allineare storico allenamenti dal CSV Garmin Connect",
+            "garmin_until_prefix": "Attivita fino al ",
+            "garmin_last_prefix": " • Ultimo import ",
+            "missing_core_prefix": "Dati principali mancanti: ",
+            "close": "Chiudi",
+            "prev": "← Prec",
+            "next": "Succ →",
+            "page_prefix": "Pag. "
+        }
     },
     "completeness_rules": {
         "exempt_efforts": [

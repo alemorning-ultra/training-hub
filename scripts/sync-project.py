@@ -541,6 +541,10 @@ def check_data_contracts():
                 continue
             fp = os.path.join(cur, name)
             data = json.load(open(fp, "r", encoding="utf-8-sig"))
+            if name == "profile.json":
+                active_plans = [p for p in (data.get("plans") or []) if p.get("status") == "active"]
+                if len(active_plans) > 1:
+                    raise SystemExit(f"MULTIPLE_ACTIVE_PLANS: {len(active_plans)} piani active in {fp}")
             if name.endswith("-trip.json"):
                 slots = set((data.get("public_slots") or {}).keys())
                 for tok in sorted(set(re.findall(r"\{\{slot:([a-z0-9_-]+)\}\}", json.dumps(data.get("sections") or [])))):

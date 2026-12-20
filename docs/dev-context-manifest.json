@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-20T19:03:22",
-    "file_count": 47,
+    "updated_at": "2026-12-20T19:49:25",
+    "file_count": 48,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -25,6 +25,7 @@
         "public/assets/img/marganai-2027/emblem.svg",
         "public/assets/img/sardinia-marathon-2027/emblem.svg",
         "public/assets/js/app.js",
+        "public/assets/js/athlete-reminders.js",
         "public/assets/js/context-exporter.js",
         "public/assets/js/dashboard-loader.js",
         "public/assets/js/fit-workout-encoder.js",
@@ -155,6 +156,11 @@
         },
         {
             "path": "public/assets/js/app.js",
+            "bundled_in_dev": true,
+            "role": "Moduli runtime JavaScript frontend"
+        },
+        {
+            "path": "public/assets/js/athlete-reminders.js",
             "bundled_in_dev": true,
             "role": "Moduli runtime JavaScript frontend"
         },

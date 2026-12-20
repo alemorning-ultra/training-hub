@@ -69,6 +69,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |   |-- img/                                # Asset grafici vettoriali originali delle guide trasferta
     |   |   |-- js/
     |   |       |-- app.js                          # Logica interattiva vista piano, link YouTube & titolo PDF
+    |   |       |-- athlete-reminders.js            # Barra scorrevole Da fare (solo piano active, testi e categorie in reminder_defaults) e modale paginata
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
     |   |       |-- fit-workout-encoder.js          # Generatore binario Garmin .FIT (allenamenti & COURSE da .gpx con memo_glob)
