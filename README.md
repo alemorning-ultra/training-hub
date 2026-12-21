@@ -53,3 +53,5 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Report Annuale Incrociato:** Script `scripts/annual-review.py <YYYY>` per generare a fine anno carichi mensili deduplicati e trigger `pre_race` in `reports/annual/`.
 * **Validazione Contratti Dati:** `scripts/sync-project.py` verifica segnaposto `{{slot:...}}` nelle guide trasferta, vincoli `race-strategy-dictionary.v1.json` nei piani e allineamento dell'albero script.
 * **Risalita Gerarchica Guida Trasferta:** Su `localhost` il pulsante di ritorno in `trip.html` riporta al piano padre (`← Master Plan`) mantenendo `index.html` solo come fallback.
+* **Riepilogo Anno di Sport:** Pannello espandibile in dashboard filtrato per atleta e anno con totalizzatori deduplicati su `linked_race_date` (corsa strada, trail e totale con D+, forza, bici e nuoto).
+* **Selettore Piano Singolo:** Menu `#plan-select` in dashboard con selezione predefinita sul piano `active` e visualizzazione di una sola card per volta (più opzione `Tutti i piani` e memoria della scelta in sessione).

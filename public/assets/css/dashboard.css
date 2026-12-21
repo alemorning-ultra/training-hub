@@ -37,6 +37,9 @@ footer {
     font-size: 0.84rem;
 }
 .filter-group select:focus, .search-race-input:focus { outline: none; border-color: var(--accent); }
+.plan-select-wrap { display: flex; justify-content: center; margin-bottom: 12px; }
+#plan-select { width: min(100%, 360px); padding: 8px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.84rem; text-align: center; text-align-last: center; }
+#plan-select:focus { outline: none; border-color: var(--accent); }
 .section-title { margin: 12px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 1.2rem; font-weight: 700; }
 .plan-card { background: var(--surface); border: 1px solid var(--border); padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
 .plan-card:hover { border-color: var(--border-strong); }
@@ -71,7 +74,8 @@ footer {
 .reminders-ticker-item.is-overdue, .reminders-modal-title.is-overdue { color: var(--danger-text); }
 .reminders-ticker-badge.is-overdue { color: var(--danger-text); border-color: var(--danger-border); }
 #athlete-reminders-modal .race-note-sub { margin-top: 0; font-size: 0.78rem; line-height: 1.4; }
-.history-toolbar { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 28px 0 14px; }
+.history-toolbar { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 16px 0 14px; }
+.history-toolbar .section-title { margin-top: 0; }
 .history-actions, .pos-badges-wrap { display: flex; gap: 8px; align-items: center; }
 .pos-badges-wrap { flex-wrap: nowrap; white-space: nowrap; }
 .race-form-box, .table-wrap { background: var(--surface); border: 1px solid var(--border); margin-bottom: 14px; }
@@ -132,6 +136,7 @@ footer {
     .history-toolbar .section-title { margin: 0; padding: 0; border-bottom: none; }
     #races-kpi-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }
     #races-kpi-bar .stat-pill:nth-child(5) { grid-column: 1 / -1; }
+    #sport-year-kpi-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }
     .races-table td { text-align: center; }
     .pos-badges-wrap { justify-content: center; }
 }
@@ -149,6 +154,7 @@ footer {
     .history-actions > button { width: 100%; text-align: center; }
     #races-kpi-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }
     #races-kpi-bar .stat-pill:last-child { grid-column: 1 / -1; }
+    #sport-year-kpi-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }
     .races-table thead { display: none; }
     .races-table, .races-table tbody { display: block; width: 100%; }
     .races-table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 12px; border-bottom: 1px solid var(--border); }

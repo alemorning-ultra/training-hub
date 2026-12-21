@@ -156,63 +156,61 @@ function RenderQuickStatsBar(profile_data) {
         '<div class="stat-pill"><span>Prossimo Controllo Ematico</span><strong>' + (next_test ? FormatItalianDate(next_test.date) : "Nessuno in programma") + "</strong></div>";
 }
 
-function RenderPlansGrid(plans_list, selected_year) {
+function RenderPlansGrid(plans_list, selected_year, preferred_plan_id) {
     const grid_container = document.getElementById("plans-grid");
-    if (!grid_container) {
+    const plan_select = document.getElementById("plan-select");
+    if (!grid_container) return;
+    grid_container.innerHTML = "";
+    const filtered_plans = plans_list.filter(function (pl) {
+        return selected_year === "all" || String(pl.season_year) === String(selected_year);
+    });
+    if (!filtered_plans.length) {
+        if (plan_select) { plan_select.innerHTML = ""; plan_select.style.display = "none"; }
         return;
     }
-    grid_container.innerHTML = "";
-
-    const filtered_plans = plans_list.filter(function (plan) {
-        return selected_year === "all" || String(plan.season_year) === String(selected_year);
-    });
-
-    for (let index = 0; index < filtered_plans.length; index++) {
-        const plan = filtered_plans[index];
+    const show_all = preferred_plan_id === "__all__";
+    const default_plan = filtered_plans.find(function (pl) { return pl.plan_id === preferred_plan_id; })
+        || filtered_plans.find(function (pl) { return pl.status === "active" || pl.end_date === "forever" || pl.plan_type === "cyclic"; })
+        || filtered_plans[0];
+    if (plan_select) {
+        plan_select.style.display = "";
+        const opts = filtered_plans.map(function (pl) {
+            const lbl = (pl.header_identity && pl.header_identity.title) || pl.title;
+            const st = window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("plan_status", pl.status || "archived") : (pl.status || "");
+            return '<option value="' + pl.plan_id + '">' + lbl + (st ? " (" + st + ")" : "") + "</option>";
+        });
+        if (filtered_plans.length > 1) {
+            opts.push('<option value="__all__">Tutti i piani (' + filtered_plans.length + ")</option>");
+        }
+        plan_select.innerHTML = opts.join("");
+        plan_select.value = (show_all && filtered_plans.length > 1) ? "__all__" : default_plan.plan_id;
+        plan_select.onchange = function () {
+            try { sessionStorage.setItem("th:selected_plan:" + ((current_profile_data && current_profile_data.athlete_id) || ""), plan_select.value); } catch (e) {}
+            RenderPlansGrid(plans_list, selected_year, plan_select.value);
+        };
+    }
+    const cards_to_render = (show_all && filtered_plans.length > 1) ? filtered_plans : [default_plan];
+    cards_to_render.forEach(function (plan) {
         const is_forever = plan.end_date === "forever" || plan.plan_type === "cyclic";
         const is_active = plan.status === "active" || is_forever;
         const badge_class = is_active ? "badge badge-active" : (plan.status === "planned" ? "badge badge-planned" : "badge badge-archive");
         const st_lbl = window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("plan_status", plan.status || "archived") : (is_active ? "In Corso" : "Archivio");
-        const badge_text = is_forever
-            ? "Ciclico &bull; Dal " + FormatItalianDate(plan.start_date)
-            : (st_lbl + " &bull; Stagione " + plan.season_year);
-
+        const badge_text = is_forever ? ("Ciclico &bull; Dal " + FormatItalianDate(plan.start_date)) : (st_lbl + " &bull; Stagione " + plan.season_year);
         const date_range_text = is_forever
-            ? "Dal " + FormatItalianDate(plan.start_date) + " &bull; Ciclo Settimanale Continuo"
-            : (plan.start_date && plan.end_date
-                ? FormatItalianDate(plan.start_date) + " &rarr; " + FormatItalianDate(plan.end_date)
-                : FormatItalianDate(plan.race_date));
-
+            ? ("Dal " + FormatItalianDate(plan.start_date) + " &bull; Ciclo Settimanale Continuo")
+            : (plan.start_date && plan.end_date ? (FormatItalianDate(plan.start_date) + " &rarr; " + FormatItalianDate(plan.end_date)) : FormatItalianDate(plan.race_date));
         const distance_info = (plan.distance_km && plan.elevation_d_plus)
-            ? "<br>" + plan.distance_km + "&nbsp;km &bull; " + Number(plan.elevation_d_plus).toLocaleString("it-IT") + "&nbsp;m&nbsp;D+"
-            : "";
-
-        const stats_html = plan.file_path ? "" : (
-            '<div class="plan-stats">' +
-            (plan.protocol_summary ? "<strong>Protocollo:</strong><br>" + plan.protocol_summary + "<br>" : "") +
-            (plan.goal_summary ? "<strong>Obiettivo:</strong><br>" + plan.goal_summary : "") +
-            "</div>"
-        );
-
+            ? ("<br>" + plan.distance_km + "&nbsp;km &bull; " + Number(plan.elevation_d_plus).toLocaleString("it-IT") + "&nbsp;m&nbsp;D+") : "";
+        const hid = plan.header_identity || {};
+        const htitle = hid.title || plan.title;
+        const imgs = (Array.isArray(hid.media) ? hid.media : []).filter(function (m) { return m && m.src; })
+            .map(function (m) { return '<img class="plan-card-title-logo" src="' + m.src + '" alt="' + String(m.alt || "") + '">'; }).join("");
+        const title_html = imgs ? ('<h3 class="plan-card-title-with-logo"><span>' + htitle + "</span>" + imgs + "</h3>") : ("<h3>" + htitle + "</h3>");
         const card = document.createElement("div");
         card.className = "plan-card";
-        card.innerHTML =
-            "<div>" +
-                '<span class="' + badge_class + '">' + badge_text + "</span>" +
-                (function () {
-                    const hid = plan.header_identity || {};
-                    const htitle = hid.title || plan.title;
-                    const hmedia = (Array.isArray(hid.media) ? hid.media : []).filter(function (m) { return m && m.src; });
-                    const imgs = hmedia.map(function (m) { return '<img class="plan-card-title-logo" src="' + m.src + '" alt="' + String(m.alt || "") + '">'; }).join("");
-                    return imgs ? '<h3 class="plan-card-title-with-logo"><span>' + htitle + "</span>" + imgs + "</h3>" : "<h3>" + htitle + "</h3>";
-                })() +
-                '<div class="plan-meta">' + date_range_text + distance_info + "</div>" +
-                stats_html +
-            "</div>" +
-            '<a class="btn" href="' + plan.file_path + '">Apri Master Plan Completo &rarr;</a>';
-
+        card.innerHTML = '<div><span class="' + badge_class + '">' + badge_text + "</span>" + title_html + '<div class="plan-meta">' + date_range_text + distance_info + '</div></div><a class="btn" href="' + plan.file_path + '">Apri Master Plan Completo &rarr;</a>';
         grid_container.appendChild(card);
-    }
+    });
 }
 
 async function LoadAthleteProfile(athlete_id) {
@@ -231,10 +229,14 @@ async function LoadAthleteProfile(athlete_id) {
         }
 
         await LoadRacesHistory(athlete_id);
+        await LoadWorkoutsHistory(athlete_id);
         PopulateYearSelector(current_profile_data.plans || []);
         
-        RenderPlansGrid(current_profile_data.plans || [], DEFAULT_SEASON_YEAR);
+        let saved_plan_id = "";
+        try { saved_plan_id = sessionStorage.getItem("th:selected_plan:" + athlete_id) || ""; } catch (e) {}
+        RenderPlansGrid(current_profile_data.plans || [], DEFAULT_SEASON_YEAR, saved_plan_id);
         RenderRacesHistoryTable(DEFAULT_SEASON_YEAR);
+        RenderSportYearSummary(DEFAULT_SEASON_YEAR);
         if (typeof RefreshAthleteReminders === 'function') await RefreshAthleteReminders(athlete_id, current_profile_data, current_races_payload);
     } catch (error) {
         const grid_container = document.getElementById("plans-grid");
@@ -263,6 +265,7 @@ window.addEventListener("DOMContentLoaded", async function () {
             if (current_profile_data) {
                 RenderPlansGrid(current_profile_data.plans || [], event.target.value);
                 RenderRacesHistoryTable(event.target.value);
+                RenderSportYearSummary(event.target.value);
             }
         });
     }
@@ -874,3 +877,67 @@ function BindHistoryControls() {
         });
     }
 }
+
+let current_workouts_payload = null;
+
+async function LoadWorkoutsHistory(athlete_id) {
+    try {
+        const res = await fetch("data/athletes/" + athlete_id + "/workouts-history.json");
+        current_workouts_payload = res.ok ? await res.json() : { athlete_id: athlete_id, workouts: [] };
+    } catch (e) {
+        current_workouts_payload = { athlete_id: athlete_id, workouts: [] };
+    }
+}
+
+function FormatDurationHoursMin(total_sec) {
+    const mins = Math.round((Number(total_sec) || 0) / 60);
+    return Math.floor(mins / 60) + "h " + String(mins % 60).padStart(2, "0") + "m";
+}
+
+function RenderSportYearSummary(selected_year) {
+    const bar = document.getElementById("sport-year-kpi-bar");
+    if (!bar) return;
+    const yr = String(selected_year || "all");
+    const em = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.effort_model) || {};
+    const dg = em.domain_groups || {};
+    const offroad = new Set(Array.isArray(dg.offroad) ? dg.offroad : []);
+    const def_grade = em.default_terrain_grade || "road";
+    const stats = { road_km: 0, road_dp: 0, trail_km: 0, trail_dp: 0, str_n: 0, str_s: 0, bike_km: 0, bike_s: 0, swim_km: 0, swim_s: 0 };
+    ((current_workouts_payload && current_workouts_payload.workouts) || []).forEach(function (w) {
+        if (!w || w.linked_race_date || (yr !== "all" && !String(w.date || "").startsWith(yr))) return;
+        const sec = Number(w.moving_time_sec || w.duration_sec) || 0;
+        const km = Number(w.distance_km) || 0;
+        const dp = Number(w.elevation_d_plus_m) || 0;
+        if (w.sport === "run") { stats.road_km += km; stats.road_dp += dp; }
+        else if (w.sport === "trail_run") { stats.trail_km += km; stats.trail_dp += dp; }
+        else if (w.sport === "strength") { stats.str_n += 1; stats.str_s += sec; }
+        else if (w.sport === "ride" || w.sport === "virtual_ride") { stats.bike_km += km; stats.bike_s += sec; }
+        else if (w.sport === "swim") { stats.swim_km += km; stats.swim_s += sec; }
+    });
+    ((current_races_payload && current_races_payload.races) || []).forEach(function (r) {
+        if (!r || r.finish_status === "dns" || (yr !== "all" && !String(r.date || "").startsWith(yr))) return;
+        const km = Number(r.actual_km) || 0;
+        const dp = Number(r.elevation_d_plus_m) || 0;
+        if (offroad.has(r.terrain_grade || def_grade)) { stats.trail_km += km; stats.trail_dp += dp; }
+        else { stats.road_km += km; stats.road_dp += dp; }
+    });
+    bar.innerHTML =
+        '<div class="stat-pill"><span>Corsa Strada</span><strong>' + stats.road_km.toFixed(1) + "&nbsp;km<br>" + Math.round(stats.road_dp).toLocaleString("it-IT") + "&nbsp;m&nbsp;D+</strong></div>" +
+        '<div class="stat-pill"><span>Corsa Trail</span><strong>' + stats.trail_km.toFixed(1) + "&nbsp;km<br>" + Math.round(stats.trail_dp).toLocaleString("it-IT") + "&nbsp;m&nbsp;D+</strong></div>" +
+        '<div class="stat-pill"><span>Corsa Totale</span><strong>' + (stats.road_km + stats.trail_km).toFixed(1) + "&nbsp;km<br>" + Math.round(stats.road_dp + stats.trail_dp).toLocaleString("it-IT") + "&nbsp;m&nbsp;D+</strong></div>" +
+        '<div class="stat-pill"><span>Forza</span><strong>' + stats.str_n + " sedute<br>" + FormatDurationHoursMin(stats.str_s) + "</strong></div>" +
+        '<div class="stat-pill"><span>Bici</span><strong>' + stats.bike_km.toFixed(1) + "&nbsp;km<br>" + FormatDurationHoursMin(stats.bike_s) + "</strong></div>" +
+        '<div class="stat-pill"><span>Nuoto</span><strong>' + stats.swim_km.toFixed(2) + "&nbsp;km<br>" + FormatDurationHoursMin(stats.swim_s) + "</strong></div>";
+}
+
+window.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("toggle-sport-year-btn");
+    const panel = document.getElementById("sport-year-panel");
+    if (!btn || !panel) return;
+    btn.addEventListener("click", function () {
+        const is_open = panel.style.display !== "none";
+        panel.style.display = is_open ? "none" : "block";
+        btn.textContent = is_open ? "Mostra Anno di Sport" : "Nascondi Anno di Sport";
+        if (!is_open) RenderSportYearSummary(document.getElementById("year-select").value);
+    });
+});
