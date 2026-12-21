@@ -1,294 +1,294 @@
 {
-    "athlete_id": "alemorning",
-    "personal_info": {
-        "name": "AleMorning",
-        "category": "Master SM45",
-        "club": "Trail & Ultra Team",
-        "age": 45,
-        "race_target_weight_kg": 65,
-        "morning_caffeine_habit": "1 moka da 3 tazze al mattino (~200 mg) dopo core; zero caffeina nel resto della giornata"
-    },
-    "personal_bests": {
-        "6k_cross": "22'40\" (3:47\"/km — Gen 2026)",
-        "10k_road": "37'18\" (3:44\"/km — Set 2026)",
-        "half_marathon": "01:23:54 GPS",
-        "trail": [
-            "Ultra Trail 52 km (2.450 m D+ — Campionati Europei Off-Road, Giu 2026)",
-            "Ultra Trail 50 km (3.500 m D+ — 9h15'12\", Set 2026)",
-            "Sky Marathon 42 km (2.300 m D+ — 5h34'12\", Mag 2026)",
-            "Trail 40 km (2.000 m D+ — 4h26'19\", Feb 2026)",
-            "Trail 21-23 km (780-1.000 m D+ — 1h59'-2h23')"
-        ]
-    },
-    "clinical_and_hematology": {
-        "condition": "Monitoraggio marziale ed ematologico per endurance (gestione ferritina ed epcidina)",
-        "pain_stop_threshold": "1-2/10",
-        "blood_tests": [
-            {
-                "date": "2026-12-09",
-                "status": "baseline",
-                "notes": "Baseline pre-preparazione (valori nella norma)"
-            },
-            {
-                "date": "2026-12-11",
-                "status": "completed",
-                "notes": "Controllo ematico superato (valori nella norma, nessuna controindicazione alla ripresa; stop ferro preventivo confermato)."
-            },
-            {
-                "date": "2027-02-03",
-                "status": "scheduled",
-                "notes": "Scarico muscolare 48-60h su Lun 1 e Mar 2 Feb",
-                "label": "prelievo ematico di controllo (ore 7:30)"
-            }
-        ],
-        "iron_rules": [
-            "Stop Ferrograd preventivo finché ferritina > 35-40 ng/ml",
-            "Pasti con ferro a >= 3-4h post-corsa lunga/intensa",
-            "Caffè a >= 90' dai pasti con ferro"
-        ],
-        "conditions": [
-            {
-                "title": "Sovraccarico miofasciale periarticolare anca/ileopsoas sx",
-                "status": "active",
-                "notes": "Esito post-gara mezza maratona locale (06/12/2026). Ecografia 09/12/2026 negativa per lesioni strutturali, versamenti, borsiti o tendinopatie. Sintomo attivo: cedimento funzionale (giving way) allo step-down."
-            }
-        ],
-        "injury_history_and_load_triggers": [
-            {
-                "date": "2026-03-14",
-                "event": "DNF al 65° km della 100K del Marganai (mentre era 4° assoluto)",
-                "diagnosis": "Lesione polpaccio + infiammazione bandelletta ileotibiale (ITB) e anche",
-                "root_cause": "3 gare trail molto tirate a podio nelle 4 settimane precedenti (40 km + 2.000 D+ l'8 Feb, 32 km + 1.800 D+ il 22 Feb, 23 km + 780 D+ l'1 Mar) senza adeguato tapering eccentrico"
-            },
-            {
-                "date": "2026-12-06",
-                "event": "Sovraccarico miofasciale bilaterale anche / ileopsoas sx",
-                "diagnosis": "Ecografia 09/12/2026 negativa per lesioni strutturali; cedimento funzionale (giving way) allo step-down",
-                "root_cause": "Alta densita gare autunnali (5 gare in 22 gg a Settembre tra cui 10 km a 3:44\"/km il giorno dopo urban trail e 50 km + 3.500 D+ 7 gg dopo) + mezza maratona corsa a Novembre con infiammazione gia attiva"
-            }
-        ]
-    },
-    "training_rules": {
-        "paces": {
-            "z1": "5:00\"-5:20\"/km",
-            "z2": "4:40\"-4:55\"/km",
-            "medio": "4:20\"-4:30\"/km",
-            "quality_ceiling": "mai sotto 4:15\"/km"
-        },
-        "weekly_constraints": {
-            "peak_volume_km": "70-74 (ciclo 2:1)",
-            "gym_leg_days": "2 (Lun GYM-A1 step-down <=1/10 + Mer GYM-B1 step-down 0/10)",
-            "upper_body_days": "2 (Lun UPPER 1 + Ven UPPER 2)",
-            "core_daily": "10' ogni mattina al risveglio (zero flessione d'anca)",
-            "ankle_pro_days": "2 (Mer + Ven)",
-            "mobility_days": "2 (Mar + Gio: MOB-10)"
-        },
-        "fallback_rules": [
-            "Mai recuperare comprimendo i giorni successivi",
-            "Lungo Sabato salta: spostare a Domenica cancellando recupero attivo (Lunedi riposo corsa)",
-            "Qualita/Collinare salta: se salta Mar spostare a Gio; se salta Gio archiviare (mai qualita Ven pre-lungo)",
-            "Rigeneranti Mer/Dom: sacrificabili a zero impatto"
-        ]
-    },
-    "gear_rotation": [
-        {
-            "model": "NB Rebel v5",
-            "role": "Strada/Piano: rientro, Z1/Z2, sterrato bianco pianeggiante"
-        },
-        {
-            "model": "Adidas Hyperboost Run",
-            "role": "Strada: volume piano/ondulato e salite asfalto"
-        },
-        {
-            "model": "Saucony Azura",
-            "role": "Strada: qualita in piano"
-        },
-        {
-            "model": "Saucony Endorphin Pro 4",
-            "role": "Strada: VIETATE fino al 15 Febbraio; solo richiami 16 e 23 Febbraio"
-        },
-        {
-            "model": "Asics Trabuco Max 5",
-            "role": "Trail: rientro e lunghi corribili"
-        },
-        {
-            "model": "Asics Trabuco 14",
-            "role": "Trail: misto e rifinitura 27 Febbraio"
-        },
-        {
-            "model": "La Sportiva Prodigio Max",
-            "role": "Trail: lunghissimi >3h30' e Super Combo Trail"
-        },
-        {
-            "model": "La Sportiva Prodigio Pro",
-            "role": "Trail: test notte 30 Gen, 20 Feb e GARA 100K MARGANAI (gia validate su ultra trail 50-55 km)"
-        },
-        {
-            "model": "Hoka Stinson 8",
-            "role": "Trail: pietraie estreme"
-        }
-    ],
-    "supplements": {
-        "keep": [
-            "Omega-3 Fish Oil (1 dose die ai pasti con grassi)"
-        ],
-        "targeted": [
-            "Vitamina C 1000 mg vit4ever Time Release (1 cpr die Mar/Ven)",
-            "Vitamina D3 Gloryfeel gocce oleose MCT (1 goccia / 1.000 UI die)",
-            "Acido Folico LongLife Folic 400 mcg senza B12 (1 cpr die)",
-            "Enervit Salt Caps (solo lunghi >60-75' e rulli: 150 mg Na/cps; 3 cps/h = 450 mg Na/h + ristori salati, target 500-800 mg Na/h)"
-        ],
-        "optional": [
-            "True Nature Bio Ashwagandha, polvere di radice non titolata (2+2 cps die da etichetta; solo picchi Gen-Feb se cala il sonno)"
-        ],
-        "cut": [
-            "EAA",
-            "Vitamina B Complex",
-            "NAC 600",
-            "Spirulina",
-            "Ferrograd (sospeso finché riserve marziali nella norma)"
-        ]
-    },
-    "plans": [
-        {
-            "plan_id": "marganai-100k",
-            "season_year": 2027,
-            "title": "100K del Marganai",
-            "race_date": "2027-03-06",
-            "distance_km": 100,
-            "elevation_d_plus": 5000,
-            "status": "active",
-            "file_path": "plan.html?athlete=alemorning&year=2027&race=marganai-100k",
-            "start_date": "2026-12-12",
-            "end_date": "2027-03-06",
-            "plan_type": "race",
-            "protocol_summary": "Ciclo 2:1 Periodizzato (Picco 70-74 km)",
-            "goal_summary": "15h30'–16h45' (Ottimale 14h30'–15h30')",
-            "coaching_profile": {
-                "style": "assertive",
-                "sycophancy_mode": false,
-                "strict_gates": true
-            },
-            "header_identity": {
-                "title": "Marganai 2027",
-                "media": [
-                    {
-                        "src": "assets/img/marganai-2027/emblem.svg",
-                        "alt": "Emblema cresta montana e punta dorata"
-                    }
-                ]
-            }
-        },
-        {
-            "plan_id": "sardinia-marathon",
-            "season_year": 2027,
-            "title": "Sardinia Marathon",
-            "race_date": "2027-04-11",
-            "distance_km": 42,
-            "elevation_d_plus": 300,
-            "status": "planned",
-            "file_path": "plan.html?athlete=alemorning&year=2027&race=sardinia-marathon",
-            "start_date": "2027-03-07",
-            "end_date": "2027-04-11",
-            "plan_type": "race",
-            "protocol_summary": "Bozza stagionale 2027",
-            "goal_summary": "Sardinia Marathon",
-            "coaching_profile": {
-                "style": "assertive",
-                "sycophancy_mode": false,
-                "strict_gates": true
-            },
-            "header_identity": {
-                "title": "Sardinia Marathon 2027",
-                "media": [
-                    {
-                        "src": "assets/img/sardinia-marathon-2027/emblem.svg",
-                        "alt": "Emblema torre in pietra e strada"
-                    }
-                ]
-            }
-        },
-        {
-            "plan_id": "cape-town-85k",
-            "season_year": 2027,
-            "title": "Cape Town 85K",
-            "race_date": "2027-10-09",
-            "distance_km": 85,
-            "elevation_d_plus": 4500,
-            "status": "planned",
-            "file_path": "plan.html?athlete=alemorning&year=2027&race=cape-town-85k",
-            "start_date": "2027-04-12",
-            "end_date": "2027-10-10",
-            "plan_type": "race",
-            "protocol_summary": "Bozza stagionale 2027",
-            "goal_summary": "Cape Town 85K",
-            "coaching_profile": {
-                "style": "assertive",
-                "sycophancy_mode": false,
-                "strict_gates": true
-            },
-            "header_identity": {
-                "title": "Cape Town 2027",
-                "media": [
-                    {
-                        "src": "assets/img/cape-town-2027/emblem.svg",
-                        "alt": "Emblema montagna costiera e fiamma"
-                    }
-                ]
-            }
-        }
-    ],
-    "current_status": {
-        "last_updated": "2026-12-20",
-        "current_phase": "PHASE_0_STOP_RUN (Level 2: step-down 4/10 senza cedimento; blocco gambe confermato)",
-        "clinical_focus": "Stop corsa, rulli, GYM-A1, GYM-B1 e ANKLE-PRO. Consentiti Core 10' ridotto e calore serale. Rivalutazione step-down Lun 21 Dic.",
-        "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; Vitamina D3 + Acido Folico/Metilfolato invernale fino a prelievo 03/02/2027)",
-        "pending_actions": [
-            "Dom 20 Dic: Riposo corsa + Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
-            "Lun 21 Dic: rivalutazione step-down mattutino singolo 15-20 cm; sblocco solo con dolore <=1/10"
-        ]
-    },
-    "clinical_gate": {
-        "status": "PHASE_0_STOP_RUN_LEVEL_2",
-        "left_hip_stepdown_pain": 4,
-        "giving_way_active": false,
-        "run_unlocked": false,
-        "gyma1_unlocked": false,
-        "gymb1_unlocked": false,
-        "recovery_deadline": "2026-12-23",
-        "coaching_mode": "STRICT_CLINICAL_GUARD"
-    },
-    "race_fuel_inventory": [
-        {
-            "product": "SiS Beta Fuel Dual Source Energy Gel (Strawberry & Lime)",
-            "format": "gel 60 ml",
-            "cho_g": 40,
-            "ratio": "1:0.8 maltodestrine:fruttosio",
-            "kcal": 158,
-            "sodium_mg": 12,
-            "caffeine_mg": 0,
-            "id": "sis_beta_fuel_gel"
-        },
-        {
-            "product": "SiS Beta Fuel Dual Source Energy Drink (Strawberry & Lime)",
-            "format": "busta polvere 82 g (diluizione etichetta: 600 ml acqua)",
-            "cho_g": 80,
-            "ratio": "1:0.8 maltodestrine:fruttosio",
-            "kcal": 318,
-            "sodium_mg": 0,
-            "caffeine_mg": 0,
-            "shelf_life_after_opening": "1 giorno",
-            "id": "sis_beta_fuel_drink"
-        },
-        {
-            "id": "enervit_salt_caps",
-            "product": "Enervit Salt Caps",
-            "format": "capsula (confezione 120 capsule = 60 dosi da 2 capsule)",
-            "ean": "8007640984754",
-            "cho_g": 0,
-            "kcal": 0,
-            "sodium_mg": 150,
-            "caffeine_mg": 0
-        }
+  "athlete_id": "alemorning",
+  "personal_info": {
+    "name": "AleMorning",
+    "category": "Master SM45",
+    "club": "Trail & Ultra Team",
+    "age": 45,
+    "race_target_weight_kg": 65,
+    "morning_caffeine_habit": "1 moka da 3 tazze al mattino (~200 mg) dopo core; zero caffeina nel resto della giornata"
+  },
+  "personal_bests": {
+    "6k_cross": "22'40\" (3:47\"/km — Gen 2026)",
+    "10k_road": "37'18\" (3:44\"/km — Set 2026)",
+    "half_marathon": "01:23:54 GPS",
+    "trail": [
+      "Ultra Trail 52 km (2.450 m D+ — Campionati Europei Off-Road, Giu 2026)",
+      "Ultra Trail 50 km (3.500 m D+ — 9h15'12\", Set 2026)",
+      "Sky Marathon 42 km (2.300 m D+ — 5h34'12\", Mag 2026)",
+      "Trail 40 km (2.000 m D+ — 4h26'19\", Feb 2026)",
+      "Trail 21-23 km (780-1.000 m D+ — 1h59'-2h23')"
     ]
+  },
+  "clinical_and_hematology": {
+    "condition": "Monitoraggio marziale ed ematologico per endurance (gestione ferritina ed epcidina)",
+    "pain_stop_threshold": "1-2/10",
+    "blood_tests": [
+      {
+        "date": "2026-12-09",
+        "status": "baseline",
+        "notes": "Baseline pre-preparazione (valori nella norma)"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "completed",
+        "notes": "Controllo ematico superato (valori nella norma, nessuna controindicazione alla ripresa; stop ferro preventivo confermato)."
+      },
+      {
+        "date": "2027-02-03",
+        "status": "scheduled",
+        "notes": "Scarico muscolare 48-60h su Lun 1 e Mar 2 Feb",
+        "label": "prelievo ematico di controllo (ore 7:30)"
+      }
+    ],
+    "iron_rules": [
+      "Stop Ferrograd preventivo finché ferritina > 35-40 ng/ml",
+      "Pasti con ferro a >= 3-4h post-corsa lunga/intensa",
+      "Caffè a >= 90' dai pasti con ferro"
+    ],
+    "conditions": [
+      {
+        "title": "Sovraccarico miofasciale periarticolare anca/ileopsoas sx",
+        "status": "active",
+        "notes": "Esito post-gara mezza maratona locale (06/12/2026). Ecografia 09/12/2026 negativa per lesioni strutturali, versamenti, borsiti o tendinopatie. Sintomo attivo: cedimento funzionale (giving way) allo step-down."
+      }
+    ],
+    "injury_history_and_load_triggers": [
+      {
+        "date": "2026-03-14",
+        "event": "DNF al 65° km della 100K del Marganai (mentre era 4° assoluto)",
+        "diagnosis": "Lesione polpaccio + infiammazione bandelletta ileotibiale (ITB) e anche",
+        "root_cause": "3 gare trail molto tirate a podio nelle 4 settimane precedenti (40 km + 2.000 D+ l'8 Feb, 32 km + 1.800 D+ il 22 Feb, 23 km + 780 D+ l'1 Mar) senza adeguato tapering eccentrico"
+      },
+      {
+        "date": "2026-12-06",
+        "event": "Sovraccarico miofasciale bilaterale anche / ileopsoas sx",
+        "diagnosis": "Ecografia 09/12/2026 negativa per lesioni strutturali; cedimento funzionale (giving way) allo step-down",
+        "root_cause": "Alta densita gare autunnali (5 gare in 22 gg a Settembre tra cui 10 km a 3:44\"/km il giorno dopo urban trail e 50 km + 3.500 D+ 7 gg dopo) + mezza maratona corsa a Novembre con infiammazione gia attiva"
+      }
+    ]
+  },
+  "training_rules": {
+    "paces": {
+      "z1": "5:00\"-5:20\"/km",
+      "z2": "4:40\"-4:55\"/km",
+      "medio": "4:20\"-4:30\"/km",
+      "quality_ceiling": "mai sotto 4:15\"/km"
+    },
+    "weekly_constraints": {
+      "peak_volume_km": "70-74 (ciclo 2:1)",
+      "gym_leg_days": "2 (Lun GYM-A1 step-down <=1/10 + Mer GYM-B1 step-down 0/10)",
+      "upper_body_days": "2 (Lun UPPER 1 + Ven UPPER 2)",
+      "core_daily": "10' ogni mattina al risveglio (zero flessione d'anca)",
+      "ankle_pro_days": "2 (Mer + Ven)",
+      "mobility_days": "2 (Mar + Gio: MOB-10)"
+    },
+    "fallback_rules": [
+      "Mai recuperare comprimendo i giorni successivi",
+      "Lungo Sabato salta: spostare a Domenica cancellando recupero attivo (Lunedi riposo corsa)",
+      "Qualita/Collinare salta: se salta Mar spostare a Gio; se salta Gio archiviare (mai qualita Ven pre-lungo)",
+      "Rigeneranti Mer/Dom: sacrificabili a zero impatto"
+    ]
+  },
+  "gear_rotation": [
+    {
+      "model": "NB Rebel v5",
+      "role": "Strada/Piano: rientro, Z1/Z2, sterrato bianco pianeggiante"
+    },
+    {
+      "model": "Adidas Hyperboost Run",
+      "role": "Strada: volume piano/ondulato e salite asfalto"
+    },
+    {
+      "model": "Saucony Azura",
+      "role": "Strada: qualita in piano"
+    },
+    {
+      "model": "Saucony Endorphin Pro 4",
+      "role": "Strada: VIETATE fino al 15 Febbraio; solo richiami 16 e 23 Febbraio"
+    },
+    {
+      "model": "Asics Trabuco Max 5",
+      "role": "Trail: rientro e lunghi corribili"
+    },
+    {
+      "model": "Asics Trabuco 14",
+      "role": "Trail: misto e rifinitura 27 Febbraio"
+    },
+    {
+      "model": "La Sportiva Prodigio Max",
+      "role": "Trail: lunghissimi >3h30' e Super Combo Trail"
+    },
+    {
+      "model": "La Sportiva Prodigio Pro",
+      "role": "Trail: test notte 30 Gen, 20 Feb e GARA 100K MARGANAI (gia validate su ultra trail 50-55 km)"
+    },
+    {
+      "model": "Hoka Stinson 8",
+      "role": "Trail: pietraie estreme"
+    }
+  ],
+  "supplements": {
+    "keep": [
+      "Omega-3 Fish Oil (1 dose die ai pasti con grassi)"
+    ],
+    "targeted": [
+      "Vitamina C 1000 mg vit4ever Time Release (1 cpr die Mar/Ven)",
+      "Vitamina D3 Gloryfeel gocce oleose MCT (1 goccia / 1.000 UI die)",
+      "Acido Folico LongLife Folic 400 mcg senza B12 (1 cpr die)",
+      "Enervit Salt Caps (solo lunghi >60-75' e rulli: 150 mg Na/cps; 3 cps/h = 450 mg Na/h + ristori salati, target 500-800 mg Na/h)"
+    ],
+    "optional": [
+      "True Nature Bio Ashwagandha, polvere di radice non titolata (2+2 cps die da etichetta; solo picchi Gen-Feb se cala il sonno)"
+    ],
+    "cut": [
+      "EAA",
+      "Vitamina B Complex",
+      "NAC 600",
+      "Spirulina",
+      "Ferrograd (sospeso finché riserve marziali nella norma)"
+    ]
+  },
+  "plans": [
+    {
+      "plan_id": "marganai-100k",
+      "season_year": 2027,
+      "title": "100K del Marganai",
+      "race_date": "2027-03-06",
+      "distance_km": 100,
+      "elevation_d_plus": 5000,
+      "status": "active",
+      "file_path": "plan.html?athlete=alemorning&year=2027&race=marganai-100k",
+      "start_date": "2026-12-12",
+      "end_date": "2027-03-06",
+      "plan_type": "race",
+      "protocol_summary": "Ciclo 2:1 Periodizzato (Picco 70-74 km)",
+      "goal_summary": "15h30'–16h45' (Ottimale 14h30'–15h30')",
+      "coaching_profile": {
+        "style": "assertive",
+        "sycophancy_mode": false,
+        "strict_gates": true
+      },
+      "header_identity": {
+        "title": "Marganai 2027",
+        "media": [
+          {
+            "src": "assets/img/marganai-2027/emblem.svg",
+            "alt": "Emblema cresta montana e punta dorata"
+          }
+        ]
+      }
+    },
+    {
+      "plan_id": "sardinia-marathon",
+      "season_year": 2027,
+      "title": "Sardinia Marathon",
+      "race_date": "2027-04-11",
+      "distance_km": 42,
+      "elevation_d_plus": 300,
+      "status": "planned",
+      "file_path": "plan.html?athlete=alemorning&year=2027&race=sardinia-marathon",
+      "start_date": "2027-03-07",
+      "end_date": "2027-04-11",
+      "plan_type": "race",
+      "protocol_summary": "Bozza stagionale 2027",
+      "goal_summary": "Sardinia Marathon",
+      "coaching_profile": {
+        "style": "assertive",
+        "sycophancy_mode": false,
+        "strict_gates": true
+      },
+      "header_identity": {
+        "title": "Sardinia Marathon 2027",
+        "media": [
+          {
+            "src": "assets/img/sardinia-marathon-2027/emblem.svg",
+            "alt": "Emblema torre in pietra e strada"
+          }
+        ]
+      }
+    },
+    {
+      "plan_id": "cape-town-85k",
+      "season_year": 2027,
+      "title": "Cape Town 85K",
+      "race_date": "2027-10-09",
+      "distance_km": 85,
+      "elevation_d_plus": 4500,
+      "status": "planned",
+      "file_path": "plan.html?athlete=alemorning&year=2027&race=cape-town-85k",
+      "start_date": "2027-04-12",
+      "end_date": "2027-10-10",
+      "plan_type": "race",
+      "protocol_summary": "Bozza stagionale 2027",
+      "goal_summary": "Cape Town 85K",
+      "coaching_profile": {
+        "style": "assertive",
+        "sycophancy_mode": false,
+        "strict_gates": true
+      },
+      "header_identity": {
+        "title": "Cape Town 2027",
+        "media": [
+          {
+            "src": "assets/img/cape-town-2027/emblem.svg",
+            "alt": "Emblema montagna costiera e fiamma"
+          }
+        ]
+      }
+    }
+  ],
+  "current_status": {
+    "last_updated": "2026-12-21",
+    "current_phase": "PHASE_0_STOP_RUN (Level 1: step-down 3/10 senza cedimento; stop corsa e carichi gambe)",
+    "clinical_focus": "Semaforo Giallo Liv. 1: 25-30' rulli Z1 90-95 RPM (stop se pizzicotto), RIPIEGO_ANCA, Core 10' ridotto, RIPIEGO_UPPER_1 e calore serale.",
+    "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; Vitamina D3 + Acido Folico/Metilfolato invernale fino a prelievo 03/02/2027)",
+    "pending_actions": [
+      "Lun 21 Dic: 25-30' rulli Z1 90-95 RPM + RIPIEGO_ANCA + Core 10' ridotto + RIPIEGO_UPPER_1 + Calore sera",
+      "Mar 22 Dic: rivalutazione step-down mattutino singolo 15-20 cm; sblocco corsa/GYM-A1 solo con dolore <=1/10"
+    ]
+  },
+  "clinical_gate": {
+    "status": "PHASE_0_STOP_RUN_LEVEL_1",
+    "left_hip_stepdown_pain": 3,
+    "giving_way_active": false,
+    "run_unlocked": false,
+    "gyma1_unlocked": false,
+    "gymb1_unlocked": false,
+    "recovery_deadline": "2026-12-23",
+    "coaching_mode": "STRICT_CLINICAL_GUARD"
+  },
+  "race_fuel_inventory": [
+    {
+      "product": "SiS Beta Fuel Dual Source Energy Gel (Strawberry & Lime)",
+      "format": "gel 60 ml",
+      "cho_g": 40,
+      "ratio": "1:0.8 maltodestrine:fruttosio",
+      "kcal": 158,
+      "sodium_mg": 12,
+      "caffeine_mg": 0,
+      "id": "sis_beta_fuel_gel"
+    },
+    {
+      "product": "SiS Beta Fuel Dual Source Energy Drink (Strawberry & Lime)",
+      "format": "busta polvere 82 g (diluizione etichetta: 600 ml acqua)",
+      "cho_g": 80,
+      "ratio": "1:0.8 maltodestrine:fruttosio",
+      "kcal": 318,
+      "sodium_mg": 0,
+      "caffeine_mg": 0,
+      "shelf_life_after_opening": "1 giorno",
+      "id": "sis_beta_fuel_drink"
+    },
+    {
+      "id": "enervit_salt_caps",
+      "product": "Enervit Salt Caps",
+      "format": "capsula (confezione 120 capsule = 60 dosi da 2 capsule)",
+      "ean": "8007640984754",
+      "cho_g": 0,
+      "kcal": 0,
+      "sodium_mg": 150,
+      "caffeine_mg": 0
+    }
+  ]
 }
