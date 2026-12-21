@@ -156,11 +156,26 @@ function RenderQuickStatsBar(profile_data) {
         '<div class="stat-pill"><span>Prossimo Controllo Ematico</span><strong>' + (next_test ? FormatItalianDate(next_test.date) : "Nessuno in programma") + "</strong></div>";
 }
 
-function RenderPlansGrid(plans_list, selected_year, preferred_plan_id) {
+const PLANS_PAGE_SIZE = 6;
+
+function GetPlanSortRank(pl) {
+    if (pl.status === "active" || pl.end_date === "forever" || pl.plan_type === "cyclic") return 0;
+    if (pl.status === "planned") return 1;
+    return 2;
+}
+
+function ComparePlanStartAsc(a, b) {
+    return String(a.start_date || a.race_date || "").localeCompare(String(b.start_date || b.race_date || ""));
+}
+
+function RenderPlansGrid(plans_list, selected_year, preferred_plan_id, page_num) {
     const grid_container = document.getElementById("plans-grid");
     const plan_select = document.getElementById("plan-select");
     if (!grid_container) return;
     grid_container.innerHTML = "";
+    const prev_pager = document.getElementById("plans-pagination");
+    if (prev_pager) prev_pager.remove();
+
     const filtered_plans = plans_list.filter(function (pl) {
         return selected_year === "all" || String(pl.season_year) === String(selected_year);
     });
@@ -168,28 +183,40 @@ function RenderPlansGrid(plans_list, selected_year, preferred_plan_id) {
         if (plan_select) { plan_select.innerHTML = ""; plan_select.style.display = "none"; }
         return;
     }
-    const show_all = preferred_plan_id === "__all__";
-    const default_plan = filtered_plans.find(function (pl) { return pl.plan_id === preferred_plan_id; })
-        || filtered_plans.find(function (pl) { return pl.status === "active" || pl.end_date === "forever" || pl.plan_type === "cyclic"; })
-        || filtered_plans[0];
+
+    const select_plans = filtered_plans.slice().sort(function (a, b) {
+        const ra = GetPlanSortRank(a);
+        const rb = GetPlanSortRank(b);
+        if (ra !== rb) return ra - rb;
+        return ra === 2 ? ComparePlanStartAsc(b, a) : ComparePlanStartAsc(a, b);
+    });
+    const show_all = preferred_plan_id === "__all__" && select_plans.length > 1;
+    const default_plan = select_plans.find(function (pl) { return pl.plan_id === preferred_plan_id; }) || select_plans[0];
+
     if (plan_select) {
         plan_select.style.display = "";
-        const opts = filtered_plans.map(function (pl) {
+        const opts = select_plans.map(function (pl) {
             const lbl = (pl.header_identity && pl.header_identity.title) || pl.title;
             const st = window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("plan_status", pl.status || "archived") : (pl.status || "");
             return '<option value="' + pl.plan_id + '">' + lbl + (st ? " (" + st + ")" : "") + "</option>";
         });
-        if (filtered_plans.length > 1) {
-            opts.push('<option value="__all__">Tutti i piani (' + filtered_plans.length + ")</option>");
+        if (select_plans.length > 1) {
+            opts.push('<option value="__all__">Tutti i piani (' + select_plans.length + ")</option>");
         }
         plan_select.innerHTML = opts.join("");
-        plan_select.value = (show_all && filtered_plans.length > 1) ? "__all__" : default_plan.plan_id;
+        plan_select.value = show_all ? "__all__" : default_plan.plan_id;
         plan_select.onchange = function () {
             try { sessionStorage.setItem("th:selected_plan:" + ((current_profile_data && current_profile_data.athlete_id) || ""), plan_select.value); } catch (e) {}
-            RenderPlansGrid(plans_list, selected_year, plan_select.value);
+            RenderPlansGrid(plans_list, selected_year, plan_select.value, 1);
         };
     }
-    const cards_to_render = (show_all && filtered_plans.length > 1) ? filtered_plans : [default_plan];
+
+    const all_cards = show_all ? filtered_plans.slice().sort(ComparePlanStartAsc) : [default_plan];
+    const total_pages = Math.max(1, Math.ceil(all_cards.length / PLANS_PAGE_SIZE));
+    const current_page = Math.min(Math.max(1, Number(page_num) || 1), total_pages);
+    const start_idx = (current_page - 1) * PLANS_PAGE_SIZE;
+    const cards_to_render = all_cards.slice(start_idx, start_idx + PLANS_PAGE_SIZE);
+
     cards_to_render.forEach(function (plan) {
         const is_forever = plan.end_date === "forever" || plan.plan_type === "cyclic";
         const is_active = plan.status === "active" || is_forever;
@@ -211,6 +238,28 @@ function RenderPlansGrid(plans_list, selected_year, preferred_plan_id) {
         card.innerHTML = '<div><span class="' + badge_class + '">' + badge_text + "</span>" + title_html + '<div class="plan-meta">' + date_range_text + distance_info + '</div></div><a class="btn" href="' + plan.file_path + '">Apri Master Plan Completo &rarr;</a>';
         grid_container.appendChild(card);
     });
+
+    if (show_all && total_pages > 1) {
+        const lbl = ((window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.reminder_defaults) || {}).labels || {};
+        const pager = document.createElement("div");
+        pager.id = "plans-pagination";
+        pager.className = "races-pagination";
+        pager.innerHTML =
+            '<button type="button" class="btn-secondary"' + (current_page <= 1 ? " disabled" : "") + ' data-page="' + (current_page - 1) + '">' + (lbl.prev || "") + "</button>" +
+            '<span class="races-page-info">' + (lbl.page_prefix || "") + current_page + " / " + total_pages + "</span>" +
+            '<button type="button" class="btn-secondary"' + (current_page >= total_pages ? " disabled" : "") + ' data-page="' + (current_page + 1) + '">' + (lbl.next || "") + "</button>";
+        pager.querySelectorAll("button[data-page]").forEach(function (b) {
+            b.addEventListener("click", function () {
+                if (!b.disabled) {
+                    const next_page = Number(b.getAttribute("data-page"));
+                    RenderPlansGrid(plans_list, selected_year, "__all__", next_page);
+                    const heading = document.querySelector(".plan-select-wrap") && document.querySelector(".plan-select-wrap").previousElementSibling;
+                    if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(heading || plan_select || grid_container);
+                }
+            });
+        });
+        grid_container.insertAdjacentElement("afterend", pager);
+    }
 }
 
 async function LoadAthleteProfile(athlete_id) {
@@ -404,10 +453,10 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
             const prev_b = document.getElementById("races-prev-page");
             const next_b = document.getElementById("races-next-page");
             const last_b = document.getElementById("races-last-page");
-            if (first_b) first_b.onclick = function () { current_races_page = 1; window.RenderRacesHistoryTable(selected_year); };
-            if (prev_b) prev_b.onclick = function () { current_races_page--; window.RenderRacesHistoryTable(selected_year); };
-            if (next_b) next_b.onclick = function () { current_races_page++; window.RenderRacesHistoryTable(selected_year); };
-            if (last_b) last_b.onclick = function () { current_races_page = total_pages; window.RenderRacesHistoryTable(selected_year); };
+            if (first_b) first_b.onclick = function () { current_races_page = 1; window.RenderRacesHistoryTable(selected_year); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(wrap); };
+            if (prev_b) prev_b.onclick = function () { current_races_page--; window.RenderRacesHistoryTable(selected_year); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(wrap); };
+            if (next_b) next_b.onclick = function () { current_races_page++; window.RenderRacesHistoryTable(selected_year); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(wrap); };
+            if (last_b) last_b.onclick = function () { current_races_page = total_pages; window.RenderRacesHistoryTable(selected_year); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(wrap); };
         }
     }
 }

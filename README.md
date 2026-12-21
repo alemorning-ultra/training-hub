@@ -6,7 +6,7 @@ Piattaforma web statica e data-driven per organizzare piani di preparazione endu
 
 * **Piani Multi-Atleta & Stagioni:** Vista giornaliera e settimanale separata dai dati, estendibile a nuove gare o cicli continui senza interventi sul motore.
 * **Storico Gare & Analisi:** Consultazione per stagione, ricerca rapida, filtri su podi e ritiri e registrazione di nuove prove.
-* **Promemoria Atleta Scorrevoli:** Barra compatta in dashboard guidata da `reminder_defaults` e `reminder_defaults.labels` (piano `active` e viaggi con `meta.status: "active"`, finestre `start_date`/`due_date`, scaduti in rosso e voci future nella sola modale `Tutti`).
+* **Promemoria Atleta Scorrevoli:** Barra compatta in dashboard guidata da `reminder_defaults` e `reminder_defaults.labels` (piano `active` e viaggi con `has_trip_guide: true` e `meta.status: "active"`, finestre `start_date`/`due_date`, scaduti in rosso e voci future nella sola modale `Tutti`).
 * **Esportazione Allenamenti & Percorsi:** Generazione lato client di file compatibili con dispositivi GPS da polso e stampa impaginata in PDF.
 * **Guide Trasferta Condivisibili:** Pagina dedicata e isolata per i compagni di squadra con checklist, riepilogo spese e separazione tra dati pubblici e riferimenti privati locali.
 * **Privacy by Design:** Nessun dato clinico sensibile o recapito privato nei file pubblici.
@@ -54,4 +54,5 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Validazione Contratti Dati:** `scripts/sync-project.py` verifica segnaposto `{{slot:...}}` nelle guide trasferta, vincoli `race-strategy-dictionary.v1.json` nei piani e allineamento dell'albero script.
 * **Risalita Gerarchica Guida Trasferta:** Su `localhost` il pulsante di ritorno in `trip.html` riporta al piano padre (`← Master Plan`) mantenendo `index.html` solo come fallback.
 * **Riepilogo Anno di Sport:** Pannello espandibile in dashboard filtrato per atleta e anno con totalizzatori deduplicati su `linked_race_date` (corsa strada, trail e totale con D+, forza, bici e nuoto).
-* **Selettore Piano Singolo:** Menu `#plan-select` in dashboard con selezione predefinita sul piano `active` e visualizzazione di una sola card per volta (più opzione `Tutti i piani` e memoria della scelta in sessione).
+* **Selettore Piano Singolo:** Menu `#plan-select` in dashboard con selezione predefinita sul piano `active` e visualizzazione di una sola card per volta (più opzione `Tutti i piani` cronologica con paginazione a 6 card e memoria della scelta in sessione).
+* **Paginazione Condivisa con Ritorno in Cima:** Helper unico `TrainingHubUI.ScrollToPaginationTop()` applicato a tutte le viste paginate (piani, storico gare, modale promemoria e modale spese trasferta).

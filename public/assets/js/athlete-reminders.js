@@ -52,6 +52,7 @@ async function CollectAthleteReminders(athlete_id, profile_data, races_payload) 
     }
     for (let j = 0; j < all_plans.length; j++) {
         const pl = all_plans[j], yr = String(pl.season_year || ""), slug = String(pl.plan_id || "");
+        if (!pl.has_trip_guide) continue;
         if (!yr || !slug) continue;
         const base = "data/athletes/" + encodeURIComponent(athlete_id) + "/" + encodeURIComponent(yr) + "/" + encodeURIComponent(slug);
         const tdata = await FetchOptionalJson(base + "-trip.json");
@@ -118,7 +119,7 @@ function OpenRemindersModal(page_num) {
     tbl.appendChild(tbody); body.appendChild(tbl);
     if (total_pages > 1) {
         const pager = BuildEl("div", "races-pagination");
-        const mk = function (btn_txt, p, dis) { const b = BuildEl("button", "btn-secondary", btn_txt); b.type = "button"; b.disabled = dis; b.onclick = function () { OpenRemindersModal(p); }; return b; };
+        const mk = function (btn_txt, p, dis) { const b = BuildEl("button", "btn-secondary", btn_txt); b.type = "button"; b.disabled = dis; b.onclick = function () { OpenRemindersModal(p); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(body); }; return b; };
         pager.append(mk(lbl.prev, cur_page - 1, cur_page <= 1), BuildEl("span", "races-page-info", lbl.page_prefix + cur_page + " / " + total_pages), mk(lbl.next, cur_page + 1, cur_page >= total_pages));
         body.appendChild(pager);
     }

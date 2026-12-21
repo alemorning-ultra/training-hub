@@ -281,7 +281,7 @@ function OpenTripEntityModal(title, items, fx, b_labels, slots, parts, club_lbl,
                 const b = Mk("button", "btn-secondary", txt);
                 b.type = "button";
                 b.disabled = disabled;
-                b.onclick = function () { OpenTripEntityModal(title, items, fx, b_labels, slots, parts, club_lbl, target_p); };
+                b.onclick = function () { OpenTripEntityModal(title, items, fx, b_labels, slots, parts, club_lbl, target_p); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(body); };
                 return b;
             };
             pager.appendChild(mkBtn("← Prec", cur_page - 1, cur_page <= 1));

@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-21T09:25:25",
-    "file_count": 48,
+    "updated_at": "2026-12-21T09:54:45",
+    "file_count": 49,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -22,6 +22,7 @@
         "public/assets/css/theme.css",
         "public/assets/css/training-plan.css",
         "public/assets/img/cape-town-2027/emblem.svg",
+        "public/assets/img/favicon.svg",
         "public/assets/img/marganai-2027/emblem.svg",
         "public/assets/img/sardinia-marathon-2027/emblem.svg",
         "public/assets/js/app.js",
@@ -141,6 +142,11 @@
         },
         {
             "path": "public/assets/img/cape-town-2027/emblem.svg",
+            "bundled_in_dev": true,
+            "role": "Emblemi vettoriali SVG originali dei piani"
+        },
+        {
+            "path": "public/assets/img/favicon.svg",
             "bundled_in_dev": true,
             "role": "Emblemi vettoriali SVG originali dei piani"
         },

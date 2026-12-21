@@ -231,6 +231,16 @@ def build_ui_js(cfg):
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
         else start();
     },
+    ScrollToPaginationTop: function (anchor_el) {
+        const modal_body = anchor_el && anchor_el.closest ? anchor_el.closest(".app-modal-body, .rules-modal-body") : null;
+        if (modal_body) {
+            modal_body.scrollTop = 0;
+            return;
+        }
+        const desired_y = anchor_el ? Math.max(0, Math.round(anchor_el.getBoundingClientRect().top + window.scrollY - 12)) : 0;
+        const max_y = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo({ top: desired_y <= max_y ? desired_y : 0, left: 0, behavior: "instant" });
+    },
     BindModalGuard: function () {
         if (window.__th_modal_guard_bound) return;
         window.__th_modal_guard_bound = true;

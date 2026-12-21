@@ -113,7 +113,8 @@
                         "alt": ""
                     }
                 ]
-            }
+            },
+            "has_trip_guide": false
         }
     ],
     "current_status": {

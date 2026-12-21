@@ -177,7 +177,8 @@
             "alt": "Emblema cresta montana e punta dorata"
           }
         ]
-      }
+      },
+      "has_trip_guide": false
     },
     {
       "plan_id": "sardinia-marathon",
@@ -206,7 +207,8 @@
             "alt": "Emblema torre in pietra e strada"
           }
         ]
-      }
+      },
+      "has_trip_guide": false
     },
     {
       "plan_id": "cape-town-85k",
@@ -235,7 +237,8 @@
             "alt": "Emblema montagna costiera e fiamma"
           }
         ]
-      }
+      },
+      "has_trip_guide": true
     }
   ],
   "current_status": {

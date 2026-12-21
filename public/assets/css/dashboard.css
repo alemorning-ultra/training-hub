@@ -40,6 +40,7 @@ footer {
 .plan-select-wrap { display: flex; justify-content: center; margin-bottom: 12px; }
 #plan-select { width: min(100%, 360px); padding: 8px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.84rem; text-align: center; text-align-last: center; }
 #plan-select:focus { outline: none; border-color: var(--accent); }
+#plans-grid, .races-pagination { overflow-anchor: none; }
 .section-title { margin: 12px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 1.2rem; font-weight: 700; }
 .plan-card { background: var(--surface); border: 1px solid var(--border); padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
 .plan-card:hover { border-color: var(--border-strong); }
@@ -128,11 +129,12 @@ footer {
     .filter-group { align-items: center; }
     .filter-group select { min-width: 190px; max-width: 260px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .plan-card:has(.badge-active), .plan-card:only-child { grid-column: 1 / -1; }
+    .plan-card:only-child { grid-column: 1 / -1; }
     .plan-card:has(.badge-archive) { opacity: 0.86; }
     .history-toolbar { position: relative; flex-direction: row; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
     .history-actions { position: absolute; right: 0; bottom: 10px; }
     .history-actions > button { white-space: nowrap; }
+    .history-toolbar .history-actions > button { min-width: 210px; text-align: center; }
     .history-toolbar .section-title { margin: 0; padding: 0; border-bottom: none; }
     #races-kpi-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }
     #races-kpi-bar .stat-pill:nth-child(5) { grid-column: 1 / -1; }
@@ -143,7 +145,7 @@ footer {
 
 /* 4. Mobile (<= 768px) */
 @media (max-width: 768px) {
-    html, body { overflow-x: hidden; }
+    html, body { overflow-x: clip; }
     .header-inner { flex-direction: column; text-align: center; }
     .filter-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .filter-group { min-width: 0; width: 100%; align-items: center; }
