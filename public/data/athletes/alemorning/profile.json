@@ -242,18 +242,18 @@
     }
   ],
   "current_status": {
-    "last_updated": "2026-12-21",
-    "current_phase": "PHASE_0_STOP_RUN (Level 1: step-down 3/10 senza cedimento; stop corsa e carichi gambe)",
-    "clinical_focus": "Semaforo Giallo Liv. 1: 25-30' rulli Z1 90-95 RPM (stop se pizzicotto), RIPIEGO_ANCA, Core 10' ridotto, RIPIEGO_UPPER_1 e calore serale.",
+    "last_updated": "2026-12-22",
+    "current_phase": "PHASE_0_STOP_RUN (Level 1: step-down 2/10 senza cedimento; stop corsa e carichi gambe)",
+    "clinical_focus": "Semaforo Giallo Liv. 1: 25-30' rulli Z1 90-95 RPM (stop se pizzicotto), Core 10' ridotto e calore serale; MOB-10 sospeso.",
     "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; Vitamina D3 + Acido Folico/Metilfolato invernale fino a prelievo 03/02/2027)",
     "pending_actions": [
-      "Lun 21 Dic: 25-30' rulli Z1 90-95 RPM + RIPIEGO_ANCA + Core 10' ridotto + RIPIEGO_UPPER_1 + Calore sera",
-      "Mar 22 Dic: rivalutazione step-down mattutino singolo 15-20 cm; sblocco corsa/GYM-A1 solo con dolore <=1/10"
+      "Mar 22 Dic: 25-30' rulli Z1 90-95 RPM + Core 10' ridotto + Calore sera",
+      "Mer 23 Dic: rivalutazione step-down mattutino singolo 15-20 cm (scadenza recovery_deadline); sblocco corsa solo con dolore <=1/10"
     ]
   },
   "clinical_gate": {
     "status": "PHASE_0_STOP_RUN_LEVEL_1",
-    "left_hip_stepdown_pain": 3,
+    "left_hip_stepdown_pain": 2,
     "giving_way_active": false,
     "run_unlocked": false,
     "gyma1_unlocked": false,

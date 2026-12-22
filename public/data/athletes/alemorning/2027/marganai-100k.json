@@ -730,57 +730,11 @@
           },
           {
             "date": "Mar 22 Dic",
-            "run": "Qualita controllata (Piano): 3 km risc + 4&times;1000m @ 4:15\"-4:20\"/km (rec 2' jog) + 2 km def",
-            "shoe": "Saucony Azura",
+            "run": "<strong>STOP CORSA (Level 1 — Step-down 2/10):</strong> 25-30' rulli agilita pura Z1 90-95 RPM",
+            "shoe": "",
             "gym": "&mdash;",
-            "mobility": "Core 10' + MOB-10",
-            "iso_date": "2026-12-22",
-            "workout_spec": {
-              "title": "S02-Mar Qualita 4x1000",
-              "label": "Qualita controllata (Piano)",
-              "sub_sport": "generic",
-              "steps": [
-                {
-                  "type": "warmup",
-                  "name": "Risc",
-                  "duration_type": "distance",
-                  "duration_m": 3000,
-                  "target_type": "open",
-                  "ui_suffix": "risc"
-                },
-                {
-                  "type": "repeat",
-                  "repeat_count": 4,
-                  "steps": [
-                    {
-                      "type": "active",
-                      "name": "1000m",
-                      "duration_type": "distance",
-                      "duration_m": 1000,
-                      "target_type": "pace",
-                      "pace_min_km": "4:15",
-                      "pace_max_km": "4:20"
-                    },
-                    {
-                      "type": "rest",
-                      "name": "Rec",
-                      "duration_type": "time",
-                      "duration_sec": 120,
-                      "target_type": "open",
-                      "ui_suffix": "jog"
-                    }
-                  ]
-                },
-                {
-                  "type": "cooldown",
-                  "name": "Def",
-                  "duration_type": "distance",
-                  "duration_m": 2000,
-                  "target_type": "open",
-                  "ui_suffix": "def"
-                }
-              ]
-            }
+            "mobility": "Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
+            "iso_date": "2026-12-22"
           },
           {
             "date": "Mer 23 Dic",
@@ -2584,6 +2538,29 @@
       },
       "coach_decision": "level_1_replace_impact_with_z1_zero_load",
       "notes": "Sonno 7h45m (23:18-07:19; profondo 1h49m, leggero 4h50m, REM 1h6m, sveglio 16m). HRV notte 40 ms, media 7g 40 ms (Bassa), max 5m 73 ms. Step-down 3/10 fitta di breve durata senza cedimento (giving_way: false). Passaggio a Level 1. FC riposo 47 bpm."
+    },
+    {
+      "date": "2026-12-22",
+      "gate_status": "PHASE_0_STOP_RUN_LEVEL_1",
+      "biometrics": {
+        "pain_score": 2,
+        "giving_way": false,
+        "rpe": null,
+        "resting_hr": 44,
+        "sleep_quality_1_5": 4,
+        "hrv_ms": 47,
+        "sleep_hours": 7.8,
+        "nutrition_status": "on_plan"
+      },
+      "load_actual": {
+        "run_km": 0,
+        "elevation_d_plus": 0,
+        "cross_training_min": 0,
+        "strength_done": false,
+        "core_mobility_done": false
+      },
+      "coach_decision": "level_1_replace_impact_with_z1_zero_load",
+      "notes": "Sonno 7h48m (22:51-06:54; profondo 1h39m, leggero 5h11m, REM 58m, sveglio 15m). FC riposo 44 bpm (alta 79 bpm). HRV notte 47 ms (normale), media 7g 40 ms (Bassa), max 5m 78 ms. Step-down 2/10 senza cedimento. Aderenza Lun 21 Dic completa senza pizzicotto; fastidio residuo in flessione attiva/adduzione anca sx (panca con carico, rotazioni da sdraiato, gambe accavallate o al petto)."
     }
   ],
   "race_nutrition_strategy": {
