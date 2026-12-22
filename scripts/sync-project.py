@@ -622,7 +622,7 @@ def CheckDataContracts():
                     raise SystemExit(f"MULTIPLE_ACTIVE_PLANS: {len(active_plans)} piani active in {fp}")
             if name.endswith("-trip.json"):
                 slots = set((data.get("public_slots") or {}).keys())
-                for tok in sorted(set(re.findall(r"\{\{slot:([a-z0-9_-]+)\}\}", json.dumps(data.get("sections") or [])))):
+                for tok in sorted(set(re.findall(r"\{\{slot:([a-z0-9_-]+)\}\}", json.dumps({k: v for k, v in data.items() if k != "public_slots"})))):
                     if tok not in slots:
                         raise SystemExit(f"TRIP_SLOT_MISSING: '{{{{slot:{tok}}}}}' in {fp}")
             cat_fp = os.path.join("public", "data", "exercise-catalog.json")

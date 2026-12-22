@@ -5,3 +5,5 @@ training-hub-dev-bundle-*.txt
 public/data/training-hub-dev-context.txt
 public/data/coach-bootstrap.json
 reports/
+__pycache__/
+*.pyc

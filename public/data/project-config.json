@@ -1,6 +1,6 @@
 {
     "schema_version": "training-hub-project-config-v1",
-    "version": "20261222f",
+    "version": "20261222h",
     "races_page_size": 20,
     "pb_fields": [
         {

@@ -1,3 +1,11 @@
+function ResolveTripSlotsDeep(val, slots) {
+    if (typeof val === "string") return ResolveTripSlots(val, slots);
+    if (Array.isArray(val)) return val.map(function (it) { return ResolveTripSlotsDeep(it, slots); });
+    if (!val || typeof val !== "object") return val;
+    const out = {};
+    Object.keys(val).forEach(function (k) { out[k] = ResolveTripSlotsDeep(val[k], slots); });
+    return out;
+}
 function IsLocalHostEnv() {
     const h = String(window.location.hostname || "").toLowerCase();
     return h === "localhost" || h === "127.0.0.1" || h === "[::1]";
@@ -283,7 +291,7 @@ function RenderTripExpenses(ctx, d, slots, draft, key) {
     const root = document.getElementById("trip-expenses");
     if (!root) return;
     root.innerHTML = "";
-    const fx = (d.meta && d.meta.fx_rates) || {}, parts = d.participants || [];
+    const fx = (d.meta && d.meta.fx_rates) || {}, parts = (d.participants || []).map(function (p) { return Object.assign({}, p, { label: ResolveTripSlots(p.label, slots) }); });
     const e_cfg = (d.meta && d.meta.expenses_config) || {};
     const f_lbls = e_cfg.field_labels || {}, b_labels = e_cfg.borne_labels || {};
     const club_lbl = (slots && slots.club_label) || e_cfg.club_fallback_label || "Club";
@@ -464,6 +472,7 @@ window.addEventListener("DOMContentLoaded", async function () {
         window.TrainingHubUI.RenderEventHeaderIdentity(document.getElementById("trip-title"), ResolveTripSlots(raw_title, s), resolved_media);
     }
     const sub = document.getElementById("trip-subtitle"); if (sub) { sub.innerHTML = ""; ResolveTripSlots(d.meta.subtitle || "", s).split("|").forEach(function (v) { if (v.trim()) sub.appendChild(Mk("span", "sub-line", v.trim())); }); }
+    d = ResolveTripSlotsDeep(d, s);
     ApplyTripTableSums(d);
     RenderTripSections(d, s, draft, k);
     RenderTripExpenses(ctx, d, s, draft, k);
