@@ -46,7 +46,7 @@ def main():
     if len(sys.argv) < 2:
         raise SystemExit("Uso: py scripts/import-garmin-wellness.py <DI_CONNECT> [athlete_id]")
     base = Path(sys.argv[1])
-    athlete_id = sys.argv[2] if len(sys.argv) >= 3 else "alemorning"
+    athlete_id = sys.argv[2] if len(sys.argv) >= 3 else json.loads(Path("public/data/athletes/index.json").read_text(encoding="utf-8-sig"))["default_athlete_id"]
     out_path = Path("public/data/athletes") / athlete_id / "wellness-history.json"
     by_date = {r["date"]: r for r in json.loads(out_path.read_text(encoding="utf-8-sig")).get("days", [])} if out_path.is_file() else {}
     def slot(dt):

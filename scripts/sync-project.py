@@ -556,7 +556,7 @@ def check_runtime_abstraction():
             nm = str((ev or {}).get("name") or "").strip()
             if len(nm) >= 5: forbidden.append(nm)
     forbidden = sorted(set(forbidden))
-    targets = [os.path.join("public", "index.html"), os.path.join("public", "plan.html"), os.path.join("public", "trip.html")]
+    targets = [os.path.join("public", "index.html"), os.path.join("public", "plan.html"), os.path.join("public", "trip.html"), os.path.join("public", "report.html")]
     for sub in ("js", "css"):
         folder = os.path.join("public", "assets", sub)
         for name in sorted(os.listdir(folder)):

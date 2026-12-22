@@ -30,7 +30,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 5. **Convenzioni di Naming:**
     * **Costanti (globali e locali):** `UPPER_SNAKE_CASE` (es. `DEFAULT_YEAR = "2026"`, `YOUTUBE_HOST`)
     * **Variabili mutabili (inclusi booleani):** `snake_case` (es. `current_year`, `is_loading`, `button_list`)
-    * **Funzioni e Metodi:** `PascalCase` (es. `ResolveYoutubeLinks()`, `SetPdfDocumentTitle()`)
+    * **Funzioni e Metodi:** `PascalCase` (es. `ResolveYoutubeLinks()`, `SetPageTitle()`)
     * **Classi (JS e Python):** `_PascalCase` con underscore iniziale (es. `_GitHubSyncManager`, `_VideoLinkResolver`)
     * **File e Moduli:** `kebab-case` (es. `training-plan.css`, `marganai-100k.json`, `race-history.json`, `plan-loader.js`)
 6. **Convenzioni Git:** Tutti i messaggi di commit devono essere scritti rigorosamente in **inglese** (es. `feat: ...`, `fix: ...`, `docs: ...`, `refactor: ...`).
@@ -76,8 +76,8 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |   |-- img/                                # Favicon SVG condivisa e asset grafici vettoriali dei piani
     |   |   |-- js/
     |   |       |-- app.js                          # Logica interattiva vista piano, link YouTube & titolo PDF
-    |   |       |-- athlete-reminders.js
-    |   |       |-- athlete-report.js               # Motore report A4 gare, carichi mensili, wellness, recovery_model, marcatori automatici `clinical_markers`            # Barra scorrevole Da fare (attivi, scaduti in rosso e sync Garmin/wellness a soglia giorni 14/45 su date ISO complete) e modale paginata Tutti (con voci viaggio future)
+    |   |       |-- athlete-report.js               # Motore report A4 gare, carichi mensili, wellness, recovery_model, marcatori automatici `clinical_markers` e `athlete_score_model` (1–10 + trend)
+    |   |       |-- athlete-reminders.js            # Barra scorrevole Da fare (attivi, scaduti in rosso e sync Garmin/wellness a soglia giorni 14/45 su date ISO complete) e modale paginata Tutti (con voci viaggio future)
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
     |   |       |-- fit-workout-encoder.js          # Generatore binario Garmin .FIT (allenamenti & COURSE da .gpx con memo_glob)

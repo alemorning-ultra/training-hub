@@ -73,7 +73,7 @@ def main():
     if len(sys.argv) < 2:
         raise SystemExit("Uso: py scripts/import-garmin-activities.py <percorso.csv> [athlete_id]")
     csv_path = Path(sys.argv[1])
-    athlete_id = sys.argv[2] if len(sys.argv) >= 3 else "alemorning"
+    athlete_id = sys.argv[2] if len(sys.argv) >= 3 else json.loads(Path("public/data/athletes/index.json").read_text(encoding="utf-8-sig"))["default_athlete_id"]
     ath_dir = Path("public/data/athletes") / athlete_id
     out_path = ath_dir / "workouts-history.json"
     races_path = ath_dir / "races-history.json"

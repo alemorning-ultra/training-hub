@@ -37,15 +37,6 @@ function ResolveYoutubeLinks() {
     }
 }
 
-function SetPdfDocumentTitle() {
-    const raw_path = window.location.pathname.split("/").pop();
-    const file_name = decodeURIComponent(raw_path.replace(/\.html?$/i, ""));
-
-    if (file_name && file_name !== "index") {
-        document.title = file_name;
-    }
-}
-
 window.addEventListener("DOMContentLoaded", function () {
     ResolveYoutubeLinks();
 });

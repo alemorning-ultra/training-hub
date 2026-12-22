@@ -27,7 +27,6 @@ async function CollectAthleteReminders(athlete_id, profile_data, races_payload) 
     });
     const all_plans = (profile_data.plans || []).filter(function (p) { return p && p.status !== "archived"; });
     const plans = all_plans.filter(function (p) { return p.status === "active"; }).slice(0, 1);
-    let max_active_log = "";
     const seen = new Set();
     for (let i = 0; i < plans.length; i++) {
         const pl = plans[i], yr = String(pl.season_year || ""), slug = String(pl.plan_id || "");
@@ -43,10 +42,6 @@ async function CollectAthleteReminders(athlete_id, profile_data, races_payload) 
                     seen.add(k);
                     items.push({ category: cats.nutrition || "", title: (pp.required_qty ? pp.required_qty + "x " : "") + (pp.unit || "") + (pp.spec ? " — " + pp.spec : ""), meta: pp.test_deadline ? (lbl.test_by_prefix + fmtDate(pp.test_deadline)) : lbl.to_buy, sort_date: pp.test_deadline || "9999-12-31", is_overdue: Boolean(today_iso && pp.test_deadline && pp.test_deadline < today_iso), is_future: false });
                 });
-            });
-            (pdata.daily_logs || []).forEach(function (lg) {
-                const la = (lg && lg.load_actual) || {};
-                if (((Number(la.run_km) || 0) > 0 || (Number(la.cross_training_min) || 0) > 0 || la.strength_done) && lg.date && lg.date > max_active_log) max_active_log = lg.date;
             });
         }
     }

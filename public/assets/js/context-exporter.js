@@ -14,18 +14,6 @@ function FormatExportDateParts(now_date) {
     };
 }
 
-function ExtractCoachRulesFromMarkdown(rules_md) {
-    if (!rules_md) return null;
-    const inv_match = rules_md.match(/<INVARIANT_DIRECTIVES>[\s\S]*?<\/INVARIANT_DIRECTIVES>/);
-    const sec3_match = rules_md.match(/8\. \*\*Standard Esecuzione Esercizi Unilaterali[\s\S]*?(?=\n11\. \*\*Guide Trasferta Condivisibili|\n## 4\.)/);
-    const sec4_match = rules_md.match(/## 4\. Direttive AI Tassative[\s\S]*?(?=\n## 5\.|$)/);
-    return [
-        inv_match ? inv_match[0].trim() : "",
-        sec3_match ? sec3_match[0].trim() : "",
-        sec4_match ? sec4_match[0].trim() : ""
-    ].filter(Boolean).join("\n\n");
-}
-
 function SelectActiveScheduleWindow(weeks_list, today_iso) {
     if (!Array.isArray(weeks_list) || !weeks_list.length) return [];
     let current_idx = -1;

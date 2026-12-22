@@ -63,7 +63,7 @@ def build_recovery_section(year, ws, well, rm):
 
 def main():
     year = sys.argv[1] if len(sys.argv) >= 2 else str(date.today().year)
-    athlete_id = sys.argv[2] if len(sys.argv) >= 3 else "alemorning"
+    athlete_id = sys.argv[2] if len(sys.argv) >= 3 else json.loads(Path("public/data/athletes/index.json").read_text(encoding="utf-8-sig"))["default_athlete_id"]
     ath_dir = Path("public/data/athletes") / athlete_id
     races = json.loads((ath_dir / "races-history.json").read_text(encoding="utf-8-sig"))["races"]
     ws = json.loads((ath_dir / "workouts-history.json").read_text(encoding="utf-8-sig"))["workouts"]
@@ -73,6 +73,7 @@ def main():
         vals = [x[key] for x in rows if isinstance(x.get(key), (int, float))]
         return f"{mean(vals):.1f}" if vals else "N/D"
 
+    rm = json.loads(Path("public/data/project-config.json").read_text(encoding="utf-8-sig")).get("recovery_model", {})
     disp = [r for r in races if r.get("finish_status") != "dns"]
     yr_races = [r for r in disp if r["date"].startswith(year + "-")]
     yr_comp = [r for r in yr_races if r.get("effort_type") == "competitive_max"]
@@ -133,7 +134,7 @@ def main():
         if onset != "pre_race" or not zs:
             continue
         cur_dt = date.fromisoformat(r["date"])
-        new_zs = [z for z in zs if z not in last_seen or (cur_dt - last_seen[z]).days > 45]
+        new_zs = [z for z in zs if z not in last_seen or (cur_dt - last_seen[z]).days > int(rm["recurrence_window_days"])]
         for z in zs:
             last_seen[z] = cur_dt
         if not new_zs or not r["date"].startswith(year + "-"):
@@ -144,8 +145,8 @@ def main():
         pre_s = (tdt - timedelta(days=14)).isoformat()
         post_e = (tdt + timedelta(days=5)).isoformat()
         runs = [w for w in ws if pre_s <= w["date"] <= trig["date"] and w["sport"] in ("run", "trail_run") and (w.get("distance_km") or 0) > 0]
-        fast_km = sum(w["distance_km"] for w in runs if (pace_sec(w.get("avg_pace")) or 999) <= 260)
-        steep_km = sum(w["distance_km"] for w in runs if (w.get("elevation_d_plus_m") or 0) / w["distance_km"] >= 35)
+        fast_km = sum(w["distance_km"] for w in runs if (pace_sec(w.get("avg_pace")) or 999) <= int(rm["fast_pace_max_sec"]))
+        steep_km = sum(w["distance_km"] for w in runs if (w.get("elevation_d_plus_m") or 0) / w["distance_km"] >= float(rm["steep_grade_min_m_per_km"]))
         gct = [w["ground_contact_ms"] for w in runs if w.get("ground_contact_ms")]
         eff = [w["avg_power_w"] / w["avg_hr_bpm"] for w in runs if w.get("avg_power_w") and w.get("avg_hr_bpm")]
         post = [w for w in ws if trig["date"] < w["date"] <= post_e and not w.get("linked_race_date")]
@@ -165,8 +166,6 @@ def main():
     if not found:
         lines.append("  Nessun nuovo esordio muscolo-scheletrico pre_race nell'anno.")
 
-    cfg_p = Path("public/data/project-config.json")
-    rm = json.loads(cfg_p.read_text(encoding="utf-8-sig")).get("recovery_model", {}) if cfg_p.is_file() else {}
     lines.extend(build_recovery_section(year, ws, well, rm))
     out_dir = Path("reports/annual")
     out_dir.mkdir(parents=True, exist_ok=True)

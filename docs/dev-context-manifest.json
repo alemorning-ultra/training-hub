@@ -1,7 +1,7 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-22T10:54:53",
+    "updated_at": "2026-12-22T13:07:22",
     "file_count": 56,
     "sources": [
         ".editorconfig",
@@ -285,22 +285,22 @@
         {
             "path": "public/index.html",
             "bundled_in_dev": true,
-            "role": "Pagine web statiche (dashboard, piano, trasferta)"
+            "role": "Pagine web statiche (dashboard, piano, report, trasferta)"
         },
         {
             "path": "public/plan.html",
             "bundled_in_dev": true,
-            "role": "Pagine web statiche (dashboard, piano, trasferta)"
+            "role": "Pagine web statiche (dashboard, piano, report, trasferta)"
         },
         {
             "path": "public/report.html",
             "bundled_in_dev": true,
-            "role": "Pagine web statiche (dashboard, piano, trasferta)"
+            "role": "Pagine web statiche (dashboard, piano, report, trasferta)"
         },
         {
             "path": "public/trip.html",
             "bundled_in_dev": true,
-            "role": "Pagine web statiche (dashboard, piano, trasferta)"
+            "role": "Pagine web statiche (dashboard, piano, report, trasferta)"
         },
         {
             "path": "scripts/annual-review.py",

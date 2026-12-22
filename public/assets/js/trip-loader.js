@@ -235,7 +235,6 @@ function OpenTripEntityModal(title, items, fx, b_labels, slots, parts, club_lbl,
         const close_btn = Mk("button", "ui-btn", "Chiudi");
         close_btn.type = "button";
         close_btn.id = "close-trip-entity-btn";
-        close_btn.style.cssText = "padding:5px 10px;font-size:0.66rem;";
         close_btn.addEventListener("click", function () { dlg.close(); });
         const body_wrap = Mk("div", "app-modal-body");
         body_wrap.id = "trip-entity-body";

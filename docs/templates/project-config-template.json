@@ -286,6 +286,29 @@
             "oob": "",
             "systemic": "",
             "clear": ""
-        }
+        },
+        "athlete_score_model": {
+            "weights": {
+                "engine": 0.0,
+                "durability": 0.0,
+                "autonomic": 0.0,
+                "sleep_support": 0.0
+            },
+            "eff_min": 0.0,
+            "eff_max": 0.0,
+            "support_ratio_target": 0.0,
+            "narrative_rules": {
+                "rei_balance_max_diff": 0.0,
+                "rei_high_threshold": 0.0,
+                "hrv_span_alert_ms": 0.0,
+                "dnf_notice_ratio": 0.0
+            },
+            "sleep_floor_hours": 0.0,
+            "fitness_age_gap_target": 0.0
+        },
+        "recurrence_window_days": 0,
+        "hrv_balanced_statuses": [
+            ""
+        ]
     }
 }

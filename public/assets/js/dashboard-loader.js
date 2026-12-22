@@ -138,24 +138,6 @@ function PopulateYearSelector(plans_list) {
     }
 }
 
-function RenderQuickStatsBar(profile_data) {
-    const stats_bar = document.getElementById("quick-stats-bar");
-    if (!stats_bar || !profile_data) {
-        return;
-    }
-    const pbs = profile_data.personal_bests;
-    const paces = profile_data.training_rules.paces;
-    const tests = profile_data.clinical_and_hematology.blood_tests || [];
-    const next_test = tests.find(function (t) { return t.status === "scheduled"; });
-
-    const pb10k = (pbs["10k_road"] || pbs["10k"] || "").split(" ")[0];
-    const pbHm = (pbs.half_marathon || "").split(" ")[0];
-    stats_bar.innerHTML =
-        '<div class="stat-pill"><span>Riferimenti PB</span><strong>10K: ' + pb10k + " &bull; HM: " + pbHm + "</strong></div>" +
-        '<div class="stat-pill"><span>Ritmi Base / Medio</span><strong>Z2: ' + paces.z2.split(" ")[0] + " &bull; Medio: " + paces.medio + "</strong></div>" +
-        '<div class="stat-pill"><span>Prossimo Controllo Ematico</span><strong>' + (next_test ? FormatItalianDate(next_test.date) : "Nessuno in programma") + "</strong></div>";
-}
-
 const PLANS_PAGE_SIZE = 6;
 
 function GetPlanSortRank(pl) {
@@ -866,7 +848,6 @@ function BindHistoryControls() {
     }
     const toggle_btn = document.getElementById("toggle-races-btn");
     const panel = document.getElementById("races-history-panel");
-    const form = document.getElementById("new-race-form");
     const search_inp = document.getElementById("race-search-input");
     if (search_inp) {
         const onSearch = function () { RenderRacesHistoryTable(document.getElementById("year-select").value); };

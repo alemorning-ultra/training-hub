@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261221g",
+    "version": "20261222f",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -453,7 +453,7 @@ window.TRAINING_HUB_UI = {
         },
         {
             "pattern": "public/*.html",
-            "role": "Pagine web statiche (dashboard, piano, trasferta)"
+            "role": "Pagine web statiche (dashboard, piano, report, trasferta)"
         },
         {
             "pattern": "docs/templates/*",
@@ -504,7 +504,31 @@ window.TRAINING_HUB_UI = {
             "oob": "HRV spesso fuori fascia|{pct}% delle notti (limite {max_pct}%)|Alterna settimane di carico a scarichi veri.",
             "systemic": "Fattori generali del periodo|{items}|Valutali insieme al carico di corsa.",
             "clear": "Tutti gli indicatori rientrano nei valori attesi per il periodo selezionato."
-        }
+        },
+        "athlete_score_model": {
+            "weights": {
+                "engine": 0.3,
+                "durability": 0.25,
+                "autonomic": 0.25,
+                "sleep_support": 0.2
+            },
+            "eff_min": 1.7,
+            "eff_max": 2.6,
+            "support_ratio_target": 0.15,
+            "narrative_rules": {
+                "rei_balance_max_diff": 0.05,
+                "rei_high_threshold": 1.0,
+                "hrv_span_alert_ms": 35.0,
+                "dnf_notice_ratio": 0.04
+            },
+            "sleep_floor_hours": 5.5,
+            "fitness_age_gap_target": 10.0
+        },
+        "recurrence_window_days": 45,
+        "hrv_balanced_statuses": [
+            "BALANCED",
+            "IN_RANGE"
+        ]
     }
 };
 
