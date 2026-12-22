@@ -94,7 +94,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |                   |-- <race-slug>-trip.local.json # Overlay privato solo localhost (ignorato da Git)
     |-- scripts/
 
-    |   |-- annual-review.py                        # Report annuale incrociato gare + allenamenti in reports/annual/
+    |   |-- annual-review.py                        # Report annuale incrociato gare, allenamenti e blocchi pausa/recupero (recovery_model) in reports/annual/
     |   |-- import-garmin-activities.py             # Importazione idempotente zero-PII CSV Garmin Connect e dominio gara
     |   |-- import-garmin-wellness.py               # Importazione idempotente zero-PII sonno, HRV (con fallback .fit GMN 370 da DI-Connect-Uploaded-Files), FC a riposo ed eta fitness da DI_CONNECT
     |   |-- inject-cache-bust.py                    # Iniezione hash commit nei tag CSS/JS in CI (senza regex)

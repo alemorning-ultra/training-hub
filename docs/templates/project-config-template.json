@@ -257,5 +257,13 @@
         }
     ],
     "race_form_info_help": "",
-    "exercise_catalog_path": ""
+    "exercise_catalog_path": "",
+    "recovery_model": {
+        "baseline_days": 0,
+        "min_baseline_obs": 0,
+        "min_stop_days": 0,
+        "pre_window_days": 0,
+        "bridge_gap_days": 0,
+        "rhr_alert_delta_bpm": 0.0
+    }
 }

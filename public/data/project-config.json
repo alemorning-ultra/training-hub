@@ -476,5 +476,13 @@
         }
     ],
     "race_form_info_help": "Scegli il fondo fisico reale, non il dislivello: gare su asfalto con tornanti o salite importanti (es. 800 m D+) restano su Strada / asfalto, perche i metri D+ vengono gia pesati nei km equivalenti. Usa i livelli trail/sky solo per sterrato, singletrack o pietraia; lascia vuoti i piazzamenti non previsti e usa il crono GPS reale.",
-    "exercise_catalog_path": "data/exercise-catalog.json"
+    "exercise_catalog_path": "data/exercise-catalog.json",
+    "recovery_model": {
+        "baseline_days": 30,
+        "min_baseline_obs": 10,
+        "min_stop_days": 4,
+        "pre_window_days": 5,
+        "bridge_gap_days": 1,
+        "rhr_alert_delta_bpm": 1.5
+    }
 }

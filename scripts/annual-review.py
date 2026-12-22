@@ -11,6 +11,56 @@ def pace_sec(p):
     m, s = str(p).split(":")[:2]
     return int(m) * 60 + int(s)
 
+def build_recovery_section(year, ws, well, rm):
+    if not well or not ws:
+        return ["", "3. BLOCCHI PAUSA & RECUPERO (N/D)"]
+    b_days, min_obs = int(rm.get("baseline_days", 30)), int(rm.get("min_baseline_obs", 10))
+    min_stop, pre_d = int(rm.get("min_stop_days", 4)), int(rm.get("pre_window_days", 5))
+    bridge, rhr_thr = int(rm.get("bridge_gap_days", 1)), float(rm.get("rhr_alert_delta_bpm", 1.5))
+    w_map = {d["date"]: d for d in well if d.get("date")}
+    sync_end = date.fromisoformat(min(max(w["date"] for w in ws), max(w_map)))
+    cur = date.fromisoformat(max(min(w["date"] for w in ws), min(w_map)))
+    runs = {w["date"] for w in ws if w.get("sport") in ("run", "trail_run")}
+    def dlt(d0, d1, key):
+        vals, d = [], d0
+        while d <= d1:
+            ref = [w_map[(d - timedelta(days=k)).isoformat()].get(key) for k in range(1, b_days + 1) if (d - timedelta(days=k)).isoformat() in w_map]
+            ref = [x for x in ref if isinstance(x, (int, float))]
+            cur_v = (w_map.get(d.isoformat()) or {}).get(key)
+            if isinstance(cur_v, (int, float)) and len(ref) >= min_obs:
+                vals.append(cur_v - mean(ref))
+            d += timedelta(days=1)
+        return mean(vals) if vals else None
+    raw_b, st = [], None
+    while cur <= sync_end:
+        if cur.isoformat() not in runs:
+            st = st or cur
+        elif st:
+            if (cur - st).days >= min_stop:
+                raw_b.append([st, cur - timedelta(days=1)])
+            st = None
+        cur += timedelta(days=1)
+    if st and (sync_end - st).days + 1 >= min_stop:
+        raw_b.append([st, sync_end])
+    merged = []
+    for s, e in raw_b:
+        if merged and (s - merged[-1][1]).days - 1 <= bridge:
+            dh = dlt(merged[-1][0], e, "hrv_ms")
+            if dh is not None and dh < 0:
+                merged[-1][1] = e
+                continue
+        merged.append([s, e])
+    out = ["", f"3. BLOCCHI PAUSA & RECUPERO (sync_end={sync_end.isoformat()})"]
+    for s, e in merged:
+        if not (s.isoformat().startswith(year + "-") or e.isoformat().startswith(year + "-")):
+            continue
+        dh, dr = dlt(s, e, "hrv_ms"), dlt(s, e, "resting_hr_bpm")
+        pre_h = dlt(s - timedelta(days=pre_d), s - timedelta(days=1), "hrv_ms")
+        supp = (dh is not None and dh < 0) or (dr is not None and dr >= rhr_thr)
+        cls = f"suppressed_stop_4plus ({'pre_loaded' if (pre_h is not None and pre_h < 0) else 'acute_onset'})" if supp else "planned_deload_4plus"
+        out.append(f"  {s} -> {e} ({(e - s).days + 1}g) | {cls} | dHRV={f'{dh:+.1f}ms' if dh is not None else 'N/D'} | dRHR={f'{dr:+.1f}' if dr is not None else 'N/D'}")
+    return out
+
 def main():
     year = sys.argv[1] if len(sys.argv) >= 2 else str(date.today().year)
     athlete_id = sys.argv[2] if len(sys.argv) >= 3 else "alemorning"
@@ -115,6 +165,9 @@ def main():
     if not found:
         lines.append("  Nessun nuovo esordio muscolo-scheletrico pre_race nell'anno.")
 
+    cfg_p = Path("public/data/project-config.json")
+    rm = json.loads(cfg_p.read_text(encoding="utf-8-sig")).get("recovery_model", {}) if cfg_p.is_file() else {}
+    lines.extend(build_recovery_section(year, ws, well, rm))
     out_dir = Path("reports/annual")
     out_dir.mkdir(parents=True, exist_ok=True)
     out_p = out_dir / f"analisi-annuale-{year}.txt"
