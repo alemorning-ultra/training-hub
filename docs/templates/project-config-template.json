@@ -246,5 +246,6 @@
             "role": ""
         }
     ],
-    "race_form_info_help": ""
+    "race_form_info_help": "",
+    "exercise_catalog_path": ""
 }

@@ -219,33 +219,33 @@ window.TRAINING_HUB_UI = {
             },
             {
                 "match": "RIPIEGO ANCA",
-                "badge_class": "badge-mob",
+                "badge_class": "badge-ripiego-hip",
                 "href": "#ex-ripiego-anca"
             },
             {
                 "match": "RIPIEGO GAMBE",
-                "badge_class": "badge-mob",
+                "badge_class": "badge-ripiego-legs",
                 "href": "#ex-ripiego-gambe"
             },
             {
                 "match": "RIPIEGO UPPER 1",
-                "badge_class": "badge-upper",
+                "badge_class": "badge-ripiego-upper",
                 "href": "#ex-ripiego-upper-1"
             },
             {
                 "match": "RIPIEGO UPPER 2",
-                "badge_class": "badge-upper",
+                "badge_class": "badge-ripiego-upper",
                 "href": "#ex-ripiego-upper-2"
             },
             {
                 "match": "RIPIEGO UPPER",
-                "badge_class": "badge-upper",
+                "badge_class": "badge-ripiego-upper",
                 "href": "#ex-ripiego-upper-1"
             },
             {
                 "match": "RIPIEGO",
-                "badge_class": "badge-mob",
-                "href": "#routine-4"
+                "badge_class": "badge-ripiego-hip",
+                "href": "#section-strength"
             },
             {
                 "match": "ANKLE",
@@ -454,9 +454,14 @@ window.TRAINING_HUB_UI = {
         {
             "pattern": "scripts/*",
             "role": "Script Python di validazione, sincronizzazione e packaging"
+        },
+        {
+            "pattern": "public/data/exercise-catalog.json",
+            "role": "Catalogo astratto riusabile esercizi forza, core e mobilita"
         }
     ],
-    "race_form_info_help": "Scegli il fondo fisico reale, non il dislivello: gare su asfalto con tornanti o salite importanti (es. 800 m D+) restano su Strada / asfalto, perche i metri D+ vengono gia pesati nei km equivalenti. Usa i livelli trail/sky solo per sterrato, singletrack o pietraia; lascia vuoti i piazzamenti non previsti e usa il crono GPS reale."
+    "race_form_info_help": "Scegli il fondo fisico reale, non il dislivello: gare su asfalto con tornanti o salite importanti (es. 800 m D+) restano su Strada / asfalto, perche i metri D+ vengono gia pesati nei km equivalenti. Usa i livelli trail/sky solo per sterrato, singletrack o pietraia; lascia vuoti i piazzamenti non previsti e usa il crono GPS reale.",
+    "exercise_catalog_path": "data/exercise-catalog.json"
 };
 
 window.TrainingHubUI = {

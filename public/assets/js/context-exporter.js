@@ -100,6 +100,7 @@ async function ExportPlanContext(athlete_id, season_year, race_slug, plan_data) 
             race_json: "public/data/athletes/" + athlete_id + "/" + season_year + "/" + race_slug + ".json",
             project_config_json: "public/data/project-config.json",
             race_strategy_dictionary_json: "public/data/race-strategy-dictionary.v1.json",
+            exercise_catalog_json: "public/data/exercise-catalog.json",
             architecture_md: "docs/architecture-and-rules.md"
         },
         directives_and_rules: (coach_boot && coach_boot.directives_and_rules) || null,
@@ -112,6 +113,7 @@ async function ExportPlanContext(athlete_id, season_year, race_slug, plan_data) 
         project_config: await FetchOptionalJson("data/project-config.json"),
         race_strategy_dictionary: await FetchOptionalJson("data/race-strategy-dictionary.v1.json"),
         race_nutrition_strategy: plan_data.race_nutrition_strategy || null,
+        exercise_catalog: await FetchOptionalJson((window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.exercise_catalog_path) || "data/exercise-catalog.json"),
         strength_routines: (plan_data.strength && plan_data.strength.routines) ? plan_data.strength.routines : [],
         active_schedule_weeks: SelectActiveScheduleWindow(all_weeks, now_parts.iso_date),
         effective_prescription_source: "clinical_gate_overrides_schedule",

@@ -5,12 +5,12 @@ if [ -n "$CODE_CHANGED" ] && [ -z "$DOCS_CHANGED" ]; then
     echo "[pre-commit] BLOCCATO (DOCS_SYNC): modifica a codice/UI senza README.md o docs/architecture-and-rules.md in stage."
     exit 1
 fi
-STAGED_JSONS=$(git diff --cached --name-only --diff-filter=ACM | grep '^public/data/athletes/.*\.json$')
+STAGED_JSONS=$(git diff --cached --name-only --diff-filter=ACM | grep -E '^(public/data/athletes/.*\.json|public/data/exercise-catalog\.json)$')
 
 if [ -n "$STAGED_JSONS" ]; then
     echo "[pre-commit] Sincronizzazione automatica YouTube Shorts sui JSON modificati..."
     for FILE in $STAGED_JSONS; do
-        py scripts/sync-youtube-shorts.py "$FILE"
+        if command -v py >/dev/null 2>&1; then py scripts/sync-youtube-shorts.py "$FILE"; else python3 scripts/sync-youtube-shorts.py "$FILE"; fi
         git add "$FILE"
     done
 fi

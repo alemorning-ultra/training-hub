@@ -37,6 +37,7 @@ def build_ui_js(cfg):
         "trip_privacy_strip_fields",
         "repo_tree_roles",
         "race_form_info_help",
+        "exercise_catalog_path",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = r"""window.TrainingHubUI = {
@@ -495,6 +496,13 @@ def check_runtime_abstraction():
                         head = re.split(r"\s*[\(,:]", str(entry), maxsplit=1)[0].strip()
                         if len(head) >= 5:
                             forbidden.append(head)
+    cat_p = os.path.join("public", "data", "exercise-catalog.json")
+    if os.path.isfile(cat_p):
+        cat_d = json.load(open(cat_p, "r", encoding="utf-8-sig"))
+        for eid, ev in (cat_d.get("exercises") or {}).items():
+            if len(eid) >= 5: forbidden.append(eid)
+            nm = str((ev or {}).get("name") or "").strip()
+            if len(nm) >= 5: forbidden.append(nm)
     forbidden = sorted(set(forbidden))
     targets = [os.path.join("public", "index.html"), os.path.join("public", "plan.html"), os.path.join("public", "trip.html")]
     for sub in ("js", "css"):
@@ -531,6 +539,11 @@ def check_docs_integrity():
                 raise SystemExit(f"DOCS_DRIFT: 'public/assets/js/{name}' mancante in {doc_p}")
     if "Esporta delta" in txt:
         raise SystemExit(f"DOCS_DRIFT: riferimento obsoleto 'Esporta delta' in {doc_p}")
+    tpl_dir = os.path.join("docs", "templates")
+    if os.path.isdir(tpl_dir):
+        for name in sorted(os.listdir(tpl_dir)):
+            if name.endswith(".json") and f"|-- {name}" not in txt:
+                raise SystemExit(f"DOCS_DRIFT: template {name} mancante in {doc_p}")
     scripts_dir = "scripts"
     if os.path.isdir(scripts_dir):
         for name in sorted(os.listdir(scripts_dir)):
@@ -560,6 +573,13 @@ def check_data_contracts():
                 for tok in sorted(set(re.findall(r"\{\{slot:([a-z0-9_-]+)\}\}", json.dumps(data.get("sections") or [])))):
                     if tok not in slots:
                         raise SystemExit(f"TRIP_SLOT_MISSING: '{{{{slot:{tok}}}}}' in {fp}")
+            cat_fp = os.path.join("public", "data", "exercise-catalog.json")
+            cat_ids = set((json.load(open(cat_fp, "r", encoding="utf-8-sig")).get("exercises") or {}).keys()) if os.path.isfile(cat_fp) else set()
+            for rt in ((data.get("strength") or {}).get("routines") or ()):
+                for ex in (rt.get("exercises") or ()):
+                    eid = ex.get("exercise_id")
+                    if eid and eid not in cat_ids:
+                        raise SystemExit(f"EXERCISE_ID_MISSING: {eid} in {fp}")
             rns = data.get("race_nutrition_strategy")
             if isinstance(rns, dict):
                 for cp in (rns.get("checkpoints") or []):

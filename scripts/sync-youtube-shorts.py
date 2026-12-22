@@ -68,25 +68,15 @@ def FindVerifiedShortId(exercise_name, load_text=""):
 
 def SyncPlanFile(json_path):
     if not os.path.exists(json_path): return False
-    with open(json_path, "r", encoding="utf-8-sig") as f: data = json.load(f)
-    if "strength" not in data: return False
+    data = json.load(open(json_path, encoding='utf-8-sig'))
     changed = False
-    for r in data.get("strength", {}).get("routines", []):
-        for ex in r.get("exercises", []):
-            name = ex.get("name", "")
-            if not ex.get("yt_id") or ex.get("yt_for") != name:
-                vid = FindVerifiedShortId(name, ex.get("load", ""))
-                if vid:
-                    ex["yt_id"] = vid
-                    ex["yt_for"] = name
-                    changed = True
-                    print(f"[YT-SYNC] {name} -> {vid}")
-    if changed:
-        with open(json_path, "w", encoding="utf-8", newline="\n") as f:
-            json.dump(data, f, indent=4, ensure_ascii=False)
-            f.write("\n")
+    pool = list(data['exercises'].values()) if isinstance(data.get('exercises'), dict) else list(e for r in data.get('strength', {}).get('routines', ()) for e in r.get('exercises', ()) if not e.get('exercise_id'))
+    for ex in pool:
+        nm = ex.get('name', '')
+        if nm and (not ex.get('yt_id') or ex.get('yt_for') != nm):
+            vid = FindVerifiedShortId(nm, ex.get('load', ''))
+            if vid: ex['yt_id'], ex['yt_for'], changed = vid, nm, True
+    if changed: open(json_path, 'w', encoding='utf-8', newline='\n').write(json.dumps(data, indent=4, ensure_ascii=False) + '\n')
     return changed
-
-if __name__ == "__main__":
-    for target in sys.argv[1:]:
-        SyncPlanFile(target)
+if len(sys.argv) > 1:
+    for t in sys.argv[1:]: SyncPlanFile(t)

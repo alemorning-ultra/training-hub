@@ -49,6 +49,10 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |-- architecture-and-rules.md               # Documentazione tecnica, regole AI & protocolli operativi
     |   |-- templates/
     |       |-- ai-rules-template.md                # Template direttive comportamentali AI
+    |       |-- athletes-index-template.json        # Stampo JSON registro anagrafico atleti
+    |       |-- exercise-catalog-template.json      # Stampo JSON catalogo esercizi astratto
+    |       |-- project-config-template.json        # Stampo JSON configurazione centrale UI
+    |       |-- race-strategy-dictionary-template.json # Stampo JSON dizionario strategia gara
     |       |-- plan-template.json                  # Stampo JSON per nuove gare o cicli forever
     |       |-- profile-template.json               # Stampo JSON per nuovi atleti (con race_fuel_inventory)
     |       |-- races-history-template.json         # Stampo JSON storico gare & dataset ML zero-PII
@@ -57,6 +61,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |-- public/
 
     |   |-- data/project-config.json                # Config centrale multi-atleta (versione, PB, enum, modali)
+    |   |-- data/exercise-catalog.json              # Catalogo astratto riusabile esercizi forza, core e mobilita
     |   |-- data/race-strategy-dictionary.v1.json   # Dizionario globale strategie gara & vincoli COURSE .fit
     |   |-- index.html                              # Dashboard multi-atleta, piani, storico gare & medagliere
     |   |-- plan.html                               # Vista piano giornaliero/settimanale, export AI & PDF
@@ -119,7 +124,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 10. **Vocabolario Canonico delle Celle Calendario (`CANONICAL_SCHEDULE_LABELS`):** Ogni aggiornamento quotidiano su `<race>.json` deve usare esclusivamente stringhe canoniche identiche al carattere (zero note parentetiche variabili o elenchi di divieti):
     * **Colonna `run`:**
         * *Stop Corsa (qualsiasi livello senza rulli):* `Riposo corsa` (con `shoe: ""`; i dettagli clinici restano solo in `daily_logs`).
-        * *Stop Level 1:* `<strong>STOP CORSA (Level 1 — Step-down <X>/10):</strong> 25-30' rulli agilita pura Z1 90-95 RPM` (con `shoe: ""`).
+        * *Stop Level 1:* `25-30' rulli agilita pura Z1 90-95 RPM` (con `shoe: ""`).
         * *Rimodulazione Corsa:* aggiornare `workout_spec` con `"variant_tag": "MOD"` e `"label": "<Tipo Seduta> (Rimodulata)"` (renderizzato automaticamente da `plan-loader.js` e disponibile per download `.fit`).
         * *Riposo Standard:* `Riposo corsa` (oppure `Riposo corsa (o 35' rulli agilita)`).
     * **Colonna `gym`:** `&mdash;` (se nessuna attivita), `GYM-A1`, `GYM-B1`, `GYM-B2`, `ANKLE-PRO`, `GYM-B1 + ANKLE-PRO`, oppure `RIPIEGO_ANCA` (solo su `OGGI`).
@@ -204,3 +209,4 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 - Piani 2027 (`status: "planned"`): `sardinia-marathon.json` e `cape-town-85k.json` in `public/data/athletes/<athlete-id>/2027/`.
 - `SPORT_YEAR_SUMMARY`: `#toggle-sport-year-btn` e `#sport-year-kpi-bar` in `public/index.html` / `public/assets/js/dashboard-loader.js` aggregano `workouts-history.json` (escludendo `linked_race_date`) e `races-history.json` (`finish_status != dns`) secondo `effort_model.domain_groups`, includendo il totale combinato `Corsa Totale`.
 - `SINGLE_PLAN_SELECTOR`: `#plan-select` in `public/index.html` e `RenderPlansGrid()` in `public/assets/js/dashboard-loader.js` mostrano una sola `.plan-card` a tutta larghezza (`:only-child`) preselezionando il piano `active` e card pari a 2 colonne in vista multipla (fallback sul primo disponibile) e ordinano la tendina per stato (`active` -> `planned` -> `archived` decrescente), mentre `__all__` ordina cronologicamente per `start_date` con paginazione `.races-pagination` (`PLANS_PAGE_SIZE = 6`, etichette da `reminder_defaults.labels`, scroll automatico gestito dall'helper condiviso `TrainingHubUI.ScrollToPaginationTop()` su tutte le paginazioni `.races-pagination`) e persistenza per atleta in `sessionStorage`.
+- `EXERCISE_CATALOG_CONTRACT`: `public/data/exercise-catalog.json` (percorso in `project-config.json` `exercise_catalog_path`) centralizza `name`, `load`, `cues`, `est_min`, `yt_id` e `yt_for`; i piani referenziano `exercise_id` con override locali (`sets`, `reps`, `rest_sec`, `side_pause`, `est_min`, `prefix`, `row_group`, `notes`) risolti da `ResolveCatalogExercise()` e `FormatExerciseDose()` in `plan-loader.js` e validati (`EXERCISE_ID_MISSING`) da `sync-project.py`. I badge di ripiego usano token dedicati in `theme.css` (`.badge-ripiego-hip`, `.badge-ripiego-legs`, `.badge-ripiego-upper`).

@@ -1,0 +1,269 @@
+{
+    "schema_version": "training-hub-exercise-catalog-v1",
+    "exercises": {
+        "bulgarian_split_squat": {
+            "name": "Bulgarian Split Squat",
+            "load": "Sett. 1-2: corpo libero | Sett. 3-9: 2 manubri 8-12 kg/lato",
+            "cues": "Piede dietro su panca, passo avanti. Scendi verticale e spingi dal tallone.",
+            "est_min": 8,
+            "yt_id": "or1frhkjBDc",
+            "yt_for": "Bulgarian Split Squat"
+        },
+        "romanian_deadlift": {
+            "name": "Stacco Rumeno (RDL)",
+            "load": "Bilanciere 25-30 -> 35-45 kg (o 2 manubri)",
+            "cues": "Schiena piatta, ginocchia morbide. Bacino indietro 3 s, risali coi glutei.",
+            "est_min": 7,
+            "yt_id": "SprLC_YiyBU",
+            "yt_for": "Stacco Rumeno (RDL)"
+        },
+        "box_step_up": {
+            "name": "Step-Up Alto su Box",
+            "load": "Box 40-45 cm + 2 manubri 6-10 kg/lato",
+            "cues": "Pianta piena sul box. Sali senza slancio da terra e scendi in 3 secondi.",
+            "est_min": 8,
+            "yt_id": "OqUdthG2VZM",
+            "yt_for": "Step-Up Alto su Box"
+        },
+        "copenhagen_plank": {
+            "name": "Copenhagen Plank",
+            "load": "Panca e tappetino (ginocchio Sett. 1-3, caviglia Sett. 4-9)",
+            "cues": "Sul fianco, gomito sotto spalla, gamba alta su panca. Bacino allineato.",
+            "est_min": 5,
+            "yt_id": "R6uOeRNUwLI",
+            "yt_for": "Copenhagen Plank"
+        },
+        "spanish_squat": {
+            "name": "Spanish Squat con Elastico",
+            "load": "Loop band spessa alla barra a muro",
+            "cues": "Elastico teso dietro le ginocchia. Scendi 4 s a tibie verticali, fermo 1 s.",
+            "est_min": 6,
+            "yt_id": "A9W57azlGhk",
+            "yt_for": "Spanish Squat con Elastico"
+        },
+        "eccentric_step_down": {
+            "name": "Eccentric Step-Down su Box",
+            "load": "Box 30-40 cm + 2 manubri 6-8 kg/lato",
+            "cues": "Su un piede al bordo, bacino pari. Scendi 4 s sfiorando terra col tallone.",
+            "est_min": 7,
+            "yt_id": "FAZpljV-n9w",
+            "yt_for": "Eccentric Step-Down su Box"
+        },
+        "eccentric_heel_drop": {
+            "name": "Eccentric Heel Drop",
+            "load": "Step + 1 manubrio o kettlebell 8-12 kg",
+            "cues": "Avampiedi sul bordo. Sali con due piedi e scendi 4 s su uno a ginocchio teso.",
+            "est_min": 5,
+            "yt_id": "LF3fb_-LAFI",
+            "yt_for": "Eccentric Heel Drop"
+        },
+        "single_leg_wall_sit": {
+            "name": "Wall Sit Monopodalico",
+            "load": "Parete + disco/kettlebell 5-8 kg (da Sett. 6)",
+            "cues": "Schiena al muro, ginocchia a 110-120 gradi. Solleva un piede di pochi cm.",
+            "est_min": 6,
+            "yt_id": "qmI4O44Idzs",
+            "yt_for": "Wall Sit Monopodalico"
+        },
+        "bent_knee_calf_raise": {
+            "name": "Bent-Knee Calf Raise (Soleo)",
+            "load": "Panca + rialzo + 10-15 kg sulle ginocchia",
+            "cues": "Seduto, ginocchia a 90 gradi, punte su rialzo. Spingi su e scendi lento.",
+            "est_min": 5,
+            "yt_id": "Zog2A0-SmMU",
+            "yt_for": "Bent-Knee Calf Raise (Soleo)"
+        },
+        "tibialis_wall_raise": {
+            "name": "Tibialis Wall Raise",
+            "load": "Parete libera (corpo libero)",
+            "cues": "Schiena al muro, talloni a 30-40 cm. Alza le punte verso le tibie e scendi.",
+            "est_min": 4,
+            "yt_id": "blH9X986nT8",
+            "yt_for": "Tibialis Wall Raise"
+        },
+        "one_arm_row": {
+            "name": "Rematore a Un Braccio su Panca",
+            "load": "Panca piana + 1 manubrio/kettlebell 16-20 kg",
+            "cues": "Mano e ginocchio su panca, schiena piatta. Tira verso anca chiudendo scapola.",
+            "est_min": 7,
+            "yt_id": "BXnZ4UXVL_c",
+            "yt_for": "Rematore a Un Braccio su Panca"
+        },
+        "seated_dumbbell_shoulder_press": {
+            "name": "Spinte in Alto da Seduto con Manubri (Shoulder Press)",
+            "load": "Panca a 80-85 gradi + 2 manubri 10-14 kg/lato",
+            "cues": "Schiena allo schienale, manubri ai lati delle orecchie: spingi su e scendi 2 s.",
+            "est_min": 6,
+            "yt_id": "2D0TyoHv_EY",
+            "yt_for": "Spinte in Alto da Seduto con Manubri (Shoulder Press)"
+        },
+        "seated_lateral_raise": {
+            "name": "Alzate Laterali da Seduto",
+            "load": "Panca piana + 2 manubri 6-8 kg/lato",
+            "cues": "Busto dritto, gomiti poco flessi. Alza di lato fino alle spalle senza slanci.",
+            "est_min": 5,
+            "yt_id": "ayhkwYrSY9E",
+            "yt_for": "Alzate Laterali da Seduto"
+        },
+        "incline_rear_delt_raise": {
+            "name": "Alzate Posteriori su Panca Inclinata",
+            "load": "Panca a 35-45 gradi + 2 manubri 4-6 kg/lato",
+            "cues": "Petto sullo schienale. Apri le braccia di lato fino alle spalle.",
+            "est_min": 4,
+            "yt_id": "cXlSUlur-9s",
+            "yt_for": "Alzate Posteriori su Panca Inclinata"
+        },
+        "incline_ytw": {
+            "name": "Y-T-W Prono su Panca Inclinata",
+            "load": "Panca a 35-45 gradi + 2 dischi/manubri 2-4 kg/lato",
+            "cues": "Petto su panca. Disegna lento Y (45 gradi), T (90 gradi) e W (gomiti dietro).",
+            "est_min": 5,
+            "yt_id": "w-EnJ-5BFZU",
+            "yt_for": "Y-T-W Prono su Panca Inclinata"
+        },
+        "bench_press": {
+            "name": "Distensioni su Panca Piana",
+            "load": "Panca + bilanciere 40-50 kg (o 2 manubri 16-20 kg/lato)",
+            "cues": "Scapole chiuse, piedi saldi. Scendi al petto e distendi con 2 rip. margine.",
+            "est_min": 6,
+            "yt_id": "PTzUJkPrrDw",
+            "yt_for": "Distensioni su Panca Piana"
+        },
+        "dumbbell_fly": {
+            "name": "Croci su Panca con Manubri",
+            "load": "Panca + 2 manubri 10-12 kg/lato",
+            "cues": "Supino, palmi opposti, gomiti poco flessi. Apri ad arco e richiudi uguale.",
+            "est_min": 5,
+            "yt_id": "atcyT99YDeI",
+            "yt_for": "Croci su Panca con Manubri"
+        },
+        "ez_french_press": {
+            "name": "French Press con Bilanciere EZ",
+            "load": "Panca + bilanciere EZ 20-26 kg",
+            "cues": "Braccia verticali, presa interna. Piega solo i gomiti verso fronte e stendi.",
+            "est_min": 5,
+            "yt_id": "hG9FS0XVqFo",
+            "yt_for": "French Press con Bilanciere EZ"
+        },
+        "hammer_curl": {
+            "name": "Hammer Curl (Presa a Martello)",
+            "load": "2 manubri 10-12 kg/lato",
+            "cues": "Palmi verso le cosce, pollici avanti. Piega alle spalle e scendi in 2 s.",
+            "est_min": 5,
+            "yt_id": "6qmFOofPmP0",
+            "yt_for": "Hammer Curl (Presa a Martello)"
+        },
+        "short_crunch": {
+            "name": "Crunch Classico Corto",
+            "load": "Tappetino (corpo libero)",
+            "cues": "Piedi a terra, ginocchia piegate. Alza solo testa e scapole senza flettere anca.",
+            "est_min": 3,
+            "yt_id": "lbdizyszocI",
+            "yt_for": "Crunch Classico Corto"
+        },
+        "slow_dead_bug": {
+            "name": "Dead Bug Lento",
+            "load": "Tappetino (corpo libero)",
+            "cues": "Lombari a terra, ginocchia a 90 gradi. Stendi lento braccio e gamba opposti.",
+            "est_min": 3,
+            "yt_id": "8dJi4F-bvF4",
+            "yt_for": "Dead Bug Lento"
+        },
+        "front_plank": {
+            "name": "Plank Frontale",
+            "load": "Tappetino (corpo libero)",
+            "cues": "Gomiti sotto spalle, punte a terra. Corpo dritto con glutei attivi.",
+            "est_min": 2,
+            "yt_id": "_uBAvfZobXw",
+            "yt_for": "Plank Frontale"
+        },
+        "side_plank": {
+            "name": "Side Plank",
+            "load": "Tappetino (corpo libero)",
+            "cues": "Sul fianco, gomito sotto spalla, piedi uniti. Bacino alto e tronco in linea.",
+            "est_min": 2,
+            "yt_id": "WhQyR_5nuhQ",
+            "yt_for": "Side Plank"
+        },
+        "peroneal_eversion": {
+            "name": "Eversione Caviglia con Elastico (Peronei)",
+            "load": "Loop band leggera/media sotto l'altro piede",
+            "cues": "Seduto a gambe tese. Ruota solo il piede verso l'esterno a ginocchio fermo.",
+            "est_min": 4,
+            "yt_id": "wxoG5DRj_wU",
+            "yt_for": "Eversione Caviglia con Elastico (Peronei)"
+        },
+        "calf_raise_ball": {
+            "name": "Calf Raise con Pallina tra i Talloni",
+            "load": "Pallina morbida o da tennis + muro",
+            "cues": "Stringi la pallina tra i talloni. Sali lento sulle punte tenendo pressione.",
+            "est_min": 3,
+            "yt_id": "JB83Y4d_J7g",
+            "yt_for": "Calf Raise con Pallina tra i Talloni"
+        },
+        "lateral_hop_stick": {
+            "name": "Lateral Hop & Stick",
+            "load": "Tappetino o pavimento libero",
+            "cues": "Su un piede, piccolo balzo laterale, atterra su avampiede e blocca 2 s.",
+            "est_min": 3,
+            "yt_id": "jR2z8pnYqrg",
+            "yt_for": "Lateral Hop & Stick"
+        },
+        "hip_switch_90_90": {
+            "name": "90/90 Hip Switch (Rotazione Anche)",
+            "load": "Tappetino (corpo libero)",
+            "cues": "Seduto con ginocchia a 90 gradi. Ruota lento da un lato all'altro senza forzare.",
+            "est_min": 5,
+            "yt_id": "R8k8bxQL5dU",
+            "yt_for": "90/90 Hip Switch (Rotazione Anche)"
+        },
+        "couch_stretch": {
+            "name": "Couch Stretch (Flessori Anca e Quadricipite)",
+            "load": "Tappetino + panca o parete",
+            "cues": "Ginocchio dietro su cuscino, piede su panca. Bacino avanti dolce (max 4/10).",
+            "est_min": 5,
+            "yt_id": "TIJu5aWPke0",
+            "yt_for": "Couch Stretch (Flessori Anca e Quadricipite)"
+        },
+        "knee_to_wall_ankle": {
+            "name": "Knee-to-Wall (Mobilita Caviglia)",
+            "load": "Parete libera (corpo libero)",
+            "cues": "Punta a 8-10 cm dal muro. Porta il ginocchio alla parete col tallone giu.",
+            "est_min": 2,
+            "yt_id": "YCKhLjR6ZPw",
+            "yt_for": "Knee-to-Wall (Mobilita Caviglia)"
+        },
+        "glute_bridge": {
+            "name": "Ponte Glutei Bilaterale (Glute Bridge)",
+            "load": "Tappetino (corpo libero)",
+            "cues": "Supino, ginocchia piegate. Spingi dai talloni, tieni 2 s in alto e scendi.",
+            "est_min": 4,
+            "yt_id": "kfnLITJViXc",
+            "yt_for": "Ponte Glutei Bilaterale (Glute Bridge)"
+        },
+        "band_pull_apart": {
+            "name": "Band Pull-Apart Libero",
+            "load": "Loop band leggera tra le mani",
+            "cues": "Seduto, braccia tese avanti. Apri fino allo sterno chiudendo le scapole.",
+            "est_min": 4,
+            "yt_id": "rIGehFvk8AE",
+            "yt_for": "Band Pull-Apart Libero"
+        },
+        "push_up": {
+            "name": "Push-Up su Panca o Pavimento",
+            "load": "Bordo panca o tappetino",
+            "cues": "Mani poco oltre le spalle, core attivo. Scendi coi gomiti a 45 gradi e spingi.",
+            "est_min": 5,
+            "yt_id": "c-lBErfxszs",
+            "yt_for": "Push-Up su Panca o Pavimento"
+        },
+        "ez_bicep_curl": {
+            "name": "Curl con Bilanciere EZ",
+            "load": "Bilanciere EZ 16-22 kg",
+            "cues": "Gomiti fermi ai fianchi. Piega alle spalle e scendi 2 s senza oscillare.",
+            "est_min": 5,
+            "yt_id": "PBHUZ8WpJOA",
+            "yt_for": "Curl con Bilanciere EZ"
+        }
+    }
+}

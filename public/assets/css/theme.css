@@ -32,6 +32,15 @@
     --mob-bg: #281d33;
     --mob-text: #ede9fe;
     --mob-border: #9c7ab8;
+    --ripiego-hip-bg: #152b2e;
+    --ripiego-hip-text: #cffafe;
+    --ripiego-hip-border: #4ea8b8;
+    --ripiego-legs-bg: #242138;
+    --ripiego-legs-text: #e0e7ff;
+    --ripiego-legs-border: #7c83d6;
+    --ripiego-upper-bg: #292914;
+    --ripiego-upper-text: #ecfccb;
+    --ripiego-upper-border: #84a94c;
     --radius: 2px;
     --container-max: 980px;
     --btn-transition: background-color 0.18s linear, border-color 0.18s linear, color 0.18s linear;

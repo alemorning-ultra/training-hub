@@ -94,7 +94,15 @@
                         "yt_id": "lG3MsPmEQQk",
                         "yt_for": "",
                         "row_group": "",
-                        "yt_start": 0
+                        "yt_start": 0,
+                        "exercise_id": "",
+                        "sets": 0,
+                        "reps": "",
+                        "rest_sec": 0,
+                        "est_min": 0,
+                        "prefix": "",
+                        "side_pause": "",
+                        "notes": ""
                     }
                 ]
             }

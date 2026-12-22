@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-22T07:48:10",
-    "file_count": 49,
+    "updated_at": "2026-12-22T08:11:44",
+    "file_count": 51,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -11,6 +11,7 @@
         "docs/architecture-and-rules.md",
         "docs/templates/ai-rules-template.md",
         "docs/templates/athletes-index-template.json",
+        "docs/templates/exercise-catalog-template.json",
         "docs/templates/plan-template.json",
         "docs/templates/profile-template.json",
         "docs/templates/project-config-template.json",
@@ -41,6 +42,7 @@
         "public/data/athletes/alemorning/races-history.json",
         "public/data/athletes/alemorning/workouts-history.json",
         "public/data/athletes/index.json",
+        "public/data/exercise-catalog.json",
         "public/data/project-config.json",
         "public/data/race-strategy-dictionary.v1.json",
         "public/index.html",
@@ -87,6 +89,11 @@
         },
         {
             "path": "docs/templates/athletes-index-template.json",
+            "bundled_in_dev": true,
+            "role": "Template canonici JSON e direttive AI"
+        },
+        {
+            "path": "docs/templates/exercise-catalog-template.json",
             "bundled_in_dev": true,
             "role": "Template canonici JSON e direttive AI"
         },
@@ -239,6 +246,11 @@
             "path": "public/data/athletes/index.json",
             "bundled_in_dev": true,
             "role": "File sorgente del repository"
+        },
+        {
+            "path": "public/data/exercise-catalog.json",
+            "bundled_in_dev": true,
+            "role": "Catalogo astratto riusabile esercizi forza, core e mobilita"
         },
         {
             "path": "public/data/project-config.json",

@@ -53,6 +53,9 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
     .badge-upper { background: var(--upper-bg); color: var(--upper-text); border: 1px solid var(--upper-border); }
     .badge-core { background: var(--core-bg); color: var(--core-text); border: 1px solid var(--core-border); }
     .badge-mob { background: var(--mob-bg); color: var(--mob-text); border: 1px solid var(--mob-border); }
+    .badge-ripiego-hip { background: var(--ripiego-hip-bg); color: var(--ripiego-hip-text); border: 1px solid var(--ripiego-hip-border); }
+    .badge-ripiego-legs { background: var(--ripiego-legs-bg); color: var(--ripiego-legs-text); border: 1px solid var(--ripiego-legs-border); }
+    .badge-ripiego-upper { background: var(--ripiego-upper-bg); color: var(--ripiego-upper-text); border: 1px solid var(--ripiego-upper-border); }
     .week-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; line-height: 1.45; }
     .week-header .fit-week-btn { justify-self: end; white-space: nowrap; }
     .mobile-jump-bar { display: flex; flex-wrap: nowrap; gap: 6px; padding: 10px 0; margin-bottom: 12px; border-bottom: 1px solid var(--border); overflow-x: auto; }
