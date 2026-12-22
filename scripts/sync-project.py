@@ -121,17 +121,17 @@ def BuildUiJs(cfg):
         if (window.__th_hover_bound) return;
         window.__th_hover_bound = true;
         const sel = window.TRAINING_HUB_UI.button_selector;
-        let activeEl = null;
+        let active_el = null;
         document.addEventListener("pointermove", function (e) {
             if (e.pointerType !== "mouse") return;
             const hit = e.target.closest(sel);
-            if (hit === activeEl) return;
-            if (activeEl) activeEl.classList.remove("btn-hover-on");
-            activeEl = (hit && !hit.disabled) ? hit : null;
-            if (activeEl) activeEl.classList.add("btn-hover-on");
+            if (hit === active_el) return;
+            if (active_el) active_el.classList.remove("btn-hover-on");
+            active_el = (hit && !hit.disabled) ? hit : null;
+            if (active_el) active_el.classList.add("btn-hover-on");
         }, true);
         document.addEventListener("mouseleave", function () {
-            if (activeEl) { activeEl.classList.remove("btn-hover-on"); activeEl = null; }
+            if (active_el) { active_el.classList.remove("btn-hover-on"); active_el = null; }
         });
     },
     StripDistanceSubtitle: function (raw_sub) {
