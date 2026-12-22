@@ -1,0 +1,25 @@
+{
+    "schema_version": "",
+    "athlete_id": "",
+    "total_days": 0,
+    "days": [
+        {
+            "date": "",
+            "sleep_hours": 0.0,
+            "deep_min": 0,
+            "light_min": 0,
+            "rem_min": 0,
+            "awake_min": 0,
+            "sleep_score": 0,
+            "sleep_stress": 0.0,
+            "respiration_avg": 0.0,
+            "hrv_ms": 0.0,
+            "hrv_low_ms": 0.0,
+            "hrv_high_ms": 0.0,
+            "hrv_status": "",
+            "spo2_pct": null,
+            "resting_hr_bpm": 0,
+            "fitness_age": 0.0
+        }
+    ]
+}

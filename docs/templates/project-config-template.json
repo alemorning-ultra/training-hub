@@ -177,7 +177,8 @@
             "trip_personal": "",
             "trip_team": "",
             "garmin": "",
-            "races": ""
+            "races": "",
+            "wellness": ""
         },
         "labels": {
             "test_by_prefix": "",
@@ -193,7 +194,10 @@
             "page_prefix": "",
             "from_prefix": "",
             "due_prefix": "",
-            "local_checked_pending_db": ""
+            "local_checked_pending_db": "",
+            "wellness_sync_title": "",
+            "wellness_until_prefix": "",
+            "wellness_last_prefix": ""
         }
     },
     "completeness_rules": {

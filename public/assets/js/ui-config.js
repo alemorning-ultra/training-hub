@@ -323,7 +323,8 @@ window.TRAINING_HUB_UI = {
             "trip_personal": "Viaggio (Personale)",
             "trip_team": "Viaggio (Squadra)",
             "garmin": "Garmin CSV",
-            "races": "Archivio Gare"
+            "races": "Archivio Gare",
+            "wellness": "Wellness Garmin"
         },
         "labels": {
             "test_by_prefix": "Test entro ",
@@ -339,7 +340,10 @@ window.TRAINING_HUB_UI = {
             "page_prefix": "Pag. ",
             "from_prefix": "Dal ",
             "due_prefix": " • Entro ",
-            "local_checked_pending_db": "Spuntato in locale • Da confermare nel DB"
+            "local_checked_pending_db": "Spuntato in locale • Da confermare nel DB",
+            "wellness_sync_title": "Allineare storico sonno, HRV e RHR da export DI_CONNECT",
+            "wellness_until_prefix": "Attivita fino al ",
+            "wellness_last_prefix": " • Ultimo import "
         }
     },
     "completeness_rules": {
@@ -458,6 +462,10 @@ window.TRAINING_HUB_UI = {
         {
             "pattern": "public/data/exercise-catalog.json",
             "role": "Catalogo astratto riusabile esercizi forza, core e mobilita"
+        },
+        {
+            "pattern": "public/data/athletes/*/wellness-history.json",
+            "role": "Storico giornaliero sonno, HRV, SpO2, FC a riposo ed eta fitness zero-PII"
         }
     ],
     "race_form_info_help": "Scegli il fondo fisico reale, non il dislivello: gare su asfalto con tornanti o salite importanti (es. 800 m D+) restano su Strada / asfalto, perche i metri D+ vengono gia pesati nei km equivalenti. Usa i livelli trail/sky solo per sterrato, singletrack o pietraia; lascia vuoti i piazzamenti non previsti e usa il crono GPS reale.",

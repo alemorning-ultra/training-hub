@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-22T08:17:18",
-    "file_count": 51,
+    "updated_at": "2026-12-22T09:40:17",
+    "file_count": 54,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -18,6 +18,7 @@
         "docs/templates/race-strategy-dictionary-template.json",
         "docs/templates/races-history-template.json",
         "docs/templates/trip-template.json",
+        "docs/templates/wellness-history-template.json",
         "docs/templates/workouts-history-template.json",
         "public/assets/css/dashboard.css",
         "public/assets/css/theme.css",
@@ -40,6 +41,7 @@
         "public/data/athletes/alemorning/2027/sardinia-marathon.json",
         "public/data/athletes/alemorning/profile.json",
         "public/data/athletes/alemorning/races-history.json",
+        "public/data/athletes/alemorning/wellness-history.json",
         "public/data/athletes/alemorning/workouts-history.json",
         "public/data/athletes/index.json",
         "public/data/exercise-catalog.json",
@@ -51,6 +53,7 @@
         "scripts/annual-review.py",
         "scripts/hooks/pre-commit",
         "scripts/import-garmin-activities.py",
+        "scripts/import-garmin-wellness.py",
         "scripts/inject-cache-bust.py",
         "scripts/pack-dev-context.py",
         "scripts/sync-project.py",
@@ -124,6 +127,11 @@
         },
         {
             "path": "docs/templates/trip-template.json",
+            "bundled_in_dev": true,
+            "role": "Template canonici JSON e direttive AI"
+        },
+        {
+            "path": "docs/templates/wellness-history-template.json",
             "bundled_in_dev": true,
             "role": "Template canonici JSON e direttive AI"
         },
@@ -238,6 +246,11 @@
             "role": "Storico gare completo, metriche sforzo e dataset ML"
         },
         {
+            "path": "public/data/athletes/alemorning/wellness-history.json",
+            "bundled_in_dev": false,
+            "role": "Storico giornaliero sonno, HRV, SpO2, FC a riposo ed eta fitness zero-PII"
+        },
+        {
             "path": "public/data/athletes/alemorning/workouts-history.json",
             "bundled_in_dev": false,
             "role": "File sorgente del repository"
@@ -289,6 +302,11 @@
         },
         {
             "path": "scripts/import-garmin-activities.py",
+            "bundled_in_dev": true,
+            "role": "Script Python di validazione, sincronizzazione e packaging"
+        },
+        {
+            "path": "scripts/import-garmin-wellness.py",
             "bundled_in_dev": true,
             "role": "Script Python di validazione, sincronizzazione e packaging"
         },

@@ -645,6 +645,7 @@ def sync_templates_from_data(check_only=False):
         "profile-template.json": [],
         "races-history-template.json": [],
         "workouts-history-template.json": [],
+        "wellness-history-template.json": [],
         "trip-template.json": [],
         "plan-template.json": [],
         "athletes-index-template.json": [os.path.join("public", "data", "athletes", "index.json")],
@@ -671,6 +672,8 @@ def sync_templates_from_data(check_only=False):
                     mapping["races-history-template.json"].append(fp)
                 elif name == "workouts-history.json":
                     mapping["workouts-history-template.json"].append(fp)
+                elif name == "wellness-history.json":
+                    mapping["wellness-history-template.json"].append(fp)
                 elif name.endswith("-trip.json"):
                     mapping["trip-template.json"].append(fp)
                 else:

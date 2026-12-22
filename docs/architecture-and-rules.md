@@ -57,6 +57,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |       |-- profile-template.json               # Stampo JSON per nuovi atleti (con race_fuel_inventory)
     |       |-- races-history-template.json         # Stampo JSON storico gare & dataset ML zero-PII
     |       |-- workouts-history-template.json      # Stampo JSON storico allenamenti Garmin zero-PII
+    |       |-- wellness-history-template.json      # Stampo JSON storico sonno, HRV e FC a riposo zero-PII
     |       |-- trip-template.json                  # Stampo JSON guida trasferta pubblica condivisibile
     |-- public/
 
@@ -95,6 +96,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 
     |   |-- annual-review.py                        # Report annuale incrociato gare + allenamenti in reports/annual/
     |   |-- import-garmin-activities.py             # Importazione idempotente zero-PII CSV Garmin Connect e dominio gara
+    |   |-- import-garmin-wellness.py               # Importazione idempotente zero-PII sonno, HRV, FC a riposo ed eta fitness da DI_CONNECT
     |   |-- inject-cache-bust.py                    # Iniezione hash commit nei tag CSS/JS in CI (senza regex)
     |   |-- pack-dev-context.py                     # Generatore idempotente manifest, training-hub-dev-context.txt e coach-bootstrap.json
     |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=

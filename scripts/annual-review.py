@@ -17,6 +17,11 @@ def main():
     ath_dir = Path("public/data/athletes") / athlete_id
     races = json.loads((ath_dir / "races-history.json").read_text(encoding="utf-8-sig"))["races"]
     ws = json.loads((ath_dir / "workouts-history.json").read_text(encoding="utf-8-sig"))["workouts"]
+    wp = ath_dir / "wellness-history.json"
+    well = json.loads(wp.read_text(encoding="utf-8-sig")).get("days", []) if wp.is_file() else []
+    def w_avg(rows, key):
+        vals = [x[key] for x in rows if isinstance(x.get(key), (int, float))]
+        return f"{mean(vals):.1f}" if vals else "N/D"
 
     disp = [r for r in races if r.get("finish_status") != "dns"]
     yr_races = [r for r in disp if r["date"].startswith(year + "-")]
@@ -63,8 +68,10 @@ def main():
     ]
     for m in sorted(months):
         v = months[m]
+        mw = [x for x in well if x["date"].startswith(m + "-")]
         lines.append(
             f"  {m}: km={v['km']:5.1f} | D+={v['dp']:5d}m | forza={round(v['str_m']):4d}m ({v['str_n']:2d}) | cross={round(v['crs_m']):4d}m | rehab={round(v['reh_m']):4d}m"
+            f" | sonno={w_avg(mw, 'sleep_hours')}h | HRV={w_avg(mw, 'hrv_ms')}ms | RHR={w_avg(mw, 'resting_hr_bpm')}"
         )
 
     lines.extend(["", "2. TRIGGER PRE_RACE (ANCORATI ALLA GARA PRECEDENTE)"])
@@ -101,6 +108,9 @@ def main():
             f"  Esordio {r['date']} {r['race_name']} ({', '.join(new_zs)}) <- Trigger {trig['date']} {trig['race_name']} "
             f"| 14g pre: veloce={fast_km:.1f}km, ripido={steep_km:.1f}km, GCT={gct_s}, eff={eff_s} "
             f"| 5g post: corsa={post_km:.1f}km, forza={post_str:.0f}m, rehab={post_reh:.0f}m"
+            f" | bio pre/post: sonno={w_avg([x for x in well if pre_s <= x['date'] <= trig['date']], 'sleep_hours')}h/{w_avg([x for x in well if trig['date'] < x['date'] <= post_e], 'sleep_hours')}h"
+            f", HRV={w_avg([x for x in well if pre_s <= x['date'] <= trig['date']], 'hrv_ms')}/{w_avg([x for x in well if trig['date'] < x['date'] <= post_e], 'hrv_ms')}ms"
+            f", RHR={w_avg([x for x in well if pre_s <= x['date'] <= trig['date']], 'resting_hr_bpm')}/{w_avg([x for x in well if trig['date'] < x['date'] <= post_e], 'resting_hr_bpm')}"
         )
     if not found:
         lines.append("  Nessun nuovo esordio muscolo-scheletrico pre_race nell'anno.")
