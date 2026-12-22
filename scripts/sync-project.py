@@ -7,7 +7,7 @@ import sys
 
 CFG_PATH = os.path.join("public", "data", "project-config.json")
 UI_JS_PATH = os.path.join("public", "assets", "js", "ui-config.js")
-HTML_PATHS = [os.path.join("public", "index.html"), os.path.join("public", "plan.html"), os.path.join("public", "trip.html")]
+HTML_PATHS = [os.path.join("public", "index.html"), os.path.join("public", "plan.html"), os.path.join("public", "trip.html"), os.path.join("public", "report.html")]
 
 def validate_all_json():
     for cur, dirs, files in os.walk("public"):
@@ -38,6 +38,7 @@ def build_ui_js(cfg):
         "repo_tree_roles",
         "race_form_info_help",
         "exercise_catalog_path",
+        "recovery_model",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = r"""window.TrainingHubUI = {

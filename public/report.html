@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Atleta — Training Hub</title>
+    <link rel="stylesheet" href="assets/css/theme.css?v=20261221g">
+    <link rel="stylesheet" href="assets/css/training-plan.css?v=20261221g">
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=20261221g">
+</head>
+<body>
+<div class="container" id="report-root">
+    <div class="no-print plan-top-actions">
+        <a class="plan-nav-btn plan-nav-home" href="index.html">&larr; Dashboard</a>
+        <select id="report-year-select" class="plan-nav-btn" aria-label="Finestra temporale"></select>
+        <button type="button" class="plan-pdf-btn" onclick="window.print()">Esporta PDF</button>
+    </div>
+    <div class="header"><h1 id="report-title">Report Atleta</h1><p class="sub" id="report-subtitle"></p></div>
+    <div id="report-body"></div>
+</div>
+<div class="no-print floating-bottom-bar"><a href="#" class="back-to-top-btn">Inizio &uarr;</a></div>
+<script src="assets/js/ui-config.js?v=20261221g"></script>
+<script src="assets/js/athlete-report.js?v=20261221g"></script>
+</body>
+</html>

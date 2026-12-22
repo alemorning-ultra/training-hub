@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-22T09:40:17",
-    "file_count": 54,
+    "updated_at": "2026-12-22T10:54:53",
+    "file_count": 56,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -29,6 +29,7 @@
         "public/assets/img/sardinia-marathon-2027/emblem.svg",
         "public/assets/js/app.js",
         "public/assets/js/athlete-reminders.js",
+        "public/assets/js/athlete-report.js",
         "public/assets/js/context-exporter.js",
         "public/assets/js/dashboard-loader.js",
         "public/assets/js/fit-workout-encoder.js",
@@ -49,6 +50,7 @@
         "public/data/race-strategy-dictionary.v1.json",
         "public/index.html",
         "public/plan.html",
+        "public/report.html",
         "public/trip.html",
         "scripts/annual-review.py",
         "scripts/hooks/pre-commit",
@@ -186,6 +188,11 @@
             "role": "Moduli runtime JavaScript frontend"
         },
         {
+            "path": "public/assets/js/athlete-report.js",
+            "bundled_in_dev": true,
+            "role": "Moduli runtime JavaScript frontend"
+        },
+        {
             "path": "public/assets/js/context-exporter.js",
             "bundled_in_dev": true,
             "role": "Moduli runtime JavaScript frontend"
@@ -282,6 +289,11 @@
         },
         {
             "path": "public/plan.html",
+            "bundled_in_dev": true,
+            "role": "Pagine web statiche (dashboard, piano, trasferta)"
+        },
+        {
+            "path": "public/report.html",
             "bundled_in_dev": true,
             "role": "Pagine web statiche (dashboard, piano, trasferta)"
         },

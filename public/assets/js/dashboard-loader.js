@@ -947,7 +947,9 @@ function RenderSportYearSummary(selected_year) {
     const rep_btn = document.getElementById("open-athlete-report-btn");
     if (rep_btn) {
         const aid = (current_profile_data && current_profile_data.athlete_id) || "";
-        rep_btn.href = "report.html?athlete=" + encodeURIComponent(aid) + "&year=" + encodeURIComponent(String(selected_year || "all"));
+        const yr_val = String(selected_year || "all");
+        rep_btn.href = "report.html?athlete=" + encodeURIComponent(aid) + "&year=" + encodeURIComponent(yr_val);
+        rep_btn.textContent = "Report Atleta (" + (yr_val === "all" ? "Tutte" : yr_val) + ")";
     }
     const bar = document.getElementById("sport-year-kpi-bar");
     if (!bar) return;
