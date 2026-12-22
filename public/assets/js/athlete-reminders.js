@@ -72,15 +72,20 @@ async function CollectAthleteReminders(athlete_id, profile_data, races_payload) 
             });
         }
     }
-    if (max_active_log) {
-        const wh = await FetchOptionalJson("data/athletes/" + encodeURIComponent(athlete_id) + "/workouts-history.json");
-        let last_wh = "";
-        ((wh && Array.isArray(wh.workouts)) ? wh.workouts : []).forEach(function (w) { if (w && w.date && w.date > last_wh) last_wh = w.date; });
-        if (!last_wh || max_active_log > last_wh) items.push({ category: cats.garmin || "", title: lbl.garmin_sync_title, meta: lbl.garmin_until_prefix + fmtDate(max_active_log) + (last_wh ? (lbl.garmin_last_prefix + fmtDate(last_wh)) : ''), sort_date: today_iso || "9999-12-31" });
-        const wl = await FetchOptionalJson("data/athletes/" + encodeURIComponent(athlete_id) + "/wellness-history.json");
-        let last_wl = "";
-        ((wl && Array.isArray(wl.days)) ? wl.days : []).forEach(function (d) { if (d && d.date && (d.sleep_hours !== null || d.hrv_ms !== null) && d.date > last_wl) last_wl = d.date; });
-        if (!last_wl || max_active_log > last_wl) items.push({ category: cats.wellness || "", title: lbl.wellness_sync_title, meta: lbl.wellness_until_prefix + fmtDate(max_active_log) + (last_wl ? (lbl.wellness_last_prefix + fmtDate(last_wl)) : ''), sort_date: today_iso || "9999-12-31" });
+    const daysSince = function (iso) { return (iso && today_iso) ? Math.floor((Date.parse(today_iso) - Date.parse(iso)) / 86400000) : 9999; };
+    const wh = await FetchOptionalJson("data/athletes/" + encodeURIComponent(athlete_id) + "/workouts-history.json");
+    let last_wh = "";
+    ((wh && Array.isArray(wh.workouts)) ? wh.workouts : []).forEach(function (w) { if (w && w.date && w.date > last_wh) last_wh = w.date; });
+    if (daysSince(last_wh) >= (Number(cfg.workouts_sync_max_age_days) || 14)) {
+        const ref_w = last_wh ? fmtDate(last_wh) : "inizio";
+        items.push({ category: cats.garmin || "", title: lbl.garmin_sync_title, meta: (last_wh ? lbl.garmin_last_prefix + ref_w : "") + lbl.garmin_howto_prefix + ref_w + lbl.garmin_howto_suffix, sort_date: today_iso || "9999-12-31" });
+    }
+    const wl = await FetchOptionalJson("data/athletes/" + encodeURIComponent(athlete_id) + "/wellness-history.json");
+    let last_wl = "";
+    ((wl && Array.isArray(wl.days)) ? wl.days : []).forEach(function (d) { if (d && d.date && (d.sleep_hours !== null || d.hrv_ms !== null) && d.date > last_wl) last_wl = d.date; });
+    if (daysSince(last_wl) >= (Number(cfg.wellness_sync_max_age_days) || 45)) {
+        const ref_l = last_wl ? fmtDate(last_wl) : "inizio";
+        items.push({ category: cats.wellness || "", title: lbl.wellness_sync_title, meta: (last_wl ? lbl.wellness_last_prefix + ref_l : "") + lbl.wellness_howto_prefix + ref_l + lbl.wellness_howto_suffix, sort_date: today_iso || "9999-12-31" });
     }
     ((races_payload && races_payload.races) || []).filter(function (r) { return r && Boolean(r.incomplete_core_data); }).forEach(function (r) {
         items.push({ category: cats.races || "", title: lbl.missing_core_prefix + (r.race_name || ""), meta: fmtDate(r.date) + ((r.missing_fields || []).length ? (" • " + r.missing_fields.join(", ")) : ""), sort_date: r.date || "9999-12-31" });

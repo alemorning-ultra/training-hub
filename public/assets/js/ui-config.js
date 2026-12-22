@@ -330,9 +330,9 @@ window.TRAINING_HUB_UI = {
             "test_by_prefix": "Test entro ",
             "to_buy": "Da acquistare",
             "race_prefix": "Gara ",
-            "garmin_sync_title": "Allineare storico allenamenti dal CSV Garmin Connect",
+            "garmin_sync_title": "Esportare CSV attivita da Garmin Connect",
             "garmin_until_prefix": "Attivita fino al ",
-            "garmin_last_prefix": " • Ultimo import ",
+            "garmin_last_prefix": "Ultimo import: ",
             "missing_core_prefix": "Dati principali mancanti: ",
             "close": "Chiudi",
             "prev": "← Prec",
@@ -341,10 +341,16 @@ window.TRAINING_HUB_UI = {
             "from_prefix": "Dal ",
             "due_prefix": " • Entro ",
             "local_checked_pending_db": "Spuntato in locale • Da confermare nel DB",
-            "wellness_sync_title": "Allineare storico sonno, HRV e RHR da export DI_CONNECT",
+            "wellness_sync_title": "Richiedere export DI_CONNECT Garmin per sonno, HRV e RHR",
             "wellness_until_prefix": "Attivita fino al ",
-            "wellness_last_prefix": " • Ultimo import "
-        }
+            "wellness_last_prefix": "Ultimo import: ",
+            "garmin_howto_prefix": " • Apri https://connect.garmin.com/modern/activities -> scorri fino a prima del ",
+            "garmin_howto_suffix": " -> Esporta CSV -> lancia: py scripts/import-garmin-activities.py <file.csv> <athlete_id>",
+            "wellness_howto_prefix": " • Apri https://www.garmin.com/account/datamanagement/exportdata/ -> Export Your Data -> Request Data Export -> tieni solo DI_CONNECT/DI-Connect-Wellness e DI_CONNECT/DI-Connect-Aggregator (da ",
+            "wellness_howto_suffix": ") -> lancia: py scripts/import-garmin-wellness.py <percorso_DI_CONNECT> <athlete_id>"
+        },
+        "workouts_sync_max_age_days": 14,
+        "wellness_sync_max_age_days": 45
     },
     "completeness_rules": {
         "exempt_efforts": [

@@ -197,8 +197,14 @@
             "local_checked_pending_db": "",
             "wellness_sync_title": "",
             "wellness_until_prefix": "",
-            "wellness_last_prefix": ""
-        }
+            "wellness_last_prefix": "",
+            "garmin_howto_prefix": "",
+            "garmin_howto_suffix": "",
+            "wellness_howto_prefix": "",
+            "wellness_howto_suffix": ""
+        },
+        "workouts_sync_max_age_days": 0,
+        "wellness_sync_max_age_days": 0
     },
     "completeness_rules": {
         "exempt_efforts": [
