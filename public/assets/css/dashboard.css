@@ -133,8 +133,9 @@ footer {
     .plan-card:has(.badge-archive) { opacity: 0.86; }
     .history-toolbar { position: relative; flex-direction: row; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
     .history-actions { position: absolute; right: 0; bottom: 10px; }
+    .history-actions-left { left: 0; right: auto; }
     .history-actions > button { white-space: nowrap; }
-    .history-toolbar .history-actions > button { min-width: 210px; text-align: center; }
+    .history-toolbar .history-actions > button, .history-toolbar .history-actions > a { min-width: 210px; text-align: center; }
     .history-toolbar .section-title { margin: 0; padding: 0; border-bottom: none; }
     #races-kpi-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }
     #races-kpi-bar .stat-pill:nth-child(5) { grid-column: 1 / -1; }
@@ -153,7 +154,7 @@ footer {
     .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .plan-card .btn { width: 100%; text-align: center; }
     .history-actions { display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%; }
-    .history-actions > button { width: 100%; text-align: center; }
+    .history-actions > button, .history-actions > a { width: 100%; text-align: center; }
     #races-kpi-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }
     #races-kpi-bar .stat-pill:last-child { grid-column: 1 / -1; }
     #sport-year-kpi-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 16px; }

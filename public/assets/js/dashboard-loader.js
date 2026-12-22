@@ -944,6 +944,11 @@ function FormatDurationHoursMin(total_sec) {
 }
 
 function RenderSportYearSummary(selected_year) {
+    const rep_btn = document.getElementById("open-athlete-report-btn");
+    if (rep_btn) {
+        const aid = (current_profile_data && current_profile_data.athlete_id) || "";
+        rep_btn.href = "report.html?athlete=" + encodeURIComponent(aid) + "&year=" + encodeURIComponent(String(selected_year || "all"));
+    }
     const bar = document.getElementById("sport-year-kpi-bar");
     if (!bar) return;
     const yr = String(selected_year || "all");
