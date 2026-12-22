@@ -96,7 +96,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 
     |   |-- annual-review.py                        # Report annuale incrociato gare + allenamenti in reports/annual/
     |   |-- import-garmin-activities.py             # Importazione idempotente zero-PII CSV Garmin Connect e dominio gara
-    |   |-- import-garmin-wellness.py               # Importazione idempotente zero-PII sonno, HRV, FC a riposo ed eta fitness da DI_CONNECT
+    |   |-- import-garmin-wellness.py               # Importazione idempotente zero-PII sonno, HRV (con fallback .fit GMN 370 da DI-Connect-Uploaded-Files), FC a riposo ed eta fitness da DI_CONNECT
     |   |-- inject-cache-bust.py                    # Iniezione hash commit nei tag CSS/JS in CI (senza regex)
     |   |-- pack-dev-context.py                     # Generatore idempotente manifest, training-hub-dev-context.txt e coach-bootstrap.json
     |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=

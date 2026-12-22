@@ -1,5 +1,46 @@
-import json, sys
+import json, struct, sys, zipfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+def load_fit_hrv(base, slot):
+    up_dir = base / "DI-Connect-Uploaded-Files"
+    if not up_dir.is_dir(): return
+    ep, st_map = datetime(1989, 12, 31, tzinfo=timezone.utc), {1: "NONE", 2: "POOR", 3: "BALANCED", 4: "LOW", 5: "UNBALANCED"}
+    for zp in sorted(up_dir.rglob("*.zip")):
+        with zipfile.ZipFile(zp) as zf:
+            for info in zf.infolist():
+                if not info.filename.lower().endswith(".fit") or info.file_size > 25000: continue
+                raw = zf.read(info.filename)
+                if len(raw) < 16 or raw[8:12] != b".FIT": continue
+                pos, end, defs = raw[0], len(raw) - 2, {}
+                while pos < end:
+                    rh = raw[pos]
+                    if rh & 0x40:
+                        lm, arch, nf = rh & 0x0F, raw[pos + 2], raw[pos + 5]
+                        gmn = struct.unpack("<H" if arch == 0 else ">H", raw[pos + 3:pos + 5])[0]
+                        pos += 6
+                        flds = [(raw[pos + i * 3], raw[pos + i * 3 + 1]) for i in range(nf)]
+                        pos += nf * 3 + (1 + raw[pos + nf * 3] * 3 if (rh & 0x20) and pos + nf * 3 < end else 0)
+                        defs[lm] = (gmn, "<" if arch == 0 else ">", flds)
+                    else:
+                        lm = ((rh >> 5) & 3) if (rh & 0x80) else (rh & 0x0F)
+                        pos += 1
+                        if lm not in defs: break
+                        gmn, bo, flds = defs[lm]
+                        sz = sum(f[1] for f in flds)
+                        if gmn == 370 and pos + sz <= end:
+                            vals, off = {}, pos
+                            for fn, fs in flds:
+                                ch = raw[off:off + fs]; off += fs
+                                vals[fn] = struct.unpack(bo + "I", ch)[0] if fs == 4 else (struct.unpack(bo + "H", ch)[0] if fs == 2 else ch[0])
+                            ts = vals.get(253)
+                            if ts and ts != 0xFFFFFFFF:
+                                rec = slot((ep + timedelta(seconds=ts)).date().isoformat())
+                                if rec["hrv_ms"] is None and vals.get(1) not in (None, 0xFFFF): rec["hrv_ms"] = round(vals[1] / 128.0, 1)
+                                if rec["hrv_low_ms"] is None and vals.get(4) not in (None, 0xFFFF): rec["hrv_low_ms"] = round(vals[4] / 128.0, 1)
+                                if rec["hrv_high_ms"] is None and vals.get(5) not in (None, 0xFFFF): rec["hrv_high_ms"] = round(vals[5] / 128.0, 1)
+                                if not rec["hrv_status"] and vals.get(6) in st_map: rec["hrv_status"] = st_map[vals[6]]
+                        pos += sz
 
 def main():
     if len(sys.argv) < 2:
@@ -59,6 +100,7 @@ def main():
                 rec = slot(dt)
                 if fa is not None: rec["fitness_age"] = round(float(fa), 1)
                 if rec["resting_hr_bpm"] is None and isinstance(row.get("rhr"), (int, float)): rec["resting_hr_bpm"] = round(float(row["rhr"]))
+    load_fit_hrv(base, slot)
     days = [by_date[k] for k in sorted(by_date)]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
