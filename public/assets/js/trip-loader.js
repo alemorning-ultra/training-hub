@@ -224,7 +224,7 @@ function ComputeMinTransfers(parts, group_net) {
     return out;
 }
 function OpenTripEntityModal(title, items, fx, b_labels, slots, parts, club_lbl, page_num) {
-    const PAGE_SIZE = 10;
+    const PAGE_SIZE = window.TrainingHubUI ? window.TrainingHubUI.GetPageSize(10, 20) : 10;
     let dlg = document.getElementById("trip-entity-modal");
     if (!dlg) {
         dlg = Mk("dialog", "app-modal");
@@ -275,20 +275,7 @@ function OpenTripEntityModal(title, items, fx, b_labels, slots, parts, club_lbl,
         tot_row.appendChild(Mk("div", "trip-entity-amt", FmtItNum(tot) + " EUR"));
         list_el.appendChild(tot_row);
         body.appendChild(list_el);
-        if (total_pages > 1) {
-            const pager = Mk("div", "races-pagination");
-            const mkBtn = function (txt, target_p, disabled) {
-                const b = Mk("button", "btn-secondary", txt);
-                b.type = "button";
-                b.disabled = disabled;
-                b.onclick = function () { OpenTripEntityModal(title, items, fx, b_labels, slots, parts, club_lbl, target_p); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(body); };
-                return b;
-            };
-            pager.appendChild(mkBtn("← Prec", cur_page - 1, cur_page <= 1));
-            pager.appendChild(Mk("span", "races-page-info", "Pag. " + cur_page + " / " + total_pages));
-            pager.appendChild(mkBtn("Succ →", cur_page + 1, cur_page >= total_pages));
-            body.appendChild(pager);
-        }
+        if (total_pages > 1 && window.TrainingHubUI) body.appendChild(window.TrainingHubUI.BuildPaginationBar({ current_page: cur_page, total_pages: total_pages, total_items: items.length, scroll_anchor: body, on_page_change: function (p) { OpenTripEntityModal(title, items, fx, b_labels, slots, parts, club_lbl, p); } }));
     }
     if (!dlg.open) dlg.showModal();
 }

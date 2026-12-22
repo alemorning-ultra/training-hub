@@ -102,7 +102,7 @@ function BuildEl(tag, cls, txt) {
 }
 
 function OpenRemindersModal(page_num) {
-    const cfg = GetReminderConfig(), lbl = cfg.labels || {}, page_size = Number(cfg.page_size) || 10;
+    const cfg = GetReminderConfig(), lbl = cfg.labels || {}, page_size = window.TrainingHubUI ? window.TrainingHubUI.GetPageSize(10, 20) : (Number(cfg.page_size) || 10);
     let dlg = document.getElementById("athlete-reminders-modal");
     if (!dlg) {
         dlg = BuildEl("dialog", "app-modal");
@@ -126,12 +126,7 @@ function OpenRemindersModal(page_num) {
         tr.appendChild(td); tbody.appendChild(tr);
     });
     tbl.appendChild(tbody); body.appendChild(tbl);
-    if (total_pages > 1) {
-        const pager = BuildEl("div", "races-pagination");
-        const mk = function (btn_txt, p, dis) { const b = BuildEl("button", "btn-secondary", btn_txt); b.type = "button"; b.disabled = dis; b.onclick = function () { OpenRemindersModal(p); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(body); }; return b; };
-        pager.append(mk(lbl.prev, cur_page - 1, cur_page <= 1), BuildEl("span", "races-page-info", lbl.page_prefix + cur_page + " / " + total_pages), mk(lbl.next, cur_page + 1, cur_page >= total_pages));
-        body.appendChild(pager);
-    }
+    if (total_pages > 1 && window.TrainingHubUI) body.appendChild(window.TrainingHubUI.BuildPaginationBar({ current_page: cur_page, total_pages: total_pages, total_items: current_athlete_reminders.length, scroll_anchor: body, on_page_change: function (p) { OpenRemindersModal(p); } }));
     if (!dlg.open) dlg.showModal();
 }
 

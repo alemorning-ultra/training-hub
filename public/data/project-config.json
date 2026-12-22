@@ -351,7 +351,9 @@
             "wellness_howto_suffix": ") -> lancia: py scripts/import-garmin-wellness.py <percorso_DI_CONNECT> <athlete_id>"
         },
         "workouts_sync_max_age_days": 14,
-        "wellness_sync_max_age_days": 45
+        "wellness_sync_max_age_days": 45,
+        "page_size_mobile": 10,
+        "page_size_desktop": 20
     },
     "completeness_rules": {
         "exempt_efforts": [
@@ -483,6 +485,8 @@
         "min_stop_days": 4,
         "pre_window_days": 5,
         "bridge_gap_days": 1,
-        "rhr_alert_delta_bpm": 1.5
+        "rhr_alert_delta_bpm": 1.5,
+        "fast_pace_max_sec": 260,
+        "steep_grade_min_m_per_km": 35
     }
 }

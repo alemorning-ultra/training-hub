@@ -204,7 +204,9 @@
             "wellness_howto_suffix": ""
         },
         "workouts_sync_max_age_days": 0,
-        "wellness_sync_max_age_days": 0
+        "wellness_sync_max_age_days": 0,
+        "page_size_mobile": 0,
+        "page_size_desktop": 0
     },
     "completeness_rules": {
         "exempt_efforts": [
@@ -264,6 +266,8 @@
         "min_stop_days": 0,
         "pre_window_days": 0,
         "bridge_gap_days": 0,
-        "rhr_alert_delta_bpm": 0.0
+        "rhr_alert_delta_bpm": 0.0,
+        "fast_pace_max_sec": 0,
+        "steep_grade_min_m_per_km": 0
     }
 }

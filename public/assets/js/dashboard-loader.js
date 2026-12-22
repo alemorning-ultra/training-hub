@@ -239,26 +239,9 @@ function RenderPlansGrid(plans_list, selected_year, preferred_plan_id, page_num)
         grid_container.appendChild(card);
     });
 
-    if (show_all && total_pages > 1) {
-        const lbl = ((window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.reminder_defaults) || {}).labels || {};
-        const pager = document.createElement("div");
-        pager.id = "plans-pagination";
-        pager.className = "races-pagination";
-        pager.innerHTML =
-            '<button type="button" class="btn-secondary"' + (current_page <= 1 ? " disabled" : "") + ' data-page="' + (current_page - 1) + '">' + (lbl.prev || "") + "</button>" +
-            '<span class="races-page-info">' + (lbl.page_prefix || "") + current_page + " / " + total_pages + "</span>" +
-            '<button type="button" class="btn-secondary"' + (current_page >= total_pages ? " disabled" : "") + ' data-page="' + (current_page + 1) + '">' + (lbl.next || "") + "</button>";
-        pager.querySelectorAll("button[data-page]").forEach(function (b) {
-            b.addEventListener("click", function () {
-                if (!b.disabled) {
-                    const next_page = Number(b.getAttribute("data-page"));
-                    RenderPlansGrid(plans_list, selected_year, "__all__", next_page);
-                    const heading = document.querySelector(".plan-select-wrap") && document.querySelector(".plan-select-wrap").previousElementSibling;
-                    if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(heading || plan_select || grid_container);
-                }
-            });
-        });
-        grid_container.insertAdjacentElement("afterend", pager);
+    if (show_all && total_pages > 1 && window.TrainingHubUI) {
+        const hd = document.querySelector(".plan-select-wrap") && document.querySelector(".plan-select-wrap").previousElementSibling;
+        grid_container.insertAdjacentElement("afterend", window.TrainingHubUI.BuildPaginationBar({ id: "plans-pagination", current_page: current_page, total_pages: total_pages, total_items: all_cards.length, item_label: "piani", scroll_anchor: hd || plan_select || grid_container, on_page_change: function (p) { RenderPlansGrid(plans_list, selected_year, "__all__", p); } }));
     }
 }
 
@@ -325,7 +308,7 @@ let current_races_payload = null;
 let active_races_filter = "all";
 let current_races_page = 1;
 let last_races_filter_key = "";
-const RACES_PAGE_SIZE = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.races_page_size) || 20;
+const RACES_PAGE_SIZE = window.TrainingHubUI ? window.TrainingHubUI.GetPageSize(10, 20) : 20;
 
 async function LoadRacesHistory(athlete_id) {
     try {
@@ -429,35 +412,8 @@ window.RenderRacesHistoryTable = function RenderRacesHistoryTable(selected_year)
 
     const wrap = tbody.closest(".table-wrap");
     if (wrap) {
-        let pager = document.getElementById("races-pagination");
-        if (!pager) {
-            pager = document.createElement("div");
-            pager.id = "races-pagination";
-            pager.className = "races-pagination";
-            wrap.appendChild(pager);
-        }
-        if (filtered.length <= RACES_PAGE_SIZE) {
-            pager.style.display = "none";
-            pager.innerHTML = "";
-        } else {
-            pager.style.display = "flex";
-            const dis_first = current_races_page <= 1 ? " disabled" : "";
-            const dis_last = current_races_page >= total_pages ? " disabled" : "";
-            pager.innerHTML =
-                '<button type="button" class="btn-secondary" id="races-first-page" aria-label="Prima pagina"' + dis_first + ">&laquo;</button>" +
-                '<button type="button" class="btn-secondary" id="races-prev-page"' + dis_first + ">&larr; Prec</button>" +
-                "<span class=\"races-page-info\"><span>Pag. " + current_races_page + " / " + total_pages + "</span><span class=\"races-page-total\">(" + filtered.length + " gare)</span></span>" +
-                '<button type="button" class="btn-secondary" id="races-next-page"' + dis_last + ">Succ &rarr;</button>" +
-                '<button type="button" class="btn-secondary" id="races-last-page" aria-label="Ultima pagina"' + dis_last + ">&raquo;</button>";
-            const first_b = document.getElementById("races-first-page");
-            const prev_b = document.getElementById("races-prev-page");
-            const next_b = document.getElementById("races-next-page");
-            const last_b = document.getElementById("races-last-page");
-            if (first_b) first_b.onclick = function () { current_races_page = 1; window.RenderRacesHistoryTable(selected_year); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(wrap); };
-            if (prev_b) prev_b.onclick = function () { current_races_page--; window.RenderRacesHistoryTable(selected_year); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(wrap); };
-            if (next_b) next_b.onclick = function () { current_races_page++; window.RenderRacesHistoryTable(selected_year); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(wrap); };
-            if (last_b) last_b.onclick = function () { current_races_page = total_pages; window.RenderRacesHistoryTable(selected_year); if (window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(wrap); };
-        }
+        const old_pg = document.getElementById("races-pagination"); if (old_pg) old_pg.remove();
+        if (filtered.length > RACES_PAGE_SIZE && window.TrainingHubUI) wrap.appendChild(window.TrainingHubUI.BuildPaginationBar({ id: "races-pagination", current_page: current_races_page, total_pages: total_pages, total_items: filtered.length, item_label: "gare", scroll_anchor: wrap, on_page_change: function (p) { current_races_page = p; window.RenderRacesHistoryTable(selected_year); } }));
     }
 }
 

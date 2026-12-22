@@ -233,6 +233,53 @@ def build_ui_js(cfg):
         if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
         else start();
     },
+    PopulateOrderedSelect: function (sel, items, opts) {
+        if (!sel) return;
+        const o = opts || {}, pinned = [], detail = [];
+        (Array.isArray(items) ? items : []).forEach(function (it) { (it && it.pinned ? pinned : detail).push(it); });
+        if (o.reverse_detail !== false) detail.reverse();
+        sel.innerHTML = "";
+        pinned.concat(detail).forEach(function (it) {
+            const opt = document.createElement("option");
+            opt.value = String(it.value); opt.textContent = String(it.label);
+            sel.appendChild(opt);
+        });
+        if (o.default_value !== undefined && o.default_value !== null) sel.value = String(o.default_value);
+        else if (sel.options.length) sel.selectedIndex = 0;
+    },
+    GetPageSize: function (mobile_fallback, desktop_fallback) {
+        const rd = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.reminder_defaults) || {};
+        const is_mob = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+        const v = is_mob ? (rd.page_size_mobile || rd.page_size || mobile_fallback) : (rd.page_size_desktop || rd.page_size || desktop_fallback);
+        return Math.max(1, Number(v) || 10);
+    },
+    BuildPaginationBar: function (o) {
+        o = o || {};
+        const lbl = ((window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.reminder_defaults) || {}).labels || {};
+        const cur = Math.max(1, Number(o.current_page) || 1), tot = Math.max(1, Number(o.total_pages) || 1);
+        const bar = document.createElement("div");
+        bar.className = "races-pagination" + (o.extra_class ? " " + o.extra_class : "");
+        if (o.id) bar.id = o.id;
+        const mk = function (txt, pg, dis, aria) {
+            const b = document.createElement("button");
+            b.type = "button"; b.className = "btn-secondary"; b.textContent = txt; b.disabled = Boolean(dis);
+            if (aria) b.setAttribute("aria-label", aria);
+            b.onclick = function () {
+                if (b.disabled || typeof o.on_page_change !== "function") return;
+                o.on_page_change(pg);
+                if (o.scroll_anchor && window.TrainingHubUI) window.TrainingHubUI.ScrollToPaginationTop(o.scroll_anchor);
+            };
+            return b;
+        };
+        const info = document.createElement("span"), pg = document.createElement("span");
+        info.className = "races-page-info"; pg.textContent = (lbl.page_prefix || "") + cur + " / " + tot; info.appendChild(pg);
+        if (typeof o.total_items === "number") {
+            const sub = document.createElement("span"); sub.className = "races-page-total";
+            sub.textContent = "(" + o.total_items + (o.item_label ? " " + o.item_label : "") + ")"; info.appendChild(sub);
+        }
+        bar.append(mk("\u00ab", 1, cur <= 1, "Prima pagina"), mk(lbl.prev || "", cur - 1, cur <= 1), info, mk(lbl.next || "", cur + 1, cur >= tot), mk("\u00bb", tot, cur >= tot, "Ultima pagina"));
+        return bar;
+    },
     ScrollToPaginationTop: function (anchor_el) {
         const modal_body = anchor_el && anchor_el.closest ? anchor_el.closest(".app-modal-body, .rules-modal-body") : null;
         if (modal_body) {
