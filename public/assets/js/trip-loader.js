@@ -460,6 +460,7 @@ window.addEventListener("DOMContentLoaded", async function () {
     const raw_title = child_id.title || parent_id.title || prof_id.title || (d.meta && d.meta.title) || "";
     const eff_media = Array.isArray(child_id.media) ? child_id.media : (Array.isArray(parent_id.media) ? parent_id.media : (Array.isArray(prof_id.media) ? prof_id.media : []));
     const resolved_media = eff_media.map(function (it) { return { src: ResolveTripSlots(it.src || "", s), alt: ResolveTripSlots(it.alt || "", s) }; });
+    if (window.TrainingHubUI) window.TrainingHubUI.SetPageTitle(ResolveTripSlots(raw_title, s));
     if (window.TrainingHubUI && window.TrainingHubUI.RenderEventHeaderIdentity) {
         window.TrainingHubUI.RenderEventHeaderIdentity(document.getElementById("trip-title"), ResolveTripSlots(raw_title, s), resolved_media);
     }

@@ -290,6 +290,10 @@ def build_ui_js(cfg):
         const max_y = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         window.scrollTo({ top: desired_y <= max_y ? desired_y : 0, left: 0, behavior: "instant" });
     },
+    SetPageTitle: function (label) {
+        const clean = String(label || "").trim();
+        document.title = clean ? (clean + " \u2014 Training Hub") : "Training Hub";
+    },
     BindModalGuard: function () {
         if (window.__th_modal_guard_bound) return;
         window.__th_modal_guard_bound = true;

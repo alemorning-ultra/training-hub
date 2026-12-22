@@ -146,8 +146,9 @@ async function LoadAthleteReport() {
         sel.value = yr;
         sel.onchange = function () { window.location.search = "?athlete=" + encodeURIComponent(aid) + "&year=" + encodeURIComponent(sel.value); };
     }
-    document.title = "report-" + aid + "-" + yr;
-    document.getElementById("report-title").textContent = "Report Atleta (" + (yr === "all" ? "Tutte" : yr) + ")";
+    const rep_title = "Report Atleta (" + (yr === "all" ? "Tutte" : yr) + ")";
+    if (window.TrainingHubUI) window.TrainingHubUI.SetPageTitle(rep_title);
+    document.getElementById("report-title").textContent = rep_title;
     const w_map = {}; well.forEach(function (d) { if (d && d.date) w_map[d.date] = d; });
     const disp = races.filter(function (r) { return r.finish_status !== "dns"; });
     const yr_races = disp.filter(function (r) { return inYr(r.date); });

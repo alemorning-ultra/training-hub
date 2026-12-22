@@ -48,5 +48,4 @@ function SetPdfDocumentTitle() {
 
 window.addEventListener("DOMContentLoaded", function () {
     ResolveYoutubeLinks();
-    SetPdfDocumentTitle();
 });

@@ -832,6 +832,7 @@ async function LoadTrainingPlan() {
         const plan_id_ov = (plan_data.meta && plan_data.meta.header_identity) || {};
         const hdr_id = { title: plan_id_ov.title || prof_id.title, media: Array.isArray(plan_id_ov.media) ? plan_id_ov.media : prof_id.media };
         const hdr_title = hdr_id.title || plan_data.meta.title;
+        if (window.TrainingHubUI) window.TrainingHubUI.SetPageTitle(hdr_title);
         if (window.TrainingHubUI && window.TrainingHubUI.RenderEventHeaderIdentity) {
             window.TrainingHubUI.RenderEventHeaderIdentity(document.getElementById("plan-title"), hdr_title, hdr_id.media || []);
         } else {
