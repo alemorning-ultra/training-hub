@@ -1,3 +1,5 @@
+import ast
+from pathlib import Path
 import json
 import os
 import re
@@ -8,6 +10,54 @@ import sys
 CFG_PATH = os.path.join("public", "data", "project-config.json")
 UI_JS_PATH = os.path.join("public", "assets", "js", "ui-config.js")
 HTML_PATHS = [os.path.join("public", "index.html"), os.path.join("public", "plan.html"), os.path.join("public", "trip.html"), os.path.join("public", "report.html")]
+
+def CheckCodeStyleAndNaming():
+    js_strip = re.compile(r"//[^\n]*|/\*[\s\S]*?\*/|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'")
+    kebab_rx = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+)+$")
+    for p in sorted(Path(".").rglob("*")):
+        if not p.is_file() or any(x in {".git", "__pycache__", "node_modules", "reports", "data", "docs", "templates"} for x in p.parts):
+            continue
+        if not any(x in {"public", "scripts"} for x in p.parts) or p.suffix.lower() not in {".py", ".js", ".css", ".html"}:
+            continue
+        ext, rel = p.suffix.lower(), p.as_posix()
+        if p.name != "pre-commit" and not kebab_rx.match(p.name):
+            raise SystemExit(f"FILE_NOT_KEBAB: {rel}")
+        raw = p.read_bytes()
+        if raw.startswith(b"\xef\xbb\xbf"):
+            raise SystemExit(f"UTF8_BOM: {rel}")
+        t = raw.decode("utf-8-sig")
+        if "\t" in t:
+            raise SystemExit(f"TAB_CHAR: {rel}")
+        if ext in {".html", ".css"} and "!important" in t:
+            raise SystemExit(f"CSS_IMPORTANT: {rel}")
+        if ext == ".html" and re.search(r'\sstyle\s*=\s*["\']', t, flags=re.I):
+            raise SystemExit(f"HTML_INLINE_STYLE: {rel}")
+        if ext == ".js":
+            if ".style." in t or "setAttribute(\"style\"" in t or "setAttribute('style'" in t or re.search(r'\sstyle\s*=\s*["\']', t, flags=re.I):
+                raise SystemExit(f"JS_INLINE_STYLE: {rel}")
+            cl = js_strip.sub("", t)
+            for rx, tg, ok in ((r"\bclass\s+(\w+)", "JS_CLASS_CASE", r"^_[A-Z][a-zA-Z0-9]*$"), (r"\bfunction\s+(\w+)\s*\(", "JS_FUNC_CASE", r"^[A-Z][a-zA-Z0-9]*$"), (r"^const\s+(\w+)\s*=", "JS_TOP_CONST_CASE", r"^[A-Z][A-Z0-9_]*$"), (r"^(?:    )+const\s+(\w+)\s*=", "JS_LOCAL_CONST_CASE", r"^(?:[a-z_][a-z0-9_]*|[A-Z][A-Z0-9_]*)$"), (r"\b(?:let|var)\s+(\w+)\b", "JS_VAR_CASE", r"^[a-z_][a-z0-9_]*$")):
+                for m in re.finditer(rx, cl, flags=re.M):
+                    if not re.match(ok, m.group(1)):
+                        raise SystemExit(f"{tg} ({m.group(1)}): {rel}")
+        if ext == ".py":
+            tr = ast.parse(t)
+            for n in tr.body:
+                if isinstance(n, ast.ClassDef) and not re.match(r"^_[A-Z][a-zA-Z0-9]*$", n.name):
+                    raise SystemExit(f"PY_CLASS_CASE ({n.name}): {rel}")
+                if isinstance(n, ast.Assign):
+                    for tg in n.targets:
+                        if isinstance(tg, ast.Name) and not re.match(r"^[A-Z][A-Z0-9_]*$", tg.id):
+                            raise SystemExit(f"PY_TOP_CONST_CASE ({tg.id}): {rel}")
+            for n in ast.walk(tr):
+                if isinstance(n, ast.FunctionDef) and n.name != "main" and not re.match(r"^(?:__[a-z0-9_]+__|[A-Z][a-zA-Z0-9]*)$", n.name):
+                    raise SystemExit(f"PY_FUNC_CASE ({n.name}): {rel}")
+                if isinstance(n, ast.FunctionDef):
+                    for s in ast.walk(n):
+                        if isinstance(s, ast.Assign):
+                            for tg in s.targets:
+                                if isinstance(tg, ast.Name) and not re.match(r"^(?:[a-z_][a-z0-9_]*|[A-Z][A-Z0-9_]*)$", tg.id):
+                                    raise SystemExit(f"PY_LOCAL_VAR_CASE ({tg.id}): {rel}")
 
 def ValidateAllJson():
     for cur, dirs, files in os.walk("public"):
@@ -748,6 +798,7 @@ def SyncTemplatesFromData(check_only=False):
 def main():
     check_only = "--check" in sys.argv
     ValidateAllJson()
+    CheckCodeStyleAndNaming()
     CheckRuntimeAbstraction()
     CheckDocsIntegrity()
     CheckDataContracts()
