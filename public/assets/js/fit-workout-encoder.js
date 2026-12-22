@@ -261,7 +261,7 @@ function BuildFitCourseBytes(gpx_text, strategy_data, dictionary_data) {
     const wpts = Array.isArray(pts.waypoints) ? pts.waypoints.map(function (w) { return Object.assign({}, w, { used: false }); }) : [];
     const wpt_rad_m = Number(enc_cfg.waypoint_match_radius_m) || 150;
     const rad_rad = Math.PI / 180;
-    const distM = function (a, b) {
+    const dist_m = function (a, b) {
         const dlat = (b.lat - a.lat) * rad_rad, dlon = (b.lon - a.lon) * rad_rad;
         const hv = Math.sin(dlat / 2) ** 2 + Math.cos(a.lat * rad_rad) * Math.cos(b.lat * rad_rad) * Math.sin(dlon / 2) ** 2;
         return 6371000 * 2 * Math.atan2(Math.sqrt(hv), Math.sqrt(1 - hv));
@@ -279,8 +279,8 @@ function BuildFitCourseBytes(gpx_text, strategy_data, dictionary_data) {
         const tm = Math.min(total_m, raw_val * scale * fit_ratio);
         const proj_pt = pts.find(function (p) { return p.dist_m >= tm; }) || pts[pts.length - 1];
         const near_hit = exact_hits.at(idx) ? null :
-            wpts.filter(function (w) { return !w.used && distM(proj_pt, w) <= wpt_rad_m; })
-                .sort(function (a, b) { return distM(proj_pt, a) - distM(proj_pt, b); }).at(0) || null;
+            wpts.filter(function (w) { return !w.used && dist_m(proj_pt, w) <= wpt_rad_m; })
+                .sort(function (a, b) { return dist_m(proj_pt, a) - dist_m(proj_pt, b); }).at(0) || null;
         if (near_hit) near_hit.used = true;
         const mp = exact_hits.at(idx) || near_hit || proj_pt;
         const cb = new ArrayBuffer(20 + lbl_max), cpv = new DataView(cb); cpv.setUint8(0, 3); cpv.setUint16(1, idx, true); cpv.setUint32(3, (last_cp_ts = Math.max(last_cp_ts + 1, base_ts + Math.round(tm))), true);

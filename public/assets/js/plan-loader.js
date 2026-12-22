@@ -204,7 +204,7 @@ function RenderClinicalSection(clinical_data) {
     if (!container || !clinical_data) {
         return;
     }
-    container.style.display = "block";
+    container.classList.remove("is-hidden");
 
     let html = "<h2>" + (clinical_data.section_title || "1. Quadro Clinico") + "</h2>";
     const blocks = clinical_data.blocks || [];
@@ -244,7 +244,7 @@ function RenderProtocolSection(protocol_data) {
     if (!container || !protocol_data) {
         return;
     }
-    container.style.display = "block";
+    container.classList.remove("is-hidden");
 
     let rows_html = "";
     const rows = protocol_data.rows || [];
@@ -260,8 +260,8 @@ function RenderProtocolSection(protocol_data) {
         "<h2>" + (protocol_data.section_title || "2. Protocollo Operativo") + "</h2>" +
         "<table>" +
             "<thead><tr>" +
-                '<th style="width:18%;">Area</th>' +
-                '<th style="width:82%;">Regole Operative &amp; Parametri</th>' +
+                '<th>Area</th>' +
+                '<th>Regole Operative &amp; Parametri</th>' +
             "</tr></thead>" +
             "<tbody>" + rows_html + "</tbody>" +
         "</table>";
@@ -293,7 +293,7 @@ function RenderNutritionSection(nutrition_data, schedule_data, meta_data) {
     if (!container || !nutrition_data) {
         return;
     }
-    container.style.display = "block";
+    container.classList.remove("is-hidden");
 
     const active_table_name = DetectActiveDietTableName(schedule_data, meta_data);
     const today_wd = GetCurrentItalianWeekday().toLowerCase();
@@ -318,9 +318,9 @@ function RenderNutritionSection(nutrition_data, schedule_data, meta_data) {
             }
             html +=
                 '<div class="card">' +
-                    (table.intro ? '<p style="margin:0 0 5px 0;">' + table.intro + "</p>" : "") +
+                    (table.intro ? '<p>' + table.intro + "</p>" : "") +
                     "<ul>" + list_html + "</ul>" +
-                    (table.note ? '<p style="margin:5px 0 0 0; font-size:8.3pt; color:var(--muted);">' + table.note + "</p>" : "") +
+                    (table.note ? '<p>' + table.note + "</p>" : "") +
                 "</div>";
         } else if (table.days) {
             const meal_cols = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.nutrition_meal_columns) || [];
@@ -366,9 +366,9 @@ function RenderNutritionSection(nutrition_data, schedule_data, meta_data) {
             html +=
                 "<table>" +
                     "<thead><tr>" +
-                        '<th style="width:10%;">Giorno</th>' +
+                        '<th>Giorno</th>' +
                         meal_cols.map(function (mc) {
-                            return '<th style="width:' + mc.width + ';">' + mc.label + "</th>";
+                            return '<th>' + mc.label + "</th>";
                         }).join("") +
                     "</tr></thead>" +
                     "<tbody>" + rows_html + "</tbody>" +
@@ -385,7 +385,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
         return;
     }
     if (!raw_strategy_data) {
-        btn.style.display = "none";
+        btn.classList.add("is-hidden");
         return;
     }
     const list_mode = Array.isArray(raw_strategy_data.strategies) && raw_strategy_data.strategies.length > 0;
@@ -403,7 +403,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
             }
         )
         : raw_strategy_data;
-    btn.style.display = "";
+    btn.classList.remove("is-hidden");
     let dlg = document.getElementById("race-strategy-modal");
     if (!dlg) {
         dlg = document.createElement("dialog");
@@ -431,7 +431,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
         const exp_cfg = strategy_data.export_profile || {};
         const unit_key = exp_cfg.distance_unit || "km";
         const fit_name = exp_cfg.course_fit_filename || "course.fit";
-        const FormatRange = function (v) {
+        const format_range = function (v) {
             if (Array.isArray(v)) return v[0] === v[1] ? String(v[0]) : (v[0] + "-" + v[1]);
             return String(v !== undefined && v !== null ? v : 0);
         };
@@ -444,17 +444,17 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
         const h2o_tok = (sr.WATER_PRIMARY && sr.WATER_PRIMARY.default_code) || "WATER_PRIMARY";
         const carb_tok = (sr.CARB_ACTIVE && sr.CARB_ACTIVE.default_code) || "CARB_ACTIVE";
         const bkp_tok = (sr.CARB_DRY_BACKUP && sr.CARB_DRY_BACKUP.default_code) || "CARB_DRY_BACKUP";
-        const HasPositiveQty = function (v) { return Array.isArray(v) ? v.some(function (n) { return Number(n) > 0; }) : Number(v) > 0; };
-        const FormatKitParts = function (kit_obj) {
+        const has_positive_qty = function (v) { return Array.isArray(v) ? v.some(function (n) { return Number(n) > 0; }) : Number(v) > 0; };
+        const format_kit_parts = function (kit_obj) {
             if (!kit_obj) return new Array();
             const out = new Array();
-            if (HasPositiveQty(kit_obj.water_flasks)) out.push(kit_obj.water_flasks + " " + h2o_tok);
-            if (HasPositiveQty(kit_obj.carb_flasks)) out.push(kit_obj.carb_flasks + " " + carb_tok);
-            if (HasPositiveQty(kit_obj.dry_backup_flasks)) out.push(kit_obj.dry_backup_flasks + " " + bkp_tok);
-            if (HasPositiveQty(kit_obj.gels)) out.push(kit_obj.gels + " " + tok("GEL"));
-            if (HasPositiveQty(kit_obj.salt_caps)) out.push(FormatRange(kit_obj.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
-            if (HasPositiveQty(kit_obj.caffeine_doses_100mg)) out.push(kit_obj.caffeine_doses_100mg + " " + tok("CAFFEINE_CAP"));
-            if (HasPositiveQty(kit_obj.food_portions)) out.push(kit_obj.food_portions + " " + tok("REAL_FOOD"));
+            if (has_positive_qty(kit_obj.water_flasks)) out.push(kit_obj.water_flasks + " " + h2o_tok);
+            if (has_positive_qty(kit_obj.carb_flasks)) out.push(kit_obj.carb_flasks + " " + carb_tok);
+            if (has_positive_qty(kit_obj.dry_backup_flasks)) out.push(kit_obj.dry_backup_flasks + " " + bkp_tok);
+            if (has_positive_qty(kit_obj.gels)) out.push(kit_obj.gels + " " + tok("GEL"));
+            if (has_positive_qty(kit_obj.salt_caps)) out.push(format_range(kit_obj.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
+            if (has_positive_qty(kit_obj.caffeine_doses_100mg)) out.push(kit_obj.caffeine_doses_100mg + " " + tok("CAFFEINE_CAP"));
+            if (has_positive_qty(kit_obj.food_portions)) out.push(kit_obj.food_portions + " " + tok("REAL_FOOD"));
             return out;
         };
         const cp_list = strategy_data.checkpoints;
@@ -466,12 +466,12 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
             const clean_note = String(cp.garmin_note || "").replace(new RegExp("^" + cp.code + "\\s*:?\\s*", "i"), "");
             const b = cp.during_budget;
             const b_parts = [];
-            if (b && HasPositiveQty(b.gels)) b_parts.push(b.gels + " " + tok("GEL"));
-            if (b && HasPositiveQty(b.drink_halves)) b_parts.push(b.drink_halves + "x " + tok("CARB_MIX_HALF"));
-            if (b && HasPositiveQty(b.salt_caps)) b_parts.push(FormatRange(b.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
+            if (b && has_positive_qty(b.gels)) b_parts.push(b.gels + " " + tok("GEL"));
+            if (b && has_positive_qty(b.drink_halves)) b_parts.push(b.drink_halves + "x " + tok("CARB_MIX_HALF"));
+            if (b && has_positive_qty(b.salt_caps)) b_parts.push(format_range(b.salt_caps) + " " + tok("ELECTROLYTE_CAP"));
             if (b && b.alarm_refs && b.alarm_refs.length) b_parts.push(b.alarm_refs.join(", "));
             const b_txt = b_parts.length ? "<br><span>Durante la tratta" + seg_lbl + ": " + b_parts.join(" &bull; ") + "</span>" : "";
-            const dk_parts = FormatKitParts(cp.dropbag_kit);
+            const dk_parts = format_kit_parts(cp.dropbag_kit);
             const dk_txt = dk_parts.length ? "<br><span>DROPBAG: " + dk_parts.join(" &bull; ") + "</span>" : "";
             return "<tr><td>" + cp.code + "<br>" + dist_val + " " + unit_key + "</td><td><strong>Al ristoro:</strong> " + clean_note + b_txt + dk_txt + "</td></tr>";
         }).join("");
@@ -492,12 +492,12 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
             setup_rows.push("<tr><td>SVEGLIA</td><td>" + al.local_time + "</td><td>" + al.garmin_label + "</td></tr>");
         });
         const kit_lines = new Array();
-        const sk_parts = FormatKitParts(strategy_data.start_kit);
+        const sk_parts = format_kit_parts(strategy_data.start_kit);
         if (sk_parts.length) {
             kit_lines.push('<p class="setup-kit-line">START: ' + sk_parts.join(" &bull; ") + "</p>");
         }
         cp_list.forEach(function (cp) {
-            const bag_parts = FormatKitParts(cp.dropbag_kit);
+            const bag_parts = format_kit_parts(cp.dropbag_kit);
             if (bag_parts.length) {
                 kit_lines.push('<p class="setup-kit-line">DROPBAG (' + cp.code + "): " + bag_parts.join(" &bull; ") + "</p>");
             }
@@ -507,7 +507,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
             : "");
         const setup_alert_html = setup_rows.length
             ? '<div class="alert-box"><div class="alert-title">Setup Manuale Pre-Gara</div>' +
-              '<table class="app-modal-table" style="margin:0;"><thead><tr><th>Tipo</th><th>Quando</th><th>Etichetta</th></tr></thead><tbody>' +
+              '<table class="app-modal-table"><thead><tr><th>Tipo</th><th>Quando</th><th>Etichetta</th></tr></thead><tbody>' +
               setup_rows.join("") + "</tbody></table>" + off_note + "</div>"
             : "";
         body_el.innerHTML =
@@ -530,7 +530,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
             const v = Number(c[unit_key] !== undefined ? c[unit_key] : c.km) || 0;
             return Math.max(mx, v);
         }, 0);
-        const fmtClock = function (off_m) {
+        const fmt_clock = function (off_m) {
             if (!has_start) return "+" + Math.round(off_m) + "'";
             const dt = new Date(start_dt.getTime() + Math.round(off_m) * 60000);
             return String(dt.getHours()).padStart(2, "0") + ":" + String(dt.getMinutes()).padStart(2, "0");
@@ -544,7 +544,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
                 const p_min = Number(tm.period_min) || 0;
                 if (p_min <= 0) return;
                 for (let t_m = p_min; t_m <= total_min; t_m += p_min) {
-                    const clk = fmtClock(t_m);
+                    const clk = fmt_clock(t_m);
                     sim_items.push({ t: t_m, prio: t_idx, opt: clk + " TIMER - " + tm.garmin_label, meta: "AVVISO | " + clk + " (+" + Math.round(t_m) + "')", label: tm.garmin_label, note: "" });
                 }
             });
@@ -553,7 +553,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
                 loop_steps.forEach(function (st) {
                     const t_m = base_m + (Number(st.offset_min) || 0);
                     if (t_m > total_min) return;
-                    const clk = fmtClock(t_m);
+                    const clk = fmt_clock(t_m);
                     sim_items.push({ t: t_m, prio: 1, opt: clk + " TIMER - " + st.garmin_label, meta: "AVVISO | " + clk + " (+" + Math.round(t_m) + "')", label: st.garmin_label, note: "" });
                 });
             }
@@ -571,7 +571,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
         cp_list.forEach(function (cp) {
             const d_val = Number(cp[unit_key] !== undefined ? cp[unit_key] : cp.km) || 0;
             const t_m = (max_dist > 0 && total_min > 0) ? ((d_val / max_dist) * total_min) : d_val;
-            const clk = fmtClock(t_m);
+            const clk = fmt_clock(t_m);
             const m_txt = clk + " | " + (pre_m ? ("TRA " + pre_m + " M | ") : "") + d_val + " " + String(unit_key).toUpperCase();
             sim_items.push({ t: t_m, prio: 2, opt: clk + " " + cp.code + " (" + d_val + " " + unit_key + ") - " + cp.garmin_label, meta: m_txt, label: cp.garmin_label, note: cp.garmin_note || "" });
         });
@@ -579,7 +579,7 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
         const sim_sel = body_el.querySelector("#watch-preview-select");
         const sim_title = body_el.querySelector("#watch-preview-title");
         if (sim_title && dict_data.target_device) sim_title.textContent = "Anteprima " + String(dict_data.target_device).replace(/_/g, " ");
-        const drawSim = function (i) {
+        const draw_sim = function (i) {
             const it = sim_items[i];
             if (!it) return;
             body_el.querySelector("#watch-preview-meta").textContent = it.meta;
@@ -587,8 +587,8 @@ async function RenderRaceNutritionStrategySection(raw_strategy_data, active_idx)
             body_el.querySelector("#watch-preview-note").textContent = it.note;
         };
         sim_sel.innerHTML = sim_items.map(function (it, i) { return '<option value="' + i + '">' + it.opt + "</option>"; }).join("");
-        sim_sel.addEventListener("change", function () { drawSim(Number(this.value) || 0); });
-        drawSim(0);
+        sim_sel.addEventListener("change", function () { draw_sim(Number(this.value) || 0); });
+        draw_sim(0);
         body_el.querySelector("#export-course-fit-btn").addEventListener("click", async function () {
             const msg_el = body_el.querySelector("#course-fit-export-msg");
             const file_inp = body_el.querySelector("#course-gpx-file-input");
@@ -623,12 +623,12 @@ function RenderStrengthSection(strength_data, catalog_map) {
     if (!container || !strength_data) {
         return;
     }
-    container.style.display = "block";
+    container.classList.remove("is-hidden");
 
     let html =
         '<div class="page-break"></div>' +
         "<h2>" + (strength_data.section_title || "4. Forza, Caviglie & Mobilità") + "</h2>" +
-        (strength_data.intro ? '<p style="margin:0 0 8px 0; font-size:8.5pt;">' + strength_data.intro + "</p>" : "");
+        (strength_data.intro ? '<p>' + strength_data.intro + "</p>" : "");
 
     const routines = strength_data.routines || [];
     const seen_groups = {};
@@ -653,10 +653,10 @@ function RenderStrengthSection(strength_data, catalog_map) {
             '<h3 id="routine-' + r_idx + '">' + routine.title + "</h3>" +
             "<table>" +
                 "<thead><tr>" +
-                    '<th style="width:24%;">Esercizio &amp; Dose</th>' +
-                    '<th style="width:26%;">Carico / Attrezzo</th>' +
-                    '<th style="width:40%;">Esecuzione &amp; Focus Tecnico</th>' +
-                    '<th style="width:10%;">Video</th>' +
+                    '<th>Esercizio &amp; Dose</th>' +
+                    '<th>Carico / Attrezzo</th>' +
+                    '<th>Esecuzione &amp; Focus Tecnico</th>' +
+                    '<th>Video</th>' +
                 "</tr></thead>" +
                 "<tbody>" + rows_html + "</tbody>" +
             "</table>";
@@ -670,7 +670,7 @@ function RenderScheduleSection(schedule_data, meta_data, reminders_list) {
     if (!container || !schedule_data) {
         return;
     }
-    container.style.display = "block";
+    container.classList.remove("is-hidden");
 
     const is_cyclic = meta_data && (meta_data.end_date === "forever" || meta_data.plan_type === "cyclic");
     const today_weekday = GetCurrentItalianWeekday().toLowerCase();
@@ -690,7 +690,7 @@ function RenderScheduleSection(schedule_data, meta_data, reminders_list) {
         '<div class="page-break"></div>' +
         "<h2>" + (schedule_data.section_title || "5. Piano Giorno per Giorno") + "</h2>" +
         period_banner +
-        (schedule_data.intro ? '<p style="margin:0 0 8px 0; font-size:8.4pt;">' + schedule_data.intro + "</p>" : "");
+        (schedule_data.intro ? '<p>' + schedule_data.intro + "</p>" : "");
 
     const weeks = schedule_data.weeks || [];
     for (let w_idx = 0; w_idx < weeks.length; w_idx++) {
@@ -742,12 +742,12 @@ function RenderScheduleSection(schedule_data, meta_data, reminders_list) {
         }
 
         html +=
-            '<table style="margin-bottom:4px;">' +
+            '<table>' +
                 "<thead><tr>" +
-                    '<th style="width:11%;">' + (is_cyclic ? "Giorno" : "Data") + "</th>" +
-                    '<th style="width:57%;">Piano Allenamento Corsa &amp; Scarpe</th>' +
-                    '<th style="width:17%;">Categoria Gym &amp; Caviglie</th>' +
-                    '<th style="width:15%;">Upper &amp; Mob</th>' +
+                    '<th>' + (is_cyclic ? "Giorno" : "Data") + "</th>" +
+                    '<th>Piano Allenamento Corsa &amp; Scarpe</th>' +
+                    '<th>Categoria Gym &amp; Caviglie</th>' +
+                    '<th>Upper &amp; Mob</th>' +
                 "</tr></thead>" +
                 "<tbody>" + rows_html + "</tbody>" +
             "</table>";
@@ -856,7 +856,7 @@ async function LoadTrainingPlan() {
             fetch(trip_url, { method: "HEAD", cache: "no-store" }).then(function (r) {
                 if (!r.ok) return;
                 trip_btn.href = "trip.html?athlete=" + encodeURIComponent(athlete_id) + "&year=" + encodeURIComponent(season_year) + "&race=" + encodeURIComponent(race_slug);
-                trip_btn.style.display = "";
+                trip_btn.classList.remove("is-hidden");
             }).catch(function () {});
         }
         const cat_res = await fetch((window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.exercise_catalog_path) || "", { cache: "no-store" }).catch(function () { return null; }); const cat_json = cat_res && cat_res.ok ? await cat_res.json() : {}; RenderStrengthSection(plan_data.strength, cat_json.exercises || {});
@@ -964,7 +964,7 @@ window.addEventListener("DOMContentLoaded", function () {
 });
 (function InitRulesModalAndRenumber() {
 
-    function normalizeLists(root) {
+    function NormalizeLists(root) {
         let rule_idx = 1;
         root.querySelectorAll("ul").forEach(function (ul) {
             const rows = Array.from(ul.children)
@@ -983,16 +983,16 @@ window.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    function collectRulesNodes() {
+    function CollectRulesNodes() {
         const cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.rules_modal) || {};
         const pats = cfg.include_patterns || [];
-        const keepRe = new RegExp(pats.join("|"), "i");
-        const stripList = cfg.strip_intro_patterns || [];
+        const keep_re = new RegExp(pats.join("|"), "i");
+        const strip_list = cfg.strip_intro_patterns || [];
         const overrides = cfg.title_overrides || {};
         const frag = document.createDocumentFragment();
         document.querySelectorAll("#section-clinical .card, #section-clinical .alert-box, #section-protocol .card, #section-protocol .alert-box").forEach(function (el) {
             const explicit = el.getAttribute("data-modal") === "rules";
-            if (!explicit && (!pats.length || !keepRe.test(el.textContent || ""))) return;
+            if (!explicit && (!pats.length || !keep_re.test(el.textContent || ""))) return;
             const cloned = el.cloneNode(true);
             cloned.className = "card";
             const head = cloned.querySelector(".card-title, .alert-title, strong.title");
@@ -1002,19 +1002,19 @@ window.addEventListener("DOMContentLoaded", function () {
                 Object.keys(overrides).forEach(function (k) {
                     if (up.indexOf(k.toUpperCase()) !== -1) head.textContent = overrides[k];
                 });
-                if (stripList.some(function (k) { return up.indexOf(k.toUpperCase()) !== -1; })) {
+                if (strip_list.some(function (k) { return up.indexOf(k.toUpperCase()) !== -1; })) {
                     const intro = cloned.querySelector("p");
                     if (intro) intro.remove();
                 }
             }
-            normalizeLists(cloned);
+            NormalizeLists(cloned);
             frag.appendChild(cloned);
         });
         return frag;
     }
 
-    function setup() {
-        document.querySelectorAll(".coach-hidden-section").forEach(function (s) { s.style.display = "none"; });
+    function Setup() {
+        document.querySelectorAll(".coach-hidden-section").forEach(function (s) { s.classList.add("is-hidden"); });
         let idx = 1;
         document.querySelectorAll("h2").forEach(function (h2) {
             if (h2.closest(".coach-hidden-section") || h2.offsetParent === null) return;
@@ -1033,15 +1033,15 @@ window.addEventListener("DOMContentLoaded", function () {
             '<div class="rules-modal-body" id="rules-modal-body"></div>';
         document.body.appendChild(dlg);
         dlg.querySelector("#close-rules-modal-btn").addEventListener("click", function () { dlg.close(); });
-        async function buildSupplementsCard() {
-            const supCfg = cfg.supplements_sections;
-            if (!supCfg || !Array.isArray(supCfg.groups)) return null;
+        async function BuildSupplementsCard() {
+            const sup_cfg = cfg.supplements_sections;
+            if (!sup_cfg || !Array.isArray(sup_cfg.groups)) return null;
             const params = new URLSearchParams(window.location.search);
             let ath = params.get("athlete") || "";
             if (!ath) {
-                const idxRes = await fetch("data/athletes/index.json", { cache: "no-store" });
-                const idxData = idxRes.ok ? await idxRes.json() : null;
-                ath = (idxData && (idxData.default_athlete_id || (idxData.athletes && idxData.athletes[0] && idxData.athletes[0].id))) || "";
+                const idx_res = await fetch("data/athletes/index.json", { cache: "no-store" });
+                const idx_data = idx_res.ok ? await idx_res.json() : null;
+                ath = (idx_data && (idx_data.default_athlete_id || (idx_data.athletes && idx_data.athletes[0] && idx_data.athletes[0].id))) || "";
             }
             if (!ath) return null;
             try {
@@ -1051,7 +1051,7 @@ window.addEventListener("DOMContentLoaded", function () {
                 const sup = prof && prof.supplements;
                 if (!sup) return null;
                 const rows = [];
-                supCfg.groups.forEach(function (g) {
+                sup_cfg.groups.forEach(function (g) {
                     const key_list = Array.isArray(g.keys) ? g.keys : [g.key];
                     const list = [];
                     key_list.forEach(function (k) {
@@ -1078,22 +1078,22 @@ window.addEventListener("DOMContentLoaded", function () {
         btn.addEventListener("click", async function () {
             const body = dlg.querySelector("#rules-modal-body");
             body.innerHTML = "";
-            body.appendChild(collectRulesNodes());
-            const supRowsHtml = await buildSupplementsCard();
-            if (supRowsHtml) {
-                const supCfg = cfg.supplements_sections || {};
-                const targetTitle = String(supCfg.target_card_title || "").toUpperCase();
-                const targetCard = Array.from(body.querySelectorAll(".card")).find(function (c) {
+            body.appendChild(CollectRulesNodes());
+            const sup_rows_html = await BuildSupplementsCard();
+            if (sup_rows_html) {
+                const sup_cfg = cfg.supplements_sections || {};
+                const target_title = String(sup_cfg.target_card_title || "").toUpperCase();
+                const target_card = Array.from(body.querySelectorAll(".card")).find(function (c) {
                     const t = c.querySelector(".card-title");
-                    return t && targetTitle && (t.textContent || "").toUpperCase().indexOf(targetTitle) !== -1;
+                    return t && target_title && (t.textContent || "").toUpperCase().indexOf(target_title) !== -1;
                 });
-                const targetBody = targetCard ? targetCard.querySelector("tbody") : null;
-                if (targetBody) {
-                    targetBody.insertAdjacentHTML("beforeend", supRowsHtml);
+                const target_body = target_card ? target_card.querySelector("tbody") : null;
+                if (target_body) {
+                    target_body.insertAdjacentHTML("beforeend", sup_rows_html);
                 } else {
                     const card = document.createElement("div");
                     card.className = "card";
-                    card.innerHTML = '<div class="card-title">' + (supCfg.title || "Integrazione") + "</div><table><tbody>" + supRowsHtml + "</tbody></table>";
+                    card.innerHTML = '<div class="card-title">' + (sup_cfg.title || "Integrazione") + "</div><table><tbody>" + sup_rows_html + "</tbody></table>";
                     body.appendChild(card);
                 }
             }
@@ -1101,5 +1101,5 @@ window.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    window.__th_setup_plan_ui = setup;
+    window.__th_setup_plan_ui = Setup;
 })();

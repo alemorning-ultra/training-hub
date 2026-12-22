@@ -203,3 +203,6 @@
 @media screen and (min-width: 769px) {
     .header, th { text-align: center; }
 }
+html body .is-hidden { display: none; }
+.is-invisible { visibility: hidden; }
+.is-zoomed { overflow-x: auto; }

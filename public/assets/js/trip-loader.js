@@ -143,9 +143,9 @@ function ApplyTripTableSums(d) {
             if (rg) { z0 += rg[0]; z1 += rg[1]; }
         }
         const e0 = z0 / fx, e1 = z1 / fx;
-        const fmtC = function (v) { return cp + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+        const fmt_c = function (v) { return cp + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
         const cl = String(sec.count_label || "").trim();
-        const grp = ((cnt > 0 && cl) ? (cnt + " " + cl + ": ") : "") + fmtC(z0) + "-" + fmtC(z1) + " (" + FmtItNum(e0) + "-" + FmtItNum(e1) + " EUR) tot.";
+        const grp = ((cnt > 0 && cl) ? (cnt + " " + cl + ": ") : "") + fmt_c(z0) + "-" + fmt_c(z1) + " (" + FmtItNum(e0) + "-" + FmtItNum(e1) + " EUR) tot.";
         const pp = FmtItNum(e0 / n_part) + "-" + FmtItNum(e1 / n_part) + " EUR / persona";
         const last = sec.rows[sec.rows.length - 1];
         if (last.length >= 3) { last[1] = grp; last[2] = pp; }
@@ -328,11 +328,11 @@ function RenderTripExpenses(ctx, d, slots, draft, key) {
     parts.forEach(function (x) { const o = Mk("option", "", x.label); o.value = x.id; pb.appendChild(o); });
     if (show_club) { const oc = Mk("option", "", club_lbl); oc.value = "club"; pb.appendChild(oc); }
     Object.keys(b_labels).forEach(function (k) { if ((k === "group" && !is_multi) || (k === "club" && !show_club)) return; const o = Mk("option", "", ResolveTripSlots(b_labels[k], slots)); o.value = k; bb.appendChild(o); });
-    const syncBorne = function () { const is_c = pb.value === "club"; if (is_c) bb.value = "club"; bb.disabled = is_c; };
-    pb.onchange = syncBorne; syncBorne();
-    const wrapField = function (lbl_txt, ctrl, full) { const g = Mk("label", full ? "trip-field-group trip-field-full" : "trip-field-group"); g.appendChild(Mk("span", "trip-field-label", lbl_txt)); g.appendChild(ctrl); return g; };
-    [wrapField(f_lbls.description || "Descrizione *", ti, true), wrapField(f_lbls.amount || "Importo *", am, false), wrapField(f_lbls.currency || "Valuta *", cu, false), wrapField(f_lbls.payer || "Chi paga *", pb, false), wrapField(f_lbls.borne_by || "A carico di *", bb, false), wrapField(f_lbls.receipt || "Ricevuta (opzionale)", rc, true), err_box, bt].forEach(function (el) { f.appendChild(el); });
-    const submitExpense = function (ev) {
+    const sync_borne = function () { const is_c = pb.value === "club"; if (is_c) bb.value = "club"; bb.disabled = is_c; };
+    pb.onchange = sync_borne; sync_borne();
+    const wrap_field = function (lbl_txt, ctrl, full) { const g = Mk("label", full ? "trip-field-group trip-field-full" : "trip-field-group"); g.appendChild(Mk("span", "trip-field-label", lbl_txt)); g.appendChild(ctrl); return g; };
+    [wrap_field(f_lbls.description || "Descrizione *", ti, true), wrap_field(f_lbls.amount || "Importo *", am, false), wrap_field(f_lbls.currency || "Valuta *", cu, false), wrap_field(f_lbls.payer || "Chi paga *", pb, false), wrap_field(f_lbls.borne_by || "A carico di *", bb, false), wrap_field(f_lbls.receipt || "Ricevuta (opzionale)", rc, true), err_box, bt].forEach(function (el) { f.appendChild(el); });
+    const submit_expense = function (ev) {
         if (ev) { ev.preventDefault(); ev.stopPropagation(); }
         const desc = ti.value.trim();
         const raw_amt = am.value.trim();
@@ -373,8 +373,8 @@ function RenderTripExpenses(ctx, d, slots, draft, key) {
         RenderTripExpenses(ctx, d, slots, draft, key);
         BuildTripSectionNav();
     };
-    bt.onclick = submitExpense;
-    f.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submitExpense(ev); });
+    bt.onclick = submit_expense;
+    f.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit_expense(ev); });
     card.appendChild(f); root.appendChild(card);
     document.getElementById("trip-share-summary-btn").onclick = async function () {
         const payload = BuildAiUpdatePayload(ctx, draft);
@@ -399,7 +399,7 @@ function BuildTripSectionNav() {
     let sel = null;
     if (toc) {
         toc.innerHTML = "";
-        toc.style.display = headings.length ? "" : "none";
+        toc.classList.toggle("is-hidden", !headings.length);
         sel = Mk("select", "watch-preview-select trip-toc-select");
         sel.id = "trip-toc-select";
         sel.setAttribute("aria-label", "Vai alla sezione");
@@ -447,7 +447,7 @@ window.addEventListener("DOMContentLoaded", async function () {
     } catch (e) { document.getElementById("trip-title").textContent = "Errore caricamento guida trasferta"; return; }
     const s = Object.assign({}, d.public_slots || {});
     if (IsLocalHostEnv()) {
-        const dash_lnk = document.getElementById("trip-dashboard-link"); if (dash_lnk) { if (ctx.athlete && ctx.year && ctx.race) { dash_lnk.href = "plan.html?athlete=" + encodeURIComponent(ctx.athlete) + "&year=" + encodeURIComponent(ctx.year) + "&race=" + encodeURIComponent(ctx.race); dash_lnk.textContent = "\u2190 Master Plan"; } dash_lnk.style.display = ""; }
+        const dash_lnk = document.getElementById("trip-dashboard-link"); if (dash_lnk) { if (ctx.athlete && ctx.year && ctx.race) { dash_lnk.href = "plan.html?athlete=" + encodeURIComponent(ctx.athlete) + "&year=" + encodeURIComponent(ctx.year) + "&race=" + encodeURIComponent(ctx.race); dash_lnk.textContent = "\u2190 Master Plan"; } dash_lnk.classList.remove("is-hidden"); }
         try { const lr = await fetch(b + "-trip.local.json", { cache: "no-store" }); if (lr.ok) Object.assign(s, (await lr.json()).overrides || {}); } catch (e) {}
     }
     const k = "trip:" + ctx.athlete + ":" + ctx.year + ":" + ctx.race, draft = LoadDraftState(k);

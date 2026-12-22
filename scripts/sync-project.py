@@ -9,7 +9,7 @@ CFG_PATH = os.path.join("public", "data", "project-config.json")
 UI_JS_PATH = os.path.join("public", "assets", "js", "ui-config.js")
 HTML_PATHS = [os.path.join("public", "index.html"), os.path.join("public", "plan.html"), os.path.join("public", "trip.html"), os.path.join("public", "report.html")]
 
-def validate_all_json():
+def ValidateAllJson():
     for cur, dirs, files in os.walk("public"):
         dirs[:] = [d for d in dirs if d != "__pycache__"]
         for name in files:
@@ -17,7 +17,7 @@ def validate_all_json():
                 with open(os.path.join(cur, name), "r", encoding="utf-8-sig") as f:
                     json.load(f)
 
-def build_ui_js(cfg):
+def BuildUiJs(cfg):
     keys = (
         "version",
         "races_page_size",
@@ -182,7 +182,7 @@ def build_ui_js(cfg):
             const scrollable = root.scrollHeight > window.innerHeight + 24;
             const show = scrollable && window.scrollY > 40;
             document.querySelectorAll(".back-to-top-btn").forEach(function (el) {
-                el.style.display = show ? "" : "none";
+                el.classList.toggle("is-hidden", !show);
             });
         };
         window.addEventListener("scroll", sync, { passive: true });
@@ -311,7 +311,7 @@ window.TrainingHubUI.BindBackToTopVisibility();
 
 from datetime import date
 
-def parse_duration_sec(val):
+def ParseDurationSec(val):
     if not val or not isinstance(val, str):
         return None
     parts = val.strip().split(":")
@@ -325,11 +325,11 @@ def parse_duration_sec(val):
         return nums[0] * 3600.0 + nums[1] * 60.0 + nums[2]
     return None
 
-def format_pace(sec_per_km):
+def FormatPace(sec_per_km):
     total = int(round(sec_per_km))
     return f"{total // 60}:{total % 60:02d}"
 
-def compute_effort_pace_sec(rec, model):
+def ComputeEffortPaceSec(rec, model):
     km = rec.get("actual_km")
     if not isinstance(km, (int, float)) or km <= 0:
         return None
@@ -341,11 +341,11 @@ def compute_effort_pace_sec(rec, model):
     eq_km = float(km) + (d_val / d_plus_div)
     if eq_km <= 0:
         return None
-    dur = parse_duration_sec(rec.get("best_time_str"))
+    dur = ParseDurationSec(rec.get("best_time_str"))
     if dur and dur > 0:
         raw_eq_pace = dur / eq_km
     else:
-        pace_sec = parse_duration_sec(rec.get("avg_pace"))
+        pace_sec = ParseDurationSec(rec.get("avg_pace"))
         if not pace_sec or pace_sec <= 0:
             return None
         raw_eq_pace = (pace_sec * float(km)) / eq_km
@@ -356,7 +356,7 @@ def compute_effort_pace_sec(rec, model):
         raw_eq_pace /= float(terrain_factors[eff_grade])
     return raw_eq_pace * ((ref_km / eq_km) ** (fatigue_exp - 1.0))
 
-def apply_effort_trend(races, parsed_dates, model):
+def ApplyEffortTrend(races, parsed_dates, model):
     lookback = int(model.get("lookback_days", 90))
     pct = float(model.get("trend_percentile", 0.5))
     eligible_types = set(model.get("eligible_trend_efforts", ["competitive_max"]))
@@ -366,7 +366,7 @@ def apply_effort_trend(races, parsed_dates, model):
     last_active_date = None
     for idx, r in enumerate(races):
         cur_d = parsed_dates[idx]
-        eff_pace = compute_effort_pace_sec(r, model)
+        eff_pace = ComputeEffortPaceSec(r, model)
         dom_groups = model.get("domain_groups") or {}
         cur_grade = r.get("terrain_grade") or model.get("default_terrain_grade", "road")
         cur_dom = next((dg for dg, gs in dom_groups.items() if cur_grade in gs), cur_grade)
@@ -395,7 +395,7 @@ def apply_effort_trend(races, parsed_dates, model):
             eff_grade = t_grade or model.get("default_terrain_grade", "road")
             t_mult = float(t_factors.get(eff_grade, 1.0))
             course_thr_sec = (adj_thr / ((ref_km / eq_km) ** (fatigue_exp - 1.0))) * t_mult * (eq_km / km_val)
-            r["trend_threshold_pace"] = format_pace(course_thr_sec)
+            r["trend_threshold_pace"] = FormatPace(course_thr_sec)
             r["relative_effort_index"] = round(adj_thr / eff_pace, 3) if eff_pace else None
         else:
             r["trend_threshold_pace"] = None
@@ -410,7 +410,7 @@ def apply_effort_trend(races, parsed_dates, model):
         ):
             history.append((cur_d, eff_pace, cur_dom))
 
-def apply_series_comparison(races, parsed_dates, model):
+def ApplySeriesComparison(races, parsed_dates, model):
     eligible_types = set(model.get("eligible_trend_efforts", ["competitive_max"]))
     max_km_delta = float(model.get("series_max_km_delta_ratio", 0.15))
     by_slug = {}
@@ -418,7 +418,7 @@ def apply_series_comparison(races, parsed_dates, model):
         cur_d = parsed_dates[idx]
         slug = r.get("race_series_slug")
         km = r.get("actual_km")
-        eff_pace = compute_effort_pace_sec(r, model)
+        eff_pace = ComputeEffortPaceSec(r, model)
         is_eligible = (
             bool(slug)
             and isinstance(km, (int, float))
@@ -446,7 +446,7 @@ def apply_series_comparison(races, parsed_dates, model):
             r["series_delta_pct"] = round(((eff_pace - p_pace) / p_pace) * 100.0, 2)
         by_slug.setdefault(slug, []).append((cur_d, float(km), eff_pace))
 
-def normalize_races_histories(check_only=False, effort_model=None, completeness_rules=None):
+def NormalizeRacesHistories(check_only=False, effort_model=None, completeness_rules=None):
     athletes_root = os.path.join("public", "data", "athletes")
     if not os.path.isdir(athletes_root):
         return
@@ -468,10 +468,10 @@ def normalize_races_histories(check_only=False, effort_model=None, completeness_
                 "races_last_14d": sum(1 for d in prev_dates if 0 <= (cur_d - d).days <= 14),
                 "races_last_30d": sum(1 for d in prev_dates if 0 <= (cur_d - d).days <= 30),
             }
-            dur = parse_duration_sec(r.get("best_time_str"))
+            dur = ParseDurationSec(r.get("best_time_str"))
             km = r.get("actual_km")
             if dur and isinstance(km, (int, float)) and km > 0:
-                r["avg_pace"] = format_pace(dur / float(km))
+                r["avg_pace"] = FormatPace(dur / float(km))
             if r.get("effort_type") == "non_competitive":
                 r["event_format"] = "non_competitive"
                 r["effort_type"] = "training_controlled"
@@ -504,8 +504,8 @@ def normalize_races_histories(check_only=False, effort_model=None, completeness_
             r["incomplete_core_data"] = core_missing
             r["incomplete_secondary_data"] = (not core_missing) and bool(missing)
         if effort_model:
-            apply_effort_trend(races, parsed_dates, effort_model)
-            apply_series_comparison(races, parsed_dates, effort_model)
+            ApplyEffortTrend(races, parsed_dates, effort_model)
+            ApplySeriesComparison(races, parsed_dates, effort_model)
         data["total_races"] = len(races)
         data["prized_races"] = sum(1 for r in races if r.get("podium_prize"))
         out = json.dumps(data, ensure_ascii=False, indent=4) + "\n"
@@ -516,7 +516,7 @@ def normalize_races_histories(check_only=False, effort_model=None, completeness_
             with open(fp, "w", encoding="utf-8", newline="\n") as f:
                 f.write(out)
 
-def check_runtime_abstraction():
+def CheckRuntimeAbstraction():
     athletes_dir = os.path.join("public", "data", "athletes")
     idx_path = os.path.join(athletes_dir, "index.json")
     forbidden = []
@@ -572,7 +572,7 @@ def check_runtime_abstraction():
             if re.search(rf'["\'][^"\']*\b{re.escape(token)}\b[^"\']*["\']', txt, flags=re.I):
                 raise SystemExit(f"Violazione astrazione: token '{token}' in {fp}")
 
-def check_docs_integrity():
+def CheckDocsIntegrity():
     required = ("trip.html", "trip-loader.js", "<race-slug>-trip.json", "<race-slug>-trip.local.json")
     doc_p = os.path.join("docs", "architecture-and-rules.md")
     txt = open(doc_p, "r", encoding="utf-8-sig").read()
@@ -602,7 +602,7 @@ def check_docs_integrity():
             if name.endswith(".py") and f"|-- {name}" not in txt:
                 raise SystemExit(f"DOCS_DRIFT: 'scripts/{name}' mancante nell'albero di {doc_p}")
 
-def check_data_contracts():
+def CheckDataContracts():
     dict_p = os.path.join("public", "data", "race-strategy-dictionary.v1.json")
     dict_data = json.load(open(dict_p, "r", encoding="utf-8-sig")) if os.path.isfile(dict_p) else {}
     dc = dict_data.get("display_constraints") or {}
@@ -642,7 +642,7 @@ def check_data_contracts():
                     if len(note) > max_note or (note and not ascii_rx.match(note)):
                         raise SystemExit(f"GARMIN_NOTE_INVALID: '{cp.get('code')}' in {fp}")
 
-def placeholder_for(val):
+def PlaceholderFor(val):
     if isinstance(val, bool):
         return False
     if isinstance(val, int):
@@ -652,12 +652,12 @@ def placeholder_for(val):
     if isinstance(val, str):
         return ""
     if isinstance(val, list):
-        return [placeholder_for(val[0])] if val else []
+        return [PlaceholderFor(val[0])] if val else []
     if isinstance(val, dict):
-        return {k: placeholder_for(v) for k, v in val.items()}
+        return {k: PlaceholderFor(v) for k, v in val.items()}
     return None
 
-def collect_schema_union(nodes):
+def CollectSchemaUnion(nodes):
     dicts = [n for n in nodes if isinstance(n, dict)]
     if dicts:
         keys = []
@@ -665,30 +665,30 @@ def collect_schema_union(nodes):
             for k in d.keys():
                 if k not in keys:
                     keys.append(k)
-        return {k: collect_schema_union([d[k] for d in dicts if k in d]) for k in keys}
+        return {k: CollectSchemaUnion([d[k] for d in dicts if k in d]) for k in keys}
     lists = [n for n in nodes if isinstance(n, list)]
     if lists:
         items = [it for lst in lists for it in lst]
-        return [collect_schema_union(items)] if items else []
+        return [CollectSchemaUnion(items)] if items else []
     for n in nodes:
         if n is not None:
-            return placeholder_for(n)
+            return PlaceholderFor(n)
     return None
 
-def apply_schema_exact(existing_tpl, target_schema):
+def ApplySchemaExact(existing_tpl, target_schema):
     if isinstance(target_schema, dict):
         base = existing_tpl if isinstance(existing_tpl, dict) else {}
-        return {k: apply_schema_exact(base.get(k), v) for k, v in target_schema.items()}
+        return {k: ApplySchemaExact(base.get(k), v) for k, v in target_schema.items()}
     if isinstance(target_schema, list):
         if not target_schema:
             return []
         base_item = existing_tpl[0] if isinstance(existing_tpl, list) and existing_tpl else None
-        return [apply_schema_exact(base_item, target_schema[0])]
+        return [ApplySchemaExact(base_item, target_schema[0])]
     if existing_tpl is not None and type(existing_tpl) is type(target_schema):
         return existing_tpl
     return target_schema
 
-def sync_templates_from_data(check_only=False):
+def SyncTemplatesFromData(check_only=False):
     ath_root = os.path.join("public", "data", "athletes")
     tpl_dir = os.path.join("docs", "templates")
     if not os.path.isdir(tpl_dir):
@@ -737,8 +737,8 @@ def sync_templates_from_data(check_only=False):
         tpl_path = os.path.join(tpl_dir, tpl_name)
         raw_tpl = open(tpl_path, "r", encoding="utf-8-sig").read() if os.path.isfile(tpl_path) else ""
         existing = json.loads(raw_tpl) if raw_tpl.strip() else None
-        target_schema = collect_schema_union([json.load(open(sf, "r", encoding="utf-8-sig")) for sf in valid_srcs])
-        out = json.dumps(apply_schema_exact(existing, target_schema), ensure_ascii=False, indent=4) + "\n"
+        target_schema = CollectSchemaUnion([json.load(open(sf, "r", encoding="utf-8-sig")) for sf in valid_srcs])
+        out = json.dumps(ApplySchemaExact(existing, target_schema), ensure_ascii=False, indent=4) + "\n"
         if raw_tpl.replace("\r\n", "\n") != out:
             if check_only:
                 raise SystemExit(f"Template disallineato rispetto ai dati reali: {tpl_path}")
@@ -747,16 +747,16 @@ def sync_templates_from_data(check_only=False):
 
 def main():
     check_only = "--check" in sys.argv
-    validate_all_json()
-    check_runtime_abstraction()
-    check_docs_integrity()
-    check_data_contracts()
+    ValidateAllJson()
+    CheckRuntimeAbstraction()
+    CheckDocsIntegrity()
+    CheckDataContracts()
     with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
-    normalize_races_histories(check_only=check_only, effort_model=cfg.get("effort_model"), completeness_rules=cfg.get("completeness_rules"))
-    sync_templates_from_data(check_only=check_only)
+    NormalizeRacesHistories(check_only=check_only, effort_model=cfg.get("effort_model"), completeness_rules=cfg.get("completeness_rules"))
+    SyncTemplatesFromData(check_only=check_only)
     ver = cfg["version"]
-    expected_js = build_ui_js(cfg)
+    expected_js = BuildUiJs(cfg)
     cur_js = open(UI_JS_PATH, "r", encoding="utf-8-sig").read() if os.path.isfile(UI_JS_PATH) else ""
     if check_only:
         if cur_js != expected_js:

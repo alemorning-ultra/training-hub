@@ -22,7 +22,7 @@ function MedNums(arr, key) {
 }
 function BuildNarrativeProfileCard(prof, yr, yr_races, yr_ws, yr_well, rm) {
     const nr = ((rm.athlete_score_model || {}).narrative_rules) || {};
-    const fmtN = function (v, d) { return Number(v).toLocaleString("it-IT", { minimumFractionDigits: d, maximumFractionDigits: d }); };
+    const fmt_n = function (v, d) { return Number(v).toLocaleString("it-IT", { minimumFractionDigits: d, maximumFractionDigits: d }); };
     const dg = ((window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.effort_model) || {}).domain_groups || {};
     const road_s = new Set(dg.road || ["road", "urban_trail"]), off_s = new Set(dg.offroad || []);
     const comp = yr_races.filter(function (r) { return r.effort_type === "competitive_max"; });
@@ -30,44 +30,44 @@ function BuildNarrativeProfileCard(prof, yr, yr_races, yr_ws, yr_well, rm) {
     const ov = pr.filter(function (r) { return r.prize_scope === "overall"; }).length, ct = pr.filter(function (r) { return r.prize_scope === "category"; }).length;
     const runs = yr_ws.filter(function (w) { return (w.sport === "run" || w.sport === "trail_run") && (w.distance_km || 0) > 0; });
     const km = runs.reduce(function (a, w) { return a + w.distance_km; }, 0), dp = Math.round(runs.reduce(function (a, w) { return a + (w.elevation_d_plus_m || 0); }, 0));
-    const sl = AvgNums(yr_well, "sleep_hours"), slM = MedNums(yr_well, "sleep_hours"), sl_t = Number((rm.clinical_markers || {}).sleep_min_hours) || 7;
+    const sl = AvgNums(yr_well, "sleep_hours"), sl_med = MedNums(yr_well, "sleep_hours"), sl_t = Number((rm.clinical_markers || {}).sleep_min_hours) || 7;
     const pi = (prof && prof.personal_info) || {}, cat = pi.category || "", age = typeof pi.age === "number" ? pi.age : null;
-    const reiVals = function (sObj) { return comp.filter(function (r) { return r.finish_status === "finished" && sObj.has(r.terrain_grade) && typeof r.relative_effort_index === "number"; }).map(function (r) { return r.relative_effort_index; }); };
-    const rR = reiVals(road_s), rO = reiVals(off_s), mR = rR.length ? MedNums(rR) : null, mO = rO.length ? MedNums(rO) : null;
-    const rng = function (arr, k, dec, u) { const v = arr.map(function (x) { return x && x[k]; }).filter(function (n) { return typeof n === "number" && !isNaN(n); }); if (v.length < 2) return ""; const lo = fmtN(Math.min.apply(null, v), dec), hi = fmtN(Math.max.apply(null, v), dec); return lo === hi ? "" : " (range " + lo + "–" + hi + (u ? " " + u : "") + ")"; };
+    const rei_vals = function (sObj) { return comp.filter(function (r) { return r.finish_status === "finished" && sObj.has(r.terrain_grade) && typeof r.relative_effort_index === "number"; }).map(function (r) { return r.relative_effort_index; }); };
+    const r_r = rei_vals(road_s), r_off = rei_vals(off_s), m_road = r_r.length ? MedNums(r_r) : null, m_off = r_off.length ? MedNums(r_off) : null;
+    const rng = function (arr, k, dec, u) { const v = arr.map(function (x) { return x && x[k]; }).filter(function (n) { return typeof n === "number" && !isNaN(n); }); if (v.length < 2) return ""; const lo = fmt_n(Math.min.apply(null, v), dec), hi = fmt_n(Math.max.apply(null, v), dec); return lo === hi ? "" : " (range " + lo + "–" + hi + (u ? " " + u : "") + ")"; };
     const cnt = function (sps) { return yr_ws.filter(function (w) { return sps.indexOf(w.sport) >= 0; }).length; };
-    const domBio = function (sp, lbl) {
+    const dom_bio = function (sp, lbl) {
         const sub = runs.filter(function (w) { return w.sport === sp; });
         if (!sub.length) return "";
         const eff = sub.filter(function (w) { return !w.hr_avg_suspect && w.avg_power_w > 0 && w.avg_hr_bpm > 0; }).map(function (w) { return { v: w.avg_power_w / w.avg_hr_bpm }; });
         const g = AvgNums(sub, "ground_contact_ms"), v = AvgNums(sub, "vertical_osc_cm"), e = AvgNums(eff, "v");
-        return lbl + " (n=" + sub.length + "): GCT " + (g ? fmtN(g, 1) + " ms" : "N/D") + ", vOsc " + (v ? fmtN(v, 2) + " cm" : "N/D") + ", " + (e ? fmtN(e, 2) + " W/bpm" : "N/D");
+        return lbl + " (n=" + sub.length + "): GCT " + (g ? fmt_n(g, 1) + " ms" : "N/D") + ", vOsc " + (v ? fmt_n(v, 2) + " cm" : "N/D") + ", " + (e ? fmt_n(e, 2) + " W/bpm" : "N/D");
     };
-    const sc = AvgNums(yr_well, "sleep_score"), ss = AvgNums(yr_well, "sleep_stress"), hv = AvgNums(yr_well, "hrv_ms"), hvM = MedNums(yr_well, "hrv_ms"), rh = AvgNums(yr_well, "resting_hr_bpm"), fa = AvgNums(yr_well, "fitness_age");
-    const hvVals = yr_well.map(function (d) { return d.hrv_ms; }).filter(function (n) { return typeof n === "number"; });
-    const hvSpan = hvVals.length > 1 ? (Math.max.apply(null, hvVals) - Math.min.apply(null, hvVals)) : 0;
-    const sup_n = cnt(["strength", "rehab_mobility"]), sup_pct = fmtN(yr_ws.length ? (sup_n * 100 / yr_ws.length) : 0, 1);
+    const sc = AvgNums(yr_well, "sleep_score"), ss = AvgNums(yr_well, "sleep_stress"), hv = AvgNums(yr_well, "hrv_ms"), hv_med = MedNums(yr_well, "hrv_ms"), rh = AvgNums(yr_well, "resting_hr_bpm"), fa = AvgNums(yr_well, "fitness_age");
+    const hv_vals = yr_well.map(function (d) { return d.hrv_ms; }).filter(function (n) { return typeof n === "number"; });
+    const hv_span = hv_vals.length > 1 ? (Math.max.apply(null, hv_vals) - Math.min.apply(null, hv_vals)) : 0;
+    const sup_n = cnt(["strength", "rehab_mobility"]), sup_pct = fmt_n(yr_ws.length ? (sup_n * 100 / yr_ws.length) : 0, 1);
     const win_lbl = yr === "all" ? "Tutto lo storico" : ("Stagione " + yr);
-    const bal = mR !== null && mO !== null && Math.abs(mR - mO) <= Number(nr.rei_balance_max_diff);
-    const syn_head = (runs.length ? (fmtN(km, 1) + " km e " + dp.toLocaleString("it-IT") + " m D+ su " + runs.length + " uscite di corsa e trail") : "Nessun allenamento GPS registrato nel periodo") + (cat ? " (" + cat + ")" : "") + ", con " + pr.length + " premiazioni su " + yr_races.length + " gare disputate.";
-    const bio_parts = [domBio("run", "Strada"), domBio("trail_run", "Off-road")].filter(Boolean);
+    const bal = m_road !== null && m_off !== null && Math.abs(m_road - m_off) <= Number(nr.rei_balance_max_diff);
+    const syn_head = (runs.length ? (fmt_n(km, 1) + " km e " + dp.toLocaleString("it-IT") + " m D+ su " + runs.length + " uscite di corsa e trail") : "Nessun allenamento GPS registrato nel periodo") + (cat ? " (" + cat + ")" : "") + ", con " + pr.length + " premiazioni su " + yr_races.length + " gare disputate.";
+    const bio_parts = [dom_bio("run", "Strada"), dom_bio("trail_run", "Off-road")].filter(Boolean);
     const load_txt = yr_ws.length ? ("Su " + yr_ws.length + " attività: corsa " + cnt(["run"]) + ", trail " + cnt(["trail_run"]) + ", forza " + cnt(["strength"]) + ", bici/rulli " + cnt(["ride", "virtual_ride"]) + ", nuoto " + cnt(["swim"]) + ", mobilità/rehab " + cnt(["rehab_mobility"]) + "." + (bio_parts.length ? " " + bio_parts.join("; ") + "." : "")) : "Nessuna attività Garmin registrata in questa finestra.";
     const rec_parts = [];
-    if (rh !== null) rec_parts.push("FC a riposo media " + fmtN(rh, 2) + " bpm" + rng(yr_well, "resting_hr_bpm", 0, "bpm"));
-    if (fa !== null) rec_parts.push("età fitness media " + fmtN(fa, 2) + " anni" + rng(yr_well, "fitness_age", 1, "") + (age !== null ? " (scarto " + fmtN(fa - age, 1) + " vs " + age + ")" : ""));
-    if (sl !== null) rec_parts.push("sonno medio " + fmtN(sl, 2) + " h (mediana " + fmtN(slM, 2) + " h" + (sc !== null ? ", score " + fmtN(sc, 1) : "") + (ss !== null ? ", stress " + fmtN(ss, 1) : "") + ")");
-    if (hv !== null) rec_parts.push("HRV media " + fmtN(hv, 2) + " ms (mediana " + fmtN(hvM, 2) + " ms" + rng(yr_well, "hrv_ms", 0, "ms") + ")" + (hvSpan >= Number(nr.hrv_span_alert_ms) ? ", sensibile all'accumulo di blocchi ravvicinati" : ""));
+    if (rh !== null) rec_parts.push("FC a riposo media " + fmt_n(rh, 2) + " bpm" + rng(yr_well, "resting_hr_bpm", 0, "bpm"));
+    if (fa !== null) rec_parts.push("età fitness media " + fmt_n(fa, 2) + " anni" + rng(yr_well, "fitness_age", 1, "") + (age !== null ? " (scarto " + fmt_n(fa - age, 1) + " vs " + age + ")" : ""));
+    if (sl !== null) rec_parts.push("sonno medio " + fmt_n(sl, 2) + " h (mediana " + fmt_n(sl_med, 2) + " h" + (sc !== null ? ", score " + fmt_n(sc, 1) : "") + (ss !== null ? ", stress " + fmt_n(ss, 1) : "") + ")");
+    if (hv !== null) rec_parts.push("HRV media " + fmt_n(hv, 2) + " ms (mediana " + fmt_n(hv_med, 2) + " ms" + rng(yr_well, "hrv_ms", 0, "ms") + ")" + (hv_span >= Number(nr.hrv_span_alert_ms) ? ", sensibile all'accumulo di blocchi ravvicinati" : ""));
     const rec_txt = rec_parts.length ? (rec_parts.join("; ") + ".") : "Dati biometrici non disponibili in questa finestra.";
     const prio_parts = [];
     const pre_n = yr_races.filter(function (r) { return r.issue_onset === "pre_race" && (r.injury_zone || []).some(function (z) { return !String(z).startsWith("systemic_"); }); }).length;
     const sup_tgt = Number((rm.athlete_score_model || {}).support_ratio_target) || 0.15;
     if (pre_n > 0) prio_parts.push("modulare dislivello ripido e tratti veloci nei 14 giorni pre-gara (" + pre_n + " esordi pre-gara nel periodo)");
-    if (slM !== null && slM < sl_t) prio_parts.push("portare la mediana del sonno da " + fmtN(slM, 2) + " h verso " + fmtN(sl_t, 1) + " h nei giorni feriali");
+    if (sl_med !== null && sl_med < sl_t) prio_parts.push("portare la mediana del sonno da " + fmt_n(sl_med, 2) + " h verso " + fmt_n(sl_t, 1) + " h nei giorni feriali");
     if (yr_ws.length && (sup_n / yr_ws.length) < sup_tgt) prio_parts.push("aumentare forza e mobilità (oggi " + sup_pct + "% contro target " + Math.round(sup_tgt * 100) + "%, " + sup_n + " su " + yr_ws.length + ")");
-    if (!prio_parts.length) prio_parts.push(yr_ws.length || slM !== null ? "Nessuna criticità sopra soglia nella finestra selezionata" : "Dati insufficienti nel periodo per definire priorità specifiche");
+    if (!prio_parts.length) prio_parts.push(yr_ws.length || sl_med !== null ? "Nessuna criticità sopra soglia nella finestra selezionata" : "Dati insufficienti nel periodo per definire priorità specifiche");
     return MkTable(["Area", ""], [
         ["Sintesi (" + win_lbl + ")", syn_head],
-        ["Livello competitivo", yr_races.length ? (ov + " premi assoluti e " + ct + " di categoria. Su strada (n=" + rR.length + ", REI mediano " + (mR !== null ? fmtN(mR, 3) : "N/D") + ") e off-road (n=" + rO.length + ", REI mediano " + (mO !== null ? fmtN(mO, 3) : "N/D") + ") il rendimento è " + (bal ? "sostanzialmente equivalente" : "differenziato") + ", con " + dnf.length + " ritiri su " + yr_races.length + " partenze (" + fmtN(dnf.length * 100 / yr_races.length, 1) + "%).") : "Nessuna gara disputata in questa finestra."],
+        ["Livello competitivo", yr_races.length ? (ov + " premi assoluti e " + ct + " di categoria. Su strada (n=" + r_r.length + ", REI mediano " + (m_road !== null ? fmt_n(m_road, 3) : "N/D") + ") e off-road (n=" + r_off.length + ", REI mediano " + (m_off !== null ? fmt_n(m_off, 3) : "N/D") + ") il rendimento è " + (bal ? "sostanzialmente equivalente" : "differenziato") + ", con " + dnf.length + " ritiri su " + yr_races.length + " partenze (" + fmt_n(dnf.length * 100 / yr_races.length, 1) + "%).") : "Nessuna gara disputata in questa finestra."],
         ["Carico e biomeccanica", load_txt],
         ["Recupero e sonno", rec_txt],
         ["Priorità operative", prio_parts.map(function (s) { return s.charAt(0).toUpperCase() + s.slice(1); }).join("; ") + "."]
@@ -108,16 +108,16 @@ function RenderScoreTrendSvg(pts) {
     svg.setAttribute("viewBox", "0 0 " + w + " " + h);
     svg.setAttribute("class", "report-trend-svg");
     const el = function (t, a) { const n = document.createElementNS(ns, t); Object.keys(a).forEach(function (k) { n.setAttribute(k, a[k]); }); return n; };
-    const yTitle = el("text", { x: 34, y: 16, "text-anchor": "start", fill: "var(--muted)", "font-size": 12 }); yTitle.textContent = "Voto (1–10)"; svg.appendChild(yTitle);
-    const yOf = function (v) { return 168 - ((v - 1) / 9) * 130; };
+    const y_title = el("text", { x: 34, y: 16, "text-anchor": "start", fill: "var(--muted)", "font-size": 12 }); y_title.textContent = "Voto (1–10)"; svg.appendChild(y_title);
+    const y_of = function (v) { return 168 - ((v - 1) / 9) * 130; };
     [1, 4, 7, 10].forEach(function (ref) {
-        const ry = yOf(ref);
+        const ry = y_of(ref);
         svg.appendChild(el("line", { x1: 34, y1: ry, x2: w - 14, y2: ry, stroke: "var(--border)", "stroke-width": 1, "stroke-dasharray": ref === 1 ? "none" : "4 4" }));
         const rl = el("text", { x: 28, y: ry + 4, "text-anchor": "end", fill: "var(--muted)", "font-size": 12 }); rl.textContent = String(ref); svg.appendChild(rl);
     });
     if (!pts.length) return svg;
     const step = pts.length > 1 ? (w - 76) / (pts.length - 1) : 0, skip = pts.length > 6 ? Math.ceil(pts.length / 5) : 1;
-    const xy = pts.map(function (p, i) { return [48 + i * step, yOf(p.score)]; });
+    const xy = pts.map(function (p, i) { return [48 + i * step, y_of(p.score)]; });
     svg.appendChild(el("polyline", { fill: "none", stroke: "var(--accent)", "stroke-width": 2.8, points: xy.map(function (c) { return c[0].toFixed(1) + "," + c[1].toFixed(1); }).join(" ") }));
     pts.forEach(function (p, i) {
         const show = i === 0 || i === pts.length - 1 || i % skip === 0;
@@ -127,29 +127,29 @@ function RenderScoreTrendSvg(pts) {
         const t2 = el("text", { x: xy[i][0], y: 205, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }); t2.textContent = p.yr; svg.appendChild(t2);
         const tv = el("text", { x: xy[i][0], y: xy[i][1] - 9, "text-anchor": "middle", fill: "var(--text)", "font-size": 12, "font-weight": 700 }); tv.textContent = p.score.toFixed(1); svg.appendChild(tv);
     });
-    const xTitle = el("text", { x: w / 2, y: 223, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11 }); xTitle.textContent = "Trimestre"; svg.appendChild(xTitle);
+    const x_title = el("text", { x: w / 2, y: 223, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11 }); x_title.textContent = "Trimestre"; svg.appendChild(x_title);
     return svg;
 }
-function BuildClinicalExport(aid, yr, disp, ws, well, rm, dltSpan) {
+function BuildClinicalExport(aid, yr, disp, ws, well, rm, dlt_span) {
     const b_d = Number(rm.baseline_days) || 30, min_o = Number(rm.min_baseline_obs) || 10;
     const min_s = Number(rm.min_stop_days) || 4, pre_d = Number(rm.pre_window_days) || 5;
     const br = Number(rm.bridge_gap_days) || 1, rhr_t = Number(rm.rhr_alert_delta_bpm) || 1.5;
     const f_max = Number(rm.fast_pace_max_sec) || 260, st_min = Number(rm.steep_grade_min_m_per_km) || 35;
-    const inY = function (d) { return yr === "all" || String(d || "").startsWith(yr + "-"); };
+    const in_y = function (d) { return yr === "all" || String(d || "").startsWith(yr + "-"); };
     const ws_max = ws.reduce(function (m, x) { return x.date > m ? x.date : m; }, "");
     const wl_max = well.reduce(function (m, x) { return x.date > m ? x.date : m; }, "");
     const sync_end = (ws_max && wl_max) ? (ws_max < wl_max ? ws_max : wl_max) : (ws_max || wl_max);
     const seen = {}, trig_set = new Set(), sys_cnt = {};
     disp.forEach(function (r, idx) {
         const all_z = r.injury_zone || [];
-        all_z.filter(function (z) { return String(z).startsWith("systemic_"); }).forEach(function (z) { if (inY(r.date)) sys_cnt[z] = (sys_cnt[z] || 0) + 1; });
+        all_z.filter(function (z) { return String(z).startsWith("systemic_"); }).forEach(function (z) { if (in_y(r.date)) sys_cnt[z] = (sys_cnt[z] || 0) + 1; });
         const zs = all_z.filter(function (z) { return !String(z).startsWith("systemic_"); });
         if (r.issue_onset !== "pre_race" || !zs.length) return;
         const fresh = zs.filter(function (z) { return !seen[z] || ((Date.parse(r.date) - Date.parse(seen[z])) / 86400000) > Number(rm.recurrence_window_days); });
         zs.forEach(function (z) { seen[z] = r.date; });
-        if (fresh.length && inY(r.date)) trig_set.add((idx > 0 ? disp[idx - 1] : r).date + "|" + r.date);
+        if (fresh.length && in_y(r.date)) trig_set.add((idx > 0 ? disp[idx - 1] : r).date + "|" + r.date);
     });
-    const winStats = function (dt) {
+    const win_stats = function (dt) {
         const ps = AddIsoDays(dt, -14), pe = AddIsoDays(dt, 5);
         const pre = ws.filter(function (w) { return w.date >= ps && w.date <= dt; });
         const runs = pre.filter(function (w) { return (w.sport === "run" || w.sport === "trail_run") && (w.distance_km || 0) > 0; });
@@ -162,18 +162,18 @@ function BuildClinicalExport(aid, yr, disp, ws, well, rm, dltSpan) {
             gct_ms_14d: AvgNums(runs, "ground_contact_ms"), vosc_cm_14d: AvgNums(runs, "vertical_osc_cm"), w_per_bpm_14d: AvgNums(eff, "v"),
             strength_min_14d: mins(pre, "strength"), rehab_min_14d: mins(pre, "rehab_mobility"),
             post_run_km_5d: Number(post.filter(function (w) { return w.sport === "run" || w.sport === "trail_run"; }).reduce(function (a, w) { return a + (w.distance_km || 0); }, 0).toFixed(1)),
-            d_hrv_pre: dltSpan(ps, dt, "hrv_ms"), d_rhr_pre: dltSpan(ps, dt, "resting_hr_bpm"),
-            d_hrv_post: dltSpan(AddIsoDays(dt, 1), pe, "hrv_ms"), d_rhr_post: dltSpan(AddIsoDays(dt, 1), pe, "resting_hr_bpm")
+            d_hrv_pre: dlt_span(ps, dt, "hrv_ms"), d_rhr_pre: dlt_span(ps, dt, "resting_hr_bpm"),
+            d_hrv_post: dlt_span(AddIsoDays(dt, 1), pe, "hrv_ms"), d_rhr_post: dlt_span(AddIsoDays(dt, 1), pe, "resting_hr_bpm")
         };
     };
-    const yr_r = disp.filter(function (r) { return inY(r.date); });
+    const yr_r = disp.filter(function (r) { return in_y(r.date); });
     const triggers = [], clean = [];
     yr_r.forEach(function (r) {
         const hit = Array.from(trig_set).find(function (k) { return k.endsWith("|" + r.date); });
-        if (hit) triggers.push({ date: r.date, trigger_date: hit.split("|")[0], race_name: r.race_name, injury_zone: r.injury_zone, stats: winStats(hit.split("|")[0]) });
-        else if (!Array.from(trig_set).some(function (k) { return k.startsWith(r.date + "|"); }) && !((r.injury_zone || []).filter(function (z) { return !String(z).startsWith("systemic_"); }).length)) clean.push({ date: r.date, stats: winStats(r.date) });
+        if (hit) triggers.push({ date: r.date, trigger_date: hit.split("|")[0], race_name: r.race_name, injury_zone: r.injury_zone, stats: win_stats(hit.split("|")[0]) });
+        else if (!Array.from(trig_set).some(function (k) { return k.startsWith(r.date + "|"); }) && !((r.injury_zone || []).filter(function (z) { return !String(z).startsWith("systemic_"); }).length)) clean.push({ date: r.date, stats: win_stats(r.date) });
     });
-    const yr_w = well.filter(function (d) { return inY(d.date); });
+    const yr_w = well.filter(function (d) { return in_y(d.date); });
     const runs_d = new Set(ws.filter(function (w) { return w.sport === "run" || w.sport === "trail_run"; }).map(function (w) { return w.date; }));
     const raw_b = []; let st = "";
     const ws_min = ws.reduce(function (m, x) { return (!m || x.date < m) ? x.date : m; }, "");
@@ -187,14 +187,14 @@ function BuildClinicalExport(aid, yr, disp, ws, well, rm, dltSpan) {
     const blocks = [];
     raw_b.forEach(function (b) {
         if (blocks.length && (Date.parse(b[0]) - Date.parse(blocks[blocks.length - 1][1])) / 86400000 - 1 <= br) {
-            const dh0 = dltSpan(blocks[blocks.length - 1][0], b[1], "hrv_ms");
+            const dh0 = dlt_span(blocks[blocks.length - 1][0], b[1], "hrv_ms");
             if (dh0 !== null && dh0 < 0) { blocks[blocks.length - 1][1] = b[1]; return; }
         }
         blocks.push(b.slice());
     });
-    const rec_blocks = blocks.filter(function (b) { return inY(b[0]) || inY(b[1]); }).map(function (b) {
-        const dh = dltSpan(b[0], b[1], "hrv_ms"), dr = dltSpan(b[0], b[1], "resting_hr_bpm");
-        const pre_h = dltSpan(AddIsoDays(b[0], -pre_d), AddIsoDays(b[0], -1), "hrv_ms");
+    const rec_blocks = blocks.filter(function (b) { return in_y(b[0]) || in_y(b[1]); }).map(function (b) {
+        const dh = dlt_span(b[0], b[1], "hrv_ms"), dr = dlt_span(b[0], b[1], "resting_hr_bpm");
+        const pre_h = dlt_span(AddIsoDays(b[0], -pre_d), AddIsoDays(b[0], -1), "hrv_ms");
         const supp = (dh !== null && dh < 0) || (dr !== null && dr >= rhr_t);
         return { start: b[0], end: b[1], days: Math.round((Date.parse(b[1]) - Date.parse(b[0])) / 86400000) + 1, class: supp ? "suppressed_stop_4plus" : "planned_deload_4plus", subtype: supp ? ((pre_h !== null && pre_h < 0) ? "pre_loaded" : "acute_onset") : null, d_hrv_30d: dh, d_rhr_30d: dr };
     });
@@ -266,10 +266,10 @@ async function LoadAthleteReport() {
         aid = ij.default_athlete_id || "";
     }
     const base = "data/athletes/" + encodeURIComponent(aid) + "/";
-    const getJ = function (f) { return fetch(base + f).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-    const [prof_j, races_j, ws_j, wl_j] = await Promise.all([getJ("profile.json"), getJ("races-history.json"), getJ("workouts-history.json"), getJ("wellness-history.json")]);
+    const get_j = function (f) { return fetch(base + f).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    const [prof_j, races_j, ws_j, wl_j] = await Promise.all([get_j("profile.json"), get_j("races-history.json"), get_j("workouts-history.json"), get_j("wellness-history.json")]);
     const races = (races_j && races_j.races) || [], ws = (ws_j && ws_j.workouts) || [], well = (wl_j && wl_j.days) || [];
-    const inYr = function (d) { return yr === "all" || String(d || "").startsWith(yr + "-"); };
+    const in_yr = function (d) { return yr === "all" || String(d || "").startsWith(yr + "-"); };
     const yrs = Array.from(new Set(races.concat(ws).map(function (x) { return String(x.date || "").slice(0, 4); }).filter(Boolean))).sort().reverse();
     const sel = document.getElementById("report-year-select");
     if (sel) {
@@ -282,9 +282,9 @@ async function LoadAthleteReport() {
     document.getElementById("report-title").textContent = rep_title;
     const w_map = {}; well.forEach(function (d) { if (d && d.date) w_map[d.date] = d; });
     const disp = races.filter(function (r) { return r.finish_status !== "dns"; });
-    const yr_races = disp.filter(function (r) { return inYr(r.date); });
-    const yr_ws = ws.filter(function (w) { return inYr(w.date); });
-    const yr_well = well.filter(function (d) { return inYr(d.date); });
+    const yr_races = disp.filter(function (r) { return in_yr(r.date); });
+    const yr_ws = ws.filter(function (w) { return in_yr(w.date); });
+    const yr_well = well.filter(function (d) { return in_yr(d.date); });
     const sl_a = AvgNums(yr_well, "sleep_hours"), hv_a = AvgNums(yr_well, "hrv_ms"), rh_a = AvgNums(yr_well, "resting_hr_bpm");
     const sub_el = document.getElementById("report-subtitle"); sub_el.innerHTML = "";
     ["Gare: " + yr_races.length, "Attività: " + yr_ws.length, "Sonno: " + (sl_a ? sl_a.toFixed(2) + " h" : "N/D"), "HRV: " + (hv_a ? hv_a.toFixed(1) + " ms" : "N/D"), "RHR: " + (rh_a ? rh_a.toFixed(1) + " bpm" : "N/D")].forEach(function (t) {
@@ -310,16 +310,16 @@ async function LoadAthleteReport() {
     const s_tbl = MkTable(["Stagione", "Gare", "Premi", "Distanza", "D+", "DNF", "Dolore"], s_rows);
     AttachSectionSelect(root, s_tbl, s_rows, { id: "report-season-select", label: "Seleziona stagione gare", defVal: String(s_rows.length - 1), pinIdx: s_keys.length > 1 ? s_rows.length - 1 : undefined, fmt: function (r) { return r[0]; } });
     const months = {};
-    const mSlot = function (m) { return months[m] || (months[m] = { km: 0, dp: 0, str: 0, crs: 0, reh: 0 }); };
+    const m_slot = function (m) { return months[m] || (months[m] = { km: 0, dp: 0, str: 0, crs: 0, reh: 0 }); };
     yr_ws.forEach(function (w) {
         if (w.linked_race_date) return;
-        const b = mSlot(w.date.slice(0, 7)), mins = (Number(w.moving_time_sec || w.duration_sec) || 0) / 60;
+        const b = m_slot(w.date.slice(0, 7)), mins = (Number(w.moving_time_sec || w.duration_sec) || 0) / 60;
         if (w.sport === "run" || w.sport === "trail_run") { b.km += Number(w.distance_km) || 0; b.dp += Number(w.elevation_d_plus_m) || 0; }
         else if (w.sport === "strength") b.str += mins;
         else if (w.sport === "ride" || w.sport === "virtual_ride" || w.sport === "swim") b.crs += mins;
         else if (w.sport === "rehab_mobility") b.reh += mins;
     });
-    yr_races.forEach(function (r) { const b = mSlot(r.date.slice(0, 7)); b.km += Number(r.actual_km) || 0; b.dp += Number(r.elevation_d_plus_m) || 0; });
+    yr_races.forEach(function (r) { const b = m_slot(r.date.slice(0, 7)); b.km += Number(r.actual_km) || 0; b.dp += Number(r.elevation_d_plus_m) || 0; });
     root.appendChild(MkNode("h2", "", "2. Carichi Mensili & Wellness"));
     const m_keys = Object.keys(months).sort();
     const m_rows = m_keys.map(function (m) {
@@ -335,7 +335,7 @@ async function LoadAthleteReport() {
     AttachSectionSelect(root, m_tbl, m_rows, { id: "report-month-select", label: "Seleziona mese", defVal: String(m_rows.length - 1), pinIdx: m_keys.length ? m_rows.length - 1 : undefined, fmt: function (r) { return r[0]; } });
     const rm = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.recovery_model) || {};
     const b_days = Number(rm.baseline_days) || 30, min_obs = Number(rm.min_baseline_obs) || 10;
-    const dltSpan = function (d0, d1, key) {
+    const dlt_span = function (d0, d1, key) {
         const vals = [];
         for (let cur = d0; cur <= d1; cur = AddIsoDays(cur, 1)) {
             const ref = [];
@@ -351,14 +351,14 @@ async function LoadAthleteReport() {
         if (r.issue_onset !== "pre_race" || !zs.length) return;
         const fresh = zs.filter(function (z) { return !seen_z[z] || ((Date.parse(r.date) - Date.parse(seen_z[z])) / 86400000) > Number(rm.recurrence_window_days); });
         zs.forEach(function (z) { seen_z[z] = r.date; });
-        if (!fresh.length || !inYr(r.date)) return;
+        if (!fresh.length || !in_yr(r.date)) return;
         const trig = idx > 0 ? disp[idx - 1] : r, pre_s = AddIsoDays(trig.date, -14), post_e = AddIsoDays(trig.date, 5);
         const runs = ws.filter(function (w) { return w.date >= pre_s && w.date <= trig.date && (w.sport === "run" || w.sport === "trail_run") && (w.distance_km || 0) > 0; });
         const fast_max = Number(rm.fast_pace_max_sec) || 260, steep_min = Number(rm.steep_grade_min_m_per_km) || 35;
         const fast = runs.filter(function (w) { const ps = ParsePaceToSeconds(w.avg_pace); return ps !== null && ps <= fast_max; }).reduce(function (a, w) { return a + w.distance_km; }, 0);
         const steep = runs.filter(function (w) { return ((w.elevation_d_plus_m || 0) / w.distance_km) >= steep_min; }).reduce(function (a, w) { return a + w.distance_km; }, 0);
         const post_km = ws.filter(function (w) { return w.date > trig.date && w.date <= post_e && !w.linked_race_date && (w.sport === "run" || w.sport === "trail_run"); }).reduce(function (a, w) { return a + (w.distance_km || 0); }, 0);
-        const dh_pre = dltSpan(pre_s, trig.date, "hrv_ms"), dh_post = dltSpan(AddIsoDays(trig.date, 1), post_e, "hrv_ms");
+        const dh_pre = dlt_span(pre_s, trig.date, "hrv_ms"), dh_post = dlt_span(AddIsoDays(trig.date, 1), post_e, "hrv_ms");
         trig_rows.push([FmtItDate(trig.date), trig.race_name, fresh.map(FmtZone).join(", "), fast.toFixed(1) + " / " + steep.toFixed(1) + " km", post_km.toFixed(1) + " km", (dh_pre !== null ? (dh_pre >= 0 ? "+" : "") + dh_pre.toFixed(1) : "N/D") + " / " + (dh_post !== null ? (dh_post >= 0 ? "+" : "") + dh_post.toFixed(1) : "N/D") + " ms"]);
     });
     root.appendChild(MkNode("h2", "", "3. Specchietto Problemi Pre-Gara"));
@@ -369,55 +369,55 @@ async function LoadAthleteReport() {
         root.appendChild(MkNode("p", "pending-strategy-note", "Nessun nuovo esordio muscolo-scheletrico pre_race nella finestra selezionata."));
     }
     const cm = rm.clinical_markers || {}, ct = rm.clinical_texts || {};
-    const fmtT = function (k, m) { return Object.keys(m).reduce(function (s, x) { return s.replace("{" + x + "}", m[x]); }, ct[k] || ""); };
-    const evalRows = function (pk) {
-        const r = BuildClinicalExport(aid, pk, disp, ws, well, rm, dltSpan);
+    const fmt_t = function (k, m) { return Object.keys(m).reduce(function (s, x) { return s.replace("{" + x + "}", m[x]); }, ct[k] || ""); };
+    const eval_rows = function (pk) {
+        const r = BuildClinicalExport(aid, pk, disp, ws, well, rm, dlt_span);
         const tr = r.trigger_vs_clean.triggers, wp = r.wellness_profile, out = [];
         const push = function (t) { const p = t.split("|"); out.push({ pk: pk, row: [p[0] || t, p[1] || "", p[2] || ""] }); };
         if (tr.length) {
-            const nSt = tr.filter(function (x) { return x.stats.steep_km_14d >= cm.steep_trigger_km_14d; }).length;
-            const nFa = tr.filter(function (x) { return x.stats.fast_km_14d >= cm.fast_trigger_km_14d; }).length;
-            const nPo = tr.filter(function (x) { return x.stats.post_run_km_5d >= cm.post_overload_km_5d; }).length;
-            const nAu = tr.filter(function (x) { return (x.stats.d_hrv_post !== null && x.stats.d_hrv_post <= cm.hrv_drop_alert_ms) || (x.stats.d_rhr_post !== null && x.stats.d_rhr_post >= rm.rhr_alert_delta_bpm); }).length;
-            if (nSt) push(fmtT("steep", { n: nSt, tot: tr.length, thr: cm.steep_trigger_km_14d }));
-            if (nFa) push(fmtT("fast", { n: nFa, tot: tr.length, thr: cm.fast_trigger_km_14d }));
-            if (nPo) push(fmtT("post", { n: nPo, tot: tr.length, thr: cm.post_overload_km_5d }));
-            if (nAu) push(fmtT("autonomic", { n: nAu, tot: tr.length, h: cm.hrv_drop_alert_ms, r: rm.rhr_alert_delta_bpm }));
+            const n_st = tr.filter(function (x) { return x.stats.steep_km_14d >= cm.steep_trigger_km_14d; }).length;
+            const n_fa = tr.filter(function (x) { return x.stats.fast_km_14d >= cm.fast_trigger_km_14d; }).length;
+            const n_po = tr.filter(function (x) { return x.stats.post_run_km_5d >= cm.post_overload_km_5d; }).length;
+            const n_au = tr.filter(function (x) { return (x.stats.d_hrv_post !== null && x.stats.d_hrv_post <= cm.hrv_drop_alert_ms) || (x.stats.d_rhr_post !== null && x.stats.d_rhr_post >= rm.rhr_alert_delta_bpm); }).length;
+            if (n_st) push(fmt_t("steep", { n: n_st, tot: tr.length, thr: cm.steep_trigger_km_14d }));
+            if (n_fa) push(fmt_t("fast", { n: n_fa, tot: tr.length, thr: cm.fast_trigger_km_14d }));
+            if (n_po) push(fmt_t("post", { n: n_po, tot: tr.length, thr: cm.post_overload_km_5d }));
+            if (n_au) push(fmt_t("autonomic", { n: n_au, tot: tr.length, h: cm.hrv_drop_alert_ms, r: rm.rhr_alert_delta_bpm }));
         }
-        if (wp.sleep_hours !== null && wp.sleep_hours < cm.sleep_min_hours) push(fmtT("sleep", { v: wp.sleep_hours.toFixed(2), thr: cm.sleep_min_hours }));
-        if (wp.days > 0 && (wp.hrv_out_of_band_days / wp.days) > cm.hrv_out_of_band_max_ratio) push(fmtT("oob", { pct: Math.round(wp.hrv_out_of_band_days * 100 / wp.days), max_pct: Math.round(cm.hrv_out_of_band_max_ratio * 100) }));
-        const sys_k = Object.keys(r.systemic_flags); if (sys_k.length) push(fmtT("systemic", { items: sys_k.map(function (k) { return FmtZone(k) + ": " + r.systemic_flags[k]; }).join(", ") }));
+        if (wp.sleep_hours !== null && wp.sleep_hours < cm.sleep_min_hours) push(fmt_t("sleep", { v: wp.sleep_hours.toFixed(2), thr: cm.sleep_min_hours }));
+        if (wp.days > 0 && (wp.hrv_out_of_band_days / wp.days) > cm.hrv_out_of_band_max_ratio) push(fmt_t("oob", { pct: Math.round(wp.hrv_out_of_band_days * 100 / wp.days), max_pct: Math.round(cm.hrv_out_of_band_max_ratio * 100) }));
+        const sys_k = Object.keys(r.systemic_flags); if (sys_k.length) push(fmt_t("systemic", { items: sys_k.map(function (k) { return FmtZone(k) + ": " + r.systemic_flags[k]; }).join(", ") }));
         return out;
     };
     root.appendChild(MkNode("h2", "", "4. Valutazione Clinico-Sportiva"));
-    const items = yr === "all" ? evalRows("all").concat(yrs.slice().reverse().reduce(function (a, y) { return a.concat(evalRows(y)); }, [])) : evalRows(yr);
+    const items = yr === "all" ? eval_rows("all").concat(yrs.slice().reverse().reduce(function (a, y) { return a.concat(eval_rows(y)); }, [])) : eval_rows(yr);
     if (items.length) RenderPeriodFilterTable(root, "report-clinical-period-select", ["Aspetto", "Dato rilevato", "Indicazione"], items, yr, yrs); else root.appendChild(MkNode("p", "pending-strategy-note", ct.clear || ""));
     root.appendChild(MkNode("h2", "", "5. Indice Atleta (1–10) & Trend"));
     const s5_sel = MkNode("select", "no-print watch-preview-select"); s5_sel.id = "report-profile-period-select";
     const s5_opts = [{ value: "MULTI", label: "Tutti", pinned: true }, { value: "all", label: "Tutto il periodo", pinned: true }].concat(yrs.slice().reverse().map(function (y) { return { value: y, label: y, pinned: false }; }));
     if (yr === "all" && window.TrainingHubUI) { window.TrainingHubUI.PopulateOrderedSelect(s5_sel, s5_opts, { default_value: "all" }); root.appendChild(s5_sel); }
     const s5_box = MkNode("div"); root.appendChild(s5_box);
-    const renderS5 = function (pk) {
+    const render_s5 = function (pk) {
         s5_box.innerHTML = "";
         const eff = pk === "MULTI" ? "all" : pk;
-        const inP = function (d) { return eff === "all" || String(d || "").startsWith(eff + "-"); };
-        const rP = disp.filter(function (x) { return inP(x.date); }), wP = ws.filter(function (x) { return inP(x.date); }), lP = well.filter(function (x) { return inP(x.date); });
-        const sc = ComputeAthleteScore(rP, wP, lP, rm, prof_j && prof_j.personal_info && prof_j.personal_info.age, Number(String((prof_j && prof_j.current_status && prof_j.current_status.last_updated) || "").slice(0, 4)) || new Date().getFullYear());
+        const in_p = function (d) { return eff === "all" || String(d || "").startsWith(eff + "-"); };
+        const r_p = disp.filter(function (x) { return in_p(x.date); }), w_period = ws.filter(function (x) { return in_p(x.date); }), l_period = well.filter(function (x) { return in_p(x.date); });
+        const sc = ComputeAthleteScore(r_p, w_period, l_period, rm, prof_j && prof_j.personal_info && prof_j.personal_info.age, Number(String((prof_j && prof_j.current_status && prof_j.current_status.last_updated) || "").slice(0, 4)) || new Date().getFullYear());
         s5_box.appendChild(MkTable(["Voto globale", "Motore", "Tenuta", "Autonomico", "Sonno & Forza"], [[sc.score.toFixed(1) + " / 10", sc.engine.toFixed(1), sc.durability.toFixed(1), sc.autonomic.toFixed(1), sc.sleep_support.toFixed(1)]]));
-        const qNames = ["Gen–Mar", "Apr–Giu", "Lug–Set", "Ott–Dic"];
-        const qs = Array.from(new Set(wP.concat(lP).map(function (x) { return x.date.slice(0, 4) + "-T" + (Math.floor((Number(x.date.slice(5, 7)) - 1) / 3) + 1); }))).sort();
-        const qp = qs.map(function (ql) { const y0 = ql.slice(0, 4), qn = Number(ql.slice(-1)), inQ = function (d) { return d.startsWith(y0 + "-") && (Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1) === qn; }; return { top: qNames[qn - 1] || ql, yr: y0, score: ComputeAthleteScore(disp.filter(function (x) { return inQ(x.date); }), ws.filter(function (x) { return inQ(x.date); }), well.filter(function (x) { return inQ(x.date); }), rm, prof_j && prof_j.personal_info && prof_j.personal_info.age, Number(String((prof_j && prof_j.current_status && prof_j.current_status.last_updated) || "").slice(0, 4)) || new Date().getFullYear()).score }; });
+        const q_names = ["Gen–Mar", "Apr–Giu", "Lug–Set", "Ott–Dic"];
+        const qs = Array.from(new Set(w_period.concat(l_period).map(function (x) { return x.date.slice(0, 4) + "-T" + (Math.floor((Number(x.date.slice(5, 7)) - 1) / 3) + 1); }))).sort();
+        const qp = qs.map(function (ql) { const y0 = ql.slice(0, 4), qn = Number(ql.slice(-1)), in_q = function (d) { return d.startsWith(y0 + "-") && (Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1) === qn; }; return { top: q_names[qn - 1] || ql, yr: y0, score: ComputeAthleteScore(disp.filter(function (x) { return in_q(x.date); }), ws.filter(function (x) { return in_q(x.date); }), well.filter(function (x) { return in_q(x.date); }), rm, prof_j && prof_j.personal_info && prof_j.personal_info.age, Number(String((prof_j && prof_j.current_status && prof_j.current_status.last_updated) || "").slice(0, 4)) || new Date().getFullYear()).score }; });
         const gc = MkNode("div", "card"), sv = RenderScoreTrendSvg(qp), zb = MkNode("button", "no-print btn-secondary report-zoom-btn", "Zoom +"); zb.type = "button";
-        let zm = false; zb.onclick = function () { zm = !zm; gc.style.overflowX = zm ? "auto" : "visible"; sv.style.width = zm ? Math.max(680, qp.length * 78) + "px" : "100%"; zb.textContent = zm ? "Vista intera" : "Zoom +"; };
+        let zm = false; zb.onclick = function () { zm = !zm; gc.classList.toggle("is-zoomed", zm); if (zm) sv.setAttribute("width", String(Math.max(680, qp.length * 78))); else sv.removeAttribute("width"); zb.textContent = zm ? "Vista intera" : "Zoom +"; };
         if (qp.length > 5) gc.appendChild(zb); gc.appendChild(sv); s5_box.appendChild(gc);
         const list = pk === "MULTI" ? ["all"].concat(yrs.slice().reverse()) : [eff];
         const rows = list.reduce(function (a, k) { const ik = function (d) { return k === "all" || String(d || "").startsWith(k + "-"); }; const t = BuildNarrativeProfileCard(prof_j, k, disp.filter(function (x) { return ik(x.date); }), ws.filter(function (x) { return ik(x.date); }), well.filter(function (x) { return ik(x.date); }), rm); return a.concat(Array.from(t.querySelectorAll("tbody tr")).map(function (tr) { return [tr.cells[0].textContent, tr.cells[1].textContent]; })); }, []);
         const nt = MkTable(["Area", ""], rows), host = MkNode("div", "no-print"), pp = window.TrainingHubUI ? window.TrainingHubUI.GetPageSize(10, 20) : 10; let pg = 1;
-        const syncN = function () { const s0 = (pg - 1) * pp; Array.from(nt.querySelectorAll("tbody tr")).forEach(function (tr, i) { tr.classList.toggle("is-report-hidden", i < s0 || i >= s0 + pp); }); host.innerHTML = ""; if (rows.length > pp && window.TrainingHubUI) host.appendChild(window.TrainingHubUI.BuildPaginationBar({ current_page: pg, total_pages: Math.ceil(rows.length / pp), total_items: rows.length, scroll_anchor: nt, on_page_change: function (n) { pg = n; syncN(); } })); };
-        s5_box.append(nt, host); syncN();
+        const sync_n = function () { const s0 = (pg - 1) * pp; Array.from(nt.querySelectorAll("tbody tr")).forEach(function (tr, i) { tr.classList.toggle("is-report-hidden", i < s0 || i >= s0 + pp); }); host.innerHTML = ""; if (rows.length > pp && window.TrainingHubUI) host.appendChild(window.TrainingHubUI.BuildPaginationBar({ current_page: pg, total_pages: Math.ceil(rows.length / pp), total_items: rows.length, scroll_anchor: nt, on_page_change: function (n) { pg = n; sync_n(); } })); };
+        s5_box.append(nt, host); sync_n();
     };
-    s5_sel.onchange = function () { renderS5(s5_sel.value); };
-    renderS5(yr === "all" ? "all" : yr);
+    s5_sel.onchange = function () { render_s5(s5_sel.value); };
+    render_s5(yr === "all" ? "all" : yr);
     const h2s = Array.from(root.querySelectorAll("h2"));
     if (h2s.length > 1 && window.TrainingHubUI) {
         const idx_sel = MkNode("select", "no-print watch-preview-select");

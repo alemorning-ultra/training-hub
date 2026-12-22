@@ -83,6 +83,23 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
     tr:target td, tr.active-target-group td, tr.is-today-row td { background: var(--surface-active); border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
     tr:target td:first-child, tr.active-target-group td:first-child, tr.is-today-row td:first-child { border-left: 3px solid var(--accent); }
     tr:target td:last-child, tr.active-target-group td:last-child, tr.is-today-row td:last-child { border-right: 1px solid var(--accent); }
+    #section-protocol th:nth-child(1) { width: 18%; }
+    #section-protocol th:nth-child(2) { width: 82%; }
+    #section-nutrition th:nth-child(1) { width: 10%; }
+    #section-nutrition th:nth-child(2) { width: 18%; }
+    #section-nutrition th:nth-child(3) { width: 16%; }
+    #section-nutrition th:nth-child(4) { width: 20%; }
+    #section-nutrition th:nth-child(5) { width: 14%; }
+    #section-nutrition th:nth-child(6) { width: 22%; }
+    #section-strength th:nth-child(1) { width: 24%; }
+    #section-strength th:nth-child(2) { width: 26%; }
+    #section-strength th:nth-child(3) { width: 40%; }
+    #section-strength th:nth-child(4) { width: 10%; }
+    #section-schedule th:nth-child(1) { width: 11%; }
+    #section-schedule th:nth-child(2) { width: 57%; }
+    #section-schedule th:nth-child(3) { width: 17%; }
+    #section-schedule th:nth-child(4) { width: 15%; }
+    #section-schedule table { margin-bottom: 4px; }
 }
 @media screen and (max-width: 768px) {
     .week-header { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; }
@@ -234,7 +251,7 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
 /* 4. Stampa A4 */
 @media print {
     body { font-family: var(--sans); font-size: 9pt; line-height: 1.45; color: #1e293b; background: #ffffff; margin: 0; }
-    .no-print, .floating-bottom-bar, .mobile-jump-bar { display: none !important; }
+    body .no-print, body .floating-bottom-bar, body .mobile-jump-bar { display: none; }
     .container { max-width: 100%; padding: 0; }
     .header, h2, .week-header, th, td, .card, .alert-box { border-color: #cbd5e1; color: #1e293b; background: #ffffff; }
     .is-today-row { background: #fdf0e8; }

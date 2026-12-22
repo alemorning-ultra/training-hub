@@ -19,10 +19,10 @@ async function CollectAthleteReminders(athlete_id, profile_data, races_payload) 
     if (!athlete_id || !profile_data) return items;
     const cfg = GetReminderConfig(), cats = cfg.categories || {}, lbl = cfg.labels || {};
     const today_iso = window.TrainingHubUI ? window.TrainingHubUI.GetLocalIsoDate() : "";
-    const fmtDate = function (iso) { return window.TrainingHubUI ? window.TrainingHubUI.FormatItalianDate(iso) : String(iso || ""); };
+    const fmt_date = function (iso) { return window.TrainingHubUI ? window.TrainingHubUI.FormatItalianDate(iso) : String(iso || ""); };
     ((profile_data.clinical_and_hematology && profile_data.clinical_and_hematology.blood_tests) || []).forEach(function (bt) {
         if (bt && bt.status === "scheduled" && bt.date) {
-            items.push({ category: cats.health || "", title: bt.label || cfg.blood_test_label || "", meta: fmtDate(bt.date) + (bt.notes ? " • " + bt.notes : ""), sort_date: bt.date, is_overdue: Boolean(today_iso && bt.date < today_iso), is_future: false });
+            items.push({ category: cats.health || "", title: bt.label || cfg.blood_test_label || "", meta: fmt_date(bt.date) + (bt.notes ? " • " + bt.notes : ""), sort_date: bt.date, is_overdue: Boolean(today_iso && bt.date < today_iso), is_future: false });
         }
     });
     const all_plans = (profile_data.plans || []).filter(function (p) { return p && p.status !== "archived"; });
@@ -40,7 +40,7 @@ async function CollectAthleteReminders(athlete_id, profile_data, races_payload) 
                     const k = [pp.unit || "", pp.spec || "", pp.test_deadline || ""].join("|");
                     if (seen.has(k)) return;
                     seen.add(k);
-                    items.push({ category: cats.nutrition || "", title: (pp.required_qty ? pp.required_qty + "x " : "") + (pp.unit || "") + (pp.spec ? " — " + pp.spec : ""), meta: pp.test_deadline ? (lbl.test_by_prefix + fmtDate(pp.test_deadline)) : lbl.to_buy, sort_date: pp.test_deadline || "9999-12-31", is_overdue: Boolean(today_iso && pp.test_deadline && pp.test_deadline < today_iso), is_future: false });
+                    items.push({ category: cats.nutrition || "", title: (pp.required_qty ? pp.required_qty + "x " : "") + (pp.unit || "") + (pp.spec ? " — " + pp.spec : ""), meta: pp.test_deadline ? (lbl.test_by_prefix + fmt_date(pp.test_deadline)) : lbl.to_buy, sort_date: pp.test_deadline || "9999-12-31", is_overdue: Boolean(today_iso && pp.test_deadline && pp.test_deadline < today_iso), is_future: false });
                 });
             });
         }
@@ -59,31 +59,31 @@ async function CollectAthleteReminders(athlete_id, profile_data, races_payload) 
                     const sc = it.scope === "personal" ? "personal" : "team", sv = dr[sc] && dr[sc][it.id];
                     const st_d = it.start_date || "", due_d = it.due_date || "";
                     if (Boolean(it.checked)) return;
-                    const span = (st_d ? (lbl.from_prefix + fmtDate(st_d)) : "") + (due_d ? ((st_d ? lbl.due_prefix : lbl.due_prefix.replace(/^\s*•\s*/, "")) + fmtDate(due_d)) : "");
-                    const base_m = span || (pl.race_date ? (lbl.race_prefix + fmtDate(pl.race_date)) : "");
+                    const span = (st_d ? (lbl.from_prefix + fmt_date(st_d)) : "") + (due_d ? ((st_d ? lbl.due_prefix : lbl.due_prefix.replace(/^\s*•\s*/, "")) + fmt_date(due_d)) : "");
+                    const base_m = span || (pl.race_date ? (lbl.race_prefix + fmt_date(pl.race_date)) : "");
                     const meta_m = (sv && sv.checked) ? (base_m ? base_m + " • " + lbl.local_checked_pending_db : lbl.local_checked_pending_db) : base_m;
                     items.push({ category: sc === "personal" ? (cats.trip_personal || "") : (cats.trip_team || ""), title: ev + ": " + (it.label || it.id), meta: meta_m, sort_date: st_d || due_d || pl.race_date || "9999-12-31", is_overdue: Boolean(today_iso && due_d && due_d < today_iso), is_future: Boolean(st_d && today_iso && st_d > today_iso) });
                 });
             });
         }
     }
-    const daysSince = function (iso) { return (iso && today_iso) ? Math.floor((Date.parse(today_iso) - Date.parse(iso)) / 86400000) : 9999; };
+    const days_since = function (iso) { return (iso && today_iso) ? Math.floor((Date.parse(today_iso) - Date.parse(iso)) / 86400000) : 9999; };
     const wh = await FetchOptionalJson("data/athletes/" + encodeURIComponent(athlete_id) + "/workouts-history.json");
     let last_wh = "";
     ((wh && Array.isArray(wh.workouts)) ? wh.workouts : []).forEach(function (w) { if (w && w.date && w.date > last_wh) last_wh = w.date; });
-    if (daysSince(last_wh) >= (Number(cfg.workouts_sync_max_age_days) || 14)) {
-        const ref_w = last_wh ? fmtDate(last_wh) : "inizio";
+    if (days_since(last_wh) >= (Number(cfg.workouts_sync_max_age_days) || 14)) {
+        const ref_w = last_wh ? fmt_date(last_wh) : "inizio";
         items.push({ category: cats.garmin || "", title: lbl.garmin_sync_title, meta: (last_wh ? lbl.garmin_last_prefix + ref_w : "") + lbl.garmin_howto_prefix + ref_w + lbl.garmin_howto_suffix, sort_date: today_iso || "9999-12-31" });
     }
     const wl = await FetchOptionalJson("data/athletes/" + encodeURIComponent(athlete_id) + "/wellness-history.json");
     let last_wl = "";
     ((wl && Array.isArray(wl.days)) ? wl.days : []).forEach(function (d) { if (d && d.date && (d.sleep_hours !== null || d.hrv_ms !== null) && d.date > last_wl) last_wl = d.date; });
-    if (daysSince(last_wl) >= (Number(cfg.wellness_sync_max_age_days) || 45)) {
-        const ref_l = last_wl ? fmtDate(last_wl) : "inizio";
+    if (days_since(last_wl) >= (Number(cfg.wellness_sync_max_age_days) || 45)) {
+        const ref_l = last_wl ? fmt_date(last_wl) : "inizio";
         items.push({ category: cats.wellness || "", title: lbl.wellness_sync_title, meta: (last_wl ? lbl.wellness_last_prefix + ref_l : "") + lbl.wellness_howto_prefix + ref_l + lbl.wellness_howto_suffix, sort_date: today_iso || "9999-12-31" });
     }
     ((races_payload && races_payload.races) || []).filter(function (r) { return r && Boolean(r.incomplete_core_data); }).forEach(function (r) {
-        items.push({ category: cats.races || "", title: lbl.missing_core_prefix + (r.race_name || ""), meta: fmtDate(r.date) + ((r.missing_fields || []).length ? (" • " + r.missing_fields.join(", ")) : ""), sort_date: r.date || "9999-12-31" });
+        items.push({ category: cats.races || "", title: lbl.missing_core_prefix + (r.race_name || ""), meta: fmt_date(r.date) + ((r.missing_fields || []).length ? (" • " + r.missing_fields.join(", ")) : ""), sort_date: r.date || "9999-12-31" });
     });
     items.sort(function (a, b) { return String(a.sort_date).localeCompare(String(b.sort_date)); });
     return items;
@@ -130,10 +130,15 @@ function RenderRemindersTicker() {
     if (!bar) return;
     if (reminder_ticker_timer) { clearInterval(reminder_ticker_timer); reminder_ticker_timer = null; }
     const active_items = current_athlete_reminders.filter(function (it) { return !it.is_future; });
-    if (!active_items.length) { bar.style.display = "none"; bar.innerHTML = ""; return; }
-    const cfg = GetReminderConfig(); bar.style.display = ""; bar.innerHTML = "";
+    if (!active_items.length) { bar.classList.add("is-hidden"); bar.innerHTML = ""; return; }
+    const cfg = GetReminderConfig(); bar.classList.remove("is-hidden"); bar.innerHTML = "";
     const row = BuildEl("div", "reminders-ticker-row"), content = BuildEl("div", "reminders-ticker-content"), track = BuildEl("div", "reminders-ticker-track");
-    track.style.animationDuration = Math.max(36, active_items.length * 10) + "s";
+    const dur_ms = Math.max(36, active_items.length * 10) * 1000;
+    if (track.animate) {
+        const ticker_anim = track.animate([{ transform: "translateX(0)" }, { transform: "translateX(-50%)" }], { duration: dur_ms, iterations: Infinity });
+        bar.onmouseenter = function () { ticker_anim.pause(); };
+        bar.onmouseleave = function () { ticker_anim.play(); };
+    }
     for (let copy = 0; copy < 2; copy++) {
         const grp = BuildEl("div", "reminders-ticker-group");
         if (copy === 1) grp.setAttribute("aria-hidden", "true");

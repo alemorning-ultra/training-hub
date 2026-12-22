@@ -2,7 +2,7 @@ import json, struct, sys, zipfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-def load_fit_hrv(base, slot):
+def LoadFitHrv(base, Slot):
     up_dir = base / "DI-Connect-Uploaded-Files"
     if not up_dir.is_dir(): return
     ep, st_map = datetime(1989, 12, 31, tzinfo=timezone.utc), {1: "NONE", 2: "POOR", 3: "BALANCED", 4: "LOW", 5: "UNBALANCED"}
@@ -35,7 +35,7 @@ def load_fit_hrv(base, slot):
                                 vals[fn] = struct.unpack(bo + "I", ch)[0] if fs == 4 else (struct.unpack(bo + "H", ch)[0] if fs == 2 else ch[0])
                             ts = vals.get(253)
                             if ts and ts != 0xFFFFFFFF:
-                                rec = slot((ep + timedelta(seconds=ts)).date().isoformat())
+                                rec = Slot((ep + timedelta(seconds=ts)).date().isoformat())
                                 if rec["hrv_ms"] is None and vals.get(1) not in (None, 0xFFFF): rec["hrv_ms"] = round(vals[1] / 128.0, 1)
                                 if rec["hrv_low_ms"] is None and vals.get(4) not in (None, 0xFFFF): rec["hrv_low_ms"] = round(vals[4] / 128.0, 1)
                                 if rec["hrv_high_ms"] is None and vals.get(5) not in (None, 0xFFFF): rec["hrv_high_ms"] = round(vals[5] / 128.0, 1)
@@ -49,13 +49,13 @@ def main():
     athlete_id = sys.argv[2] if len(sys.argv) >= 3 else json.loads(Path("public/data/athletes/index.json").read_text(encoding="utf-8-sig"))["default_athlete_id"]
     out_path = Path("public/data/athletes") / athlete_id / "wellness-history.json"
     by_date = {r["date"]: r for r in json.loads(out_path.read_text(encoding="utf-8-sig")).get("days", [])} if out_path.is_file() else {}
-    def slot(dt):
+    def Slot(dt):
         return by_date.setdefault(dt, {"date": dt, "sleep_hours": None, "deep_min": None, "light_min": None, "rem_min": None, "awake_min": None, "sleep_score": None, "sleep_stress": None, "respiration_avg": None, "hrv_ms": None, "hrv_low_ms": None, "hrv_high_ms": None, "hrv_status": None, "spo2_pct": None, "resting_hr_bpm": None, "fitness_age": None})
     for fp in sorted((base / "DI-Connect-Wellness").glob("*_sleepData.json")):
         for row in json.loads(fp.read_text(encoding="utf-8-sig")):
             dt = row.get("calendarDate") if isinstance(row, dict) else None
             if not dt: continue
-            rec = slot(dt)
+            rec = Slot(dt)
             deep, light, rem, awake = (int(row.get(k) or 0) for k in ("deepSleepSeconds", "lightSleepSeconds", "remSleepSeconds", "awakeSleepSeconds"))
             if deep + light + rem > 0:
                 rec["sleep_hours"], rec["deep_min"], rec["light_min"], rec["rem_min"], rec["awake_min"] = round((deep + light + rem) / 3600.0, 2), round(deep / 60.0), round(light / 60.0), round(rem / 60.0), round(awake / 60.0)
@@ -67,7 +67,7 @@ def main():
         for row in json.loads(fp.read_text(encoding="utf-8-sig")):
             dt = row.get("calendarDate") if isinstance(row, dict) else None
             if not dt: continue
-            rec = slot(dt)
+            rec = Slot(dt)
             for m in (row.get("metrics") or ()):
                 mt, mv = m.get("type"), m.get("value")
                 if mt == "HRV":
@@ -89,7 +89,7 @@ def main():
             dt = row.get("calendarDate") if isinstance(row, dict) else None
             rhr = row.get("restingHeartRate") if isinstance(row, dict) else None
             if dt and rhr is None: rhr = row.get("currentDayRestingHeartRate")
-            if dt and rhr is not None: slot(dt)["resting_hr_bpm"] = round(float(rhr))
+            if dt and rhr is not None: Slot(dt)["resting_hr_bpm"] = round(float(rhr))
     for fp in sorted((base / "DI-Connect-Wellness").glob("*_fitnessAgeData.json")):
         raw_fa = json.loads(fp.read_text(encoding="utf-8-sig"))
         for row in (raw_fa if isinstance(raw_fa, list) else [raw_fa]):
@@ -97,10 +97,10 @@ def main():
             dt = str(row.get("calendarDate") or row.get("asOfDateGmt") or "")[:10]
             fa = next((row[k] for k in ("currentBioAge", "fitnessAge", "currentFitnessAge", "biometricAge") if isinstance(row.get(k), (int, float))), None)
             if len(dt) == 10:
-                rec = slot(dt)
+                rec = Slot(dt)
                 if fa is not None: rec["fitness_age"] = round(float(fa), 1)
                 if rec["resting_hr_bpm"] is None and isinstance(row.get("rhr"), (int, float)): rec["resting_hr_bpm"] = round(float(row["rhr"]))
-    load_fit_hrv(base, slot)
+    LoadFitHrv(base, Slot)
     days = [by_date[k] for k in sorted(by_date)]
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:

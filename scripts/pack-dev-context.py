@@ -15,13 +15,13 @@ COACH_BOOT_REL = "public/data/coach-bootstrap.json"
 CFG_REL = "public/data/project-config.json"
 ATHLETE_DATA_RX = re.compile(r"^public/data/athletes/[^/]+/.+\.json$")
 
-def resolve_role(rel_path, rules):
+def ResolveRole(rel_path, rules):
     for rule in rules:
         if fnmatch.fnmatch(rel_path, rule.get("pattern", "")):
             return rule.get("role", "")
     return "File sorgente del repository"
 
-def collect_sources():
+def CollectSources():
     found = []
     for rel in ROOT_FILES:
         full = os.path.join(ROOT_DIR, rel)
@@ -44,7 +44,7 @@ def collect_sources():
                 found.append(rel)
     return sorted(set(found))
 
-def clean_old_bundles():
+def CleanOldBundles():
     for name in os.listdir(ROOT_DIR):
         is_old_txt = name.startswith("training-hub-dev-bundle-") and name.endswith(".txt")
         is_old_zip = name.startswith("training-hub-dev-sources-") and name.endswith(".zip")
@@ -54,12 +54,12 @@ def clean_old_bundles():
 def main():
     cfg = json.load(open(os.path.join(ROOT_DIR, CFG_REL), "r", encoding="utf-8-sig"))
     role_rules = cfg.get("repo_tree_roles") or []
-    sources = collect_sources()
+    sources = CollectSources()
     tree_index = [
         {
             "path": rel,
             "bundled_in_dev": not bool(ATHLETE_DATA_RX.match(rel)),
-            "role": resolve_role(rel, role_rules),
+            "role": ResolveRole(rel, role_rules),
         }
         for rel in sources
     ]
@@ -100,7 +100,7 @@ def main():
             body = raw.rstrip()
         chunks.append(f"=== FILE: {rel} ===\n{body}\n=== END FILE: {rel} ===\n\n")
 
-    clean_old_bundles()
+    CleanOldBundles()
     out_full = os.path.join(ROOT_DIR, SINGLE_BUNDLE_REL)
     os.makedirs(os.path.dirname(out_full), exist_ok=True)
     payload = "".join(chunks)

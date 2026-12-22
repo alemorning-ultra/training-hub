@@ -35,7 +35,7 @@ function CleanRaceTitle(raw_name) {
 window.OnRaceSearchChange = function OnRaceSearchChange() {
     const inp = document.getElementById("race-search-input");
     const btn = document.getElementById("clear-race-search-btn");
-    if (btn && inp) btn.style.display = inp.value.length > 0 ? "flex" : "none";
+    if (btn && inp) btn.classList.toggle("is-hidden", inp.value.length === 0);
     const yr_el = document.getElementById("year-select");
     if (typeof window.RenderRacesHistoryTable === "function") {
         window.RenderRacesHistoryTable(yr_el ? yr_el.value : "all");
@@ -162,7 +162,7 @@ function RenderPlansGrid(plans_list, selected_year, preferred_plan_id, page_num)
         return selected_year === "all" || String(pl.season_year) === String(selected_year);
     });
     if (!filtered_plans.length) {
-        if (plan_select) { plan_select.innerHTML = ""; plan_select.style.display = "none"; }
+        if (plan_select) { plan_select.innerHTML = ""; plan_select.classList.add("is-hidden"); }
         return;
     }
 
@@ -176,7 +176,7 @@ function RenderPlansGrid(plans_list, selected_year, preferred_plan_id, page_num)
     const default_plan = select_plans.find(function (pl) { return pl.plan_id === preferred_plan_id; }) || select_plans[0];
 
     if (plan_select) {
-        plan_select.style.display = "";
+        plan_select.classList.remove("is-hidden");
         const opts = select_plans.map(function (pl) {
             const lbl = (pl.header_identity && pl.header_identity.title) || pl.title;
             const st = window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("plan_status", pl.status || "archived") : (pl.status || "");
@@ -441,24 +441,24 @@ function OpenRaceDetailModal(rec) {
         document.body.appendChild(dlg);
         dlg.querySelector("#close-race-detail-btn").addEventListener("click", function () { dlg.close(); });
     }
-    const fmtEnum = function (grp, val) {
+    const fmt_enum = function (grp, val) {
         if (!val) return null;
         return window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel(grp, val) : String(val);
     };
-    const fmtEnumList = function (grp, arr) {
+    const fmt_enum_list = function (grp, arr) {
         if (!Array.isArray(arr) || !arr.length) return null;
-        return arr.map(function (item) { return fmtEnum(grp, item); }).filter(Boolean).join(", ");
+        return arr.map(function (item) { return fmt_enum(grp, item); }).filter(Boolean).join(", ");
     };
     const fin_status = rec.finish_status || "finished";
     const rows = [
         ["Data", FormatItalianDate(rec.date)],
         ["Stagione", rec.season],
-        ["Formato evento", fmtEnum("event_format", rec.event_format)],
-        ["Fondo / tecnicità", fmtEnum("terrain_grade", rec.terrain_grade)],
+        ["Formato evento", fmt_enum("event_format", rec.event_format)],
+        ["Fondo / tecnicità", fmt_enum("terrain_grade", rec.terrain_grade)],
         ["Distanza", rec.actual_km !== null && rec.actual_km !== undefined ? rec.actual_km + " km" : null],
         ["Dislivello D+", rec.elevation_d_plus_m !== null && rec.elevation_d_plus_m !== undefined ? rec.elevation_d_plus_m + " m" : null],
-        ["Stato arrivo", fmtEnum("finish_status", fin_status)],
-        ["Ruolo / impegno", fmtEnum("effort_type", rec.effort_type)],
+        ["Stato arrivo", fmt_enum("finish_status", fin_status)],
+        ["Ruolo / impegno", fmt_enum("effort_type", rec.effort_type)],
         ["Tempo", rec.best_time_str],
         ["Passo medio", rec.avg_pace ? rec.avg_pace + "/km" : null],
         ["FC media", rec.avg_hr_bpm ? rec.avg_hr_bpm + " bpm" : null],
@@ -467,10 +467,10 @@ function OpenRaceDetailModal(rec) {
         ["Sforzo relativo", rec.relative_effort_index !== null && rec.relative_effort_index !== undefined ? (window.TrainingHubUI ? window.TrainingHubUI.FormatRelativeEffort(rec.relative_effort_index, rec.trend_threshold_pace) : String(rec.relative_effort_index)) : null],
         ["Confronto serie", rec.series_prev_date && rec.series_delta_pct !== null && rec.series_delta_pct !== undefined ? (window.TrainingHubUI ? window.TrainingHubUI.FormatSeriesDelta(rec.series_prev_date, rec.series_delta_pct) : (rec.series_delta_pct + "%")) : null],
         ["Carico recente", rec.rolling_load ? ("Ultima gara: " + (rec.rolling_load.days_since_prev_race !== null && rec.rolling_load.days_since_prev_race !== undefined ? rec.rolling_load.days_since_prev_race + " gg fa" : "N/D") + " • Ultime 2 sett.: " + rec.rolling_load.races_last_14d + (rec.rolling_load.races_last_14d === 1 ? " gara" : " gare") + " • Ultimo mese: " + rec.rolling_load.races_last_30d + (rec.rolling_load.races_last_30d === 1 ? " gara" : " gare")) : null],
-        ["Insorgenza", fmtEnum("issue_onset", rec.issue_onset)],
-        ["Zona / distretto", fmtEnumList("injury_zone", rec.injury_zone)],
+        ["Insorgenza", fmt_enum("issue_onset", rec.issue_onset)],
+        ["Zona / distretto", fmt_enum_list("injury_zone", rec.injury_zone)],
         ["Dolore attivo", rec.raced_with_active_pain ? "Sì" : "No"],
-        ["Anomalie gara", fmtEnumList("race_anomalies", rec.race_anomalies)],
+        ["Anomalie gara", fmt_enum_list("race_anomalies", rec.race_anomalies)],
         ["Note", rec.notes || null]
     ].filter(function (pair) { return pair[1] !== null && pair[1] !== undefined && pair[1] !== ""; });
     dlg.querySelector("#race-detail-title").textContent = CleanRaceTitle(rec.race_name) || "Dettaglio Gara";
@@ -489,7 +489,7 @@ function InitRaceEntryWizard() {
     const host = document.getElementById("new-race-form");
     if (!host) return;
     const enums = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.race_enum_labels) || {};
-    const emptyState = function () {
+    const empty_state = function () {
         return {
             step: 1, date: "", race_name: "", event_format: "competitive",
             effort_type: "competitive_max", finish_status: "finished",
@@ -499,20 +499,20 @@ function InitRaceEntryWizard() {
             raced_with_active_pain: false, race_anomalies: [], notes: "", error: ""
         };
     };
-    const st = emptyState();
+    const st = empty_state();
     const mk = function (tag, cls, txt) {
         const el = document.createElement(tag);
         if (cls) el.className = cls;
         if (txt !== undefined) el.textContent = txt;
         return el;
     };
-    const wrapField = function (lbl, ctrl, full) {
+    const wrap_field = function (lbl, ctrl, full) {
         const box = mk("div", full ? "race-wiz-field race-wiz-field-full" : "race-wiz-field");
         box.appendChild(mk("span", "race-wiz-label", lbl));
         box.appendChild(ctrl);
         return box;
     };
-    const mkSelect = function (dict, cur, empty_lbl, onChg) {
+    const mk_select = function (dict, cur, empty_lbl, onChg) {
         const sel = mk("select");
         if (empty_lbl !== null) {
             const o0 = mk("option", "", empty_lbl);
@@ -528,7 +528,7 @@ function InitRaceEntryWizard() {
         sel.addEventListener("change", function () { onChg(sel.value); });
         return sel;
     };
-    const mkInput = function (val, ph, onInp, inp_mode) {
+    const mk_input = function (val, ph, onInp, inp_mode) {
         const inp = mk("input");
         inp.type = "text";
         inp.autocomplete = "off";
@@ -538,27 +538,27 @@ function InitRaceEntryWizard() {
         inp.addEventListener("input", function () { onInp(inp.value); });
         return inp;
     };
-    const toggleArr = function (arr, key) {
+    const toggle_arr = function (arr, key) {
         const idx = arr.indexOf(key);
         if (idx >= 0) arr.splice(idx, 1);
         else arr.push(key);
     };
-    const isValidTime = function (v) {
+    const is_valid_time = function (v) {
         return !v || /^(?:(\d{1,2}):)?([0-5]?\d):([0-5]\d)$/.test(v);
     };
-    const isValidPace = function (v) {
+    const is_valid_pace = function (v) {
         return !v || /^\d{1,2}:[0-5]\d$/.test(v);
     };
-    const isValidDec = function (v) {
+    const is_valid_dec = function (v) {
         return !v || (/^\d+(?:[.,]\d{1,2})?$/.test(v) && Number(v.replace(",", ".")) > 0);
     };
-    const isValidNonNegInt = function (v) {
+    const is_valid_non_neg_int = function (v) {
         return !v || /^\d+$/.test(v);
     };
-    const isValidPosInt = function (v) {
+    const is_valid_pos_int = function (v) {
         return !v || (/^\d+$/.test(v) && parseInt(v, 10) >= 1);
     };
-    const validateStep = function (step_num) {
+    const validate_step = function (step_num) {
         const errs = [];
         if (step_num === 1) {
             if (!/^\d{4}-\d{2}-\d{2}$/.test(st.date.trim())) errs.push("Inserisci una data valida (AAAA-MM-GG).");
@@ -573,23 +573,23 @@ function InitRaceEntryWizard() {
             const pc_s = st.avg_pace.trim();
             const pa_s = st.pos_overall.trim();
             if ((need_full || need_partial) && !km_s) errs.push("Distanza GPS obbligatoria.");
-            else if (!isValidDec(km_s)) errs.push("Distanza GPS non valida (numero > 0, max 2 decimali).");
+            else if (!is_valid_dec(km_s)) errs.push("Distanza GPS non valida (numero > 0, max 2 decimali).");
             if ((need_full || need_partial) && dp_s === "") errs.push("Dislivello D+ obbligatorio.");
-            else if (!isValidNonNegInt(dp_s)) errs.push("Dislivello D+ non valido (intero >= 0).");
+            else if (!is_valid_non_neg_int(dp_s)) errs.push("Dislivello D+ non valido (intero >= 0).");
             if ((need_full || need_partial) && !tm_s) errs.push("Tempo obbligatorio.");
-            else if (!isValidTime(tm_s)) errs.push("Tempo non valido (usa MM:SS oppure HH:MM:SS).");
+            else if (!is_valid_time(tm_s)) errs.push("Tempo non valido (usa MM:SS oppure HH:MM:SS).");
             if (need_full && !pc_s) errs.push("Passo medio obbligatorio.");
-            else if (!isValidPace(pc_s)) errs.push("Passo medio non valido (usa MM:SS).");
+            else if (!is_valid_pace(pc_s)) errs.push("Passo medio non valido (usa MM:SS).");
             if (need_full && !pa_s) errs.push("Posizione assoluta obbligatoria.");
-            else if (!isValidPosInt(pa_s)) errs.push("Posizione assoluta non valida (intero >= 1).");
-            if (!isValidPosInt(st.pos_category.trim())) errs.push("Posizione categoria non valida (intero >= 1).");
+            else if (!is_valid_pos_int(pa_s)) errs.push("Posizione assoluta non valida (intero >= 1).");
+            if (!is_valid_pos_int(st.pos_category.trim())) errs.push("Posizione categoria non valida (intero >= 1).");
             const pc_cat_s = st.pos_category.trim();
-            if (isValidPosInt(pa_s) && isValidPosInt(pc_cat_s) && pa_s && pc_cat_s && parseInt(pc_cat_s, 10) > parseInt(pa_s, 10)) {
+            if (is_valid_pos_int(pa_s) && is_valid_pos_int(pc_cat_s) && pa_s && pc_cat_s && parseInt(pc_cat_s, 10) > parseInt(pa_s, 10)) {
                 errs.push("Posizione categoria non puo essere peggiore della posizione assoluta.");
             }
             if (st.prize_scope === "overall" && !pa_s) errs.push("Premio assoluto richiede la posizione assoluta.");
             if (st.prize_scope === "category" && !pc_cat_s) errs.push("Premio categoria richiede la posizione categoria.");
-            if (km_s && tm_s && pc_s && isValidDec(km_s) && isValidTime(tm_s) && isValidPace(pc_s)) {
+            if (km_s && tm_s && pc_s && is_valid_dec(km_s) && is_valid_time(tm_s) && is_valid_pace(pc_s)) {
                 const tp = tm_s.split(":").map(Number);
                 const t_sec = tp.length === 3 ? (tp[0] * 3600 + tp[1] * 60 + tp[2]) : (tp[0] * 60 + tp[1]);
                 const pp = pc_s.split(":").map(Number);
@@ -607,9 +607,9 @@ function InitRaceEntryWizard() {
         }
         return errs;
     };
-    const saveRace = function () {
+    const save_race = function () {
         for (let s = 1; s <= 4; s++) {
-            const errs = validateStep(s);
+            const errs = validate_step(s);
             if (errs.length) {
                 st.step = s;
                 st.error = errs.join(" · ");
@@ -680,7 +680,7 @@ function InitRaceEntryWizard() {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        Object.assign(st, emptyState());
+        Object.assign(st, empty_state());
         render();
     };
     const render = function () {
@@ -698,27 +698,27 @@ function InitRaceEntryWizard() {
             d_inp.type = "date";
             d_inp.value = st.date;
             d_inp.addEventListener("change", function () { st.date = d_inp.value; });
-            grid.appendChild(wrapField("Data gara *", d_inp, false));
-            grid.appendChild(wrapField("Nome gara *", mkInput(st.race_name, "Es. Trail del Marganai", function (v) { st.race_name = v; }), false));
-            grid.appendChild(wrapField("Formato evento", mkSelect(enums.event_format, st.event_format, null, function (v) { st.event_format = v; }), false));
-            grid.appendChild(wrapField("Ruolo / impegno", mkSelect(enums.effort_type, st.effort_type, null, function (v) { st.effort_type = v; }), false));
-            grid.appendChild(wrapField("Stato arrivo", mkSelect(enums.finish_status, st.finish_status, null, function (v) { st.finish_status = v; }), false));
+            grid.appendChild(wrap_field("Data gara *", d_inp, false));
+            grid.appendChild(wrap_field("Nome gara *", mk_input(st.race_name, "Es. Trail del Marganai", function (v) { st.race_name = v; }), false));
+            grid.appendChild(wrap_field("Formato evento", mk_select(enums.event_format, st.event_format, null, function (v) { st.event_format = v; }), false));
+            grid.appendChild(wrap_field("Ruolo / impegno", mk_select(enums.effort_type, st.effort_type, null, function (v) { st.effort_type = v; }), false));
+            grid.appendChild(wrap_field("Stato arrivo", mk_select(enums.finish_status, st.finish_status, null, function (v) { st.finish_status = v; }), false));
         } else if (st.step === 2) {
-            grid.appendChild(wrapField("Fondo / tecnicità", mkSelect(enums.terrain_grade, st.terrain_grade, null, function (v) { st.terrain_grade = v; }), false));
+            grid.appendChild(wrap_field("Fondo / tecnicità", mk_select(enums.terrain_grade, st.terrain_grade, null, function (v) { st.terrain_grade = v; }), false));
             const req_full = st.finish_status === "finished" && st.effort_type !== "pacer_duty" && st.event_format !== "non_competitive";
             const req_base = st.finish_status === "finished" && st.effort_type !== "pacer_duty";
             const star_b = req_base ? " *" : "";
             const star_f = req_full ? " *" : "";
-            grid.appendChild(wrapField("Distanza GPS (km)" + star_b, mkInput(st.actual_km, "Es. 21.1", function (v) { st.actual_km = v; }, "decimal"), false));
-            grid.appendChild(wrapField("Dislivello D+ (m)" + star_b, mkInput(st.elevation_d_plus_m, "Es. 450", function (v) { st.elevation_d_plus_m = v; }, "numeric"), false));
-            grid.appendChild(wrapField("Tempo (MM:SS o HH:MM:SS)" + star_b, mkInput(st.best_time_str, "Es. 1:28:40", function (v) { st.best_time_str = v; }), false));
-            grid.appendChild(wrapField("Passo medio (MM:SS)" + star_f, mkInput(st.avg_pace, "Es. 4:12", function (v) { st.avg_pace = v; }), false));
-            grid.appendChild(wrapField("Pos. assoluta" + star_f, mkInput(st.pos_overall, req_full ? "Es. 25" : "Opzionale", function (v) { st.pos_overall = v; }, "numeric"), false));
-            grid.appendChild(wrapField("Pos. categoria", mkInput(st.pos_category, "Opzionale", function (v) { st.pos_category = v; }, "numeric"), false));
+            grid.appendChild(wrap_field("Distanza GPS (km)" + star_b, mk_input(st.actual_km, "Es. 21.1", function (v) { st.actual_km = v; }, "decimal"), false));
+            grid.appendChild(wrap_field("Dislivello D+ (m)" + star_b, mk_input(st.elevation_d_plus_m, "Es. 450", function (v) { st.elevation_d_plus_m = v; }, "numeric"), false));
+            grid.appendChild(wrap_field("Tempo (MM:SS o HH:MM:SS)" + star_b, mk_input(st.best_time_str, "Es. 1:28:40", function (v) { st.best_time_str = v; }), false));
+            grid.appendChild(wrap_field("Passo medio (MM:SS)" + star_f, mk_input(st.avg_pace, "Es. 4:12", function (v) { st.avg_pace = v; }), false));
+            grid.appendChild(wrap_field("Pos. assoluta" + star_f, mk_input(st.pos_overall, req_full ? "Es. 25" : "Opzionale", function (v) { st.pos_overall = v; }, "numeric"), false));
+            grid.appendChild(wrap_field("Pos. categoria", mk_input(st.pos_category, "Opzionale", function (v) { st.pos_category = v; }, "numeric"), false));
             const prize_dict = Object.assign({ none: "Nessuna premiazione" }, enums.prize_scope || {});
-            grid.appendChild(wrapField("Premiazione", mkSelect(prize_dict, st.prize_scope, null, function (v) { st.prize_scope = v; }), false));
+            grid.appendChild(wrap_field("Premiazione", mk_select(prize_dict, st.prize_scope, null, function (v) { st.prize_scope = v; }), false));
         } else if (st.step === 3) {
-            grid.appendChild(wrapField("Stato fisico / andamento", mkSelect(enums.issue_onset, st.issue_onset, "Nessun problema fisico", function (v) {
+            grid.appendChild(wrap_field("Stato fisico / andamento", mk_select(enums.issue_onset, st.issue_onset, "Nessun problema fisico", function (v) {
                 st.issue_onset = v;
                 if (!v || v === "other") {
                     st.injury_zone = [];
@@ -735,13 +735,13 @@ function InitRaceEntryWizard() {
                     const b = mk("button", "ui-btn race-wiz-chip" + (st.injury_zone.indexOf(kv[0]) >= 0 ? " is-selected" : ""), kv[1]);
                     b.type = "button";
                     b.addEventListener("click", function () {
-                        toggleArr(st.injury_zone, kv[0]);
+                        toggle_arr(st.injury_zone, kv[0]);
                         st.error = "";
                         render();
                     });
                     chips.appendChild(b);
                 });
-                grid.appendChild(wrapField("Zone o fattori limitanti (scelta multipla) *", chips, true));
+                grid.appendChild(wrap_field("Zone o fattori limitanti (scelta multipla) *", chips, true));
                 const has_anat = st.injury_zone.some(function (z) { return z.indexOf("systemic_") !== 0 && z !== "other"; });
                 if (has_anat && st.issue_onset !== "in_race") {
                     const p_wrap = mk("div", "race-wiz-chips");
@@ -753,7 +753,7 @@ function InitRaceEntryWizard() {
                         render();
                     });
                     p_wrap.appendChild(p_btn);
-                    grid.appendChild(wrapField("Dolore alla partenza", p_wrap, true));
+                    grid.appendChild(wrap_field("Dolore alla partenza", p_wrap, true));
                 }
             }
         } else {
@@ -762,14 +762,14 @@ function InitRaceEntryWizard() {
                 const b = mk("button", "ui-btn race-wiz-chip" + (st.race_anomalies.indexOf(kv[0]) >= 0 ? " is-selected" : ""), kv[1]);
                 b.type = "button";
                 b.addEventListener("click", function () {
-                    toggleArr(st.race_anomalies, kv[0]);
+                    toggle_arr(st.race_anomalies, kv[0]);
                     st.error = "";
                     render();
                 });
                 a_chips.appendChild(b);
             });
-            grid.appendChild(wrapField("Imprevisti di gara (opzionale, scelta multipla)", a_chips, true));
-            grid.appendChild(wrapField("Note libere (escluse da filtri e analisi)", mkInput(st.notes, "Dettaglio facoltativo (obbligatorio se hai scelto Altro / aggiungi nuovo)", function (v) { st.notes = v; }), true));
+            grid.appendChild(wrap_field("Imprevisti di gara (opzionale, scelta multipla)", a_chips, true));
+            grid.appendChild(wrap_field("Note libere (escluse da filtri e analisi)", mk_input(st.notes, "Dettaglio facoltativo (obbligatorio se hai scelto Altro / aggiungi nuovo)", function (v) { st.notes = v; }), true));
         }
         host.appendChild(grid);
         const err_el = mk("div", "race-wiz-error" + (st.error ? " is-visible" : ""), st.error);
@@ -778,7 +778,7 @@ function InitRaceEntryWizard() {
         const nav = mk("div", "race-wiz-nav");
         const back_btn = mk("button", "btn-secondary", "← Indietro");
         back_btn.type = "button";
-        back_btn.style.visibility = st.step > 1 ? "visible" : "hidden";
+        back_btn.classList.toggle("is-invisible", st.step <= 1);
         back_btn.addEventListener("click", function () {
             st.error = "";
             st.step = (st.step === 4 && st.finish_status === "dns") ? 1 : Math.max(1, st.step - 1);
@@ -789,7 +789,7 @@ function InitRaceEntryWizard() {
             const next_btn = mk("button", "btn", "Avanti →");
             next_btn.type = "button";
             next_btn.addEventListener("click", function () {
-                const errs = validateStep(st.step);
+                const errs = validate_step(st.step);
                 if (errs.length) {
                     st.error = errs.join(" · ");
                     render();
@@ -803,7 +803,7 @@ function InitRaceEntryWizard() {
         } else {
             const save_btn = mk("button", "btn", "Salva e scarica JSON ↓");
             save_btn.type = "button";
-            save_btn.addEventListener("click", saveRace);
+            save_btn.addEventListener("click", save_race);
             nav.appendChild(save_btn);
         }
         host.appendChild(nav);
@@ -850,16 +850,15 @@ function BindHistoryControls() {
     const panel = document.getElementById("races-history-panel");
     const search_inp = document.getElementById("race-search-input");
     if (search_inp) {
-        const onSearch = function () { RenderRacesHistoryTable(document.getElementById("year-select").value); };
-        search_inp.addEventListener("input", onSearch);
-        search_inp.addEventListener("search", onSearch);
+        const on_search = function () { RenderRacesHistoryTable(document.getElementById("year-select").value); };
+        search_inp.addEventListener("input", on_search);
+        search_inp.addEventListener("search", on_search);
     }
     if (toggle_btn && panel) {
         toggle_btn.addEventListener("click", function () {
-            const is_open = panel.style.display !== "none";
-            panel.style.display = is_open ? "none" : "block";
-            toggle_btn.textContent = is_open ? "Mostra Storico Gare" : "Nascondi Storico Gare";
-            if (!is_open) RenderRacesHistoryTable(document.getElementById("year-select").value);
+            const is_hidden = panel.classList.toggle("is-hidden");
+            toggle_btn.textContent = is_hidden ? "Mostra Storico Gare" : "Nascondi Storico Gare";
+            if (!is_hidden) RenderRacesHistoryTable(document.getElementById("year-select").value);
         });
     }
 }
@@ -928,9 +927,8 @@ window.addEventListener("DOMContentLoaded", function () {
     const panel = document.getElementById("sport-year-panel");
     if (!btn || !panel) return;
     btn.addEventListener("click", function () {
-        const is_open = panel.style.display !== "none";
-        panel.style.display = is_open ? "none" : "block";
-        btn.textContent = is_open ? "Mostra Anno di Sport" : "Nascondi Anno di Sport";
-        if (!is_open) RenderSportYearSummary(document.getElementById("year-select").value);
+        const is_hidden = panel.classList.toggle("is-hidden");
+        btn.textContent = is_hidden ? "Mostra Anno di Sport" : "Nascondi Anno di Sport";
+        if (!is_hidden) RenderSportYearSummary(document.getElementById("year-select").value);
     });
 });

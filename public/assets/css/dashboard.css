@@ -63,11 +63,9 @@ footer {
 .reminders-ticker-head { font: 700 0.62rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .reminders-ticker-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
 .reminders-ticker-content { overflow: hidden; min-width: 0; flex: 1; }
-.reminders-ticker-track { display: flex; width: max-content; animation: reminders-marquee 30s linear infinite; }
-.reminders-ticker-bar:hover .reminders-ticker-track { animation-play-state: paused; }
+.reminders-ticker-track { display: flex; width: max-content; }
 .reminders-ticker-group { display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap; }
 .reminders-ticker-item { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text); }
-@keyframes reminders-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .reminders-ticker-badge { flex-shrink: 0; padding: 2px 7px; border: 1px solid var(--accent); border-radius: var(--radius); color: var(--accent); font: 700 0.64rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
 .reminders-ticker-btn { flex-shrink: 0; white-space: nowrap; padding: 4px 8px; font-size: 0.62rem; letter-spacing: 0.05em; }
 #athlete-reminders-modal .app-modal-table td { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 12px 4px; text-transform: none; letter-spacing: normal; font-family: var(--sans); font-weight: 400; color: var(--text); }

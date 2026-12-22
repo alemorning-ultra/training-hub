@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-def parse_sec(raw):
+def ParseSec(raw):
     val = str(raw or "").strip().lstrip("'")
     if not val or val == "--":
         return None
@@ -22,7 +22,7 @@ def parse_sec(raw):
         return int(round(nums[0] * 60 + nums[1]))
     return None
 
-def parse_num(raw, as_int=False):
+def ParseNum(raw, as_int=False):
     val = str(raw or "").strip().lstrip("'").replace(",", "")
     if not val or val == "--":
         return None
@@ -32,7 +32,7 @@ def parse_num(raw, as_int=False):
         return None
     return int(round(num)) if as_int else round(num, 2)
 
-def hr_flags(sport, avg_pace, avg_hr, max_hr):
+def HrFlags(sport, avg_pace, avg_hr, max_hr):
     max_sus = isinstance(max_hr, (int, float)) and max_hr > 205
     avg_sus = False
     if sport in ("run", "trail_run") and avg_pace and re.match(r"^\d+:\d{2}$", str(avg_pace)):
@@ -41,7 +41,7 @@ def hr_flags(sport, avg_pace, avg_hr, max_hr):
             avg_sus = True
     return avg_sus, max_sus
 
-def map_sport(act_type):
+def MapSport(act_type):
     t_low = str(act_type or "").strip().lower()
     if "trail" in t_low:
         return "trail_run"
@@ -61,7 +61,7 @@ def map_sport(act_type):
         return "strength"
     return "other"
 
-def resolve_race_sport(terrain_grade, domain_groups, default_grade):
+def ResolveRaceSport(terrain_grade, domain_groups, default_grade):
     grade = terrain_grade or default_grade
     if grade in (domain_groups.get("offroad") or ()):
         return "trail_run"
@@ -97,11 +97,11 @@ def main():
             if not re.match(r"^\d{4}-\d{2}-\d{2}", raw_dt):
                 continue
             iso_date = raw_dt[:10]
-            sport = map_sport(row.get("Tipo di attività"))
-            raw_dist = parse_num(row.get("Distanza")) or 0.0
+            sport = MapSport(row.get("Tipo di attività"))
+            raw_dist = ParseNum(row.get("Distanza")) or 0.0
             dist_km = round(raw_dist / 1000.0, 2) if sport == "swim" else raw_dist
-            dur_sec = parse_sec(row.get("Tempo")) or 0
-            mov_sec = parse_sec(row.get("Tempo in movimento")) or 0
+            dur_sec = ParseSec(row.get("Tempo")) or 0
+            mov_sec = ParseSec(row.get("Tempo in movimento")) or 0
             eff_mov = mov_sec if mov_sec > 0 else dur_sec
             raw_sig = f"{raw_dt}|{dist_km:.2f}|{dur_sec}"
             src_hash = hashlib.sha256(raw_sig.encode("utf-8")).hexdigest()[:12]
@@ -115,17 +115,17 @@ def main():
                 "distance_km": dist_km,
                 "duration_sec": dur_sec,
                 "moving_time_sec": eff_mov,
-                "elevation_d_plus_m": parse_num(row.get("Ascesa totale"), as_int=True),
+                "elevation_d_plus_m": ParseNum(row.get("Ascesa totale"), as_int=True),
                 "avg_pace": avg_pace,
-                "avg_hr_bpm": (avg_hr := parse_num(row.get("FC Media"), as_int=True)),
-                "max_hr_bpm": (max_hr := parse_num(row.get("FC max"), as_int=True)),
-                "hr_avg_suspect": hr_flags(sport, avg_pace, avg_hr, max_hr)[0],
-                "hr_max_suspect": hr_flags(sport, avg_pace, avg_hr, max_hr)[1],
-                "aerobic_te": parse_num(row.get("TE aerobico")),
-                "avg_cadence": None if sport == "strength" else parse_num(row.get("Cadenza pedalata media"), as_int=True),
-                "ground_contact_ms": parse_num(row.get("Tempo medio di contatto con il suolo"), as_int=True),
-                "vertical_osc_cm": parse_num(row.get("Oscillazione verticale media")),
-                "avg_power_w": parse_num(row.get("Potenza media"), as_int=True),
+                "avg_hr_bpm": (avg_hr := ParseNum(row.get("FC Media"), as_int=True)),
+                "max_hr_bpm": (max_hr := ParseNum(row.get("FC max"), as_int=True)),
+                "hr_avg_suspect": HrFlags(sport, avg_pace, avg_hr, max_hr)[0],
+                "hr_max_suspect": HrFlags(sport, avg_pace, avg_hr, max_hr)[1],
+                "aerobic_te": ParseNum(row.get("TE aerobico")),
+                "avg_cadence": None if sport == "strength" else ParseNum(row.get("Cadenza pedalata media"), as_int=True),
+                "ground_contact_ms": ParseNum(row.get("Tempo medio di contatto con il suolo"), as_int=True),
+                "vertical_osc_cm": ParseNum(row.get("Oscillazione verticale media")),
+                "avg_power_w": ParseNum(row.get("Potenza media"), as_int=True),
                 "linked_race_date": linked_race,
             }
 
@@ -162,7 +162,7 @@ def main():
                 matched = best[1]
                 break
         if matched is not None:
-            race_sport = resolve_race_sport(rc.get("terrain_grade"), domain_groups, default_grade)
+            race_sport = ResolveRaceSport(rc.get("terrain_grade"), domain_groups, default_grade)
             for w in matched:
                 w["linked_race_date"] = r_dt
                 if race_sport:

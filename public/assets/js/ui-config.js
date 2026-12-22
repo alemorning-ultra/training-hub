@@ -673,7 +673,7 @@ window.TrainingHubUI = {
             const scrollable = root.scrollHeight > window.innerHeight + 24;
             const show = scrollable && window.scrollY > 40;
             document.querySelectorAll(".back-to-top-btn").forEach(function (el) {
-                el.style.display = show ? "" : "none";
+                el.classList.toggle("is-hidden", !show);
             });
         };
         window.addEventListener("scroll", sync, { passive: true });

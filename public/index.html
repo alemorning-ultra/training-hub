@@ -28,7 +28,7 @@
             <select id="year-select"></select>
         </div>
     </div>
-    <div id="reminders-ticker-bar" class="reminders-ticker-bar" style="display:none;"></div>
+    <div id="reminders-ticker-bar" class="reminders-ticker-bar is-hidden"></div>
     <h2 class="section-title">Piani di Preparazione</h2>
     <div class="plan-select-wrap"><select id="plan-select" aria-label="Piano di preparazione"></select></div>
     <div id="plans-grid" class="grid"></div>
@@ -41,7 +41,7 @@
             <button type="button" id="toggle-sport-year-btn" class="btn-secondary">Mostra Anno di Sport</button>
         </div>
     </div>
-    <div id="sport-year-panel" style="display:none;">
+    <div id="sport-year-panel" class="is-hidden">
         <div id="sport-year-kpi-bar" class="stats-bar"></div>
     </div>
     <div class="history-toolbar">
@@ -50,7 +50,7 @@
             <button type="button" id="toggle-races-btn" class="btn-secondary">Mostra Storico Gare</button>
         </div>
     </div>
-    <div id="races-history-panel" style="display:none;">
+    <div id="races-history-panel" class="is-hidden">
         <div id="races-kpi-bar" class="stats-bar"></div>
         <div class="search-bar-wrap"><input type="text" id="race-search-input" class="search-race-input" oninput="OnRaceSearchChange()" placeholder="&#128269; Cerca gara per nome (es. Marganai, Uta, 10k)..."><button type="button" id="clear-race-search-btn" class="clear-search-btn" onclick="ClearRaceSearch()" aria-label="Cancella ricerca">&#10005;</button></div>
         <details class="race-form-box">

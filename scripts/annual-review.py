@@ -5,13 +5,13 @@ from datetime import date, timedelta
 from pathlib import Path
 from statistics import mean
 
-def pace_sec(p):
+def PaceSec(p):
     if not p or ":" not in str(p):
         return None
     m, s = str(p).split(":")[:2]
     return int(m) * 60 + int(s)
 
-def build_recovery_section(year, ws, well, rm):
+def BuildRecoverySection(year, ws, well, rm):
     if not well or not ws:
         return ["", "3. BLOCCHI PAUSA & RECUPERO (N/D)"]
     b_days, min_obs = int(rm.get("baseline_days", 30)), int(rm.get("min_baseline_obs", 10))
@@ -21,7 +21,7 @@ def build_recovery_section(year, ws, well, rm):
     sync_end = date.fromisoformat(min(max(w["date"] for w in ws), max(w_map)))
     cur = date.fromisoformat(max(min(w["date"] for w in ws), min(w_map)))
     runs = {w["date"] for w in ws if w.get("sport") in ("run", "trail_run")}
-    def dlt(d0, d1, key):
+    def Dlt(d0, d1, key):
         vals, d = [], d0
         while d <= d1:
             ref = [w_map[(d - timedelta(days=k)).isoformat()].get(key) for k in range(1, b_days + 1) if (d - timedelta(days=k)).isoformat() in w_map]
@@ -45,7 +45,7 @@ def build_recovery_section(year, ws, well, rm):
     merged = []
     for s, e in raw_b:
         if merged and (s - merged[-1][1]).days - 1 <= bridge:
-            dh = dlt(merged[-1][0], e, "hrv_ms")
+            dh = Dlt(merged[-1][0], e, "hrv_ms")
             if dh is not None and dh < 0:
                 merged[-1][1] = e
                 continue
@@ -54,8 +54,8 @@ def build_recovery_section(year, ws, well, rm):
     for s, e in merged:
         if not (s.isoformat().startswith(year + "-") or e.isoformat().startswith(year + "-")):
             continue
-        dh, dr = dlt(s, e, "hrv_ms"), dlt(s, e, "resting_hr_bpm")
-        pre_h = dlt(s - timedelta(days=pre_d), s - timedelta(days=1), "hrv_ms")
+        dh, dr = Dlt(s, e, "hrv_ms"), Dlt(s, e, "resting_hr_bpm")
+        pre_h = Dlt(s - timedelta(days=pre_d), s - timedelta(days=1), "hrv_ms")
         supp = (dh is not None and dh < 0) or (dr is not None and dr >= rhr_thr)
         cls = f"suppressed_stop_4plus ({'pre_loaded' if (pre_h is not None and pre_h < 0) else 'acute_onset'})" if supp else "planned_deload_4plus"
         out.append(f"  {s} -> {e} ({(e - s).days + 1}g) | {cls} | dHRV={f'{dh:+.1f}ms' if dh is not None else 'N/D'} | dRHR={f'{dr:+.1f}' if dr is not None else 'N/D'}")
@@ -69,7 +69,7 @@ def main():
     ws = json.loads((ath_dir / "workouts-history.json").read_text(encoding="utf-8-sig"))["workouts"]
     wp = ath_dir / "wellness-history.json"
     well = json.loads(wp.read_text(encoding="utf-8-sig")).get("days", []) if wp.is_file() else []
-    def w_avg(rows, key):
+    def WAvg(rows, key):
         vals = [x[key] for x in rows if isinstance(x.get(key), (int, float))]
         return f"{mean(vals):.1f}" if vals else "N/D"
 
@@ -122,7 +122,7 @@ def main():
         mw = [x for x in well if x["date"].startswith(m + "-")]
         lines.append(
             f"  {m}: km={v['km']:5.1f} | D+={v['dp']:5d}m | forza={round(v['str_m']):4d}m ({v['str_n']:2d}) | cross={round(v['crs_m']):4d}m | rehab={round(v['reh_m']):4d}m"
-            f" | sonno={w_avg(mw, 'sleep_hours')}h | HRV={w_avg(mw, 'hrv_ms')}ms | RHR={w_avg(mw, 'resting_hr_bpm')}"
+            f" | sonno={WAvg(mw, 'sleep_hours')}h | HRV={WAvg(mw, 'hrv_ms')}ms | RHR={WAvg(mw, 'resting_hr_bpm')}"
         )
 
     lines.extend(["", "2. TRIGGER PRE_RACE (ANCORATI ALLA GARA PRECEDENTE)"])
@@ -145,7 +145,7 @@ def main():
         pre_s = (tdt - timedelta(days=14)).isoformat()
         post_e = (tdt + timedelta(days=5)).isoformat()
         runs = [w for w in ws if pre_s <= w["date"] <= trig["date"] and w["sport"] in ("run", "trail_run") and (w.get("distance_km") or 0) > 0]
-        fast_km = sum(w["distance_km"] for w in runs if (pace_sec(w.get("avg_pace")) or 999) <= int(rm["fast_pace_max_sec"]))
+        fast_km = sum(w["distance_km"] for w in runs if (PaceSec(w.get("avg_pace")) or 999) <= int(rm["fast_pace_max_sec"]))
         steep_km = sum(w["distance_km"] for w in runs if (w.get("elevation_d_plus_m") or 0) / w["distance_km"] >= float(rm["steep_grade_min_m_per_km"]))
         gct = [w["ground_contact_ms"] for w in runs if w.get("ground_contact_ms")]
         eff = [w["avg_power_w"] / w["avg_hr_bpm"] for w in runs if w.get("avg_power_w") and w.get("avg_hr_bpm")]
@@ -159,14 +159,14 @@ def main():
             f"  Esordio {r['date']} {r['race_name']} ({', '.join(new_zs)}) <- Trigger {trig['date']} {trig['race_name']} "
             f"| 14g pre: veloce={fast_km:.1f}km, ripido={steep_km:.1f}km, GCT={gct_s}, eff={eff_s} "
             f"| 5g post: corsa={post_km:.1f}km, forza={post_str:.0f}m, rehab={post_reh:.0f}m"
-            f" | bio pre/post: sonno={w_avg([x for x in well if pre_s <= x['date'] <= trig['date']], 'sleep_hours')}h/{w_avg([x for x in well if trig['date'] < x['date'] <= post_e], 'sleep_hours')}h"
-            f", HRV={w_avg([x for x in well if pre_s <= x['date'] <= trig['date']], 'hrv_ms')}/{w_avg([x for x in well if trig['date'] < x['date'] <= post_e], 'hrv_ms')}ms"
-            f", RHR={w_avg([x for x in well if pre_s <= x['date'] <= trig['date']], 'resting_hr_bpm')}/{w_avg([x for x in well if trig['date'] < x['date'] <= post_e], 'resting_hr_bpm')}"
+            f" | bio pre/post: sonno={WAvg([x for x in well if pre_s <= x['date'] <= trig['date']], 'sleep_hours')}h/{WAvg([x for x in well if trig['date'] < x['date'] <= post_e], 'sleep_hours')}h"
+            f", HRV={WAvg([x for x in well if pre_s <= x['date'] <= trig['date']], 'hrv_ms')}/{WAvg([x for x in well if trig['date'] < x['date'] <= post_e], 'hrv_ms')}ms"
+            f", RHR={WAvg([x for x in well if pre_s <= x['date'] <= trig['date']], 'resting_hr_bpm')}/{WAvg([x for x in well if trig['date'] < x['date'] <= post_e], 'resting_hr_bpm')}"
         )
     if not found:
         lines.append("  Nessun nuovo esordio muscolo-scheletrico pre_race nell'anno.")
 
-    lines.extend(build_recovery_section(year, ws, well, rm))
+    lines.extend(BuildRecoverySection(year, ws, well, rm))
     out_dir = Path("reports/annual")
     out_dir.mkdir(parents=True, exist_ok=True)
     out_p = out_dir / f"analisi-annuale-{year}.txt"
