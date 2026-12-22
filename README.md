@@ -58,3 +58,4 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Paginazione Condivisa con Ritorno in Cima:** Helper unico `TrainingHubUI.ScrollToPaginationTop()` applicato a tutte le viste paginate (piani, storico gare, modale promemoria e modale spese trasferta).
 * **Catalogo Esercizi Astratto:** `public/data/exercise-catalog.json` con override per piano di serie, ripetizioni, recuperi, carichi e stima minuti.
 * **Integrita Catalogo & Badge Ripiego:** `scripts/sync-project.py` verifica ogni `exercise_id` contro `public/data/exercise-catalog.json` (`EXERCISE_ID_MISSING`) e `theme.css` separa i colori dei badge di ripiego per distretto (`.badge-ripiego-hip`, `.badge-ripiego-legs`, `.badge-ripiego-upper`).
+* **Manifest Idempotente:** `scripts/pack-dev-context.py` mantiene invariato `updated_at` quando `repo_tree_index` non cambia.

@@ -66,7 +66,12 @@ def main():
     manifest = {
         "schema_version": "training-hub-dev-manifest-v3",
         "bundle_format": "utf8-txt-single-minified-json",
-        "updated_at": datetime.now().isoformat(timespec="seconds"),
+        "updated_at": (
+            json.load(open(MANIFEST_REL, "r", encoding="utf-8-sig")).get("updated_at")
+            if os.path.isfile(MANIFEST_REL)
+            and json.load(open(MANIFEST_REL, "r", encoding="utf-8-sig")).get("repo_tree_index") == tree_index
+            else datetime.now().isoformat(timespec="seconds")
+        ),
         "file_count": len(sources),
         "sources": sources,
         "repo_tree_index": tree_index,
