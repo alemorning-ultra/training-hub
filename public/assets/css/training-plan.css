@@ -269,3 +269,7 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
 .trip-entity-amt { flex-shrink: 0; font: 700 0.78rem/1.35 var(--mono); color: var(--accent); white-space: nowrap; }
 .trip-entity-total { background: var(--surface); border-top: 1px solid var(--accent-border); }
 .trip-entity-total .trip-entity-desc { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+/* 2. Componenti */
+/* 3. Desktop >= 769px */
+/* 4. Mobile <= 768px */

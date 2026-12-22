@@ -168,3 +168,6 @@ footer {
     .races-table td:nth-child(3) { order: 4; font: 0.75rem var(--mono); color: var(--muted); }
     .races-table td:nth-child(4) { order: 5; margin-left: auto; font: 700 0.75rem var(--mono); color: var(--accent); }
 }
+
+/* 3. Desktop >= 769px */
+/* 4. Mobile <= 768px */

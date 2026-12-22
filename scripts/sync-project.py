@@ -50,7 +50,7 @@ def CheckCodeStyleAndNaming():
                         if isinstance(tg, ast.Name) and not re.match(r"^[A-Z][A-Z0-9_]*$", tg.id):
                             raise SystemExit(f"PY_TOP_CONST_CASE ({tg.id}): {rel}")
             for n in ast.walk(tr):
-                if isinstance(n, ast.FunctionDef) and n.name != "main" and not re.match(r"^(?:__[a-z0-9_]+__|[A-Z][a-zA-Z0-9]*)$", n.name):
+                if isinstance(n, ast.FunctionDef) and n.name not in {"main", "do_GET", "do_POST", "do_PUT", "do_DELETE", "do_HEAD", "do_OPTIONS", "log_message", "translate_path"} and not re.match(r"^(?:__[a-z0-9_]+__|[A-Z][a-zA-Z0-9]*)$", n.name):
                     raise SystemExit(f"PY_FUNC_CASE ({n.name}): {rel}")
                 if isinstance(n, ast.FunctionDef):
                     for s in ast.walk(n):

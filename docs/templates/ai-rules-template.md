@@ -30,7 +30,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Technical/domain flaws blocked
 5. **Language & Naming Conventions:** Code identifiers in **English**; comments and UI text in **Italian**.
     * **Constants:** `UPPER_SNAKE_CASE`
     * **Variables & Booleans:** `snake_case`
-    * **Functions & Methods:** `PascalCase`
+    * **Functions & Methods:** `PascalCase` without leading `_` (allowed exceptions only: `main`, dunders `__*__`, and required `http.server` overrides: `do_GET`, `do_POST`, `do_PUT`, `do_DELETE`, `do_HEAD`, `do_OPTIONS`, `log_message`, `translate_path`)
     * **Classes:** `_PascalCase`
     * **Files & Modules:** `kebab-case`
 6. **Git Commits:** All commit messages must be written strictly in **English** (`feat:`, `fix:`, `docs:`, `refactor:`).

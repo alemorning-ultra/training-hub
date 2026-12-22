@@ -30,7 +30,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 5. **Convenzioni di Naming:**
     * **Costanti (globali e locali):** `UPPER_SNAKE_CASE` (es. `DEFAULT_YEAR = "2026"`, `YOUTUBE_HOST`)
     * **Variabili mutabili (inclusi booleani):** `snake_case` (es. `current_year`, `is_loading`, `button_list`)
-    * **Funzioni e Metodi:** `PascalCase` (es. `ResolveYoutubeLinks()`, `SetPageTitle()`)
+    * **Funzioni e Metodi:** `PascalCase` senza prefisso `_` (eccezioni ammesse solo `main`, dunder `__*__` e override obbligatori `http.server`: `do_GET`, `do_POST`, `do_PUT`, `do_DELETE`, `do_HEAD`, `do_OPTIONS`, `log_message`, `translate_path`; es. `ResolveYoutubeLinks()`, `SetPageTitle()`)
     * **Classi (JS e Python):** `_PascalCase` con underscore iniziale (es. `_GitHubSyncManager`, `_VideoLinkResolver`)
     * **File e Moduli:** `kebab-case` (es. `training-plan.css`, `marganai-100k.json`, `race-history.json`, `plan-loader.js`)
 6. **Convenzioni Git:** Tutti i messaggi di commit devono essere scritti rigorosamente in **inglese** (es. `feat: ...`, `fix: ...`, `docs: ...`, `refactor: ...`).
