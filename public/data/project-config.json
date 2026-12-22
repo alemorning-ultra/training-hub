@@ -487,6 +487,24 @@
         "bridge_gap_days": 1,
         "rhr_alert_delta_bpm": 1.5,
         "fast_pace_max_sec": 260,
-        "steep_grade_min_m_per_km": 35
+        "steep_grade_min_m_per_km": 35,
+        "clinical_markers": {
+            "steep_trigger_km_14d": 50,
+            "fast_trigger_km_14d": 20,
+            "post_overload_km_5d": 30,
+            "hrv_drop_alert_ms": -1.5,
+            "sleep_min_hours": 7.0,
+            "hrv_out_of_band_max_ratio": 0.35
+        },
+        "clinical_texts": {
+            "steep": "Salite ripide prima della gara|{n} casi su {tot} con almeno {thr} km in 14 giorni|Riduci il dislivello ripido nelle ultime 2 settimane.",
+            "fast": "Corsa veloce prima della gara|{n} casi su {tot} con almeno {thr} km in 14 giorni|Limita i tratti svelti vicino alla gara.",
+            "post": "Troppa corsa subito dopo|{n} casi su {tot} con almeno {thr} km in 5 giorni|Inserisci 4-5 giorni leggeri dopo lo sforzo duro.",
+            "autonomic": "Recupero lento nei 5 giorni dopo|{n} casi su {tot} con HRV sotto {h} ms o battiti +{r}|Aspetta che HRV e battiti rientrino prima di spingere.",
+            "sleep": "Sonno medio corto|{v} ore a notte (obiettivo {thr} ore)|Anticipa di 20-30 minuti l'orario in cui vai a letto.",
+            "oob": "HRV spesso fuori fascia|{pct}% delle notti (limite {max_pct}%)|Alterna settimane di carico a scarichi veri.",
+            "systemic": "Fattori generali del periodo|{items}|Valutali insieme al carico di corsa.",
+            "clear": "Tutti gli indicatori rientrano nei valori attesi per il periodo selezionato."
+        }
     }
 }

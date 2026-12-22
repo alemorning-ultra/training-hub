@@ -268,6 +268,24 @@
         "bridge_gap_days": 0,
         "rhr_alert_delta_bpm": 0.0,
         "fast_pace_max_sec": 0,
-        "steep_grade_min_m_per_km": 0
+        "steep_grade_min_m_per_km": 0,
+        "clinical_markers": {
+            "steep_trigger_km_14d": 0,
+            "fast_trigger_km_14d": 0,
+            "post_overload_km_5d": 0,
+            "hrv_drop_alert_ms": 0.0,
+            "sleep_min_hours": 0.0,
+            "hrv_out_of_band_max_ratio": 0.0
+        },
+        "clinical_texts": {
+            "steep": "",
+            "fast": "",
+            "post": "",
+            "autonomic": "",
+            "sleep": "",
+            "oob": "",
+            "systemic": "",
+            "clear": ""
+        }
     }
 }
