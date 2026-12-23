@@ -127,18 +127,19 @@
                         "workout_spec": {
                             "title": "",
                             "label": "",
+                            "variant_tag": "",
                             "sub_sport": "",
                             "steps": [
                                 {
                                     "type": "",
                                     "name": "",
                                     "duration_type": "",
-                                    "duration_m": 0,
+                                    "duration_sec": 0,
                                     "target_type": "",
                                     "pace_min_km": "",
                                     "pace_max_km": "",
                                     "label_duration": "",
-                                    "duration_sec": 0,
+                                    "duration_m": 0,
                                     "ui_suffix": "",
                                     "repeat_count": 0,
                                     "steps": [
