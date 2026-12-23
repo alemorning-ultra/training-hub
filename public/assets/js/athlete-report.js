@@ -281,7 +281,7 @@ async function LoadAthleteReport() {
     const s_rows = s_keys.map(function (k) { const b = by_s[k]; return [k, b.n, b.prize, b.ov, b.ct, b.km.toFixed(1) + " km", Math.round(b.dp) + " m", b.dnf, b.pain, bal_lbl(b.list)]; });
     if (s_keys.length > 1) {
         const st = s_keys.reduce(function (a, k) { const b = by_s[k]; return { n: a.n + b.n, prize: a.prize + b.prize, ov: a.ov + b.ov, ct: a.ct + b.ct, km: a.km + b.km, dp: a.dp + b.dp, dnf: a.dnf + b.dnf, pain: a.pain + b.pain }; }, { n: 0, prize: 0, ov: 0, ct: 0, km: 0, dp: 0, dnf: 0, pain: 0 });
-        s_rows.push(["Totale " + (yr === "all" ? "periodo" : yr), st.n, st.prize, st.ov, st.ct, st.km.toFixed(1) + " km", Math.round(st.dp) + " m", st.dnf, st.pain, bal_lbl(yr_races)]);
+        s_rows.push(["Totale " + (yr === "all" ? "storico" : yr), st.n, st.prize, st.ov, st.ct, st.km.toFixed(1) + " km", Math.round(st.dp) + " m", st.dnf, st.pain, bal_lbl(yr_races)]);
     }
     const s_tbl = MkTable(["Stagione", "Gare", "Premi", "Assoluti", "Categoria", "Distanza", "D+", "DNF", "Gare con dolore", "Resa strada/trail"], s_rows);
     AttachSectionSelect(root, s_tbl, s_rows, { id: "report-season-select", label: "Seleziona stagione gare", defVal: String(s_rows.length - 1), pinIdx: s_keys.length > 1 ? s_rows.length - 1 : undefined, fmt: function (r) { return r[0]; } });
@@ -307,7 +307,7 @@ async function LoadAthleteReport() {
     });
     if (m_keys.length) {
         const tot = m_keys.reduce(function (a, m) { const b = months[m]; return { km: a.km + b.km, dp: a.dp + b.dp, run_n: a.run_n + b.run_n, str: a.str + b.str, str_n: a.str_n + b.str_n, crs: a.crs + b.crs, crs_n: a.crs_n + b.crs_n, reh: a.reh + b.reh, reh_n: a.reh_n + b.reh_n }; }, { km: 0, dp: 0, run_n: 0, str: 0, str_n: 0, crs: 0, crs_n: 0, reh: 0, reh_n: 0 });
-        m_rows.push(["Totale " + (yr === "all" ? "periodo" : yr), tot.km.toFixed(1) + " km (" + tot.run_n + ")", Math.round(tot.dp) + " m", fmt_dur_cnt(tot.str, tot.str_n), fmt_dur_cnt(tot.crs, tot.crs_n), fmt_dur_cnt(tot.reh, tot.reh_n), sl_a ? (sl_a.toFixed(1) + "h" + (sc_a ? " (" + Math.round(sc_a) + ")" : "")) : "N/D", hv_a ? hv_a.toFixed(1) : "N/D", rh_a ? rh_a.toFixed(1) : "N/D", fa_a ? fa_a.toFixed(1) : "N/D"]);
+        m_rows.push(["Totale " + (yr === "all" ? "storico" : yr), tot.km.toFixed(1) + " km (" + tot.run_n + ")", Math.round(tot.dp) + " m", fmt_dur_cnt(tot.str, tot.str_n), fmt_dur_cnt(tot.crs, tot.crs_n), fmt_dur_cnt(tot.reh, tot.reh_n), sl_a ? (sl_a.toFixed(1) + "h" + (sc_a ? " (" + Math.round(sc_a) + ")" : "")) : "N/D", hv_a ? hv_a.toFixed(1) : "N/D", rh_a ? rh_a.toFixed(1) : "N/D", fa_a ? fa_a.toFixed(1) : "N/D"]);
     }
     const m_tbl = MkTable(["Mese", "Corsa", "D+", "Forza", "Cross", "Rehab", "Sonno (score)", "HRV", "FC riposo", "Età fitness"], m_rows);
     AttachSectionSelect(root, m_tbl, m_rows, { id: "report-month-select", label: "Seleziona mese", defVal: String(m_rows.length - 1), pinIdx: m_keys.length ? m_rows.length - 1 : undefined, fmt: function (r) { return r[0]; } });
