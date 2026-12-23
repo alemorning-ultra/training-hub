@@ -2,6 +2,7 @@ import ast
 from pathlib import Path
 import json
 import os
+import py_compile
 import re
 import shutil
 import subprocess
@@ -11,53 +12,139 @@ CFG_PATH = os.path.join("public", "data", "project-config.json")
 UI_JS_PATH = os.path.join("public", "assets", "js", "ui-config.js")
 HTML_PATHS = [os.path.join("public", "index.html"), os.path.join("public", "plan.html"), os.path.join("public", "trip.html"), os.path.join("public", "report.html")]
 
-def CheckCodeStyleAndNaming():
-    js_strip = re.compile(r"//[^\n]*|/\*[\s\S]*?\*/|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'")
+STD_PY_FUNC_EXCEPTIONS = {
+    "main", "do_GET", "do_POST", "do_PUT", "do_DELETE",
+    "do_HEAD", "do_OPTIONS", "log_message", "translate_path",
+}
+GENERATED_CODE_FILES = {"public/assets/js/ui-config.js"}
+
+def ExtractAssignedNames(target_node):
+    if isinstance(target_node, ast.Name):
+        return [target_node.id]
+    if isinstance(target_node, (ast.Tuple, ast.List)):
+        names = []
+        for elem in target_node.elts:
+            names.extend(ExtractAssignedNames(elem))
+        return names
+    return []
+
+def IterDirectScopeStatements(body_nodes):
+    for stmt in body_nodes:
+        yield stmt
+        if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            continue
+        for child in ast.iter_child_nodes(stmt):
+            if isinstance(child, ast.stmt):
+                yield from IterDirectScopeStatements([child])
+
+def StripKeepNewlines(match_obj):
+    return re.sub(r"[^\n]", " ", match_obj.group(0))
+
+def LineOfOffset(text, offset):
+    return text.count("\n", 0, offset) + 1
+
+def CheckIndent4(rel, text, ext, errors, js_strip_rx):
+    skip_lines = set()
+    if ext == ".py":
+        tree = ast.parse(text)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.end_lineno and node.end_lineno > node.lineno:
+                skip_lines.update(range(node.lineno + 1, node.end_lineno + 1))
+    else:
+        cleaned = js_strip_rx.sub(StripKeepNewlines, text)
+        for idx, (orig, cl) in enumerate(zip(text.splitlines(), cleaned.splitlines()), 1):
+            if orig.strip() and not cl.strip():
+                skip_lines.add(idx)
+    paren_depth = 0
+    for idx, line in enumerate(text.splitlines(), 1):
+        stripped = line.lstrip(" ")
+        if idx not in skip_lines and stripped and paren_depth == 0:
+            if not (ext == ".py" and stripped.startswith("#")) and not (ext == ".js" and stripped.startswith("//")):
+                lead = len(line) - len(stripped)
+                if lead % 4 != 0:
+                    errors.append(f"INDENT_NOT_4 | {rel}:{idx} | spaces={lead}")
+        paren_depth = max(0, paren_depth + line.count("(") + line.count("[") + line.count("{") - line.count(")") - line.count("]") - line.count("}"))
+
+def CheckStagedDocsSync():
+    res = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMD"], capture_output=True, text=True, check=False)
+    staged = [ln.strip() for ln in res.stdout.splitlines() if ln.strip()]
+    code_changed = [p for p in staged if re.match(r"^(public/assets/|public/.*\.html$|scripts/|\.githooks/)", p)]
+    docs_changed = [p for p in staged if p in {"README.md", "docs/architecture-and-rules.md"}]
+    if code_changed and not docs_changed:
+        return ["DOCS_SYNC | git:staged | modifica a codice/UI senza README.md o docs/architecture-and-rules.md in stage"]
+    return []
+
+def CheckCodeStyleAndNaming(report_only=False):
+    js_strip = re.compile(r"//[^\n]*|/\*[\s\S]*?\*/|`(?:\\.|[^`\\])*`|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'")
     kebab_rx = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+)+$")
+    skip_dirs = {".git", "__pycache__", "node_modules", "reports", "data", "docs", "templates"}
+    errors = []
     for p in sorted(Path(".").rglob("*")):
-        if not p.is_file() or any(x in {".git", "__pycache__", "node_modules", "reports", "data", "docs", "templates"} for x in p.parts):
+        if not p.is_file() or any(x in skip_dirs for x in p.parts):
             continue
         if not any(x in {"public", "scripts"} for x in p.parts) or p.suffix.lower() not in {".py", ".js", ".css", ".html"}:
             continue
         ext, rel = p.suffix.lower(), p.as_posix()
-        if p.name != "pre-commit" and not kebab_rx.match(p.name):
-            raise SystemExit(f"FILE_NOT_KEBAB: {rel}")
+        if rel in GENERATED_CODE_FILES:
+            continue
+        if p.name not in {"pre-commit", "__init__.py"} and not kebab_rx.match(p.name):
+            errors.append(f"FILE_NOT_KEBAB | {rel}:1 | {p.name}")
         raw = p.read_bytes()
         if raw.startswith(b"\xef\xbb\xbf"):
-            raise SystemExit(f"UTF8_BOM: {rel}")
+            errors.append(f"UTF8_BOM | {rel}:1 | BOM")
         t = raw.decode("utf-8-sig")
-        if "\t" in t:
-            raise SystemExit(f"TAB_CHAR: {rel}")
-        if ext in {".html", ".css"} and "!important" in t:
-            raise SystemExit(f"CSS_IMPORTANT: {rel}")
-        if ext == ".html" and re.search(r'\sstyle\s*=\s*["\']', t, flags=re.I):
-            raise SystemExit(f"HTML_INLINE_STYLE: {rel}")
+        for idx, line in enumerate(t.splitlines(), 1):
+            if "\t" in line:
+                errors.append(f"TAB_CHAR | {rel}:{idx} | \\t")
+        CheckIndent4(rel, t, ext, errors, js_strip)
+        if ext in {".html", ".css"}:
+            for m in re.finditer(r"!important", t):
+                errors.append(f"CSS_IMPORTANT | {rel}:{LineOfOffset(t, m.start())} | !important")
+        if ext == ".html":
+            for m in re.finditer(r"\sstyle\s*=\s*[\"']", t, flags=re.I):
+                errors.append(f"INLINE_STYLE | {rel}:{LineOfOffset(t, m.start())} | style=")
         if ext == ".js":
-            if ".style." in t or "setAttribute(\"style\"" in t or "setAttribute('style'" in t or re.search(r'\sstyle\s*=\s*["\']', t, flags=re.I):
-                raise SystemExit(f"JS_INLINE_STYLE: {rel}")
-            cl = js_strip.sub("", t)
-            for rx, tg, ok in ((r"\bclass\s+(\w+)", "JS_CLASS_CASE", r"^_[A-Z][a-zA-Z0-9]*$"), (r"\bfunction\s+(\w+)\s*\(", "JS_FUNC_CASE", r"^[A-Z][a-zA-Z0-9]*$"), (r"^const\s+(\w+)\s*=", "JS_TOP_CONST_CASE", r"^[A-Z][A-Z0-9_]*$"), (r"^(?:    )+const\s+(\w+)\s*=", "JS_LOCAL_CONST_CASE", r"^(?:[a-z_][a-z0-9_]*|[A-Z][A-Z0-9_]*)$"), (r"\b(?:let|var)\s+(\w+)\b", "JS_VAR_CASE", r"^[a-z_][a-z0-9_]*$")):
+            for m in re.finditer(r"\.style\.|setAttribute\([\"']style[\"']|\sstyle\s*=\s*[\"']", t, flags=re.I):
+                errors.append(f"INLINE_STYLE | {rel}:{LineOfOffset(t, m.start())} | {m.group(0).strip()}")
+            cl = js_strip.sub(StripKeepNewlines, t)
+            for rx, tg, ok in (
+                (r"\bclass\s+(\w+)", "JS_CLASS_CASE", r"^_[A-Z][a-zA-Z0-9]*$"),
+                (r"\bfunction\s+(\w+)\s*\(", "JS_FUNC_CASE", r"^[A-Z][a-zA-Z0-9]*$"),
+                (r"^const\s+(\w+)\s*=", "JS_TOP_CONST_CASE", r"^[A-Z][A-Z0-9_]*$"),
+                (r"^(?:    )+const\s+(\w+)\s*=", "JS_LOCAL_CONST_CASE", r"^(?:[a-z_][a-z0-9_]*|[A-Z][A-Z0-9_]*)$"),
+                (r"\b(?:let|var)\s+(\w+)\b", "JS_VAR_CASE", r"^[a-z_][a-z0-9_]*$"),
+            ):
                 for m in re.finditer(rx, cl, flags=re.M):
                     if not re.match(ok, m.group(1)):
-                        raise SystemExit(f"{tg} ({m.group(1)}): {rel}")
+                        errors.append(f"{tg} | {rel}:{LineOfOffset(cl, m.start())} | {m.group(1)}")
         if ext == ".py":
+            py_compile.compile(str(p), doraise=True)
             tr = ast.parse(t)
-            for n in tr.body:
-                if isinstance(n, ast.ClassDef) and not re.match(r"^_[A-Z][a-zA-Z0-9]*$", n.name):
-                    raise SystemExit(f"PY_CLASS_CASE ({n.name}): {rel}")
-                if isinstance(n, ast.Assign):
-                    for tg in n.targets:
-                        if isinstance(tg, ast.Name) and not re.match(r"^[A-Z][A-Z0-9_]*$", tg.id):
-                            raise SystemExit(f"PY_TOP_CONST_CASE ({tg.id}): {rel}")
             for n in ast.walk(tr):
-                if isinstance(n, ast.FunctionDef) and n.name not in {"main", "do_GET", "do_POST", "do_PUT", "do_DELETE", "do_HEAD", "do_OPTIONS", "log_message", "translate_path"} and not re.match(r"^(?:__[a-z0-9_]+__|[A-Z][a-zA-Z0-9]*)$", n.name):
-                    raise SystemExit(f"PY_FUNC_CASE ({n.name}): {rel}")
-                if isinstance(n, ast.FunctionDef):
-                    for s in ast.walk(n):
-                        if isinstance(s, ast.Assign):
-                            for tg in s.targets:
-                                if isinstance(tg, ast.Name) and not re.match(r"^(?:[a-z_][a-z0-9_]*|[A-Z][A-Z0-9_]*)$", tg.id):
-                                    raise SystemExit(f"PY_LOCAL_VAR_CASE ({tg.id}): {rel}")
+                if isinstance(n, ast.ClassDef) and not re.match(r"^_[A-Z][a-zA-Z0-9]*$", n.name):
+                    errors.append(f"PY_CLASS_CASE | {rel}:{n.lineno} | {n.name}")
+                if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    ok_fn = n.name in STD_PY_FUNC_EXCEPTIONS or re.match(r"^(?:__[a-z0-9_]+__|[A-Z][a-zA-Z0-9]*)$", n.name)
+                    if not ok_fn:
+                        errors.append(f"PY_FUNC_CASE | {rel}:{n.lineno} | {n.name}")
+                    for s in IterDirectScopeStatements(n.body):
+                        tgts = s.targets if isinstance(s, ast.Assign) else ([s.target] if isinstance(s, ast.AnnAssign) else [])
+                        for tg in tgts:
+                            for nm in ExtractAssignedNames(tg):
+                                if not re.match(r"^(?:[a-z_][a-z0-9_]*|[A-Z][A-Z0-9_]*)$", nm):
+                                    errors.append(f"PY_LOCAL_VAR_CASE | {rel}:{s.lineno} | {nm}")
+            for s in IterDirectScopeStatements(tr.body):
+                tgts = s.targets if isinstance(s, ast.Assign) else ([s.target] if isinstance(s, ast.AnnAssign) else [])
+                for tg in tgts:
+                    for nm in ExtractAssignedNames(tg):
+                        if not re.match(r"^[A-Z][A-Z0-9_]*$", nm):
+                            errors.append(f"PY_TOP_CONST_CASE | {rel}:{s.lineno} | {nm}")
+    if errors:
+        for line in errors:
+            print(line)
+        if not report_only:
+            raise SystemExit(1)
+    return errors
 
 def ValidateAllJson():
     for cur, dirs, files in os.walk("public"):
@@ -797,8 +884,20 @@ def SyncTemplatesFromData(check_only=False):
 
 def main():
     check_only = "--check" in sys.argv
+    report_only = "--report-only" in sys.argv
+    check_staged = "--check-staged" in sys.argv
+    if check_staged:
+        staged_errs = CheckStagedDocsSync()
+        if staged_errs:
+            for line in staged_errs:
+                print(line)
+            if not report_only:
+                raise SystemExit(1)
     ValidateAllJson()
-    CheckCodeStyleAndNaming()
+    style_errs = CheckCodeStyleAndNaming(report_only=report_only)
+    if report_only:
+        print(f"REPORT_ONLY_TOTAL={len(style_errs)}")
+        return
     CheckRuntimeAbstraction()
     CheckDocsIntegrity()
     CheckDataContracts()

@@ -66,3 +66,4 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Risoluzione Ricorsiva Segnaposto Trasferta:** `ResolveTripSlotsDeep()` risolve `{{slot:...}}` sull'intero payload `*-trip.json` e `CheckDataContracts()` valida l'intero documento.
 * **Allineamento Naming Script e UI Config:** Uniformati `active_el` in BuildUiJs e COMMIT_SHA in scripts/inject-cache-bust.py, con rimozione di scripts/__pycache__ dall'indice Git.
 * **Gate Automatico Stile e Naming:** `CheckCodeStyleAndNaming()` in `scripts/sync-project.py` blocca file non `kebab-case`, BOM UTF-8, `Tab`, `!important`, stili inline HTML/JS e convenzioni di case fuori regola.
+* **Gate Pre-Commit Versionato:** Hook `.githooks/pre-commit` con validazione preventiva `--check --check-staged`, supporto `--report-only` e verifica indentazione a 4 spazi, `py_compile` e scope AST diretto in `CheckCodeStyleAndNaming()`.

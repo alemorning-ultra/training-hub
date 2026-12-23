@@ -1,0 +1,14 @@
+#!/bin/sh
+if command -v py >/dev/null 2>&1; then PY_BIN="py"; else PY_BIN="python3"; fi
+"$PY_BIN" scripts/sync-project.py --check --check-staged || exit 1
+STAGED_JSONS=$(git diff --cached --name-only --diff-filter=ACM | grep -E '^(public/data/athletes/.*\.json|public/data/exercise-catalog\.json)$')
+
+if [ -n "$STAGED_JSONS" ]; then
+    echo "[pre-commit] Sincronizzazione automatica YouTube Shorts sui JSON modificati..."
+    for FILE in $STAGED_JSONS; do
+        "$PY_BIN" scripts/sync-youtube-shorts.py "$FILE"
+        git add "$FILE"
+    done
+fi
+"$PY_BIN" scripts/sync-project.py
+git add public/assets/js/ui-config.js public/index.html public/plan.html public/trip.html public/report.html docs/dev-context-manifest.json docs/templates/*.json
