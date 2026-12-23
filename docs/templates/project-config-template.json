@@ -275,7 +275,11 @@
             "post_overload_km_5d": 0,
             "hrv_drop_alert_ms": 0.0,
             "sleep_min_hours": 0.0,
-            "hrv_out_of_band_max_ratio": 0.0
+            "hrv_out_of_band_max_ratio": 0.0,
+            "between_overload_km": 0,
+            "between_overload_dplus_m": 0,
+            "carry_min_km": 0,
+            "carry_min_dplus_m": 0
         },
         "clinical_texts": {
             "steep": "",
@@ -309,6 +313,31 @@
         "recurrence_window_days": 0,
         "hrv_balanced_statuses": [
             ""
-        ]
+        ],
+        "event_chain": {
+            "origin_onsets": [
+                ""
+            ],
+            "carry_onsets": [
+                ""
+            ],
+            "kinetic_chains": [
+                [
+                    ""
+                ]
+            ],
+            "origin_default_finished": "",
+            "origin_default_dnf": "",
+            "carry_tpl": "",
+            "carry_mid_tpl": "",
+            "load_km_only": "",
+            "load_km_dplus": "",
+            "cumul_pre_race": "",
+            "cumul_race_only": "",
+            "cumul_high_suffix": "",
+            "cumul_mid_tpl": "",
+            "cumul_join_both": "",
+            "cumul_fallback": ""
+        }
     }
 }

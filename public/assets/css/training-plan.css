@@ -15,6 +15,7 @@ li { margin-bottom: 3px; }
 .card-title, .alert-title { font-weight: 700; margin-bottom: 6px; }
 table { width: 100%; border-collapse: collapse; margin: 0 0 14px; font-size: 8.5pt; font-variant-numeric: tabular-nums; }
 th, td { padding: 7px 8px; border: 1px solid var(--border); vertical-align: top; }
+#report-body th { font-size: 8pt; letter-spacing: 0.05em; color: var(--text); }
 #report-body td { text-align: center; vertical-align: middle; }
 #report-root .filter-bar { display: flex; justify-content: center; margin: 6px 0 0; padding: 0 0 4px; border-bottom: none; }
 #report-root .filter-group { width: auto; flex: 0 0 auto; align-items: center; gap: 4px; }
@@ -53,6 +54,7 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
 /* 2. Schermo */
 @media screen {
     #report-body tr.is-report-hidden { display: none; }
+    #report-body tr.is-period-start td { border-top: 2px solid var(--border-strong); }
     body { font-size: 9.5pt; }
     h2 { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); }
     h3 { color: var(--accent); border-left: 2px solid var(--border-strong); border-bottom: 1px solid var(--border); }
@@ -80,6 +82,7 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
 
 /* 3. Responsive Desktop / Mobile */
 @media screen and (min-width: 769px) {
+    .card:not(.is-zoomed) .report-trend-svg { max-width: 620px; }
     tr:target td, tr.active-target-group td, tr.is-today-row td { background: var(--surface-active); border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
     tr:target td:first-child, tr.active-target-group td:first-child, tr.is-today-row td:first-child { border-left: 3px solid var(--accent); }
     tr:target td:last-child, tr.active-target-group td:last-child, tr.is-today-row td:last-child { border-right: 1px solid var(--accent); }

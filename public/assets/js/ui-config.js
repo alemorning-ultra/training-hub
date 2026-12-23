@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261222h",
+    "version": "20261223i",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -493,7 +493,11 @@ window.TRAINING_HUB_UI = {
             "post_overload_km_5d": 30,
             "hrv_drop_alert_ms": -1.5,
             "sleep_min_hours": 7.0,
-            "hrv_out_of_band_max_ratio": 0.35
+            "hrv_out_of_band_max_ratio": 0.35,
+            "between_overload_km": 40,
+            "between_overload_dplus_m": 600,
+            "carry_min_km": 5,
+            "carry_min_dplus_m": 300
         },
         "clinical_texts": {
             "steep": "Salite ripide prima della gara|{n} casi su {tot} con almeno {thr} km in 14 giorni|Riduci il dislivello ripido nelle ultime 2 settimane.",
@@ -528,7 +532,38 @@ window.TRAINING_HUB_UI = {
         "hrv_balanced_statuses": [
             "BALANCED",
             "IN_RANGE"
-        ]
+        ],
+        "event_chain": {
+            "origin_onsets": [
+                "in_race"
+            ],
+            "carry_onsets": [
+                "pre_race",
+                "declining"
+            ],
+            "kinetic_chains": [
+                [
+                    "ankle_foot",
+                    "calf_achilles",
+                    "knee_itb",
+                    "hip_iliopsoas",
+                    "hamstring_quad",
+                    "low_back_pelvis"
+                ]
+            ],
+            "origin_default_finished": "Problema nato in gara.",
+            "origin_default_dnf": "Problema nato in gara con ritiro.",
+            "carry_tpl": "Strascico {days} giorni dopo {race}{mid}.",
+            "carry_mid_tpl": ", con {load} corsi in mezzo",
+            "load_km_only": "{km} km",
+            "load_km_dplus": "{km} km e {dp} m D+",
+            "cumul_pre_race": "Carico già alto prima di {race}",
+            "cumul_race_only": "Dopo {race}",
+            "cumul_high_suffix": " tirata",
+            "cumul_mid_tpl": "{load} corsi in mezzo",
+            "cumul_join_both": "{head}, con {mid}.",
+            "cumul_fallback": "Sovraccarico progressivo nel periodo."
+        }
     }
 };
 

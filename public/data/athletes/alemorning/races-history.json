@@ -4331,10 +4331,12 @@
             ],
             "audit_verified": true,
             "finish_status": "finished",
-            "issue_onset": null,
-            "injury_zone": [],
+            "issue_onset": "in_race",
+            "injury_zone": [
+                "knee_itb"
+            ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "Urto al ginocchio in gara con prosecuzione e infiammazione bandelletta ITB."
         },
         {
             "date": "2026-10-04",
@@ -4362,8 +4364,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "6:10",
-            "relative_effort_index": 0.877,
+            "trend_threshold_pace": "5:45",
+            "relative_effort_index": 0.818,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -4480,8 +4482,8 @@
             "incomplete_core_data": false,
             "incomplete_secondary_data": false,
             "missing_fields": [],
-            "trend_threshold_pace": "7:08",
-            "relative_effort_index": 0.777,
+            "trend_threshold_pace": "6:39",
+            "relative_effort_index": 0.725,
             "series_prev_date": null,
             "series_delta_pct": null,
             "event_format": "competitive",
@@ -4521,8 +4523,8 @@
             "missing_fields": [
                 "avg_hr_bpm"
             ],
-            "trend_threshold_pace": "4:37",
-            "relative_effort_index": 1.075,
+            "trend_threshold_pace": "4:00",
+            "relative_effort_index": 0.929,
             "series_prev_date": "2023-11-05",
             "series_delta_pct": 7.59,
             "event_format": "competitive",
