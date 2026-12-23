@@ -298,7 +298,8 @@
             "weights": {
                 "engine": 0.0,
                 "durability": 0.0,
-                "autonomic": 0.0
+                "autonomic": 0.0,
+                "load_balance": 0.0
             },
             "eff_min": 0.0,
             "eff_max": 0.0,
@@ -317,6 +318,15 @@
                 "durability_support": 0.0,
                 "autonomic_hrv": 0.0,
                 "autonomic_sleep": 0.0
+            },
+            "load_balance_model": {
+                "deload_prev_weeks": 0,
+                "deload_min_prev_km": 0,
+                "deload_ratio": 0.0,
+                "deload_target_share": 0.0,
+                "deload_min_eligible_weeks": 0,
+                "taper_pre_days": 0,
+                "taper_post_days": 0
             }
         },
         "recurrence_window_days": 0,

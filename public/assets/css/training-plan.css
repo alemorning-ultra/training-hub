@@ -55,7 +55,7 @@ a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: cente
 @media screen {
     #report-body tr.is-report-hidden { display: none; }
     #report-body tr.is-period-start td { border-top: 2px solid var(--border-strong); }
-    #report-body table.report-score-table tbody tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #report-body table.report-score-table tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     #report-body table.report-score-table td:first-child { grid-column: 1 / -1; }
     body { font-size: 9.5pt; }
     h2 { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent); }
