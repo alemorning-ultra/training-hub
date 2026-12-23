@@ -269,7 +269,7 @@ async function LoadAthleteReport() {
     root.appendChild(MkNode("h2", "", "2. Gare & Carichi Mensili"));
     root.appendChild(MkNode("h3", "", "Quadro stagionale gare"));
     const dg_cfg = ((window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.effort_model) || {}).domain_groups || {};
-    const road_dom = new Set(dg_cfg.road || ["road", "urban_trail"]), off_dom = new Set(dg_cfg.offroad || []);
+    const road_dom = new Set(dg_cfg.road || []), off_dom = new Set(dg_cfg.offroad || []);
     const rei_diff_thr = Number((((rm.athlete_score_model || {}).narrative_rules) || {}).rei_balance_max_diff);
     const bal_lbl = function (r_list) {
         const pick = function (dom) { return r_list.filter(function (r) { return r.effort_type === "competitive_max" && r.finish_status === "finished" && dom.has(r.terrain_grade) && typeof r.relative_effort_index === "number"; }).map(function (r) { return r.relative_effort_index; }); };
@@ -422,7 +422,7 @@ async function LoadAthleteReport() {
         if (wp.days > 0 && (wp.hrv_out_of_band_days / wp.days) > cm.hrv_out_of_band_max_ratio) push(fmt_t("oob", { pct: Math.round(wp.hrv_out_of_band_days * 100 / wp.days), max_pct: Math.round(cm.hrv_out_of_band_max_ratio * 100) }));
         const w_pk = ws.filter(function (w) { return pk === "all" || String(w.date || "").startsWith(pk + "-"); });
         const sup_n = w_pk.filter(function (w) { return w.sport === "strength" || w.sport === "rehab_mobility"; }).length;
-        const sup_tgt = Number((rm.athlete_score_model || {}).support_ratio_target) || 0.15;
+        const sup_tgt = Number((rm.athlete_score_model || {}).support_ratio_target);
         if (w_pk.length && (sup_n / w_pk.length) < sup_tgt) push(fmt_t("support", { pct: (sup_n * 100 / w_pk.length).toFixed(1).replace(".", ","), tgt: Math.round(sup_tgt * 100) }));
         const sys_k = Object.keys(r.systemic_flags); if (sys_k.length) push(fmt_t("systemic", { items: sys_k.map(function (k) { return FmtZone(k) + ": " + r.systemic_flags[k]; }).join(", ") }));
         return out;

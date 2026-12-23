@@ -71,12 +71,4 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Impaginazione Report a 3 Capitoli:** `report.html` riorganizzato in `1. Sintesi & Indice Atleta (1–10)`, `2. Gare & Carichi Mensili` e `3. Trigger Pre-Gara & Indicatori Clinici` preservando selettori, desktop e mobile.
 * **Sottotitolo Valutazione Descrittiva Report:** Etichetta `<h3>Valutazione descrittiva del profilo</h3>` sopra la tabella narrativa in `1. Sintesi & Indice Atleta (1–10)`.
 * **Cache-Busting Asset Report:** Bump `version` a `20261223a` in `public/data/project-config.json` per invalidare la cache browser su `report.html`.
-* **Valutazione Descrittiva nel Capitolo Clinico:** Spostato il blocco `Valutazione descrittiva del profilo` dentro `3. Trigger Pre-Gara & Indicatori Clinici` in `report.html` (`version: 20261223b`).
-* **Tendina Unica Capitolo Clinico Report:** Rimosso `#report-trigger-select` e unificato il filtro di periodo del capitolo 3 su `#report-clinical-period-select` (`version: 20261223c`).
-* **Leggibilità Report Desktop e Filtro Multi-Periodo:** Limite `max-width: 620px` sul grafico desktop, colonne leggibili su `Episodi pre-gara rilevati` e prefisso periodo coerente con `.is-period-start` in modalità `Tutti` (`version: 20261223d`).
-* **Intestazioni Report Leggibili:** Tabella rinominata in `Eventi critici rilevati` (colonna `Evento`, senza sottotitolo) e contrasto/corpo `<th>` aumentati in `#report-body` (`version: 20261223e`).
-* **Colonne Esplicite Eventi Critici:** Intestazioni aggiornate a `Evento`, `Problema emerso`, `km 14g prima (vel. / salita)`, `km corsa 5g dopo` e `Scarto HRV (14g / 5g)` (`version: 20261223f`).
-* **Eventi Critici Astratti a 3 Colonne:** Tabella `Evento`, `Sintomo` e `Causa` guidata da `recovery_model.event_chain` con scarto dei ritiri preventivi senza seguito, catena cinetica e carico intermedio (`version: 20261223g`).
-* **Soglia Carico Intermedio su Strascico:** Aggiunto `carry_min_km` (`5 km`) in `recovery_model.clinical_markers` per mostrare i km corsi con problema già aperto (`version: 20261223h`).
-* **Copertura Eventi Futuri Catena Causale:** Inclusi `declining` in `carry_onsets`, gare intermedie in `span_load()` e soglia `carry_min_dplus_m` (`300 m`) su strascico (`version: 20261223i`).
-* **Titolo Capitolo 1 Report:** Aggiornato in `1. Valutazione & Indice Atleta` (`version: 20261223j`).
+* **Report Atleta (`report.html`):** Struttura a 3 capitoli (`1. Valutazione & Indice Atleta`, `2. Gare & Carichi Mensili`, `3. Eventi critici e valutazione clinica`), catena causale guidata da `recovery_model.event_chain`, lessico `Storico` / `Globale dello storico` / `Espandi tutti` e soglie lette da `public/data/project-config.json`.
