@@ -1,6 +1,6 @@
 {
     "schema_version": "training-hub-project-config-v1",
-    "version": "20261223ag",
+    "version": "20261223ah",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -546,7 +546,8 @@
                 "deload_min_eligible_weeks": 8,
                 "taper_pre_days": 14,
                 "taper_post_days": 5
-            }
+            },
+            "score_legend_help": "Motore: efficienza aerobica su strada (W/bpm) ed età fitness rispetto all'età anagrafica. Solidità meccanica: continuità in gara (senza dolore attivo, esordi anatomici in gara né ritiri) e quota di minuti fuori gara dedicati a forza e mobilità. Recupero biologico: quota di notti con HRV in fascia bilanciata e media delle ore di sonno. Carico/scarico: settimane di scarico corsa senza HRV fuori fascia, spaziatura tra gare e alleggerimento prima/dopo le gare."
         },
         "recurrence_window_days": 45,
         "hrv_balanced_statuses": [
