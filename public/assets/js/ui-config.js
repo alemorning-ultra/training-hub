@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261223x",
+    "version": "20261223af",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -497,25 +497,26 @@ window.TRAINING_HUB_UI = {
             "between_overload_km": 40,
             "between_overload_dplus_m": 600,
             "carry_min_km": 5,
-            "carry_min_dplus_m": 300
+            "carry_min_dplus_m": 300,
+            "dense_races_30d": 4
         },
         "clinical_texts": {
-            "steep": "Salite ripide prima della gara|{n} casi su {tot} con almeno {thr} km in 14 giorni|Riduci il dislivello ripido nelle ultime 2 settimane.",
-            "fast": "Corsa veloce prima della gara|{n} casi su {tot} con almeno {thr} km in 14 giorni|Limita i tratti svelti vicino alla gara.",
-            "post": "Troppa corsa subito dopo|{n} casi su {tot} con almeno {thr} km in 5 giorni|Inserisci 4-5 giorni leggeri dopo lo sforzo duro.",
-            "autonomic": "Recupero lento nei 5 giorni dopo|{n} casi su {tot} con HRV sotto {h} ms o battiti +{r}|Aspetta che HRV e battiti rientrino prima di spingere.",
+            "steep": "Salite ripide prima della gara|{n} {lbl} su {tot} esordi pre-gara con almeno {thr} km in 14 giorni|Riduci il dislivello ripido nelle ultime 2 settimane.",
+            "fast": "Corsa veloce prima della gara|{n} {lbl} su {tot} esordi pre-gara con almeno {thr} km in 14 giorni|Limita i tratti svelti vicino alla gara.",
+            "post": "Troppa corsa subito dopo|{n} {lbl} su {tot} esordi pre-gara con almeno {thr} km in 5 giorni|Inserisci 4-5 giorni leggeri dopo lo sforzo duro.",
+            "autonomic": "Recupero lento nei 5 giorni dopo|{n} {lbl} su {tot} esordi pre-gara con HRV sotto {h} ms o battiti +{r}|Aspetta che HRV e battiti rientrino prima di spingere.",
             "sleep": "Sonno medio corto|{v} ore a notte (obiettivo {thr} ore)|Anticipa di 20-30 minuti l'orario in cui vai a letto.",
             "oob": "HRV spesso fuori fascia|{pct}% delle notti (limite {max_pct}%)|Alterna settimane di carico a scarichi veri.",
             "systemic": "Fattori non muscolari|{items}|Considerali insieme al carico prima di spingere.",
             "clear": "Tutti gli indicatori rientrano nei valori attesi per il periodo selezionato.",
-            "support": "Forza e mobilità sotto target|{pct}% delle attività (obiettivo {tgt}%)|Inserisci più sedute di forza e mobilità."
+            "support": "Forza e mobilità sotto target|{pct}% delle attività (obiettivo {tgt}%)|Inserisci più sedute di forza e mobilità.",
+            "density": "Gare troppo ravvicinate|{n} {lbl} con almeno {thr} gare in 30 giorni|Inserisci almeno 2-3 settimane di recupero tra gare impegnative."
         },
         "athlete_score_model": {
             "weights": {
                 "engine": 0.3,
-                "durability": 0.25,
-                "autonomic": 0.25,
-                "sleep_support": 0.2
+                "durability": 0.32,
+                "autonomic": 0.38
             },
             "eff_min": 1.7,
             "eff_max": 2.6,
@@ -527,7 +528,14 @@ window.TRAINING_HUB_UI = {
                 "dnf_notice_ratio": 0.04
             },
             "sleep_floor_hours": 5.5,
-            "fitness_age_gap_target": 10.0
+            "fitness_age_gap_target": 10.0,
+            "min_pillars": 2,
+            "sub_weights": {
+                "durability_race": 0.25,
+                "durability_support": 0.07,
+                "autonomic_hrv": 0.25,
+                "autonomic_sleep": 0.13
+            }
         },
         "recurrence_window_days": 45,
         "hrv_balanced_statuses": [

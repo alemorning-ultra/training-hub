@@ -279,7 +279,8 @@
             "between_overload_km": 0,
             "between_overload_dplus_m": 0,
             "carry_min_km": 0,
-            "carry_min_dplus_m": 0
+            "carry_min_dplus_m": 0,
+            "dense_races_30d": 0
         },
         "clinical_texts": {
             "steep": "",
@@ -290,14 +291,14 @@
             "oob": "",
             "systemic": "",
             "clear": "",
-            "support": ""
+            "support": "",
+            "density": ""
         },
         "athlete_score_model": {
             "weights": {
                 "engine": 0.0,
                 "durability": 0.0,
-                "autonomic": 0.0,
-                "sleep_support": 0.0
+                "autonomic": 0.0
             },
             "eff_min": 0.0,
             "eff_max": 0.0,
@@ -309,7 +310,14 @@
                 "dnf_notice_ratio": 0.0
             },
             "sleep_floor_hours": 0.0,
-            "fitness_age_gap_target": 0.0
+            "fitness_age_gap_target": 0.0,
+            "min_pillars": 0,
+            "sub_weights": {
+                "durability_race": 0.0,
+                "durability_support": 0.0,
+                "autonomic_hrv": 0.0,
+                "autonomic_sleep": 0.0
+            }
         },
         "recurrence_window_days": 0,
         "hrv_balanced_statuses": [

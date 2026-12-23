@@ -5,32 +5,47 @@ function MedNums(arr, key) {
     return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
 }
 function ComputeAthleteScore(r_sub, w_sub, wl_sub, rm, age_val, ref_yr) {
-    const sm = rm.athlete_score_model || {}, wt = sm.weights || { engine: 0.3, durability: 0.25, autonomic: 0.25, sleep_support: 0.2 };
+    const sm = rm.athlete_score_model || {}, wt = sm.weights || {}, sw = sm.sub_weights || {};
     const cl = function (v) { return Math.max(1, Math.min(10, v)); };
     const unit = function (x) { return Math.max(0, Math.min(1, x)); };
+    const rnd = function (v) { return v === null ? null : Number(v.toFixed(1)); };
     const runs = w_sub.filter(function (w) { return w.sport === "run" && !w.hr_avg_suspect && w.avg_power_w > 0 && w.avg_hr_bpm > 0; }).map(function (w) { return { v: w.avg_power_w / w.avg_hr_bpm }; });
-    const eff = AvgNums(runs, "v"), e_min = Number(sm.eff_min) || 1.7, e_max = Number(sm.eff_max) || 2.6;
+    const eff = AvgNums(runs, "v"), e_min = Number(sm.eff_min), e_max = Number(sm.eff_max);
     const s_eff = eff !== null ? cl(1 + 9 * (eff - e_min) / Math.max(0.1, e_max - e_min)) : null;
     const fa_rows = wl_sub.filter(function (d) { return typeof d.fitness_age === "number" && !isNaN(d.fitness_age) && d.date; });
-    const fa = AvgNums(fa_rows, "fitness_age"), fa_tgt = Math.max(1, Number(sm.fitness_age_gap_target) || 10);
+    const fa = AvgNums(fa_rows, "fitness_age"), fa_tgt = Math.max(1, Number(sm.fitness_age_gap_target));
     const fa_yr = fa_rows.length ? (fa_rows.reduce(function (a, d) { return a + Number(String(d.date).slice(0, 4)); }, 0) / fa_rows.length) : ref_yr;
     const eff_age = (typeof age_val === "number" && typeof ref_yr === "number") ? (age_val - (ref_yr - fa_yr)) : age_val;
     const s_fa = (typeof eff_age === "number" && fa !== null) ? cl(1 + 9 * unit((eff_age - fa) / fa_tgt)) : null;
-    const s_eng = (s_eff !== null && s_fa !== null) ? cl(0.5 * s_eff + 0.5 * s_fa) : (s_eff !== null ? s_eff : (s_fa !== null ? s_fa : 6));
-    const dnf_r = r_sub.length ? (r_sub.filter(function (r) { return r.finish_status === "dnf"; }).length / r_sub.length) : 0;
-    const pain_r = r_sub.length ? (r_sub.filter(function (r) { return r.raced_with_active_pain; }).length / r_sub.length) : 0;
-    const s_dur = cl(10 * (1 - 0.8 * pain_r) * (1 - 0.5 * dnf_r));
+    const eng_parts = [s_eff, s_fa].filter(function (v) { return v !== null; });
+    const s_eng = eng_parts.length ? cl(eng_parts.reduce(function (a, b) { return a + b; }, 0) / eng_parts.length) : null;
+    let s_race_dur = null;
+    if (r_sub.length) {
+        const dnf_r = r_sub.filter(function (r) { return r.finish_status === "dnf"; }).length / r_sub.length;
+        const pain_r = r_sub.filter(function (r) {
+            const anat_in_race = r.issue_onset === "in_race" && (r.injury_zone || []).some(function (z) { return !String(z).startsWith("systemic_"); });
+            return Boolean(r.raced_with_active_pain) || anat_in_race;
+        }).length / r_sub.length;
+        s_race_dur = cl(10 * (1 - 0.8 * pain_r) * (1 - 0.5 * dnf_r));
+    }
+    const non_race = w_sub.filter(function (w) { return !w.linked_race_date; });
+    const tot_sec = non_race.reduce(function (a, w) { return a + (Number(w.moving_time_sec || w.duration_sec) || 0); }, 0);
+    const sup_sec = non_race.filter(function (w) { return w.sport === "strength" || w.sport === "rehab_mobility"; }).reduce(function (a, w) { return a + (Number(w.moving_time_sec || w.duration_sec) || 0); }, 0);
+    const s_sup = tot_sec > 0 ? (1 + 9 * unit((sup_sec / tot_sec) / Number(sm.support_ratio_target))) : null;
+    const w_dr = Number(sw.durability_race), w_ds = Number(sw.durability_support);
+    const s_dur = (s_race_dur !== null && s_sup !== null) ? cl((w_dr * s_race_dur + w_ds * s_sup) / (w_dr + w_ds)) : (s_race_dur !== null ? cl(s_race_dur) : (s_sup !== null ? cl(s_sup) : null));
     const hrv_rows = wl_sub.filter(function (d) { return d.hrv_status; });
     const bal_set = new Set(rm.hrv_balanced_statuses || []);
-    const in_b = hrv_rows.length ? (hrv_rows.filter(function (d) { return bal_set.has(d.hrv_status); }).length / hrv_rows.length) : 0.65;
-    const s_aut = cl(2 + 8 * in_b);
-    const sl = AvgNums(wl_sub, "sleep_hours"), sl_t = Number((rm.clinical_markers || {}).sleep_min_hours) || 7, sl_f = Number(sm.sleep_floor_hours) || 5.5;
-    const s_sleep = sl !== null ? (1 + 9 * unit((sl - sl_f) / Math.max(0.1, sl_t - sl_f))) : 5.5;
-    const sup_n = w_sub.filter(function (w) { return w.sport === "strength" || w.sport === "rehab_mobility"; }).length;
-    const s_sup = w_sub.length ? (1 + 9 * unit((sup_n / w_sub.length) / (Number(sm.support_ratio_target) || 0.15))) : 5.5;
-    const s_slp = cl(0.65 * s_sleep + 0.35 * s_sup);
-    const tot = s_eng * wt.engine + s_dur * wt.durability + s_aut * wt.autonomic + s_slp * wt.sleep_support;
-    return { score: Number(tot.toFixed(1)), engine: Number(s_eng.toFixed(1)), durability: Number(s_dur.toFixed(1)), autonomic: Number(s_aut.toFixed(1)), sleep_support: Number(s_slp.toFixed(1)) };
+    const s_hrv = hrv_rows.length ? cl(1 + 9 * (hrv_rows.filter(function (d) { return bal_set.has(d.hrv_status); }).length / hrv_rows.length)) : null;
+    const sl = AvgNums(wl_sub, "sleep_hours"), sl_t = Number((rm.clinical_markers || {}).sleep_min_hours), sl_f = Number(sm.sleep_floor_hours);
+    const s_sleep = sl !== null ? (1 + 9 * unit((sl - sl_f) / Math.max(0.1, sl_t - sl_f))) : null;
+    const w_ah = Number(sw.autonomic_hrv), w_as = Number(sw.autonomic_sleep);
+    const s_aut = (s_hrv !== null && s_sleep !== null) ? cl((w_ah * s_hrv + w_as * s_sleep) / (w_ah + w_as)) : (s_hrv !== null ? cl(s_hrv) : (s_sleep !== null ? cl(s_sleep) : null));
+    const avail = [["engine", s_eng], ["durability", s_dur], ["autonomic", s_aut]].filter(function (p) { return p[1] !== null && Number(wt[p[0]]) > 0; });
+    const min_pil = Number(sm.min_pillars);
+    const w_sum = avail.reduce(function (a, p) { return a + Number(wt[p[0]]); }, 0);
+    const tot = (avail.length >= min_pil && w_sum > 0) ? avail.reduce(function (a, p) { return a + p[1] * (Number(wt[p[0]]) / w_sum); }, 0) : null;
+    return { score: rnd(tot), engine: rnd(s_eng), durability: rnd(s_dur), autonomic: rnd(s_aut) };
 }
 function RenderScoreTrendSvg(pts) {
     const ns = "http://" + "www.w3." + "org/2000/svg";
@@ -256,10 +271,11 @@ async function LoadAthleteReport() {
         const in_p = function (d) { return eff === "all" || String(d || "").startsWith(eff + "-"); };
         const r_p = disp.filter(function (x) { return in_p(x.date); }), w_period = ws.filter(function (x) { return in_p(x.date); }), l_period = well.filter(function (x) { return in_p(x.date); });
         const sc = ComputeAthleteScore(r_p, w_period, l_period, rm, prof_j && prof_j.personal_info && prof_j.personal_info.age, Number(String((prof_j && prof_j.current_status && prof_j.current_status.last_updated) || "").slice(0, 4)) || new Date().getFullYear());
-        s5_box.appendChild(MkTable(["Voto globale", "Motore", "Tenuta", "Recupero", "Sonno & Forza"], [[sc.score.toFixed(1) + " / 10", sc.engine.toFixed(1), sc.durability.toFixed(1), sc.autonomic.toFixed(1), sc.sleep_support.toFixed(1)]]));
+        const fmt_sc = function (v) { return v !== null ? v.toFixed(1) : "N/D"; };
+        const sc_tbl = MkTable(["Voto globale", "Motore", "Tenuta", "Recupero"], [[sc.score !== null ? (sc.score.toFixed(1) + " / 10") : "N/D", fmt_sc(sc.engine), fmt_sc(sc.durability), fmt_sc(sc.autonomic)]]); sc_tbl.classList.add("report-score-table"); s5_box.appendChild(sc_tbl);
         const q_names = ["Gen–Mar", "Apr–Giu", "Lug–Set", "Ott–Dic"];
         const qs = Array.from(new Set(w_period.concat(l_period).map(function (x) { return x.date.slice(0, 4) + "-T" + (Math.floor((Number(x.date.slice(5, 7)) - 1) / 3) + 1); }))).sort();
-        const qp = qs.map(function (ql) { const y0 = ql.slice(0, 4), qn = Number(ql.slice(-1)), in_q = function (d) { return d.startsWith(y0 + "-") && (Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1) === qn; }; return { top: q_names[qn - 1] || ql, yr: y0, score: ComputeAthleteScore(disp.filter(function (x) { return in_q(x.date); }), ws.filter(function (x) { return in_q(x.date); }), well.filter(function (x) { return in_q(x.date); }), rm, prof_j && prof_j.personal_info && prof_j.personal_info.age, Number(String((prof_j && prof_j.current_status && prof_j.current_status.last_updated) || "").slice(0, 4)) || new Date().getFullYear()).score }; });
+        const qp = qs.map(function (ql) { const y0 = ql.slice(0, 4), qn = Number(ql.slice(-1)), in_q = function (d) { return d.startsWith(y0 + "-") && (Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1) === qn; }; return { top: q_names[qn - 1] || ql, yr: y0, score: ComputeAthleteScore(disp.filter(function (x) { return in_q(x.date); }), ws.filter(function (x) { return in_q(x.date); }), well.filter(function (x) { return in_q(x.date); }), rm, prof_j && prof_j.personal_info && prof_j.personal_info.age, Number(String((prof_j && prof_j.current_status && prof_j.current_status.last_updated) || "").slice(0, 4)) || new Date().getFullYear()).score }; }).filter(function (p) { return p.score !== null; });
         const gc = MkNode("div", "card"), sv = RenderScoreTrendSvg(qp), zb = MkNode("button", "no-print btn-secondary report-zoom-btn", "Zoom +"); zb.type = "button";
         let zm = false; zb.onclick = function () { zm = !zm; gc.classList.toggle("is-zoomed", zm); if (zm) sv.setAttribute("width", String(Math.max(680, qp.length * 78))); else sv.removeAttribute("width"); zb.textContent = zm ? "Vista intera" : "Zoom +"; };
         if (qp.length > 5) gc.appendChild(zb); gc.appendChild(sv); s5_box.appendChild(gc);
@@ -403,7 +419,7 @@ async function LoadAthleteReport() {
     const ch3_box = MkNode("div");
     root.appendChild(ch3_box);
     const cm = rm.clinical_markers || {}, ct = rm.clinical_texts || {};
-    const fmt_t = function (k, m) { return Object.keys(m).reduce(function (s, x) { return s.replace("{" + x + "}", m[x]); }, ct[k] || ""); };
+    const fmt_t = function (k, mp) { const d = Object.assign({}, mp || {}); if (d.n !== undefined && d.lbl === undefined) d.lbl = Number(d.n) === 1 ? "caso" : "casi"; return Object.keys(d).reduce(function (s, x) { return s.replace("{" + x + "}", d[x]); }, ct[k] || ""); };
     const eval_rows = function (pk) {
         const r = BuildClinicalExport(aid, pk, disp, ws, well, rm, dlt_span);
         const tr = r.trigger_vs_clean.triggers, wp = r.wellness_profile, out = [];
@@ -420,6 +436,10 @@ async function LoadAthleteReport() {
         }
         if (wp.sleep_hours !== null && wp.sleep_hours < cm.sleep_min_hours) push(fmt_t("sleep", { v: wp.sleep_hours.toFixed(2), thr: cm.sleep_min_hours }));
         if (wp.days > 0 && (wp.hrv_out_of_band_days / wp.days) > cm.hrv_out_of_band_max_ratio) push(fmt_t("oob", { pct: Math.round(wp.hrv_out_of_band_days * 100 / wp.days), max_pct: Math.round(cm.hrv_out_of_band_max_ratio * 100) }));
+        const r_pk = disp.filter(function (rc) { return pk === "all" || String(rc.date || "").startsWith(pk + "-"); });
+        const d_thr = Number(cm.dense_races_30d);
+        const d_cnt = d_thr > 0 ? r_pk.filter(function (rc) { return Number((rc.rolling_load || {}).races_last_30d || 0) >= d_thr; }).length : 0;
+        if (d_cnt > 0) push(fmt_t("density", { n: d_cnt, thr: d_thr }));
         const w_pk = ws.filter(function (w) { return pk === "all" || String(w.date || "").startsWith(pk + "-"); });
         const sup_n = w_pk.filter(function (w) { return w.sport === "strength" || w.sport === "rehab_mobility"; }).length;
         const sup_tgt = Number((rm.athlete_score_model || {}).support_ratio_target);
@@ -467,7 +487,7 @@ async function LoadAthleteReport() {
             return acc.concat(eval_rows(k));
         }, []);
         const c_rows = merged_items.map(function (x) { return is_multi ? [fmt_pk(x.pk) + " — " + x.row[0], x.row[1], x.row[2]] : x.row; });
-        mount_paged("Indicazione clinica", ["Aspetto", "Dato rilevato", "Indicazione"], c_rows, ct.clear || "", "", is_multi ? merged_items.map(function (x) { return x.pk; }) : null);
+        mount_paged("Segnali d'allarme", ["Segnale", "Dato rilevato", "Azione"], c_rows, ct.clear || "", "", is_multi ? merged_items.map(function (x) { return x.pk; }) : null);
     };
     ch3_sel.onchange = function () { render_ch3(ch3_sel.value); };
     render_ch3(yr === "all" ? "all" : yr);
