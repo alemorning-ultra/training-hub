@@ -128,7 +128,7 @@ function PopulateYearSelector(plans_list) {
         }
     }
 
-    year_select.innerHTML = '<option value="all">Tutte le stagioni</option>';
+    year_select.innerHTML = '<option value="all">Storico</option>';
     const sorted_years = Array.from(years_set).sort().reverse();
     for (let index = 0; index < sorted_years.length; index++) {
         const option = document.createElement("option");
@@ -885,7 +885,7 @@ function RenderSportYearSummary(selected_year) {
         const aid = (current_profile_data && current_profile_data.athlete_id) || "";
         const yr_val = String(selected_year || "all");
         rep_btn.href = "report.html?athlete=" + encodeURIComponent(aid) + "&year=" + encodeURIComponent(yr_val);
-        rep_btn.textContent = "Report Atleta (" + (yr_val === "all" ? "Tutte" : yr_val) + ")";
+        rep_btn.textContent = "Report Atleta (" + (yr_val === "all" ? "Storico" : yr_val) + ")";
     }
     const bar = document.getElementById("sport-year-kpi-bar");
     if (!bar) return;

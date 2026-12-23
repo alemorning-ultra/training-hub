@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261223i",
+    "version": "20261223v",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -506,8 +506,9 @@ window.TRAINING_HUB_UI = {
             "autonomic": "Recupero lento nei 5 giorni dopo|{n} casi su {tot} con HRV sotto {h} ms o battiti +{r}|Aspetta che HRV e battiti rientrino prima di spingere.",
             "sleep": "Sonno medio corto|{v} ore a notte (obiettivo {thr} ore)|Anticipa di 20-30 minuti l'orario in cui vai a letto.",
             "oob": "HRV spesso fuori fascia|{pct}% delle notti (limite {max_pct}%)|Alterna settimane di carico a scarichi veri.",
-            "systemic": "Fattori generali del periodo|{items}|Valutali insieme al carico di corsa.",
-            "clear": "Tutti gli indicatori rientrano nei valori attesi per il periodo selezionato."
+            "systemic": "Fattori non muscolari|{items}|Considerali insieme al carico prima di spingere.",
+            "clear": "Tutti gli indicatori rientrano nei valori attesi per il periodo selezionato.",
+            "support": "Forza e mobilità sotto target|{pct}% delle attività (obiettivo {tgt}%)|Inserisci più sedute di forza e mobilità."
         },
         "athlete_score_model": {
             "weights": {

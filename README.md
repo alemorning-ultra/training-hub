@@ -79,3 +79,4 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Eventi Critici Astratti a 3 Colonne:** Tabella `Evento`, `Sintomo` e `Causa` guidata da `recovery_model.event_chain` con scarto dei ritiri preventivi senza seguito, catena cinetica e carico intermedio (`version: 20261223g`).
 * **Soglia Carico Intermedio su Strascico:** Aggiunto `carry_min_km` (`5 km`) in `recovery_model.clinical_markers` per mostrare i km corsi con problema già aperto (`version: 20261223h`).
 * **Copertura Eventi Futuri Catena Causale:** Inclusi `declining` in `carry_onsets`, gare intermedie in `span_load()` e soglia `carry_min_dplus_m` (`300 m`) su strascico (`version: 20261223i`).
+* **Titolo Capitolo 1 Report:** Aggiornato in `1. Valutazione & Indice Atleta` (`version: 20261223j`).
