@@ -443,7 +443,7 @@
                     {
                         "exercise_id": "hammer_curl",
                         "sets": 3,
-                        "reps": "12 per lato",
+                        "reps": "12 per lato alternati",
                         "rest_sec": 45,
                         "est_min": 5,
                         "prefix": "UPPER 2 — 4.",
@@ -504,11 +504,10 @@
                     {
                         "exercise_id": "calf_raise_ball",
                         "sets": 3,
-                        "reps": "12 per lato",
+                        "reps": "12 rip.",
                         "rest_sec": 30,
                         "est_min": 3,
                         "prefix": "ANKLE-PRO — 2.",
-                        "side_pause": "0-10 s",
                         "row_group": "ankle-pro"
                     },
                     {
