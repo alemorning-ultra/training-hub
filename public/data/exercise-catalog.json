@@ -7,7 +7,8 @@
             "cues": "Piede dietro su panca, passo avanti. Scendi verticale e spingi dal tallone.",
             "est_min": 8,
             "yt_id": "or1frhkjBDc",
-            "yt_for": "Bulgarian Split Squat"
+            "yt_for": "Bulgarian Split Squat",
+            "impact_profile": "low_controlled"
         },
         "romanian_deadlift": {
             "name": "Stacco Rumeno (RDL)",
@@ -15,7 +16,8 @@
             "cues": "Schiena piatta, ginocchia morbide. Bacino indietro 3 s, risali coi glutei.",
             "est_min": 7,
             "yt_id": "SprLC_YiyBU",
-            "yt_for": "Stacco Rumeno (RDL)"
+            "yt_for": "Stacco Rumeno (RDL)",
+            "impact_profile": "low_controlled"
         },
         "box_step_up": {
             "name": "Step-Up Alto su Box",
@@ -23,7 +25,8 @@
             "cues": "Pianta piena sul box. Sali senza slancio da terra e scendi in 3 secondi.",
             "est_min": 8,
             "yt_id": "OqUdthG2VZM",
-            "yt_for": "Step-Up Alto su Box"
+            "yt_for": "Step-Up Alto su Box",
+            "impact_profile": "low_controlled"
         },
         "copenhagen_plank": {
             "name": "Copenhagen Plank",
@@ -31,7 +34,8 @@
             "cues": "Sul fianco, gomito sotto spalla, gamba alta su panca. Bacino allineato.",
             "est_min": 5,
             "yt_id": "R6uOeRNUwLI",
-            "yt_for": "Copenhagen Plank"
+            "yt_for": "Copenhagen Plank",
+            "impact_profile": "none"
         },
         "spanish_squat": {
             "name": "Spanish Squat con Elastico",
@@ -39,7 +43,8 @@
             "cues": "Elastico teso dietro le ginocchia. Scendi 4 s a tibie verticali, fermo 1 s.",
             "est_min": 6,
             "yt_id": "A9W57azlGhk",
-            "yt_for": "Spanish Squat con Elastico"
+            "yt_for": "Spanish Squat con Elastico",
+            "impact_profile": "low_controlled"
         },
         "eccentric_step_down": {
             "name": "Eccentric Step-Down su Box",
@@ -47,7 +52,8 @@
             "cues": "Su un piede al bordo, bacino pari. Scendi 4 s sfiorando terra col tallone.",
             "est_min": 7,
             "yt_id": "FAZpljV-n9w",
-            "yt_for": "Eccentric Step-Down su Box"
+            "yt_for": "Eccentric Step-Down su Box",
+            "impact_profile": "low_controlled"
         },
         "eccentric_heel_drop": {
             "name": "Eccentric Heel Drop",
@@ -55,7 +61,8 @@
             "cues": "Avampiedi sul bordo. Sali con due piedi e scendi 4 s su uno a ginocchio teso.",
             "est_min": 5,
             "yt_id": "LF3fb_-LAFI",
-            "yt_for": "Eccentric Heel Drop"
+            "yt_for": "Eccentric Heel Drop",
+            "impact_profile": "low_controlled"
         },
         "single_leg_wall_sit": {
             "name": "Wall Sit Monopodalico",
@@ -63,7 +70,8 @@
             "cues": "Schiena al muro, ginocchia a 110-120 gradi. Solleva un piede di pochi cm.",
             "est_min": 6,
             "yt_id": "qmI4O44Idzs",
-            "yt_for": "Wall Sit Monopodalico"
+            "yt_for": "Wall Sit Monopodalico",
+            "impact_profile": "low_controlled"
         },
         "bent_knee_calf_raise": {
             "name": "Bent-Knee Calf Raise (Soleo)",
@@ -71,7 +79,8 @@
             "cues": "Seduto, ginocchia a 90 gradi, punte su rialzo. Spingi su e scendi lento.",
             "est_min": 5,
             "yt_id": "Zog2A0-SmMU",
-            "yt_for": "Bent-Knee Calf Raise (Soleo)"
+            "yt_for": "Bent-Knee Calf Raise (Soleo)",
+            "impact_profile": "low_controlled"
         },
         "tibialis_wall_raise": {
             "name": "Tibialis Wall Raise",
@@ -79,7 +88,8 @@
             "cues": "Schiena al muro, talloni a 30-40 cm. Alza le punte verso le tibie e scendi.",
             "est_min": 4,
             "yt_id": "blH9X986nT8",
-            "yt_for": "Tibialis Wall Raise"
+            "yt_for": "Tibialis Wall Raise",
+            "impact_profile": "low_controlled"
         },
         "one_arm_row": {
             "name": "Rematore a Un Braccio su Panca",
@@ -87,7 +97,8 @@
             "cues": "Mano e ginocchio su panca, schiena piatta. Tira verso anca chiudendo scapola.",
             "est_min": 7,
             "yt_id": "BXnZ4UXVL_c",
-            "yt_for": "Rematore a Un Braccio su Panca"
+            "yt_for": "Rematore a Un Braccio su Panca",
+            "impact_profile": "none"
         },
         "seated_dumbbell_shoulder_press": {
             "name": "Spinte in Alto da Seduto con Manubri (Shoulder Press)",
@@ -95,7 +106,8 @@
             "cues": "Schiena allo schienale, manubri ai lati delle orecchie: spingi su e scendi 2 s.",
             "est_min": 6,
             "yt_id": "2D0TyoHv_EY",
-            "yt_for": "Spinte in Alto da Seduto con Manubri (Shoulder Press)"
+            "yt_for": "Spinte in Alto da Seduto con Manubri (Shoulder Press)",
+            "impact_profile": "none"
         },
         "seated_lateral_raise": {
             "name": "Alzate Laterali da Seduto",
@@ -103,7 +115,8 @@
             "cues": "Busto dritto, gomiti poco flessi. Alza di lato fino alle spalle senza slanci.",
             "est_min": 5,
             "yt_id": "ayhkwYrSY9E",
-            "yt_for": "Alzate Laterali da Seduto"
+            "yt_for": "Alzate Laterali da Seduto",
+            "impact_profile": "none"
         },
         "incline_rear_delt_raise": {
             "name": "Alzate Posteriori su Panca Inclinata",
@@ -111,7 +124,8 @@
             "cues": "Petto sullo schienale. Apri le braccia di lato fino alle spalle.",
             "est_min": 4,
             "yt_id": "cXlSUlur-9s",
-            "yt_for": "Alzate Posteriori su Panca Inclinata"
+            "yt_for": "Alzate Posteriori su Panca Inclinata",
+            "impact_profile": "none"
         },
         "incline_ytw": {
             "name": "Y-T-W Prono su Panca Inclinata",
@@ -119,7 +133,8 @@
             "cues": "Petto su panca. Disegna lento Y (45 gradi), T (90 gradi) e W (gomiti dietro).",
             "est_min": 5,
             "yt_id": "w-EnJ-5BFZU",
-            "yt_for": "Y-T-W Prono su Panca Inclinata"
+            "yt_for": "Y-T-W Prono su Panca Inclinata",
+            "impact_profile": "none"
         },
         "bench_press": {
             "name": "Distensioni su Panca Piana",
@@ -127,7 +142,8 @@
             "cues": "Scapole chiuse, piedi saldi. Scendi al petto e distendi con 2 rip. margine.",
             "est_min": 6,
             "yt_id": "PTzUJkPrrDw",
-            "yt_for": "Distensioni su Panca Piana"
+            "yt_for": "Distensioni su Panca Piana",
+            "impact_profile": "none"
         },
         "dumbbell_fly": {
             "name": "Croci su Panca con Manubri",
@@ -135,7 +151,8 @@
             "cues": "Supino, palmi opposti, gomiti poco flessi. Apri ad arco e richiudi uguale.",
             "est_min": 5,
             "yt_id": "atcyT99YDeI",
-            "yt_for": "Croci su Panca con Manubri"
+            "yt_for": "Croci su Panca con Manubri",
+            "impact_profile": "none"
         },
         "ez_french_press": {
             "name": "French Press con Bilanciere EZ",
@@ -143,7 +160,8 @@
             "cues": "Braccia verticali, presa interna. Piega solo i gomiti verso fronte e stendi.",
             "est_min": 5,
             "yt_id": "hG9FS0XVqFo",
-            "yt_for": "French Press con Bilanciere EZ"
+            "yt_for": "French Press con Bilanciere EZ",
+            "impact_profile": "none"
         },
         "hammer_curl": {
             "name": "Hammer Curl (Presa a Martello)",
@@ -151,7 +169,8 @@
             "cues": "Palmi verso le cosce, pollici avanti. Piega alle spalle e scendi in 2 s.",
             "est_min": 5,
             "yt_id": "6qmFOofPmP0",
-            "yt_for": "Hammer Curl (Presa a Martello)"
+            "yt_for": "Hammer Curl (Presa a Martello)",
+            "impact_profile": "none"
         },
         "short_crunch": {
             "name": "Crunch Classico Corto",
@@ -159,7 +178,8 @@
             "cues": "Piedi a terra, ginocchia piegate. Alza solo testa e scapole senza flettere anca.",
             "est_min": 3,
             "yt_id": "lbdizyszocI",
-            "yt_for": "Crunch Classico Corto"
+            "yt_for": "Crunch Classico Corto",
+            "impact_profile": "none"
         },
         "slow_dead_bug": {
             "name": "Dead Bug Lento",
@@ -167,7 +187,8 @@
             "cues": "Lombari a terra, ginocchia a 90 gradi. Stendi lento braccio e gamba opposti.",
             "est_min": 3,
             "yt_id": "8dJi4F-bvF4",
-            "yt_for": "Dead Bug Lento"
+            "yt_for": "Dead Bug Lento",
+            "impact_profile": "none"
         },
         "front_plank": {
             "name": "Plank Frontale",
@@ -175,7 +196,8 @@
             "cues": "Gomiti sotto spalle, punte a terra. Corpo dritto con glutei attivi.",
             "est_min": 2,
             "yt_id": "_uBAvfZobXw",
-            "yt_for": "Plank Frontale"
+            "yt_for": "Plank Frontale",
+            "impact_profile": "none"
         },
         "side_plank": {
             "name": "Side Plank",
@@ -183,7 +205,8 @@
             "cues": "Sul fianco, gomito sotto spalla, piedi uniti. Bacino alto e tronco in linea.",
             "est_min": 2,
             "yt_id": "WhQyR_5nuhQ",
-            "yt_for": "Side Plank"
+            "yt_for": "Side Plank",
+            "impact_profile": "none"
         },
         "peroneal_eversion": {
             "name": "Eversione Caviglia con Elastico (Peronei)",
@@ -191,7 +214,8 @@
             "cues": "Seduto a gambe tese. Ruota solo il piede verso l'esterno a ginocchio fermo.",
             "est_min": 4,
             "yt_id": "wxoG5DRj_wU",
-            "yt_for": "Eversione Caviglia con Elastico (Peronei)"
+            "yt_for": "Eversione Caviglia con Elastico (Peronei)",
+            "impact_profile": "low_controlled"
         },
         "calf_raise_ball": {
             "name": "Calf Raise con Pallina tra i Talloni",
@@ -199,7 +223,8 @@
             "cues": "Stringi la pallina tra i talloni. Sali lento sulle punte tenendo pressione.",
             "est_min": 3,
             "yt_id": "g6ipirkuLEA",
-            "yt_for": "Calf Raise con Pallina tra i Talloni"
+            "yt_for": "Calf Raise con Pallina tra i Talloni",
+            "impact_profile": "low_controlled"
         },
         "lateral_hop_stick": {
             "name": "Lateral Hop & Stick",
@@ -207,7 +232,8 @@
             "cues": "Su un piede, piccolo balzo laterale, atterra su avampiede e blocca 2 s.",
             "est_min": 3,
             "yt_id": "WLuMjt02Rwo",
-            "yt_for": "Lateral Hop & Stick"
+            "yt_for": "Lateral Hop & Stick",
+            "impact_profile": "plyometric_unilateral"
         },
         "hip_switch_90_90": {
             "name": "90/90 Hip Switch (Rotazione Anche)",
@@ -215,7 +241,8 @@
             "cues": "Seduto con ginocchia a 90 gradi. Ruota lento da un lato all'altro senza forzare.",
             "est_min": 5,
             "yt_id": "R8k8bxQL5dU",
-            "yt_for": "90/90 Hip Switch (Rotazione Anche)"
+            "yt_for": "90/90 Hip Switch (Rotazione Anche)",
+            "impact_profile": "none"
         },
         "couch_stretch": {
             "name": "Couch Stretch (Flessori Anca e Quadricipite)",
@@ -223,7 +250,8 @@
             "cues": "Ginocchio dietro su cuscino, piede su panca. Bacino avanti dolce (max 4/10).",
             "est_min": 5,
             "yt_id": "TIJu5aWPke0",
-            "yt_for": "Couch Stretch (Flessori Anca e Quadricipite)"
+            "yt_for": "Couch Stretch (Flessori Anca e Quadricipite)",
+            "impact_profile": "none"
         },
         "knee_to_wall_ankle": {
             "name": "Knee-to-Wall (Mobilita Caviglia)",
@@ -231,7 +259,8 @@
             "cues": "Punta a 8-10 cm dal muro. Porta il ginocchio alla parete col tallone giu.",
             "est_min": 2,
             "yt_id": "YCKhLjR6ZPw",
-            "yt_for": "Knee-to-Wall (Mobilita Caviglia)"
+            "yt_for": "Knee-to-Wall (Mobilita Caviglia)",
+            "impact_profile": "low_controlled"
         },
         "glute_bridge": {
             "name": "Ponte Glutei Bilaterale (Glute Bridge)",
@@ -239,7 +268,8 @@
             "cues": "Supino, ginocchia piegate. Spingi dai talloni, tieni 2 s in alto e scendi.",
             "est_min": 4,
             "yt_id": "kfnLITJViXc",
-            "yt_for": "Ponte Glutei Bilaterale (Glute Bridge)"
+            "yt_for": "Ponte Glutei Bilaterale (Glute Bridge)",
+            "impact_profile": "low_controlled"
         },
         "band_pull_apart": {
             "name": "Band Pull-Apart Libero",
@@ -247,7 +277,8 @@
             "cues": "Seduto, braccia tese avanti. Apri fino allo sterno chiudendo le scapole.",
             "est_min": 4,
             "yt_id": "rIGehFvk8AE",
-            "yt_for": "Band Pull-Apart Libero"
+            "yt_for": "Band Pull-Apart Libero",
+            "impact_profile": "none"
         },
         "push_up": {
             "name": "Push-Up su Panca o Pavimento",
@@ -255,7 +286,8 @@
             "cues": "Mani poco oltre le spalle, core attivo. Scendi coi gomiti a 45 gradi e spingi.",
             "est_min": 5,
             "yt_id": "c-lBErfxszs",
-            "yt_for": "Push-Up su Panca o Pavimento"
+            "yt_for": "Push-Up su Panca o Pavimento",
+            "impact_profile": "none"
         },
         "ez_bicep_curl": {
             "name": "Curl con Bilanciere EZ",
@@ -263,7 +295,8 @@
             "cues": "Gomiti fermi ai fianchi. Piega alle spalle e scendi 2 s senza oscillare.",
             "est_min": 5,
             "yt_id": "PBHUZ8WpJOA",
-            "yt_for": "Curl con Bilanciere EZ"
+            "yt_for": "Curl con Bilanciere EZ",
+            "impact_profile": "none"
         }
     }
 }
