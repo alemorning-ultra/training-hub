@@ -103,6 +103,8 @@ def CheckCodeStyleAndNaming(report_only=False):
         if ext == ".html":
             for m in re.finditer(r"\sstyle\s*=\s*[\"']", t, flags=re.I):
                 errors.append(f"INLINE_STYLE | {rel}:{LineOfOffset(t, m.start())} | style=")
+            if re.search(r"<button(?![^>]*\btype\s*=)", t, flags=re.I) or re.search(r'\btype\s*=\s*["\']submit["\']', t, flags=re.I):
+                errors.append(f"HTML_NATIVE_SUBMIT_FORBIDDEN | {rel}:1 | button")
         if ext == ".js":
             for m in re.finditer(r"\.style\.|setAttribute\([\"']style[\"']|\sstyle\s*=\s*[\"']", t, flags=re.I):
                 errors.append(f"INLINE_STYLE | {rel}:{LineOfOffset(t, m.start())} | {m.group(0).strip()}")
@@ -139,6 +141,18 @@ def CheckCodeStyleAndNaming(report_only=False):
                     for nm in ExtractAssignedNames(tg):
                         if not re.match(r"^[A-Z][A-Z0-9_]*$", nm):
                             errors.append(f"PY_TOP_CONST_CASE | {rel}:{s.lineno} | {nm}")
+    tracked_res = subprocess.run(["git", "ls-files", "--", "public"], capture_output=True, text=True, check=False)
+    for tracked_rel in (ln.strip() for ln in tracked_res.stdout.splitlines() if ".local." in Path(ln.strip()).name):
+        errors.append(f"PRIVATE_FILE_IN_PUBLIC | {tracked_rel}:1 | {Path(tracked_rel).name}")
+    theme_css = Path("public/assets/css/theme.css")
+    if theme_css.is_file():
+        theme_txt = theme_css.read_text(encoding="utf-8-sig")
+        for tok in ("dialog[open]", "overflow: hidden", "overscroll-behavior: none", "overscroll-behavior: contain"):
+            if tok not in theme_txt:
+                errors.append(f"MODAL_GUARD_MISSING | public/assets/css/theme.css:1 | {tok}")
+    ui_cfg_js = Path(UI_JS_PATH)
+    if ui_cfg_js.is_file() and not re.search(r'addEventListener\s*\(\s*["\']cancel["\']', ui_cfg_js.read_text(encoding="utf-8-sig")):
+        errors.append(f"MODAL_GUARD_MISSING | {UI_JS_PATH}:1 | cancel")
     if errors:
         for line in errors:
             print(line)
@@ -891,6 +905,12 @@ def main():
         if staged_errs:
             for line in staged_errs:
                 print(line)
+            if not report_only:
+                raise SystemExit(1)
+    if Path(".git").exists():
+        hp = subprocess.run(["git", "config", "--local", "--get", "core.hooksPath"], capture_output=True, text=True, check=False)
+        if hp.stdout.strip() != ".githooks":
+            print("HOOKS_PATH_NOT_CONFIGURED: esegui git config core.hooksPath .githooks")
             if not report_only:
                 raise SystemExit(1)
     ValidateAllJson()
