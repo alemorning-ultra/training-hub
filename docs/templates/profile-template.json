@@ -8,13 +8,28 @@
         "race_target_weight_kg": 68,
         "morning_caffeine_habit": "",
         "coaching_behavioral_profile": {
+            "schema_version": "",
             "self_driven_years": 0,
             "data_honesty": "",
             "coach_tone_contract": "",
-            "probe_missing_context": [
+            "required_daily_check_fields": [
                 ""
             ],
-            "return_to_run_drift_risk": ""
+            "strict_input_gate": "",
+            "horizon_reconciliation": {
+                "enabled": false,
+                "mode": "",
+                "rolling_window_days": 0,
+                "report_days_to_race_and_next_cutoff": false,
+                "enforce_zero_debt_no_compression": false
+            },
+            "executable_triggers": [
+                {
+                    "id": "",
+                    "condition": "",
+                    "action": ""
+                }
+            ]
         }
     },
     "personal_bests": {

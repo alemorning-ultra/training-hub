@@ -8,16 +8,45 @@
         "race_target_weight_kg": 65,
         "morning_caffeine_habit": "1 moka da 3 tazze al mattino (~200 mg) dopo core; zero caffeina nel resto della giornata",
         "coaching_behavioral_profile": {
+            "schema_version": "2.0",
             "self_driven_years": 5,
             "data_honesty": "high_reports_setbacks_without_masking",
-            "coach_tone_contract": "direct_assertive_log_clinical_facts_immediately_no_passive_phrasing",
-            "probe_missing_context": [
-                "intra_session_pain_evolution_after_first_10_min",
-                "exact_anatomical_location_and_bilateral_compensation",
-                "sleep_hrv_rhr_vs_baseline",
-                "actual_meal_adherence"
+            "coach_tone_contract": "direct_assertive_auto_log_facts_zero_passive_prompts",
+            "required_daily_check_fields": [
+                "pain_score",
+                "giving_way",
+                "intra_session_pain_after_10m",
+                "location_and_compensation",
+                "sleep_hours",
+                "hrv_ms",
+                "resting_hr",
+                "nutrition_status"
             ],
-            "return_to_run_drift_risk": "fast_aerobic_engine_drifts_toward_5_00_per_km_even_when_trying_to_slow_down_use_walk_run_and_strict_watch_alerts"
+            "strict_input_gate": "block_upd_py_when_any_required_field_is_missing_request_missing_only",
+            "horizon_reconciliation": {
+                "enabled": true,
+                "mode": "chat_projection_only_preserve_canonical_future_schedule_rows",
+                "rolling_window_days": 7,
+                "report_days_to_race_and_next_cutoff": true,
+                "enforce_zero_debt_no_compression": true
+            },
+            "executable_triggers": [
+                {
+                    "id": "return_run_pace_drift",
+                    "condition": "first_runs_after_stop_with_fast_aerobic_engine",
+                    "action": "enforce_walk_run_intervals_and_watch_pace_ceiling_5_15_to_5_25_per_km"
+                },
+                {
+                    "id": "persistent_intra_session_pain",
+                    "condition": "pain_ge_1_persisting_after_first_10_min",
+                    "action": "terminate_run_immediately_and_log_flare_risk"
+                },
+                {
+                    "id": "neuro_or_bilateral_compensation",
+                    "condition": "numbness_paresthesia_or_contralateral_hip_flexor_guarding",
+                    "action": "hold_level_2_rest_ban_provocative_flexion_and_flag_clinical_exam"
+                }
+            ]
         }
     },
     "personal_bests": {
@@ -254,13 +283,13 @@
         }
     ],
     "current_status": {
-        "last_updated": "2026-12-23",
-        "current_phase": "PHASE_1_RETURN_RUN_CONDITIONAL (Verde Condizionato: step-down 1/10 breve senza cedimento; corsa piano sbloccata, GYM-B1 bloccato)",
-        "clinical_focus": "Prima ripresa max 30' (~5,5-6 km) piatto a 5:10\"-5:25\"/km (cadenza +5-7%) + ANKLE-PRO + Core 10'.",
+        "last_updated": "2026-12-24",
+        "current_phase": "PHASE_0_STOP_RUN_LEVEL_2 (Semaforo Rosso: step-down sx 5/10 senza cedimento, intorpidimento antero-laterale prossimale sx; stop corsa e gambe)",
+        "clinical_focus": "Scarico totale gambe 48h (Gio 24 e Ven 25 Dic) + calore serale e valutazione medica per intorpidimento antero-laterale prossimale sx.",
         "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; Vitamina D3 + Acido Folico/Metilfolato invernale fino a prelievo 03/02/2027)",
         "pending_actions": [
-            "Mer 23 Dic: 30' corsa facile rimodulata (5:10\"-5:25\"/km piatto, NB Rebel v5) + ANKLE-PRO + Core 10'",
-            "Gio 24 Dic: rivalutazione step-down mattutino 15-20 cm prima di confermare collinare"
+            "Gio 24 Dic: Riposo corsa + Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
+            "Ven 25 Dic: rivalutazione daily_check completo dopo le prime 24h di scarico"
         ]
     },
     "clinical_gate": {
