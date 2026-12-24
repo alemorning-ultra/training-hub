@@ -252,10 +252,10 @@
         ]
     },
     "clinical_gate": {
-        "status": "PHASE_1_RETURN_RUN_CONDITIONAL",
-        "left_hip_stepdown_pain": 1,
+        "status": "PHASE_0_STOP_RUN_LEVEL_2",
+        "left_hip_stepdown_pain": 5,
         "giving_way_active": false,
-        "run_unlocked": true,
+        "run_unlocked": false,
         "gyma1_unlocked": false,
         "gymb1_unlocked": false,
         "recovery_deadline": "2026-12-23",

@@ -786,25 +786,11 @@
                     },
                     {
                         "date": "Gio 24 Dic",
-                        "run": "10 km collinare asfalto passo facile 4:45\"-5:00\"/km eq. (300 m D+)",
-                        "shoe": "Saucony Azura",
+                        "run": "Riposo corsa",
+                        "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10",
-                        "iso_date": "2026-12-24",
-                        "workout_spec": {
-                            "title": "S02-Gio 10 km collinare as",
-                            "label": "",
-                            "sub_sport": "generic",
-                            "steps": [
-                                {
-                                    "type": "active",
-                                    "name": "10 km collinare as",
-                                    "duration_type": "open",
-                                    "target_type": "open",
-                                    "label_duration": "10 km collinare asfalto passo facile 4:45\"-5:00\"/km eq. (300 m D+)"
-                                }
-                            ]
-                        }
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
+                        "iso_date": "2026-12-24"
                     },
                     {
                         "date": "Ven 25 Dic",
@@ -2599,14 +2585,37 @@
                 "nutrition_status": "on_plan"
             },
             "load_actual": {
-                "run_km": 0,
+                "run_km": 5.84,
                 "elevation_d_plus": 0,
-                "cross_training_min": 30,
+                "cross_training_min": 0,
                 "strength_done": false,
                 "core_mobility_done": true
             },
             "coach_decision": "unlock_conditional_flat_easy_run_30min_keep_gym_b1_locked",
             "notes": "Sonno 6h3m (23:59-06:13; profondo 1h48m, leggero 3h32m, REM 43m, sveglio 11m). FC riposo 45 bpm (alta 59 bpm). HRV notte 43 ms, media 7g 41 ms (Bassa), max 5m 65 ms. Step-down 1/10 molto breve completato per intero senza cedimento. Aderenza Mar 22 Dic completa senza problemi."
+        },
+        {
+            "date": "2026-12-24",
+            "gate_status": "PHASE_0_STOP_RUN_LEVEL_2",
+            "biometrics": {
+                "pain_score": 5,
+                "giving_way": false,
+                "rpe": null,
+                "resting_hr": 49,
+                "sleep_quality_1_5": 2,
+                "hrv_ms": 38,
+                "sleep_hours": 5.58,
+                "nutrition_status": "on_plan"
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": false
+            },
+            "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
+            "notes": "Sonno 5h35m (23:14-05:19; profondo 1h49m, leggero 3h10m, REM 36m insufficiente, sveglio 30m). FC riposo 49 bpm (alta 64 bpm). HRV notte 38 ms, media 7g 41 ms (Bassa), max 5m 70 ms. Step-down 5/10 senza cedimento con intorpidimento anteriore bilaterale coscia/ginocchio post rientro 23 Dic (5,84 km in 30:02 a 5:09/km, km 3-6 tra 4:59 e 5:06, punta 4:44, FC media 140 max 160). Nessun pasto saltato."
         }
     ],
     "race_nutrition_strategy": {
