@@ -6,7 +6,16 @@
         "club": "Societa Sportiva",
         "age": 35,
         "race_target_weight_kg": 68,
-        "morning_caffeine_habit": ""
+        "morning_caffeine_habit": "",
+        "coaching_behavioral_profile": {
+            "self_driven_years": 0,
+            "data_honesty": "",
+            "coach_tone_contract": "",
+            "probe_missing_context": [
+                ""
+            ],
+            "return_to_run_drift_risk": ""
+        }
     },
     "personal_bests": {
         "6k_cross": "00:00 (Gara)",

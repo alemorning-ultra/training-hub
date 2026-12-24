@@ -6,7 +6,19 @@
         "club": "Trail & Ultra Team",
         "age": 45,
         "race_target_weight_kg": 65,
-        "morning_caffeine_habit": "1 moka da 3 tazze al mattino (~200 mg) dopo core; zero caffeina nel resto della giornata"
+        "morning_caffeine_habit": "1 moka da 3 tazze al mattino (~200 mg) dopo core; zero caffeina nel resto della giornata",
+        "coaching_behavioral_profile": {
+            "self_driven_years": 5,
+            "data_honesty": "high_reports_setbacks_without_masking",
+            "coach_tone_contract": "direct_assertive_log_clinical_facts_immediately_no_passive_phrasing",
+            "probe_missing_context": [
+                "intra_session_pain_evolution_after_first_10_min",
+                "exact_anatomical_location_and_bilateral_compensation",
+                "sleep_hrv_rhr_vs_baseline",
+                "actual_meal_adherence"
+            ],
+            "return_to_run_drift_risk": "fast_aerobic_engine_drifts_toward_5_00_per_km_even_when_trying_to_slow_down_use_walk_run_and_strict_watch_alerts"
+        }
     },
     "personal_bests": {
         "6k_cross": "22'40\" (3:47\"/km — Gen 2026)",
