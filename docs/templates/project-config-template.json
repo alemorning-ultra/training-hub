@@ -99,6 +99,20 @@
             "rescue_stop": "",
             "pacing_experience": "",
             "other": ""
+        },
+        "discipline": {
+            "run": "",
+            "trail_run": "",
+            "swim": "",
+            "bike": "",
+            "duathlon": "",
+            "triathlon": ""
+        },
+        "leg_sport": {
+            "run": "",
+            "trail_run": "",
+            "swim": "",
+            "ride": ""
         }
     },
     "effort_model": {
@@ -143,7 +157,28 @@
                 ""
             ]
         },
-        "default_terrain_grade": ""
+        "default_terrain_grade": "",
+        "default_discipline": "",
+        "discipline_sports": {
+            "run": [
+                ""
+            ],
+            "trail_run": [
+                ""
+            ],
+            "swim": [
+                ""
+            ],
+            "bike": [
+                ""
+            ],
+            "duathlon": [
+                ""
+            ],
+            "triathlon": [
+                ""
+            ]
+        }
     },
     "category_badges": {
         "default_class": "",
@@ -380,5 +415,73 @@
             "show_count": false,
             "km_decimals": 0
         }
-    ]
+    ],
+    "discipline_profiles": {
+        "run": {
+            "uses_terrain": false,
+            "default_terrain_grade": "",
+            "sport_group": "",
+            "summary_bucket": "",
+            "dplus_mode": "",
+            "pace_mode": "",
+            "effort_enabled": false,
+            "default_legs": []
+        },
+        "trail_run": {
+            "uses_terrain": false,
+            "default_terrain_grade": "",
+            "sport_group": "",
+            "summary_bucket": "",
+            "dplus_mode": "",
+            "pace_mode": "",
+            "effort_enabled": false,
+            "default_legs": []
+        },
+        "swim": {
+            "uses_terrain": false,
+            "default_terrain_grade": null,
+            "sport_group": "",
+            "summary_bucket": "",
+            "dplus_mode": "",
+            "pace_mode": "",
+            "effort_enabled": false,
+            "default_legs": []
+        },
+        "bike": {
+            "uses_terrain": false,
+            "default_terrain_grade": null,
+            "sport_group": "",
+            "summary_bucket": "",
+            "dplus_mode": "",
+            "pace_mode": "",
+            "effort_enabled": false,
+            "default_legs": []
+        },
+        "duathlon": {
+            "uses_terrain": false,
+            "default_terrain_grade": null,
+            "sport_group": "",
+            "summary_bucket": "",
+            "dplus_mode": "",
+            "pace_mode": "",
+            "effort_enabled": false,
+            "default_legs": [
+                ""
+            ],
+            "min_distinct_sports": 0
+        },
+        "triathlon": {
+            "uses_terrain": false,
+            "default_terrain_grade": null,
+            "sport_group": "",
+            "summary_bucket": "",
+            "dplus_mode": "",
+            "pace_mode": "",
+            "effort_enabled": false,
+            "default_legs": [
+                ""
+            ],
+            "min_distinct_sports": 0
+        }
+    }
 }

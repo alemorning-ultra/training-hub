@@ -49,7 +49,10 @@ def MapSport(act_type, title_text, sport_rules):
                 return rule["sport"]
     return "other"
 
-def ResolveRaceSport(terrain_grade, domain_groups, default_grade):
+def ResolveRaceSport(discipline, terrain_grade, domain_groups, default_grade, default_disc, disc_profiles):
+    disc = discipline or default_disc
+    if not ((disc_profiles.get(disc) or {}).get("uses_terrain")):
+        return None
     grade = terrain_grade or default_grade
     if grade in (domain_groups.get("offroad") or ()):
         return "trail_run"
@@ -72,6 +75,7 @@ def main():
     cfg_path = Path("public/data/project-config.json")
     cfg_data = json.loads(cfg_path.read_text(encoding="utf-8-sig")) if cfg_path.is_file() else {}
     eff_model = cfg_data.get("effort_model", {})
+    disc_profiles = cfg_data.get("discipline_profiles", {})
     sport_rules = cfg_data.get("garmin_sport_rules", [])
     local_imp_p = ath_dir / "garmin-import.local.json"
     local_imp = json.loads(local_imp_p.read_text(encoding="utf-8-sig")) if local_imp_p.is_file() else {}
@@ -143,8 +147,11 @@ def main():
     for w in workouts:
         w["linked_race_date"] = None
     by_day = {}
+    disc_sports = eff_model.get("discipline_sports") or {}
+    def_disc = eff_model.get("default_discipline", "run")
+    allowed_sports = {sp for sps in disc_sports.values() for sp in sps}
     for w in workouts:
-        if w["sport"] in ("run", "trail_run") and w["distance_km"] > 0:
+        if w["sport"] in allowed_sports and w["distance_km"] > 0:
             by_day.setdefault(w["date"], []).append(w)
     for rc in races:
         r_dt, r_km = rc.get("date"), rc.get("actual_km")
@@ -155,7 +162,11 @@ def main():
         target = float(r_km)
         matched = None
         for cd in cand_dates:
-            pool = [w for w in by_day.get(cd, []) if w.get("linked_race_date") is None]
+            rc_disc = rc.get("discipline") or def_disc
+            leg_sps = {lg.get("sport") for lg in (rc.get("legs") or ()) if lg.get("sport")}
+            exp_sps = {sp for ls in leg_sps for sp in (disc_sports.get(ls) or [ls])}
+            valid_sp = exp_sps if exp_sps else set(disc_sports.get(rc_disc, ()))
+            pool = [w for w in by_day.get(cd, []) if w.get("linked_race_date") is None and w["sport"] in valid_sp]
             if not pool:
                 continue
             best = None
@@ -172,7 +183,7 @@ def main():
                 matched = best[1]
                 break
         if matched is not None:
-            race_sport = ResolveRaceSport(rc.get("terrain_grade"), domain_groups, default_grade)
+            race_sport = ResolveRaceSport(rc.get("discipline"), rc.get("terrain_grade"), domain_groups, default_grade, def_disc, disc_profiles)
             for w in matched:
                 w["linked_race_date"] = r_dt
                 if race_sport:

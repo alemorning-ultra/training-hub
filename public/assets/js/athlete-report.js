@@ -358,6 +358,17 @@ async function LoadAthleteReport() {
     }
     const s_tbl = MkTable(["Stagione", "Gare", "Premi", "Assoluti", "Categoria", "Distanza", "D+", "DNF", "Gare con dolore", "Resa strada/trail"], s_rows);
     AttachSectionSelect(root, s_tbl, s_rows, { id: "report-season-select", label: "Seleziona stagione gare", defVal: String(s_rows.length - 1), pinIdx: s_keys.length > 1 ? s_rows.length - 1 : undefined, fmt: function (r) { return r[0]; } });
+    const disc_cnt = {};
+    const dp_map = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.discipline_profiles) || {};
+    yr_races.forEach(function (r) { const d = r.discipline || "run"; if (!(dp_map[d] && dp_map[d].uses_terrain)) disc_cnt[d] = (disc_cnt[d] || 0) + 1; });
+    const disc_rows = Object.keys(disc_cnt).map(function (d) {
+        const sub = yr_races.filter(function (r) { return (r.discipline || "run") === d; });
+        const d_km = sub.reduce(function (a, r) { return a + (Number(r.actual_km) || 0); }, 0);
+        const d_dp = sub.reduce(function (a, r) { return a + (Number(r.elevation_d_plus_m) || 0); }, 0);
+        const lbl = window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("discipline", d) : d;
+        return [lbl, sub.length, d_km.toFixed(1) + " km", Math.round(d_dp) + " m"];
+    });
+    if (disc_rows.length) root.appendChild(MkTable(["Disciplina", "Gare", "Distanza", "D+"], disc_rows));
     const months = {};
     const m_cols = (window.TRAINING_HUB_UI && Array.isArray(window.TRAINING_HUB_UI.monthly_sport_columns)) ? window.TRAINING_HUB_UI.monthly_sport_columns : [];
     const em_cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.effort_model) || {};
@@ -375,11 +386,17 @@ async function LoadAthleteReport() {
             }
         });
     });
+    const def_disc = em_cfg.default_discipline || "run";
     yr_races.forEach(function (r) {
-        const b = m_slot(r.date.slice(0, 7)), gr = r.terrain_grade || def_gr;
+        const b = m_slot(r.date.slice(0, 7)), gr = r.terrain_grade || def_gr, disc = r.discipline || def_disc;
         m_cols.forEach(function (mc) {
-            if (mc.race_domain && Array.isArray(dom_map[mc.race_domain]) && dom_map[mc.race_domain].indexOf(gr) >= 0) {
-                b.cols[mc.key] = (b.cols[mc.key] || 0) + (Number(r.actual_km) || 0);
+            const is_foot = Boolean(dp_map[disc] && dp_map[disc].uses_terrain);
+            const d_sps = Array.isArray((em_cfg.discipline_sports || {})[disc]) ? em_cfg.discipline_sports[disc] : [];
+            const match_run = is_foot && mc.race_domain && Array.isArray(dom_map[mc.race_domain]) && dom_map[mc.race_domain].indexOf(gr) >= 0;
+            const match_other = !is_foot && Array.isArray(mc.sports) && d_sps.some(function (s0) { return mc.sports.indexOf(s0) >= 0; });
+            if (match_run || match_other) {
+                b.cols[mc.key] = (b.cols[mc.key] || 0) + (mc.unit === "km_dplus" ? (Number(r.actual_km) || 0) : 0);
+                b.kms[mc.key] = (b.kms[mc.key] || 0) + (Number(r.actual_km) || 0);
                 b.dps[mc.key] = (b.dps[mc.key] || 0) + (Number(r.elevation_d_plus_m) || 0);
                 b.cnts[mc.key] = (b.cnts[mc.key] || 0) + 1;
             }

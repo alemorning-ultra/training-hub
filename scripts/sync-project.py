@@ -192,6 +192,7 @@ def BuildUiJs(cfg):
         "recovery_model",
         "garmin_sport_rules",
         "monthly_sport_columns",
+        "discipline_profiles",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = r"""window.TrainingHubUI = {
@@ -509,7 +510,7 @@ def ComputeEffortPaceSec(rec, model):
         raw_eq_pace /= float(terrain_factors[eff_grade])
     return raw_eq_pace * ((ref_km / eq_km) ** (fatigue_exp - 1.0))
 
-def ApplyEffortTrend(races, parsed_dates, model):
+def ApplyEffortTrend(races, parsed_dates, model, disc_profiles=None):
     lookback = int(model.get("lookback_days", 90))
     pct = float(model.get("trend_percentile", 0.5))
     eligible_types = set(model.get("eligible_trend_efforts", ["competitive_max"]))
@@ -522,6 +523,11 @@ def ApplyEffortTrend(races, parsed_dates, model):
         eff_pace = ComputeEffortPaceSec(r, model)
         dom_groups = model.get("domain_groups") or {}
         cur_grade = r.get("terrain_grade") or model.get("default_terrain_grade", "road")
+        cur_disc = r.get("discipline") or model.get("default_discipline", "run")
+        if not ((disc_profiles or {}).get(cur_disc) or {}).get("effort_enabled"):
+            r["trend_threshold_pace"] = None
+            r["relative_effort_index"] = None
+            continue
         cur_dom = next((dg for dg, gs in dom_groups.items() if cur_grade in gs), cur_grade)
         dom_win = sorted(p for d, p, dm in history if dm == cur_dom and 0 < (cur_d - d).days <= lookback)
         window = dom_win if dom_win else sorted(p for d, p, _ in history if 0 < (cur_d - d).days <= lookback)
@@ -563,7 +569,7 @@ def ApplyEffortTrend(races, parsed_dates, model):
         ):
             history.append((cur_d, eff_pace, cur_dom))
 
-def ApplySeriesComparison(races, parsed_dates, model):
+def ApplySeriesComparison(races, parsed_dates, model, disc_profiles=None):
     eligible_types = set(model.get("eligible_trend_efforts", ["competitive_max"]))
     max_km_delta = float(model.get("series_max_km_delta_ratio", 0.15))
     by_slug = {}
@@ -582,7 +588,8 @@ def ApplySeriesComparison(races, parsed_dates, model):
         )
         r["series_prev_date"] = None
         r["series_delta_pct"] = None
-        if not is_eligible:
+        cur_disc = r.get("discipline") or model.get("default_discipline", "run")
+        if not is_eligible or not ((disc_profiles or {}).get(cur_disc) or {}).get("effort_enabled"):
             continue
         prev_entries = by_slug.get(slug, [])
         match = None
@@ -599,7 +606,7 @@ def ApplySeriesComparison(races, parsed_dates, model):
             r["series_delta_pct"] = round(((eff_pace - p_pace) / p_pace) * 100.0, 2)
         by_slug.setdefault(slug, []).append((cur_d, float(km), eff_pace))
 
-def NormalizeRacesHistories(check_only=False, effort_model=None, completeness_rules=None):
+def NormalizeRacesHistories(check_only=False, effort_model=None, completeness_rules=None, disc_profiles=None):
     athletes_root = os.path.join("public", "data", "athletes")
     if not os.path.isdir(athletes_root):
         return
@@ -623,13 +630,22 @@ def NormalizeRacesHistories(check_only=False, effort_model=None, completeness_ru
             }
             dur = ParseDurationSec(r.get("best_time_str"))
             km = r.get("actual_km")
+            r_disc = r.get("discipline") or (effort_model or {}).get("default_discipline", "run")
             if dur and isinstance(km, (int, float)) and km > 0:
-                r["avg_pace"] = FormatPace(dur / float(km))
+                p_mode = ((disc_profiles or {}).get(r_disc) or {}).get("pace_mode", "none")
+                if p_mode == "per_km":
+                    r["avg_pace"] = FormatPace(dur / float(km))
+                elif p_mode == "per_100m":
+                    r["avg_pace"] = FormatPace(dur / (float(km) * 10.0))
+                else:
+                    r["avg_pace"] = None
             if r.get("effort_type") == "non_competitive":
                 r["event_format"] = "non_competitive"
                 r["effort_type"] = "training_controlled"
             elif "event_format" not in r:
                 r["event_format"] = "competitive"
+            if not r.get("discipline"):
+                r["discipline"] = (effort_model or {}).get("default_discipline", "run")
             effort = r.get("effort_type") or ""
             ev_fmt = r.get("event_format") or "competitive"
             missing = []
@@ -638,6 +654,20 @@ def NormalizeRacesHistories(check_only=False, effort_model=None, completeness_ru
             exempt = set(cr.get("exempt_efforts", ("pacer_duty",)))
             exempt_fin = set(cr.get("exempt_finish_statuses", ("dnf", "dns")))
             fin_st = r.get("finish_status") or "finished"
+            d_prof = (disc_profiles or {}).get(r_disc) or {}
+            auto_na = []
+            if not d_prof.get("uses_terrain", True):
+                auto_na.append("terrain_grade")
+            if d_prof.get("dplus_mode") == "none":
+                auto_na.append("elevation_d_plus_m")
+            if d_prof.get("pace_mode") == "none":
+                auto_na.append("avg_pace")
+            if auto_na:
+                cur_na = list(r.get("not_applicable_fields") or ())
+                for k_na in auto_na:
+                    if k_na not in cur_na:
+                        cur_na.append(k_na)
+                r["not_applicable_fields"] = cur_na
             unavail = set(r.get("unavailable_fields") or ()) | set(r.get("not_applicable_fields") or ())
             if r.get("podium_prize"):
                 unavail.update((cr.get("skip_secondary_by_prize_scope") or {}).get(r.get("prize_scope") or "", ()))
@@ -657,8 +687,8 @@ def NormalizeRacesHistories(check_only=False, effort_model=None, completeness_ru
             r["incomplete_core_data"] = core_missing
             r["incomplete_secondary_data"] = (not core_missing) and bool(missing)
         if effort_model:
-            ApplyEffortTrend(races, parsed_dates, effort_model)
-            ApplySeriesComparison(races, parsed_dates, effort_model)
+            ApplyEffortTrend(races, parsed_dates, effort_model, disc_profiles)
+            ApplySeriesComparison(races, parsed_dates, effort_model, disc_profiles)
         data["total_races"] = len(races)
         data["prized_races"] = sum(1 for r in races if r.get("podium_prize"))
         out = json.dumps(data, ensure_ascii=False, indent=4) + "\n"
@@ -925,7 +955,7 @@ def main():
     CheckDataContracts()
     with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
-    NormalizeRacesHistories(check_only=check_only, effort_model=cfg.get("effort_model"), completeness_rules=cfg.get("completeness_rules"))
+    NormalizeRacesHistories(check_only=check_only, effort_model=cfg.get("effort_model"), completeness_rules=cfg.get("completeness_rules"), disc_profiles=cfg.get("discipline_profiles"))
     SyncTemplatesFromData(check_only=check_only)
     ver = cfg["version"]
     expected_js = BuildUiJs(cfg)

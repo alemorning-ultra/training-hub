@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261223ai",
+    "version": "20261223as",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -127,6 +127,20 @@ window.TRAINING_HUB_UI = {
             "rescue_stop": "Fermata per soccorso",
             "pacing_experience": "Prima esperienza / gestione ritmo",
             "other": "Altro / aggiungi nuovo"
+        },
+        "discipline": {
+            "run": "Corsa",
+            "trail_run": "Trail",
+            "swim": "Nuoto",
+            "bike": "Bici",
+            "duathlon": "Duathlon",
+            "triathlon": "Triathlon"
+        },
+        "leg_sport": {
+            "run": "Corsa (strada)",
+            "trail_run": "Trail",
+            "swim": "Nuoto",
+            "ride": "Bici"
         }
     },
     "effort_model": {
@@ -196,7 +210,39 @@ window.TRAINING_HUB_UI = {
                 "extreme_sky"
             ]
         },
-        "default_terrain_grade": "road"
+        "default_terrain_grade": "road",
+        "default_discipline": "run",
+        "discipline_sports": {
+            "run": [
+                "run",
+                "trail_run"
+            ],
+            "trail_run": [
+                "trail_run",
+                "run"
+            ],
+            "swim": [
+                "swim"
+            ],
+            "bike": [
+                "ride",
+                "virtual_ride"
+            ],
+            "duathlon": [
+                "swim",
+                "run",
+                "trail_run",
+                "ride",
+                "virtual_ride"
+            ],
+            "triathlon": [
+                "swim",
+                "run",
+                "trail_run",
+                "ride",
+                "virtual_ride"
+            ]
+        }
     },
     "category_badges": {
         "default_class": "badge-default",
@@ -476,7 +522,7 @@ window.TRAINING_HUB_UI = {
             "role": "Storico giornaliero sonno, HRV, SpO2, FC a riposo ed eta fitness zero-PII"
         }
     ],
-    "race_form_info_help": "Scegli il fondo fisico reale, non il dislivello: gare su asfalto con tornanti o salite importanti (es. 800 m D+) restano su Strada / asfalto, perche i metri D+ vengono gia pesati nei km equivalenti. Usa i livelli trail/sky solo per sterrato, singletrack o pietraia; lascia vuoti i piazzamenti non previsti e usa il crono GPS reale.",
+    "race_form_info_help": "1. Scegli la disciplina: il modulo mostra solo i campi utili a quello sport. 2. Su Corsa e Trail scegli il fondo fisico reale: Strada anche con salite asfaltate; Cross / campestre per prati, fettucciati e sterrati parchi o lagunari anche pianeggianti; Trail o Sky per sentieri sterrati, singletrack e roccia. 3. Su Duathlon (almeno 2 discipline distinte) e Triathlon (almeno 3 discipline distinte) compila le frazioni in qualsiasi ordine con km e tempo obbligatori.",
     "exercise_catalog_path": "data/exercise-catalog.json",
     "recovery_model": {
         "baseline_days": 30,
@@ -733,7 +779,79 @@ window.TRAINING_HUB_UI = {
             "km_decimals": 1,
             "show_count": true
         }
-    ]
+    ],
+    "discipline_profiles": {
+        "run": {
+            "uses_terrain": true,
+            "default_terrain_grade": "road",
+            "sport_group": "run",
+            "summary_bucket": "foot",
+            "dplus_mode": "required",
+            "pace_mode": "per_km",
+            "effort_enabled": true,
+            "default_legs": []
+        },
+        "trail_run": {
+            "uses_terrain": true,
+            "default_terrain_grade": "flow_trail",
+            "sport_group": "run",
+            "summary_bucket": "foot",
+            "dplus_mode": "required",
+            "pace_mode": "per_km",
+            "effort_enabled": true,
+            "default_legs": []
+        },
+        "swim": {
+            "uses_terrain": false,
+            "default_terrain_grade": null,
+            "sport_group": "swim",
+            "summary_bucket": "swim",
+            "dplus_mode": "none",
+            "pace_mode": "per_100m",
+            "effort_enabled": false,
+            "default_legs": []
+        },
+        "bike": {
+            "uses_terrain": false,
+            "default_terrain_grade": null,
+            "sport_group": "bike",
+            "summary_bucket": "bike",
+            "dplus_mode": "optional",
+            "pace_mode": "none",
+            "effort_enabled": false,
+            "default_legs": []
+        },
+        "duathlon": {
+            "uses_terrain": false,
+            "default_terrain_grade": null,
+            "sport_group": "duathlon",
+            "summary_bucket": "multi",
+            "dplus_mode": "optional",
+            "pace_mode": "none",
+            "effort_enabled": false,
+            "default_legs": [
+                "run",
+                "ride",
+                "run"
+            ],
+            "min_distinct_sports": 2
+        },
+        "triathlon": {
+            "uses_terrain": false,
+            "default_terrain_grade": null,
+            "sport_group": "triathlon",
+            "summary_bucket": "multi",
+            "dplus_mode": "optional",
+            "pace_mode": "none",
+            "effort_enabled": false,
+            "default_legs": [
+                "swim",
+                "ride",
+                "run"
+            ],
+            "min_distinct_sports": 3
+        }
+    }
 };
 
 window.TrainingHubUI = {

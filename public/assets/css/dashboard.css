@@ -113,6 +113,9 @@ footer {
 .race-wiz-field-full { grid-column: 1 / -1; }
 .race-wiz-label { font: 700 0.65rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .race-wiz-field input, .race-wiz-field select { width: 100%; min-width: 0; min-height: 36px; padding: 8px 10px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.84rem; color-scheme: dark; }
+.race-wiz-field input[type="date"] { cursor: pointer; }
+.race-wiz-field input[type="date"]::-webkit-calendar-picker-indicator { pointer-events: none; }
+.race-form-box summary .trip-info-btn { position: relative; z-index: 2; width: 24px; height: 24px; touch-action: manipulation; }
 .race-wiz-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .race-wiz-chip { padding: 7px 11px; font: 700 0.68rem var(--mono); letter-spacing: 0.04em; }
 .race-wiz-chip.is-selected { background: var(--accent); border-color: var(--accent); color: var(--ink); }

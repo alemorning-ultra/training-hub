@@ -41,7 +41,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2022-12-26",
@@ -80,7 +81,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-02-26",
@@ -119,7 +121,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-03-26",
@@ -158,7 +161,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-04-02",
@@ -197,7 +201,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-04-16",
@@ -236,7 +241,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-04-23",
@@ -275,7 +281,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-05-07",
@@ -314,7 +321,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-05-21",
@@ -353,7 +361,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-05-28",
@@ -395,7 +404,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-06-02",
@@ -434,7 +444,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-06-24",
@@ -473,7 +484,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-07-02",
@@ -512,7 +524,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-08-19",
@@ -553,7 +566,8 @@
             "race_anomalies": [
                 "rescue_stop"
             ],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-09-10",
@@ -592,7 +606,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-09-16",
@@ -631,7 +646,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-09-24",
@@ -670,7 +686,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-10-01",
@@ -707,7 +724,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-10-07",
@@ -751,7 +769,8 @@
             "race_anomalies": [
                 "course_issue"
             ],
-            "notes": "Errore di percorso nel finale con circa 3 km extra."
+            "notes": "Errore di percorso nel finale con circa 3 km extra.",
+            "discipline": "run"
         },
         {
             "date": "2023-10-29",
@@ -790,7 +809,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-11-05",
@@ -829,7 +849,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-11-12",
@@ -868,7 +889,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-11-19",
@@ -907,7 +929,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-12-03",
@@ -946,7 +969,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2023-12-10",
@@ -987,7 +1011,8 @@
             "race_anomalies": [
                 "course_issue"
             ],
-            "notes": "Perso piu volte il percorso."
+            "notes": "Perso piu volte il percorso.",
+            "discipline": "run"
         },
         {
             "date": "2024-02-11",
@@ -1028,7 +1053,8 @@
             "race_anomalies": [
                 "pacing_experience"
             ],
-            "notes": "Poca esperienza sulla distanza."
+            "notes": "Poca esperienza sulla distanza.",
+            "discipline": "run"
         },
         {
             "date": "2024-02-18",
@@ -1067,7 +1093,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-02-25",
@@ -1109,7 +1136,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-03-17",
@@ -1153,7 +1181,8 @@
             "race_anomalies": [
                 "pacing_experience"
             ],
-            "notes": "Prima ultra; gestione gara migliorabile."
+            "notes": "Prima ultra; gestione gara migliorabile.",
+            "discipline": "run"
         },
         {
             "date": "2024-04-13",
@@ -1195,7 +1224,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-04-21",
@@ -1234,7 +1264,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-05-01",
@@ -1273,7 +1304,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-05-12",
@@ -1314,7 +1346,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-05-26",
@@ -1356,7 +1389,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-06-02",
@@ -1395,7 +1429,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-06-29",
@@ -1436,7 +1471,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-07-06",
@@ -1477,7 +1513,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-08-24",
@@ -1518,7 +1555,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-09-07",
@@ -1559,7 +1597,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-09-15",
@@ -1600,7 +1639,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-10-06",
@@ -1637,7 +1677,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-10-06",
@@ -1676,7 +1717,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-10-13",
@@ -1717,7 +1759,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-11-09",
@@ -1761,7 +1804,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-11-10",
@@ -1806,7 +1850,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-12-01",
@@ -1847,7 +1892,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2024-12-26",
@@ -1888,7 +1934,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-02-09",
@@ -1929,7 +1976,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-02-23",
@@ -1970,7 +2018,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-03-08",
@@ -2014,7 +2063,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-04-06",
@@ -2053,7 +2103,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-04-13",
@@ -2094,7 +2145,8 @@
                 "systemic_iron"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-05-11",
@@ -2133,7 +2185,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-05-18",
@@ -2172,7 +2225,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-05-24",
@@ -2211,7 +2265,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-05-25",
@@ -2250,7 +2305,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-06-01",
@@ -2289,7 +2345,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": "Un giro forte e un giro a ritmo di allenamento."
+            "notes": "Un giro forte e un giro a ritmo di allenamento.",
+            "discipline": "run"
         },
         {
             "date": "2025-06-02",
@@ -2328,7 +2385,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-06-14",
@@ -2367,7 +2425,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-06-15",
@@ -2406,7 +2465,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-06-21",
@@ -2445,7 +2505,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-07-05",
@@ -2486,7 +2547,8 @@
                 "systemic_gi"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-07-12",
@@ -2525,7 +2587,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-07-27",
@@ -2564,7 +2627,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-08-02",
@@ -2603,7 +2667,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-08-10",
@@ -2642,7 +2707,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-08-17",
@@ -2683,7 +2749,8 @@
                 "systemic_gi"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-09-06",
@@ -2724,7 +2791,8 @@
                 "systemic_gi"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-09-13",
@@ -2763,7 +2831,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-09-14",
@@ -2802,7 +2871,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-09-21",
@@ -2841,7 +2911,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-09-28",
@@ -2880,7 +2951,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-10-05",
@@ -2917,7 +2989,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-10-12",
@@ -2956,7 +3029,8 @@
                 "ankle_foot"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-10-19",
@@ -2995,7 +3069,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-10-25",
@@ -3034,7 +3109,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-10-26",
@@ -3073,7 +3149,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-11-02",
@@ -3112,7 +3189,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-11-08",
@@ -3151,7 +3229,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-11-09",
@@ -3190,7 +3269,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-11-16",
@@ -3229,7 +3309,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-11-23",
@@ -3268,7 +3349,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-11-30",
@@ -3309,7 +3391,8 @@
             "race_anomalies": [
                 "course_issue"
             ],
-            "notes": "Errore di segnalazione percorso con circa 5 km extra rispetto al primo."
+            "notes": "Errore di segnalazione percorso con circa 5 km extra rispetto al primo.",
+            "discipline": "run"
         },
         {
             "date": "2025-12-07",
@@ -3348,7 +3431,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-12-13",
@@ -3387,7 +3471,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-12-21",
@@ -3426,7 +3511,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2025-12-26",
@@ -3465,7 +3551,8 @@
                 "systemic_mental"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-01-11",
@@ -3504,7 +3591,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-01-18",
@@ -3543,7 +3631,8 @@
                 "ankle_foot"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-02-08",
@@ -3582,7 +3671,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-02-22",
@@ -3624,7 +3714,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-03-01",
@@ -3663,7 +3754,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-03-14",
@@ -3703,7 +3795,8 @@
                 "knee_itb"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-04-06",
@@ -3744,7 +3837,8 @@
                 "hip_iliopsoas"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-05-03",
@@ -3785,7 +3879,8 @@
                 "calf_achilles"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-05-17",
@@ -3824,7 +3919,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-06-02",
@@ -3863,7 +3959,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": "Rifinitura a 6 giorni dagli Europei Off-Road 52k in Slovenia."
+            "notes": "Rifinitura a 6 giorni dagli Europei Off-Road 52k in Slovenia.",
+            "discipline": "run"
         },
         {
             "date": "2026-06-07",
@@ -3902,7 +3999,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-06-27",
@@ -3941,7 +4039,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-07-19",
@@ -3980,7 +4079,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-08-07",
@@ -4019,7 +4119,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-08-09",
@@ -4058,7 +4159,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-08-23",
@@ -4097,7 +4199,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-08-29",
@@ -4136,7 +4239,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-09-06",
@@ -4175,7 +4279,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-09-12",
@@ -4214,7 +4319,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-09-13",
@@ -4253,7 +4359,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-09-20",
@@ -4292,7 +4399,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-09-26",
@@ -4336,7 +4444,8 @@
                 "knee_itb"
             ],
             "race_anomalies": [],
-            "notes": "Urto al ginocchio in gara con prosecuzione e infiammazione bandelletta ITB."
+            "notes": "Urto al ginocchio in gara con prosecuzione e infiammazione bandelletta ITB.",
+            "discipline": "run"
         },
         {
             "date": "2026-10-04",
@@ -4377,7 +4486,8 @@
                 "hip_iliopsoas"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-10-18",
@@ -4419,7 +4529,8 @@
                 "knee_itb"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-10-24",
@@ -4456,7 +4567,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-10-25",
@@ -4495,7 +4607,8 @@
                 "hip_iliopsoas"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-11-08",
@@ -4537,7 +4650,8 @@
                 "knee_itb"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-11-22",
@@ -4578,7 +4692,8 @@
                 "hip_iliopsoas"
             ],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         },
         {
             "date": "2026-12-06",
@@ -4615,7 +4730,8 @@
             "issue_onset": null,
             "injury_zone": [],
             "race_anomalies": [],
-            "notes": ""
+            "notes": "",
+            "discipline": "run"
         }
     ]
 }
