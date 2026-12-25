@@ -139,6 +139,7 @@ def main():
                 + (" (" + str(v["cnts"][mc["key"]]).rjust(2) + ")" if mc.get("show_count") else "")
             )
             for mc in m_cols
+            if v["cols"][mc["key"]] > 0 or v["kms"][mc["key"]] > 0 or v["cnts"][mc["key"]] > 0
         )
         lines.append(
             f"  {m}: {sport_parts}"
