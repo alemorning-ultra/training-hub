@@ -9,6 +9,7 @@ Piattaforma web statica e data-driven per organizzare piani di preparazione endu
 * **Promemoria Atleta Scorrevoli:** Barra compatta in dashboard guidata da `reminder_defaults` e `reminder_defaults.labels` (piano `active` e viaggi con `has_trip_guide: true` e `meta.status: "active"`, finestre `start_date`/`due_date`, scaduti in rosso e voci future nella sola modale `Tutti`).
 * **Esportazione Allenamenti & Percorsi:** Generazione lato client di file compatibili con dispositivi GPS da polso e stampa impaginata in PDF.
 * **Guide Trasferta Condivisibili:** Pagina dedicata e isolata per i compagni di squadra con checklist, riepilogo spese e separazione tra dati pubblici e riferimenti privati locali.
+* **Check Mattutino in Linguaggio Naturale:** Dizionario `daily_check_labels` in `public/data/project-config.json` (propagato in `public/data/coach-bootstrap.json` con filtro `requires_prev_load` sul carico del giorno precedente).
 * **Privacy by Design:** Nessun dato clinico sensibile o recapito privato nei file pubblici.
 
 * **Totali Dichiarativi Trasferta:** Conteggi e conversioni valutarie calcolati direttamente dai metadati JSON della sezione.

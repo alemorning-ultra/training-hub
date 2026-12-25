@@ -1,6 +1,6 @@
 {
     "schema_version": "training-hub-project-config-v1",
-    "version": "20261223bi",
+    "version": "20261223bj",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -878,5 +878,32 @@
             "key": "dnf",
             "label": "DNF"
         }
-    ]
+    ],
+    "daily_check_labels": {
+        "pain_score": {
+            "label": "Dolore al test funzionale del mattino (da 0 a 10)"
+        },
+        "giving_way": {
+            "label": "Sensazione di cedimento o mancanza d'appoggio (sì / no)"
+        },
+        "intra_session_pain_after_10m": {
+            "label": "Durante la seduta di ieri il fastidio è rimasto oltre i primi 10 minuti? (sì / no)",
+            "requires_prev_load": true
+        },
+        "location_and_compensation": {
+            "label": "Zona esatta del fastidio ed eventuali tensioni o compensi sull'altro lato"
+        },
+        "sleep_hours": {
+            "label": "Ore dormite stanotte e qualità del sonno"
+        },
+        "hrv_ms": {
+            "label": "HRV della notte (ms)"
+        },
+        "resting_hr": {
+            "label": "Battiti a riposo al risveglio (bpm)"
+        },
+        "nutrition_status": {
+            "label": "Alimentazione di ieri (da piano, pasti saltati o extra/alcol)"
+        }
+    }
 }

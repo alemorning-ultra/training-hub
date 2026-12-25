@@ -490,5 +490,32 @@
             "key": "",
             "label": ""
         }
-    ]
+    ],
+    "daily_check_labels": {
+        "pain_score": {
+            "label": ""
+        },
+        "giving_way": {
+            "label": ""
+        },
+        "intra_session_pain_after_10m": {
+            "label": "",
+            "requires_prev_load": false
+        },
+        "location_and_compensation": {
+            "label": ""
+        },
+        "sleep_hours": {
+            "label": ""
+        },
+        "hrv_ms": {
+            "label": ""
+        },
+        "resting_hr": {
+            "label": ""
+        },
+        "nutrition_status": {
+            "label": ""
+        }
+    }
 }
