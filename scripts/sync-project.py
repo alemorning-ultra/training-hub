@@ -190,6 +190,8 @@ def BuildUiJs(cfg):
         "race_form_info_help",
         "exercise_catalog_path",
         "recovery_model",
+        "garmin_sport_rules",
+        "monthly_sport_columns",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = r"""window.TrainingHubUI = {

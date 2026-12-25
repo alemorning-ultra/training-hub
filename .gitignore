@@ -7,3 +7,4 @@ public/data/coach-bootstrap.json
 reports/
 __pycache__/
 *.pyc
+*.local.json

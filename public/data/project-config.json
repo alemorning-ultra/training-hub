@@ -1,6 +1,6 @@
 {
     "schema_version": "training-hub-project-config-v1",
-    "version": "20261223ah",
+    "version": "20261223ai",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -585,5 +585,154 @@
             "cumul_join_both": "{head}, con {mid}.",
             "cumul_fallback": "Sovraccarico progressivo nel periodo."
         }
-    }
+    },
+    "garmin_sport_rules": [
+        {
+            "sport": "trail_run",
+            "keywords": [
+                "trail"
+            ]
+        },
+        {
+            "sport": "run",
+            "keywords": [
+                "corsa",
+                "run"
+            ]
+        },
+        {
+            "sport": "swim",
+            "keywords": [
+                "nuoto",
+                "swim"
+            ]
+        },
+        {
+            "sport": "virtual_ride",
+            "keywords": [
+                "ciclismo indoor",
+                "virtual"
+            ]
+        },
+        {
+            "sport": "ride",
+            "keywords": [
+                "ciclismo",
+                "bici",
+                "cycl"
+            ]
+        },
+        {
+            "sport": "hike",
+            "keywords": [
+                "escursion",
+                "hik",
+                "alpinism"
+            ]
+        },
+        {
+            "sport": "walk",
+            "keywords": [
+                "camminata",
+                "walk"
+            ]
+        },
+        {
+            "sport": "rehab_mobility",
+            "keywords": [
+                "rehab",
+                "mobilit",
+                "mobility"
+            ]
+        },
+        {
+            "sport": "strength",
+            "keywords": [
+                "forza",
+                "strength",
+                "pesi"
+            ]
+        }
+    ],
+    "monthly_sport_columns": [
+        {
+            "key": "run",
+            "label": "RUN",
+            "sports": [
+                "run"
+            ],
+            "unit": "km_dplus",
+            "race_domain": "road",
+            "show_count": false
+        },
+        {
+            "key": "trail",
+            "label": "TRAIL",
+            "sports": [
+                "trail_run"
+            ],
+            "unit": "km_dplus",
+            "race_domain": "offroad",
+            "show_count": false
+        },
+        {
+            "key": "gym",
+            "label": "GYM",
+            "sports": [
+                "strength",
+                "rehab_mobility"
+            ],
+            "show_count": true
+        },
+        {
+            "key": "swim",
+            "label": "SWIM",
+            "sports": [
+                "swim"
+            ],
+            "unit": "km_time_count",
+            "km_decimals": 2,
+            "show_count": true
+        },
+        {
+            "key": "ride",
+            "label": "BIKE",
+            "sports": [
+                "ride"
+            ],
+            "unit": "km_time_count",
+            "km_decimals": 1,
+            "show_count": true
+        },
+        {
+            "key": "virtual_ride",
+            "label": "IND-BIKE",
+            "sports": [
+                "virtual_ride"
+            ],
+            "unit": "km_time_count",
+            "km_decimals": 1,
+            "show_count": true
+        },
+        {
+            "key": "walk",
+            "label": "WALK",
+            "sports": [
+                "walk"
+            ],
+            "unit": "km_time_count",
+            "km_decimals": 1,
+            "show_count": true
+        },
+        {
+            "key": "hike",
+            "label": "HIKE",
+            "sports": [
+                "hike"
+            ],
+            "unit": "km_time_count",
+            "km_decimals": 1,
+            "show_count": true
+        }
+    ]
 }

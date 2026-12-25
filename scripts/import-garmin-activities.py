@@ -41,24 +41,12 @@ def HrFlags(sport, avg_pace, avg_hr, max_hr):
             avg_sus = True
     return avg_sus, max_sus
 
-def MapSport(act_type):
-    t_low = str(act_type or "").strip().lower()
-    if "trail" in t_low:
-        return "trail_run"
-    if "corsa" in t_low or "run" in t_low:
-        return "run"
-    if "nuoto" in t_low or "swim" in t_low:
-        return "swim"
-    if "ciclismo indoor" in t_low or "virtual" in t_low:
-        return "virtual_ride"
-    if "ciclismo" in t_low or "bici" in t_low or "cycl" in t_low:
-        return "ride"
-    if "camminata" in t_low or "walk" in t_low or "escursion" in t_low or "hik" in t_low:
-        return "walk"
-    if "rehab" in t_low or "mobilit" in t_low or "mobility" in t_low:
-        return "rehab_mobility"
-    if "forza" in t_low or "strength" in t_low:
-        return "strength"
+def MapSport(act_type, title_text, sport_rules):
+    for raw in (act_type, title_text):
+        t_low = str(raw or "").strip().lower()
+        for rule in sport_rules:
+            if any(kw in t_low for kw in rule.get("keywords", ())):
+                return rule["sport"]
     return "other"
 
 def ResolveRaceSport(terrain_grade, domain_groups, default_grade):
@@ -82,7 +70,13 @@ def main():
     if races_path.is_file():
         races = json.loads(races_path.read_text(encoding="utf-8-sig")).get("races", [])
     cfg_path = Path("public/data/project-config.json")
-    eff_model = json.loads(cfg_path.read_text(encoding="utf-8-sig")).get("effort_model", {}) if cfg_path.is_file() else {}
+    cfg_data = json.loads(cfg_path.read_text(encoding="utf-8-sig")) if cfg_path.is_file() else {}
+    eff_model = cfg_data.get("effort_model", {})
+    sport_rules = cfg_data.get("garmin_sport_rules", [])
+    local_imp_p = ath_dir / "garmin-import.local.json"
+    local_imp = json.loads(local_imp_p.read_text(encoding="utf-8-sig")) if local_imp_p.is_file() else {}
+    exclusions = local_imp.get("garmin_import_exclusions", [])
+    splits = local_imp.get("garmin_import_splits", [])
     domain_groups = eff_model.get("domain_groups") or {}
     default_grade = eff_model.get("default_terrain_grade", "road")
 
@@ -97,10 +91,13 @@ def main():
             if not re.match(r"^\d{4}-\d{2}-\d{2}", raw_dt):
                 continue
             iso_date = raw_dt[:10]
-            sport = MapSport(row.get("Tipo di attività"))
+            raw_type = str(row.get("Tipo di attività") or "").strip()
+            sport = MapSport(raw_type, row.get("Titolo"), sport_rules)
             raw_dist = ParseNum(row.get("Distanza")) or 0.0
             dist_km = round(raw_dist / 1000.0, 2) if sport == "swim" else raw_dist
-            dur_sec = ParseSec(row.get("Tempo")) or 0
+            if any(ex.get("date") == iso_date and ex.get("raw_type") == raw_type and abs(float(ex.get("distance_km", -1)) - dist_km) <= 0.02 for ex in exclusions):
+                continue
+            dur_sec = ParseSec(row.get("Tempo totale") or row.get("Tempo")) or 0
             mov_sec = ParseSec(row.get("Tempo in movimento")) or 0
             eff_mov = mov_sec if mov_sec > 0 else dur_sec
             raw_sig = f"{raw_dt}|{dist_km:.2f}|{dur_sec}"
@@ -129,6 +126,19 @@ def main():
                 "linked_race_date": linked_race,
             }
 
+    for sp_grp in splits:
+        sp_dt = sp_grp.get("date")
+        for leg in sp_grp.get("legs", ()):
+            l_hash = hashlib.sha256(f"{sp_dt}|{leg['tag']}|{leg['sport']}|{leg['distance_km']:.2f}|{leg['duration_sec']}".encode("utf-8")).hexdigest()[:12]
+            existing[l_hash] = {
+                "source_hash": l_hash, "date": sp_dt, "sport": leg["sport"],
+                "distance_km": leg["distance_km"], "duration_sec": leg["duration_sec"],
+                "moving_time_sec": leg["duration_sec"], "elevation_d_plus_m": leg.get("elevation_d_plus_m"),
+                "avg_pace": leg.get("avg_pace"), "avg_hr_bpm": None, "max_hr_bpm": None,
+                "hr_avg_suspect": False, "hr_max_suspect": False, "aerobic_te": None,
+                "avg_cadence": None, "ground_contact_ms": None, "vertical_osc_cm": None,
+                "avg_power_w": None, "linked_race_date": None,
+            }
     workouts = sorted(existing.values(), key=lambda x: (x["date"], x["source_hash"]))
     for w in workouts:
         w["linked_race_date"] = None

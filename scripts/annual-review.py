@@ -73,34 +73,40 @@ def main():
         vals = [x[key] for x in rows if isinstance(x.get(key), (int, float))]
         return f"{mean(vals):.1f}" if vals else "N/D"
 
-    rm = json.loads(Path("public/data/project-config.json").read_text(encoding="utf-8-sig")).get("recovery_model", {})
+    cfg_all = json.loads(Path("public/data/project-config.json").read_text(encoding="utf-8-sig"))
+    rm = cfg_all.get("recovery_model", {})
+    m_cols = cfg_all.get("monthly_sport_columns", [])
     disp = [r for r in races if r.get("finish_status") != "dns"]
     yr_races = [r for r in disp if r["date"].startswith(year + "-")]
     yr_comp = [r for r in yr_races if r.get("effort_type") == "competitive_max"]
     yr_ws = [w for w in ws if w["date"].startswith(year + "-")]
 
-    months = defaultdict(lambda: {"km": 0.0, "dp": 0, "str_m": 0.0, "str_n": 0, "crs_m": 0.0, "reh_m": 0.0})
+    em_cfg = cfg_all.get("effort_model") or {}
+    dom_map = em_cfg.get("domain_groups") or {}
+    def_gr = em_cfg.get("default_terrain_grade", "")
+    months = defaultdict(lambda: {"cols": defaultdict(float), "kms": defaultdict(float), "dps": defaultdict(int), "cnts": defaultdict(int)})
     for w in yr_ws:
         if w.get("linked_race_date"):
             continue
         m = w["date"][:7]
         sp = w["sport"]
         mins = float(w.get("moving_time_sec") or w.get("duration_sec") or 0) / 60.0
-        if sp in ("run", "trail_run"):
-            months[m]["km"] += float(w.get("distance_km") or 0.0)
-            months[m]["dp"] += int(w.get("elevation_d_plus_m") or 0)
-        elif sp == "strength":
-            months[m]["str_m"] += mins
-            months[m]["str_n"] += 1
-        elif sp in ("ride", "virtual_ride", "swim"):
-            months[m]["crs_m"] += mins
-        elif sp == "rehab_mobility":
-            months[m]["reh_m"] += mins
+        for mc in m_cols:
+            if sp in mc.get("sports", ()):
+                months[m]["cols"][mc["key"]] += float(w.get("distance_km") or 0.0) if mc.get("unit") == "km_dplus" else mins
+                months[m]["kms"][mc["key"]] += float(w.get("distance_km") or 0.0)
+                months[m]["dps"][mc["key"]] += int(w.get("elevation_d_plus_m") or 0)
+                months[m]["cnts"][mc["key"]] += 1
 
     for r in yr_races:
         m = r["date"][:7]
-        months[m]["km"] += float(r.get("actual_km") or 0.0)
-        months[m]["dp"] += int(r.get("elevation_d_plus_m") or 0)
+        gr = r.get("terrain_grade") or def_gr
+        for mc in m_cols:
+            dom = mc.get("race_domain")
+            if dom and gr in dom_map.get(dom, ()):
+                months[m]["cols"][mc["key"]] += float(r.get("actual_km") or 0.0)
+                months[m]["dps"][mc["key"]] += int(r.get("elevation_d_plus_m") or 0)
+                months[m]["cnts"][mc["key"]] += 1
 
     n_disp = len(yr_races)
     n_comp = len(yr_comp)
@@ -120,8 +126,22 @@ def main():
     for m in sorted(months):
         v = months[m]
         mw = [x for x in well if x["date"].startswith(m + "-")]
+        sport_parts = " | ".join(
+            mc["label"] + "=" + (
+                f"{v['cols'][mc['key']]:5.1f}km ({v['dps'][mc['key']]}m D+)"
+                if mc.get("unit") == "km_dplus"
+                else (
+                    f"{v['kms'][mc['key']]:5.{int(mc.get('km_decimals', 1))}f}km "
+                    if mc.get("unit") == "km_time_count"
+                    else ""
+                )
+                + str(round(v["cols"][mc["key"]])).rjust(4) + "m"
+                + (" (" + str(v["cnts"][mc["key"]]).rjust(2) + ")" if mc.get("show_count") else "")
+            )
+            for mc in m_cols
+        )
         lines.append(
-            f"  {m}: km={v['km']:5.1f} | D+={v['dp']:5d}m | forza={round(v['str_m']):4d}m ({v['str_n']:2d}) | cross={round(v['crs_m']):4d}m | rehab={round(v['reh_m']):4d}m"
+            f"  {m}: {sport_parts}"
             f" | sonno={WAvg(mw, 'sleep_hours')}h | HRV={WAvg(mw, 'hrv_ms')}ms | RHR={WAvg(mw, 'resting_hr_bpm')}"
         )
 

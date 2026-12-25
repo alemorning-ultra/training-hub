@@ -359,5 +359,26 @@
             "cumul_join_both": "",
             "cumul_fallback": ""
         }
-    }
+    },
+    "garmin_sport_rules": [
+        {
+            "sport": "",
+            "keywords": [
+                ""
+            ]
+        }
+    ],
+    "monthly_sport_columns": [
+        {
+            "key": "",
+            "label": "",
+            "sports": [
+                ""
+            ],
+            "unit": "",
+            "race_domain": "",
+            "show_count": false,
+            "km_decimals": 0
+        }
+    ]
 }

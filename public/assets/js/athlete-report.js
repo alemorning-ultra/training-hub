@@ -359,16 +359,32 @@ async function LoadAthleteReport() {
     const s_tbl = MkTable(["Stagione", "Gare", "Premi", "Assoluti", "Categoria", "Distanza", "D+", "DNF", "Gare con dolore", "Resa strada/trail"], s_rows);
     AttachSectionSelect(root, s_tbl, s_rows, { id: "report-season-select", label: "Seleziona stagione gare", defVal: String(s_rows.length - 1), pinIdx: s_keys.length > 1 ? s_rows.length - 1 : undefined, fmt: function (r) { return r[0]; } });
     const months = {};
-    const m_slot = function (m) { return months[m] || (months[m] = { km: 0, dp: 0, run_n: 0, str: 0, str_n: 0, crs: 0, crs_n: 0, reh: 0, reh_n: 0 }); };
+    const m_cols = (window.TRAINING_HUB_UI && Array.isArray(window.TRAINING_HUB_UI.monthly_sport_columns)) ? window.TRAINING_HUB_UI.monthly_sport_columns : [];
+    const em_cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.effort_model) || {};
+    const dom_map = em_cfg.domain_groups || {}, def_gr = em_cfg.default_terrain_grade || "";
+    const m_slot = function (m) { return months[m] || (months[m] = { cols: {}, kms: {}, dps: {}, cnts: {} }); };
     yr_ws.forEach(function (w) {
         if (w.linked_race_date) return;
         const b = m_slot(w.date.slice(0, 7)), mins = (Number(w.moving_time_sec || w.duration_sec) || 0) / 60;
-        if (w.sport === "run" || w.sport === "trail_run") { b.km += Number(w.distance_km) || 0; b.dp += Number(w.elevation_d_plus_m) || 0; b.run_n++; }
-        else if (w.sport === "strength") { b.str += mins; b.str_n++; }
-        else if (w.sport === "ride" || w.sport === "virtual_ride" || w.sport === "swim") { b.crs += mins; b.crs_n++; }
-        else if (w.sport === "rehab_mobility") { b.reh += mins; b.reh_n++; }
+        m_cols.forEach(function (mc) {
+            if (Array.isArray(mc.sports) && mc.sports.indexOf(w.sport) >= 0) {
+                b.cols[mc.key] = (b.cols[mc.key] || 0) + (mc.unit === "km_dplus" ? (Number(w.distance_km) || 0) : mins);
+                b.kms[mc.key] = (b.kms[mc.key] || 0) + (Number(w.distance_km) || 0);
+                b.dps[mc.key] = (b.dps[mc.key] || 0) + (Number(w.elevation_d_plus_m) || 0);
+                b.cnts[mc.key] = (b.cnts[mc.key] || 0) + 1;
+            }
+        });
     });
-    yr_races.forEach(function (r) { const b = m_slot(r.date.slice(0, 7)); b.km += Number(r.actual_km) || 0; b.dp += Number(r.elevation_d_plus_m) || 0; b.run_n++; });
+    yr_races.forEach(function (r) {
+        const b = m_slot(r.date.slice(0, 7)), gr = r.terrain_grade || def_gr;
+        m_cols.forEach(function (mc) {
+            if (mc.race_domain && Array.isArray(dom_map[mc.race_domain]) && dom_map[mc.race_domain].indexOf(gr) >= 0) {
+                b.cols[mc.key] = (b.cols[mc.key] || 0) + (Number(r.actual_km) || 0);
+                b.dps[mc.key] = (b.dps[mc.key] || 0) + (Number(r.elevation_d_plus_m) || 0);
+                b.cnts[mc.key] = (b.cnts[mc.key] || 0) + 1;
+            }
+        });
+    });
     root.appendChild(MkNode("h3", "", "Carichi mensili e wellness"));
     const sc_a = AvgNums(yr_well, "sleep_score");
     const fmt_dur_cnt = function (mins, cnt) { return FmtHM(mins) + (cnt > 0 ? " (" + cnt + ")" : ""); };
@@ -376,13 +392,29 @@ async function LoadAthleteReport() {
     const m_rows = m_keys.map(function (m) {
         const b = months[m], mw = well.filter(function (d) { return d.date.startsWith(m + "-"); });
         const s = AvgNums(mw, "sleep_hours"), ssc = AvgNums(mw, "sleep_score"), h = AvgNums(mw, "hrv_ms"), rh = AvgNums(mw, "resting_hr_bpm"), fa = AvgNums(mw, "fitness_age");
-        return [FmtItMonth(m), b.km.toFixed(1) + " km (" + b.run_n + ")", Math.round(b.dp) + " m", fmt_dur_cnt(b.str, b.str_n), fmt_dur_cnt(b.crs, b.crs_n), fmt_dur_cnt(b.reh, b.reh_n), s ? (s.toFixed(1) + "h" + (ssc ? " (" + Math.round(ssc) + ")" : "")) : "N/D", h ? h.toFixed(1) : "N/D", rh ? rh.toFixed(1) : "N/D", fa ? fa.toFixed(1) : "N/D"];
+        const fmt_mc = function (src, mc) {
+            if (mc.unit === "km_dplus") return (src.cols[mc.key] || 0).toFixed(1) + " km (" + Math.round(src.dps[mc.key] || 0) + " m D+)";
+            if (mc.unit === "km_time_count") return (src.kms[mc.key] || 0).toFixed(mc.km_decimals || 1) + " km • " + fmt_dur_cnt(src.cols[mc.key] || 0, mc.show_count ? (src.cnts[mc.key] || 0) : 0);
+            return fmt_dur_cnt(src.cols[mc.key] || 0, mc.show_count ? (src.cnts[mc.key] || 0) : 0);
+        };
+        const col_cells = m_cols.map(function (mc) { return fmt_mc(b, mc); });
+        return [FmtItMonth(m)].concat(col_cells, [s ? (s.toFixed(1) + "h" + (ssc ? " (" + Math.round(ssc) + ")" : "")) : "N/D", h ? h.toFixed(1) : "N/D", rh ? rh.toFixed(1) : "N/D", fa ? fa.toFixed(1) : "N/D"]);
     });
     if (m_keys.length) {
-        const tot = m_keys.reduce(function (a, m) { const b = months[m]; return { km: a.km + b.km, dp: a.dp + b.dp, run_n: a.run_n + b.run_n, str: a.str + b.str, str_n: a.str_n + b.str_n, crs: a.crs + b.crs, crs_n: a.crs_n + b.crs_n, reh: a.reh + b.reh, reh_n: a.reh_n + b.reh_n }; }, { km: 0, dp: 0, run_n: 0, str: 0, str_n: 0, crs: 0, crs_n: 0, reh: 0, reh_n: 0 });
-        m_rows.push(["Totale " + (yr === "all" ? "storico" : yr), tot.km.toFixed(1) + " km (" + tot.run_n + ")", Math.round(tot.dp) + " m", fmt_dur_cnt(tot.str, tot.str_n), fmt_dur_cnt(tot.crs, tot.crs_n), fmt_dur_cnt(tot.reh, tot.reh_n), sl_a ? (sl_a.toFixed(1) + "h" + (sc_a ? " (" + Math.round(sc_a) + ")" : "")) : "N/D", hv_a ? hv_a.toFixed(1) : "N/D", rh_a ? rh_a.toFixed(1) : "N/D", fa_a ? fa_a.toFixed(1) : "N/D"]);
+        const tot = m_keys.reduce(function (a, m) {
+            const b = months[m];
+            m_cols.forEach(function (mc) { a.cols[mc.key] = (a.cols[mc.key] || 0) + (b.cols[mc.key] || 0); a.kms[mc.key] = (a.kms[mc.key] || 0) + (b.kms[mc.key] || 0); a.dps[mc.key] = (a.dps[mc.key] || 0) + (b.dps[mc.key] || 0); a.cnts[mc.key] = (a.cnts[mc.key] || 0) + (b.cnts[mc.key] || 0); });
+            return a;
+        }, { cols: {}, kms: {}, dps: {}, cnts: {} });
+        const tot_cells = m_cols.map(function (mc) {
+            if (mc.unit === "km_dplus") return (tot.cols[mc.key] || 0).toFixed(1) + " km (" + Math.round(tot.dps[mc.key] || 0) + " m D+)";
+            if (mc.unit === "km_time_count") return (tot.kms[mc.key] || 0).toFixed(mc.km_decimals || 1) + " km • " + fmt_dur_cnt(tot.cols[mc.key] || 0, mc.show_count ? (tot.cnts[mc.key] || 0) : 0);
+            return fmt_dur_cnt(tot.cols[mc.key] || 0, mc.show_count ? (tot.cnts[mc.key] || 0) : 0);
+        });
+        m_rows.push(["Totale " + (yr === "all" ? "storico" : yr)].concat(tot_cells, [sl_a ? (sl_a.toFixed(1) + "h" + (sc_a ? " (" + Math.round(sc_a) + ")" : "")) : "N/D", hv_a ? hv_a.toFixed(1) : "N/D", rh_a ? rh_a.toFixed(1) : "N/D", fa_a ? fa_a.toFixed(1) : "N/D"]));
     }
-    const m_tbl = MkTable(["Mese", "Corsa", "D+", "Forza", "Cross", "Rehab", "Sonno (score)", "HRV", "FC riposo", "Età fitness"], m_rows);
+    const m_hdrs = ["Mese"].concat(m_cols.map(function (mc) { return mc.label; }), ["Sonno (score)", "HRV", "FC riposo", "Età fitness"]);
+    const m_tbl = MkTable(m_hdrs, m_rows);
     AttachSectionSelect(root, m_tbl, m_rows, { id: "report-month-select", label: "Seleziona mese", defVal: String(m_rows.length - 1), pinIdx: m_keys.length ? m_rows.length - 1 : undefined, fmt: function (r) { return r[0]; } });
     const bio_rows = [["run", "Strada"], ["trail_run", "Trail"]].map(function (pair) {
         const sub = yr_ws.filter(function (w) { return w.sport === pair[0] && (w.distance_km || 0) > 0; });
