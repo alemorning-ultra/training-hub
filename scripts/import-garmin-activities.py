@@ -60,6 +60,55 @@ def ResolveRaceSport(discipline, terrain_grade, domain_groups, default_grade, de
         return "run"
     return None
 
+def LinkWorkoutsToRaces(workouts, races, eff_model, disc_profiles):
+    domain_groups = eff_model.get("domain_groups") or {}
+    default_grade = eff_model.get("default_terrain_grade", "road")
+    for w in workouts:
+        w["linked_race_date"] = None
+    by_day = {}
+    disc_sports = eff_model.get("discipline_sports") or {}
+    def_disc = eff_model.get("default_discipline", "run")
+    allowed_sports = {sp for sps in disc_sports.values() for sp in sps}
+    for w in workouts:
+        if w["sport"] in allowed_sports and w["distance_km"] > 0:
+            by_day.setdefault(w["date"], []).append(w)
+    for rc in races:
+        r_dt, r_km = rc.get("date"), rc.get("actual_km")
+        if not (r_dt and isinstance(r_km, (int, float)) and r_km > 0):
+            continue
+        r_obj = date.fromisoformat(r_dt)
+        cand_dates = [r_dt, (r_obj - timedelta(days=1)).isoformat(), (r_obj + timedelta(days=1)).isoformat()]
+        target = float(r_km)
+        matched = None
+        for cd in cand_dates:
+            rc_disc = rc.get("discipline") or def_disc
+            leg_sps = {lg.get("sport") for lg in (rc.get("legs") or ()) if lg.get("sport")}
+            exp_sps = {sp for ls in leg_sps for sp in (disc_sports.get(ls) or [ls])}
+            valid_sp = exp_sps if exp_sps else set(disc_sports.get(rc_disc, ()))
+            pool = [w for w in by_day.get(cd, []) if w.get("linked_race_date") is None and w["sport"] in valid_sp]
+            if not pool:
+                continue
+            best = None
+            for k in range(1, min(len(pool), 6) + 1):
+                tol = 0.15 if k == 1 else 0.05
+                for comb in combinations(pool, k):
+                    tot = sum(x["distance_km"] for x in comb)
+                    rel = abs(tot - target) / max(tot, target)
+                    if rel <= tol:
+                        score = (round(rel, 4), k)
+                        if best is None or score < best[0]:
+                            best = (score, comb)
+            if best is not None:
+                matched = best[1]
+                break
+        if matched is not None:
+            race_sport = ResolveRaceSport(rc.get("discipline"), rc.get("terrain_grade"), domain_groups, default_grade, def_disc, disc_profiles)
+            for w in matched:
+                w["linked_race_date"] = r_dt
+                if race_sport:
+                    w["sport"] = race_sport
+    return workouts
+
 def main():
     if len(sys.argv) < 2:
         raise SystemExit("Uso: py scripts/import-garmin-activities.py <percorso.csv> [athlete_id]")
@@ -144,50 +193,7 @@ def main():
                 "avg_power_w": None, "linked_race_date": None,
             }
     workouts = sorted(existing.values(), key=lambda x: (x["date"], x["source_hash"]))
-    for w in workouts:
-        w["linked_race_date"] = None
-    by_day = {}
-    disc_sports = eff_model.get("discipline_sports") or {}
-    def_disc = eff_model.get("default_discipline", "run")
-    allowed_sports = {sp for sps in disc_sports.values() for sp in sps}
-    for w in workouts:
-        if w["sport"] in allowed_sports and w["distance_km"] > 0:
-            by_day.setdefault(w["date"], []).append(w)
-    for rc in races:
-        r_dt, r_km = rc.get("date"), rc.get("actual_km")
-        if not (r_dt and isinstance(r_km, (int, float)) and r_km > 0):
-            continue
-        r_obj = date.fromisoformat(r_dt)
-        cand_dates = [r_dt, (r_obj - timedelta(days=1)).isoformat(), (r_obj + timedelta(days=1)).isoformat()]
-        target = float(r_km)
-        matched = None
-        for cd in cand_dates:
-            rc_disc = rc.get("discipline") or def_disc
-            leg_sps = {lg.get("sport") for lg in (rc.get("legs") or ()) if lg.get("sport")}
-            exp_sps = {sp for ls in leg_sps for sp in (disc_sports.get(ls) or [ls])}
-            valid_sp = exp_sps if exp_sps else set(disc_sports.get(rc_disc, ()))
-            pool = [w for w in by_day.get(cd, []) if w.get("linked_race_date") is None and w["sport"] in valid_sp]
-            if not pool:
-                continue
-            best = None
-            for k in range(1, min(len(pool), 6) + 1):
-                tol = 0.15 if k == 1 else 0.05
-                for comb in combinations(pool, k):
-                    tot = sum(x["distance_km"] for x in comb)
-                    rel = abs(tot - target) / max(tot, target)
-                    if rel <= tol:
-                        score = (round(rel, 4), k)
-                        if best is None or score < best[0]:
-                            best = (score, comb)
-            if best is not None:
-                matched = best[1]
-                break
-        if matched is not None:
-            race_sport = ResolveRaceSport(rc.get("discipline"), rc.get("terrain_grade"), domain_groups, default_grade, def_disc, disc_profiles)
-            for w in matched:
-                w["linked_race_date"] = r_dt
-                if race_sport:
-                    w["sport"] = race_sport
+    LinkWorkoutsToRaces(workouts, races, eff_model, disc_profiles)
 
     payload = {
         "schema_version": "training-hub-ml-workouts-v1",

@@ -66,13 +66,53 @@ def TestJsAthleteScore(cfg):
     )
     subprocess.run(["node", "-e", js_code], check=True)
 
+def TestWorkoutRaceLinking(cfg, act_mod):
+    workouts = [
+        {"date": "2026-04-12", "sport": "run", "distance_km": 10.2, "linked_race_date": None},
+        {"date": "2026-04-12", "sport": "run", "distance_km": 11.0, "linked_race_date": None},
+        {"date": "2026-05-03", "sport": "run", "distance_km": 8.0, "linked_race_date": None},
+    ]
+    races = [
+        {"date": "2026-04-12", "discipline": "run", "terrain_grade": "flow_trail", "actual_km": 21.1},
+        {"date": "2026-05-03", "discipline": "run", "terrain_grade": "road", "actual_km": 15.0},
+    ]
+    act_mod.LinkWorkoutsToRaces(workouts, races, cfg["effort_model"], cfg["discipline_profiles"])
+    AssertTrue(workouts[0]["linked_race_date"] == "2026-04-12" and workouts[1]["linked_race_date"] == "2026-04-12", "Somma doppia traccia dentro 5% deve collegarsi")
+    AssertTrue(workouts[0]["sport"] == "trail_run" and workouts[1]["sport"] == "trail_run", "Sport traccia collegata aggiornato al dominio offroad")
+    AssertTrue(workouts[2]["linked_race_date"] is None, "Traccia fuori tolleranza deve restare scollegata")
+
+def TestFitCourseAndTripTransfers():
+    if not shutil.which("node"):
+        return
+    dict_raw = Path("public/data/race-strategy-dictionary.v1.json").read_text(encoding="utf-8-sig")
+    js_code = (
+        "const fs = require('fs');"
+        "global.window = { addEventListener: () => {} };"
+        "global.document = { querySelectorAll: () => [] };"
+        "global.DOMParser = class { parseFromString() { return { querySelectorAll: (sel) => sel.includes('trkpt') ? [{ getAttribute: (k) => k === 'lat' ? '45.0' : '9.0' }, { getAttribute: (k) => k === 'lat' ? '45.02' : '9.0' }] : [{ getAttribute: (k) => k === 'lat' ? '45.01' : '9.0', querySelector: () => ({ textContent: 'CP1' }) }] }; } };"
+        "eval(fs.readFileSync('public/assets/js/fit-workout-encoder.js', 'utf8'));"
+        "eval(fs.readFileSync('public/assets/js/trip-loader.js', 'utf8'));"
+        "const dict = " + json.dumps(json.loads(dict_raw)) + ";"
+        "const strat = { race_ref: { start_local: '2027-06-01T08:00:00Z' }, export_profile: { track_name: 'TEST', distance_unit: 'km', note_hard_max_chars: 180 }, loadout_slots: [{ code: 'F_H2O' }], checkpoints: [{ code: 'CP1', km: 1.0, type: 'RH20', garmin_label: 'CP1', garmin_note: 'FILL F_H2O', actions: [], slot_states_on_exit: { F_H2O: 'water' } }] };"
+        "const fit = BuildFitCourseBytes('<gpx/>', strat, dict);"
+        "const tag = String.fromCharCode(fit[8], fit[9], fit[10], fit[11]);"
+        "const crc = ComputeFitCrc16(fit, 0, fit.length - 2);"
+        "const tail = fit[fit.length - 2] | (fit[fit.length - 1] << 8);"
+        "if (tag !== '.FIT' || crc !== tail) process.exit(3);"
+        "const trs = ComputeMinTransfers([{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }, { id: 'c', label: 'C' }], { a: -30.25, b: 10.25, c: 20.0 });"
+        "if (trs.length !== 2 || trs[0][1] !== '20,00 EUR' || trs[1][1] !== '10,25 EUR') process.exit(4);"
+    )
+    subprocess.run(["node", "-e", js_code], check=True)
+
 def main():
     cfg = json.loads(Path("public/data/project-config.json").read_text(encoding="utf-8-sig"))
     norm_mod = LoadScriptModule("race_history_normalizer", "race-history-normalizer.py")
     act_mod = LoadScriptModule("import_garmin_activities", "import-garmin-activities.py")
     TestEffortAndSeries(cfg, norm_mod)
     TestGarminMapping(cfg, act_mod)
+    TestWorkoutRaceLinking(cfg, act_mod)
     TestJsAthleteScore(cfg)
+    TestFitCourseAndTripTransfers()
     print("TESTS OK")
 
 if __name__ == "__main__":

@@ -48,7 +48,7 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Schema Gare Ortogonale:** Separazione tra `effort_type` (ruolo), `finish_status` (`finished`/`dnf`/`dns`), `issue_onset`, `injury_zone`, `race_anomalies` e `notes` descrittivo.
 * **Dettaglio Gara Ordinato:** Campi raggruppati per contesto, percorso, prestazione, carico e stato fisico con traduzione automatica degli enumerativi.
 * **Stato Fisico & Sistemico Unificato:** Rimozione del campo ridondante `outcome_category` a favore della coppia ortogonale `issue_onset` + `injury_zone` (incluso `systemic_mental`).
-* **Suite Test Sintetici di Dominio:** Script zero-PII `scripts/test-domain-models.py` per verificare modello sforzo, delta serie, mappatura sport Garmin e `ComputeAthleteScore()`.
+* **Suite Test Sintetici di Dominio:** Script zero-PII `scripts/test-domain-models.py` eseguito anche in CI (`.github/workflows/deploy-pages.yml`) per verificare modello sforzo, delta serie, mappatura sport Garmin, `LinkWorkoutsToRaces()`, `BuildFitCourseBytes()`, `ComputeMinTransfers()` e `ComputeAthleteScore()`.
 * **Modularita Script Sync:** Controlli stile/naming estratti in `scripts/code-style-checker.py` e normalizzazione gare/modello sforzo in `scripts/race-history-normalizer.py`.
 * **Modularita Modali Piano:** Modale `Strategia Gara` separata in `public/assets/js/race-strategy-modal.js` e modale `Regole & Integrazione` in `public/assets/js/rules-modal.js`.
 * **Modularita Dashboard Gare:** Modale dettaglio (`OpenRaceDetailModal`) e wizard a 4 passi (`InitRaceEntryWizard`) separati in `public/assets/js/race-entry-wizard.js`.

@@ -109,7 +109,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |-- pack-dev-context.py                     # Generatore idempotente manifest, training-hub-dev-context.txt e coach-bootstrap.json
     |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=
     |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (Data API v3 / oEmbed)
-    |   |-- test-domain-models.py               # Suite test sintetici zero-PII su modello sforzo, mapping Garmin e indice atleta
+    |   |-- test-domain-models.py               # Suite test sintetici zero-PII (CI deploy-pages) su sforzo, linking gare, FIT COURSE, saldi trasferta e indice atleta
     |   |-- hooks/
     |       |-- pre-commit                          # Git pre-commit hook py/python3 (copiare in .git/hooks/pre-commit)
     |-- .editorconfig                               # Standard formattazione (4 spazi, UTF-8, LF)
