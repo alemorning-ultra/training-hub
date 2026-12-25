@@ -521,11 +521,11 @@ function RenderSportYearSummary(selected_year) {
         const km = Number(w.distance_km) || 0;
         const dp = Number(w.elevation_d_plus_m) || 0;
         const col = m_cols.find(function (mc) { return Array.isArray(mc.sports) && mc.sports.indexOf(w.sport) >= 0; });
-        const bkt = (dp_cfg[w.sport] || {}).summary_bucket || (col ? col.key : "");
+        const bkt = (col && col.summary_bucket) || (dp_cfg[w.sport] || {}).summary_bucket || "";
         if (col && col.race_domain === "road") { stats.road_km += km; stats.road_dp += dp; }
         else if (col && col.race_domain === "offroad") { stats.trail_km += km; stats.trail_dp += dp; }
-        else if (col && !col.unit) { stats.str_n += 1; stats.str_s += sec; }
-        else if (bkt === "bike" || (col && (col.key === "ride" || col.key === "virtual_ride"))) { stats.bike_km += km; stats.bike_s += sec; }
+        else if (bkt === "strength") { stats.str_n += 1; stats.str_s += sec; }
+        else if (bkt === "bike") { stats.bike_km += km; stats.bike_s += sec; }
         else if (bkt === "swim") { stats.swim_km += km; stats.swim_s += sec; }
     });
     const def_disc = em.default_discipline || "run";

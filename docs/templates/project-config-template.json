@@ -413,6 +413,7 @@
             "unit": "",
             "race_domain": "",
             "show_count": false,
+            "summary_bucket": "",
             "km_decimals": 0
         }
     ],

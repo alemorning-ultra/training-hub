@@ -1,6 +1,6 @@
 {
     "schema_version": "training-hub-project-config-v1",
-    "version": "20261223bh",
+    "version": "20261223bi",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -728,7 +728,8 @@
                 "strength",
                 "rehab_mobility"
             ],
-            "show_count": true
+            "show_count": true,
+            "summary_bucket": "strength"
         },
         {
             "key": "swim",
@@ -738,7 +739,8 @@
             ],
             "unit": "km_time_count",
             "km_decimals": 2,
-            "show_count": true
+            "show_count": true,
+            "summary_bucket": "swim"
         },
         {
             "key": "ride",
@@ -748,7 +750,8 @@
             ],
             "unit": "km_time_count",
             "km_decimals": 1,
-            "show_count": true
+            "show_count": true,
+            "summary_bucket": "bike"
         },
         {
             "key": "virtual_ride",
@@ -758,7 +761,8 @@
             ],
             "unit": "km_time_count",
             "km_decimals": 1,
-            "show_count": true
+            "show_count": true,
+            "summary_bucket": "bike"
         },
         {
             "key": "walk",

@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261223bh",
+    "version": "20261223bi",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -727,7 +727,8 @@ window.TRAINING_HUB_UI = {
                 "strength",
                 "rehab_mobility"
             ],
-            "show_count": true
+            "show_count": true,
+            "summary_bucket": "strength"
         },
         {
             "key": "swim",
@@ -737,7 +738,8 @@ window.TRAINING_HUB_UI = {
             ],
             "unit": "km_time_count",
             "km_decimals": 2,
-            "show_count": true
+            "show_count": true,
+            "summary_bucket": "swim"
         },
         {
             "key": "ride",
@@ -747,7 +749,8 @@ window.TRAINING_HUB_UI = {
             ],
             "unit": "km_time_count",
             "km_decimals": 1,
-            "show_count": true
+            "show_count": true,
+            "summary_bucket": "bike"
         },
         {
             "key": "virtual_ride",
@@ -757,7 +760,8 @@ window.TRAINING_HUB_UI = {
             ],
             "unit": "km_time_count",
             "km_decimals": 1,
-            "show_count": true
+            "show_count": true,
+            "summary_bucket": "bike"
         },
         {
             "key": "walk",
