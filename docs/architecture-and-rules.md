@@ -81,10 +81,12 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |       |-- athlete-reminders.js            # Barra scorrevole Da fare (attivi, scaduti in rosso e sync Garmin/wellness a soglia giorni 14/45 su date ISO complete) e modale paginata Tutti (con voci viaggio future)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
     |   |       |-- fit-workout-encoder.js          # Generatore binario Garmin .FIT (allenamenti & COURSE da .gpx con memo_glob)
-    |   |       |-- plan-loader.js                  # Motore rendering piano JSON, sezioni calendario, forza e nutrizione
+    |   |       |-- plan-loader.js
+    |   |       |-- plan-workouts.js                # Formattazione step allenamento e download .FIT settimanali/singoli                  # Motore rendering piano JSON, sezioni calendario, forza e nutrizione
     |   |       |-- race-entry-wizard.js            # Modale dettaglio gara e wizard inserimento multi-disciplina a 4 passi
     |   |       |-- race-strategy-modal.js          # Modale Strategia Gara, setup pre-gara, anteprima orologio ed export COURSE .fit
     |   |       |-- rules-modal.js                  # Modale Regole & Integrazione e rinumerazione sezioni piano
+    |   |       |-- trip-expenses.js                # Calcolo saldi, bonifici minimi e modale spese trasferta
     |   |       |-- trip-loader.js                  # Motore guida trasferta data-driven e spese offline
     |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
     |   |-- data/

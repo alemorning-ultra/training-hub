@@ -454,16 +454,6 @@ function BindHistoryControls() {
         rf_sum.appendChild(ib);
         rf_sum.parentNode.insertBefore(ip, rf_sum.nextSibling);
     }
-    const dev_btn = document.getElementById("download-dev-context-btn");
-    if (dev_btn) {
-        dev_btn.addEventListener("click", async function () {
-            if (typeof ExportDevContext === "function") {
-                await ExportDevContext();
-                dev_btn.textContent = "✓";
-                setTimeout(function () { dev_btn.textContent = "↓"; }, 2200);
-            }
-        });
-    }
     const toggle_btn = document.getElementById("toggle-races-btn");
     const panel = document.getElementById("races-history-panel");
     const search_inp = document.getElementById("race-search-input");

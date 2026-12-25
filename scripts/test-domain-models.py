@@ -91,7 +91,7 @@ def TestFitCourseAndTripTransfers():
         "global.document = { querySelectorAll: () => [] };"
         "global.DOMParser = class { parseFromString() { return { querySelectorAll: (sel) => sel.includes('trkpt') ? [{ getAttribute: (k) => k === 'lat' ? '45.0' : '9.0' }, { getAttribute: (k) => k === 'lat' ? '45.02' : '9.0' }] : [{ getAttribute: (k) => k === 'lat' ? '45.01' : '9.0', querySelector: () => ({ textContent: 'CP1' }) }] }; } };"
         "eval(fs.readFileSync('public/assets/js/fit-workout-encoder.js', 'utf8'));"
-        "eval(fs.readFileSync('public/assets/js/trip-loader.js', 'utf8'));"
+        "eval(fs.readFileSync('public/assets/js/trip-loader.js', 'utf8'));eval(fs.readFileSync('public/assets/js/trip-expenses.js', 'utf8'));"
         "const dict = " + json.dumps(json.loads(dict_raw)) + ";"
         "const strat = { race_ref: { start_local: '2027-06-01T08:00:00Z' }, export_profile: { track_name: 'TEST', distance_unit: 'km', note_hard_max_chars: 180 }, loadout_slots: [{ code: 'F_H2O' }], checkpoints: [{ code: 'CP1', km: 1.0, type: 'RH20', garmin_label: 'CP1', garmin_note: 'FILL F_H2O', actions: [], slot_states_on_exit: { F_H2O: 'water' } }] };"
         "const fit = BuildFitCourseBytes('<gpx/>', strat, dict);"

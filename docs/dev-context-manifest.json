@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-25T18:53:26",
-    "file_count": 63,
+    "updated_at": "2026-12-25T19:03:29",
+    "file_count": 65,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -34,9 +34,11 @@
         "public/assets/js/dashboard-loader.js",
         "public/assets/js/fit-workout-encoder.js",
         "public/assets/js/plan-loader.js",
+        "public/assets/js/plan-workouts.js",
         "public/assets/js/race-entry-wizard.js",
         "public/assets/js/race-strategy-modal.js",
         "public/assets/js/rules-modal.js",
+        "public/assets/js/trip-expenses.js",
         "public/assets/js/trip-loader.js",
         "public/assets/js/ui-config.js",
         "public/data/athletes/alemorning/2027/cape-town-85k-trip.json",
@@ -220,6 +222,11 @@
             "role": "Moduli runtime JavaScript frontend"
         },
         {
+            "path": "public/assets/js/plan-workouts.js",
+            "bundled_in_dev": true,
+            "role": "Moduli runtime JavaScript frontend"
+        },
+        {
             "path": "public/assets/js/race-entry-wizard.js",
             "bundled_in_dev": true,
             "role": "Moduli runtime JavaScript frontend"
@@ -231,6 +238,11 @@
         },
         {
             "path": "public/assets/js/rules-modal.js",
+            "bundled_in_dev": true,
+            "role": "Moduli runtime JavaScript frontend"
+        },
+        {
+            "path": "public/assets/js/trip-expenses.js",
             "bundled_in_dev": true,
             "role": "Moduli runtime JavaScript frontend"
         },
