@@ -1,3 +1,12 @@
+async function FetchOptionalJson(url) {
+    try {
+        const res = await fetch(url);
+        return res.ok ? await res.json() : null;
+    } catch (e) {
+        return null;
+    }
+}
+
 let current_athlete_reminders = [];
 let reminder_ticker_timer = null;
 
