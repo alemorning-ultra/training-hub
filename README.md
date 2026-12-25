@@ -81,4 +81,4 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Modularita Report Atleta:** Logica analitica (`MedNums`, `ComputeAthleteScore`, `RenderScoreTrendSvg`, `BuildClinicalExport`) separata in `public/assets/js/athlete-report-analytics.js`.
 * **Report Atleta (`report.html`):** Struttura a 3 capitoli (`1. Valutazione & Indice Atleta`, `2. Gare & Carichi Mensili`, `3. Eventi critici e valutazione clinica`), indice a 4 pilastri (`Motore`, `Solidità meccanica`, `Recupero biologico`, `Carico/scarico`) con legenda `i` con pesi, sotto-pesi, `load_balance_model` e `min_pillars` in `public/data/project-config.json`, catena causale `recovery_model.event_chain`, `Segnali d'allarme` (inclusa `dense_races_30d`) e lessico `Storico` / `Globale dello storico` / `Espandi tutti`.
 
-* **Admin Locale Export:** `py scripts/local-admin.py` espone su `127.0.0.1:8000` i download `Bundle AI + Diff` e `Contesto Plan`.
+* **Admin Locale Export:** `py backend/admin.py` espone su `127.0.0.1:8000` i download `Bundle AI + Diff` e `Contesto Plan`.
