@@ -76,12 +76,16 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |   |-- img/                                # Favicon SVG condivisa e asset grafici vettoriali dei piani
     |   |   |-- js/
     |   |       |-- app.js                          # Logica interattiva vista piano, link YouTube & titolo PDF
+    |   |       |-- athlete-report-analytics.js     # Calcolo indice atleta, trend SVG ed export clinico per report.html
     |   |       |-- athlete-report.js               # Motore report A4 gare, carichi mensili, wellness, recovery_model, marcatori automatici `clinical_markers` e `athlete_score_model` (1–10 + trend)
     |   |       |-- athlete-reminders.js            # Barra scorrevole Da fare (attivi, scaduti in rosso e sync Garmin/wellness a soglia giorni 14/45 su date ISO complete) e modale paginata Tutti (con voci viaggio future)
     |   |       |-- context-exporter.js             # Modulo condiviso export contesto AI (Coach Piano vs Dev Sviluppo)
     |   |       |-- dashboard-loader.js             # Motore dashboard, filtro storico gare, podi & form ML
     |   |       |-- fit-workout-encoder.js          # Generatore binario Garmin .FIT (allenamenti & COURSE da .gpx con memo_glob)
-    |   |       |-- plan-loader.js                  # Motore rendering piano JSON, popup Regole & Strategia Gara
+    |   |       |-- plan-loader.js                  # Motore rendering piano JSON, sezioni calendario, forza e nutrizione
+    |   |       |-- race-entry-wizard.js            # Modale dettaglio gara e wizard inserimento multi-disciplina a 4 passi
+    |   |       |-- race-strategy-modal.js          # Modale Strategia Gara, setup pre-gara, anteprima orologio ed export COURSE .fit
+    |   |       |-- rules-modal.js                  # Modale Regole & Integrazione e rinumerazione sezioni piano
     |   |       |-- trip-loader.js                  # Motore guida trasferta data-driven e spese offline
     |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
     |   |-- data/
@@ -97,12 +101,15 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |-- scripts/
 
     |   |-- annual-review.py                        # Report annuale incrociato gare, allenamenti e blocchi pausa/recupero (recovery_model) in reports/annual/
+    |   |-- code-style-checker.py               # Gate stile, indentazione 4 spazi, naming AST, privacy e DOCS_SYNC
+    |   |-- race-history-normalizer.py          # Normalizzazione races-history.json, trend sforzo e confronto serie
     |   |-- import-garmin-activities.py             # Importazione idempotente zero-PII CSV Garmin Connect e dominio gara
     |   |-- import-garmin-wellness.py               # Importazione idempotente zero-PII sonno, HRV (con fallback .fit GMN 370 da DI-Connect-Uploaded-Files), FC a riposo ed eta fitness da DI_CONNECT
     |   |-- inject-cache-bust.py                    # Iniezione hash commit nei tag CSS/JS in CI (senza regex)
     |   |-- pack-dev-context.py                     # Generatore idempotente manifest, training-hub-dev-context.txt e coach-bootstrap.json
     |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=
     |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (Data API v3 / oEmbed)
+    |   |-- test-domain-models.py               # Suite test sintetici zero-PII su modello sforzo, mapping Garmin e indice atleta
     |   |-- hooks/
     |       |-- pre-commit                          # Git pre-commit hook py/python3 (copiare in .git/hooks/pre-commit)
     |-- .editorconfig                               # Standard formattazione (4 spazi, UTF-8, LF)

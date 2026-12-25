@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-22T13:07:22",
-    "file_count": 56,
+    "updated_at": "2026-12-25T13:28:46",
+    "file_count": 63,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -29,11 +29,15 @@
         "public/assets/img/sardinia-marathon-2027/emblem.svg",
         "public/assets/js/app.js",
         "public/assets/js/athlete-reminders.js",
+        "public/assets/js/athlete-report-analytics.js",
         "public/assets/js/athlete-report.js",
         "public/assets/js/context-exporter.js",
         "public/assets/js/dashboard-loader.js",
         "public/assets/js/fit-workout-encoder.js",
         "public/assets/js/plan-loader.js",
+        "public/assets/js/race-entry-wizard.js",
+        "public/assets/js/race-strategy-modal.js",
+        "public/assets/js/rules-modal.js",
         "public/assets/js/trip-loader.js",
         "public/assets/js/ui-config.js",
         "public/data/athletes/alemorning/2027/cape-town-85k-trip.json",
@@ -53,13 +57,16 @@
         "public/report.html",
         "public/trip.html",
         "scripts/annual-review.py",
+        "scripts/code-style-checker.py",
         "scripts/hooks/pre-commit",
         "scripts/import-garmin-activities.py",
         "scripts/import-garmin-wellness.py",
         "scripts/inject-cache-bust.py",
         "scripts/pack-dev-context.py",
+        "scripts/race-history-normalizer.py",
         "scripts/sync-project.py",
-        "scripts/sync-youtube-shorts.py"
+        "scripts/sync-youtube-shorts.py",
+        "scripts/test-domain-models.py"
     ],
     "repo_tree_index": [
         {
@@ -188,6 +195,11 @@
             "role": "Moduli runtime JavaScript frontend"
         },
         {
+            "path": "public/assets/js/athlete-report-analytics.js",
+            "bundled_in_dev": true,
+            "role": "Moduli runtime JavaScript frontend"
+        },
+        {
             "path": "public/assets/js/athlete-report.js",
             "bundled_in_dev": true,
             "role": "Moduli runtime JavaScript frontend"
@@ -209,6 +221,21 @@
         },
         {
             "path": "public/assets/js/plan-loader.js",
+            "bundled_in_dev": true,
+            "role": "Moduli runtime JavaScript frontend"
+        },
+        {
+            "path": "public/assets/js/race-entry-wizard.js",
+            "bundled_in_dev": true,
+            "role": "Moduli runtime JavaScript frontend"
+        },
+        {
+            "path": "public/assets/js/race-strategy-modal.js",
+            "bundled_in_dev": true,
+            "role": "Moduli runtime JavaScript frontend"
+        },
+        {
+            "path": "public/assets/js/rules-modal.js",
             "bundled_in_dev": true,
             "role": "Moduli runtime JavaScript frontend"
         },
@@ -308,6 +335,11 @@
             "role": "Script Python di validazione, sincronizzazione e packaging"
         },
         {
+            "path": "scripts/code-style-checker.py",
+            "bundled_in_dev": true,
+            "role": "Script Python di validazione, sincronizzazione e packaging"
+        },
+        {
             "path": "scripts/hooks/pre-commit",
             "bundled_in_dev": true,
             "role": "Script Python di validazione, sincronizzazione e packaging"
@@ -333,12 +365,22 @@
             "role": "Script Python di validazione, sincronizzazione e packaging"
         },
         {
+            "path": "scripts/race-history-normalizer.py",
+            "bundled_in_dev": true,
+            "role": "Script Python di validazione, sincronizzazione e packaging"
+        },
+        {
             "path": "scripts/sync-project.py",
             "bundled_in_dev": true,
             "role": "Script Python di validazione, sincronizzazione e packaging"
         },
         {
             "path": "scripts/sync-youtube-shorts.py",
+            "bundled_in_dev": true,
+            "role": "Script Python di validazione, sincronizzazione e packaging"
+        },
+        {
+            "path": "scripts/test-domain-models.py",
             "bundled_in_dev": true,
             "role": "Script Python di validazione, sincronizzazione e packaging"
         }

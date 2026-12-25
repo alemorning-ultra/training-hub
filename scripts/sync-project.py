@@ -1,8 +1,6 @@
-import ast
 from pathlib import Path
 import json
 import os
-import py_compile
 import re
 import shutil
 import subprocess
@@ -12,153 +10,17 @@ CFG_PATH = os.path.join("public", "data", "project-config.json")
 UI_JS_PATH = os.path.join("public", "assets", "js", "ui-config.js")
 HTML_PATHS = [os.path.join("public", "index.html"), os.path.join("public", "plan.html"), os.path.join("public", "trip.html"), os.path.join("public", "report.html")]
 
-STD_PY_FUNC_EXCEPTIONS = {
-    "main", "do_GET", "do_POST", "do_PUT", "do_DELETE",
-    "do_HEAD", "do_OPTIONS", "log_message", "translate_path",
-}
-GENERATED_CODE_FILES = {"public/assets/js/ui-config.js"}
+import importlib.util
 
-def ExtractAssignedNames(target_node):
-    if isinstance(target_node, ast.Name):
-        return [target_node.id]
-    if isinstance(target_node, (ast.Tuple, ast.List)):
-        names = []
-        for elem in target_node.elts:
-            names.extend(ExtractAssignedNames(elem))
-        return names
-    return []
+def LoadScriptModule(mod_name, file_name):
+    mod_path = os.path.join(os.path.dirname(__file__), file_name)
+    spec = importlib.util.spec_from_file_location(mod_name, mod_path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
-def IterDirectScopeStatements(body_nodes):
-    for stmt in body_nodes:
-        yield stmt
-        if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            continue
-        for child in ast.iter_child_nodes(stmt):
-            if isinstance(child, ast.stmt):
-                yield from IterDirectScopeStatements([child])
-
-def StripKeepNewlines(match_obj):
-    return re.sub(r"[^\n]", " ", match_obj.group(0))
-
-def LineOfOffset(text, offset):
-    return text.count("\n", 0, offset) + 1
-
-def CheckIndent4(rel, text, ext, errors, js_strip_rx):
-    skip_lines = set()
-    if ext == ".py":
-        tree = ast.parse(text)
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.end_lineno and node.end_lineno > node.lineno:
-                skip_lines.update(range(node.lineno + 1, node.end_lineno + 1))
-    else:
-        cleaned = js_strip_rx.sub(StripKeepNewlines, text)
-        for idx, (orig, cl) in enumerate(zip(text.splitlines(), cleaned.splitlines()), 1):
-            if orig.strip() and not cl.strip():
-                skip_lines.add(idx)
-    paren_depth = 0
-    for idx, line in enumerate(text.splitlines(), 1):
-        stripped = line.lstrip(" ")
-        if idx not in skip_lines and stripped and paren_depth == 0:
-            if not (ext == ".py" and stripped.startswith("#")) and not (ext == ".js" and stripped.startswith("//")):
-                lead = len(line) - len(stripped)
-                if lead % 4 != 0:
-                    errors.append(f"INDENT_NOT_4 | {rel}:{idx} | spaces={lead}")
-        paren_depth = max(0, paren_depth + line.count("(") + line.count("[") + line.count("{") - line.count(")") - line.count("]") - line.count("}"))
-
-def CheckStagedDocsSync():
-    res = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=ACMD"], capture_output=True, text=True, check=False)
-    staged = [ln.strip() for ln in res.stdout.splitlines() if ln.strip()]
-    code_changed = [p for p in staged if re.match(r"^(public/assets/|public/.*\.html$|scripts/|\.githooks/)", p)]
-    docs_changed = [p for p in staged if p in {"README.md", "docs/architecture-and-rules.md"}]
-    if code_changed and not docs_changed:
-        return ["DOCS_SYNC | git:staged | modifica a codice/UI senza README.md o docs/architecture-and-rules.md in stage"]
-    return []
-
-def CheckCodeStyleAndNaming(report_only=False):
-    js_strip = re.compile(r"//[^\n]*|/\*[\s\S]*?\*/|`(?:\\.|[^`\\])*`|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'")
-    kebab_rx = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+)+$")
-    skip_dirs = {".git", "__pycache__", "node_modules", "reports", "data", "docs", "templates"}
-    errors = []
-    for p in sorted(Path(".").rglob("*")):
-        if not p.is_file() or any(x in skip_dirs for x in p.parts):
-            continue
-        if not any(x in {"public", "scripts"} for x in p.parts) or p.suffix.lower() not in {".py", ".js", ".css", ".html"}:
-            continue
-        ext, rel = p.suffix.lower(), p.as_posix()
-        if rel in GENERATED_CODE_FILES:
-            continue
-        if p.name not in {"pre-commit", "__init__.py"} and not kebab_rx.match(p.name):
-            errors.append(f"FILE_NOT_KEBAB | {rel}:1 | {p.name}")
-        raw = p.read_bytes()
-        if raw.startswith(b"\xef\xbb\xbf"):
-            errors.append(f"UTF8_BOM | {rel}:1 | BOM")
-        t = raw.decode("utf-8-sig")
-        for idx, line in enumerate(t.splitlines(), 1):
-            if "\t" in line:
-                errors.append(f"TAB_CHAR | {rel}:{idx} | \\t")
-        CheckIndent4(rel, t, ext, errors, js_strip)
-        if ext in {".html", ".css"}:
-            for m in re.finditer(r"!important", t):
-                errors.append(f"CSS_IMPORTANT | {rel}:{LineOfOffset(t, m.start())} | !important")
-        if ext == ".html":
-            for m in re.finditer(r"\sstyle\s*=\s*[\"']", t, flags=re.I):
-                errors.append(f"INLINE_STYLE | {rel}:{LineOfOffset(t, m.start())} | style=")
-            if re.search(r"<button(?![^>]*\btype\s*=)", t, flags=re.I) or re.search(r'\btype\s*=\s*["\']submit["\']', t, flags=re.I):
-                errors.append(f"HTML_NATIVE_SUBMIT_FORBIDDEN | {rel}:1 | button")
-        if ext == ".js":
-            for m in re.finditer(r"\.style\.|setAttribute\([\"']style[\"']|\sstyle\s*=\s*[\"']", t, flags=re.I):
-                errors.append(f"INLINE_STYLE | {rel}:{LineOfOffset(t, m.start())} | {m.group(0).strip()}")
-            cl = js_strip.sub(StripKeepNewlines, t)
-            for rx, tg, ok in (
-                (r"\bclass\s+(\w+)", "JS_CLASS_CASE", r"^_[A-Z][a-zA-Z0-9]*$"),
-                (r"\bfunction\s+(\w+)\s*\(", "JS_FUNC_CASE", r"^[A-Z][a-zA-Z0-9]*$"),
-                (r"^const\s+(\w+)\s*=", "JS_TOP_CONST_CASE", r"^[A-Z][A-Z0-9_]*$"),
-                (r"^(?:    )+const\s+(\w+)\s*=", "JS_LOCAL_CONST_CASE", r"^(?:[a-z_][a-z0-9_]*|[A-Z][A-Z0-9_]*)$"),
-                (r"\b(?:let|var)\s+(\w+)\b", "JS_VAR_CASE", r"^[a-z_][a-z0-9_]*$"),
-            ):
-                for m in re.finditer(rx, cl, flags=re.M):
-                    if not re.match(ok, m.group(1)):
-                        errors.append(f"{tg} | {rel}:{LineOfOffset(cl, m.start())} | {m.group(1)}")
-        if ext == ".py":
-            py_compile.compile(str(p), doraise=True)
-            tr = ast.parse(t)
-            for n in ast.walk(tr):
-                if isinstance(n, ast.ClassDef) and not re.match(r"^_[A-Z][a-zA-Z0-9]*$", n.name):
-                    errors.append(f"PY_CLASS_CASE | {rel}:{n.lineno} | {n.name}")
-                if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                    ok_fn = n.name in STD_PY_FUNC_EXCEPTIONS or re.match(r"^(?:__[a-z0-9_]+__|[A-Z][a-zA-Z0-9]*)$", n.name)
-                    if not ok_fn:
-                        errors.append(f"PY_FUNC_CASE | {rel}:{n.lineno} | {n.name}")
-                    for s in IterDirectScopeStatements(n.body):
-                        tgts = s.targets if isinstance(s, ast.Assign) else ([s.target] if isinstance(s, ast.AnnAssign) else [])
-                        for tg in tgts:
-                            for nm in ExtractAssignedNames(tg):
-                                if not re.match(r"^(?:[a-z_][a-z0-9_]*|[A-Z][A-Z0-9_]*)$", nm):
-                                    errors.append(f"PY_LOCAL_VAR_CASE | {rel}:{s.lineno} | {nm}")
-            for s in IterDirectScopeStatements(tr.body):
-                tgts = s.targets if isinstance(s, ast.Assign) else ([s.target] if isinstance(s, ast.AnnAssign) else [])
-                for tg in tgts:
-                    for nm in ExtractAssignedNames(tg):
-                        if not re.match(r"^[A-Z][A-Z0-9_]*$", nm):
-                            errors.append(f"PY_TOP_CONST_CASE | {rel}:{s.lineno} | {nm}")
-    tracked_res = subprocess.run(["git", "ls-files", "--", "public"], capture_output=True, text=True, check=False)
-    for tracked_rel in (ln.strip() for ln in tracked_res.stdout.splitlines() if ".local." in Path(ln.strip()).name):
-        errors.append(f"PRIVATE_FILE_IN_PUBLIC | {tracked_rel}:1 | {Path(tracked_rel).name}")
-    theme_css = Path("public/assets/css/theme.css")
-    if theme_css.is_file():
-        theme_txt = theme_css.read_text(encoding="utf-8-sig")
-        for tok in ("dialog[open]", "overflow: hidden", "overscroll-behavior: none", "overscroll-behavior: contain"):
-            if tok not in theme_txt:
-                errors.append(f"MODAL_GUARD_MISSING | public/assets/css/theme.css:1 | {tok}")
-    ui_cfg_js = Path(UI_JS_PATH)
-    if ui_cfg_js.is_file() and not re.search(r'addEventListener\s*\(\s*["\']cancel["\']', ui_cfg_js.read_text(encoding="utf-8-sig")):
-        errors.append(f"MODAL_GUARD_MISSING | {UI_JS_PATH}:1 | cancel")
-    if errors:
-        for line in errors:
-            print(line)
-        if not report_only:
-            raise SystemExit(1)
-    return errors
+STYLE_MOD = LoadScriptModule("code_style_checker", "code-style-checker.py")
+NORM_MOD = LoadScriptModule("race_history_normalizer", "race-history-normalizer.py")
 
 def ValidateAllJson():
     for cur, dirs, files in os.walk("public"):
@@ -464,242 +326,6 @@ window.TrainingHubUI.BindBackToTopVisibility();
 """
     return "window.TRAINING_HUB_UI = " + json.dumps(runtime, ensure_ascii=False, indent=4) + ";\n\n" + helpers
 
-from datetime import date
-
-def ParseDurationSec(val):
-    if not val or not isinstance(val, str):
-        return None
-    parts = val.strip().split(":")
-    try:
-        nums = [float(x) for x in parts]
-    except ValueError:
-        return None
-    if len(nums) == 2:
-        return nums[0] * 60.0 + nums[1]
-    if len(nums) == 3:
-        return nums[0] * 3600.0 + nums[1] * 60.0 + nums[2]
-    return None
-
-def FormatPace(sec_per_km):
-    total = int(round(sec_per_km))
-    return f"{total // 60}:{total % 60:02d}"
-
-def ComputeEffortPaceSec(rec, model):
-    km = rec.get("actual_km")
-    if not isinstance(km, (int, float)) or km <= 0:
-        return None
-    d_plus_div = float(model.get("d_plus_per_km_equiv", 130.0))
-    ref_km = float(model.get("reference_km", 10.0))
-    fatigue_exp = float(model.get("fatigue_exponent", 1.06))
-    d_plus = rec.get("elevation_d_plus_m")
-    d_val = float(d_plus) if isinstance(d_plus, (int, float)) and d_plus > 0 else 0.0
-    eq_km = float(km) + (d_val / d_plus_div)
-    if eq_km <= 0:
-        return None
-    dur = ParseDurationSec(rec.get("best_time_str"))
-    if dur and dur > 0:
-        raw_eq_pace = dur / eq_km
-    else:
-        pace_sec = ParseDurationSec(rec.get("avg_pace"))
-        if not pace_sec or pace_sec <= 0:
-            return None
-        raw_eq_pace = (pace_sec * float(km)) / eq_km
-    terrain_factors = model.get("terrain_factors") or {}
-    t_grade = rec.get("terrain_grade")
-    eff_grade = t_grade or model.get("default_terrain_grade", "road")
-    if eff_grade in terrain_factors:
-        raw_eq_pace /= float(terrain_factors[eff_grade])
-    return raw_eq_pace * ((ref_km / eq_km) ** (fatigue_exp - 1.0))
-
-def ApplyEffortTrend(races, parsed_dates, model, disc_profiles=None):
-    lookback = int(model.get("lookback_days", 90))
-    pct = float(model.get("trend_percentile", 0.5))
-    eligible_types = set(model.get("eligible_trend_efforts", ["competitive_max"]))
-    steps = sorted(model.get("detraining_steps", []), key=lambda s: int(s["min_gap_days"]))
-    pain_factor = float(model.get("active_pain_factor", 1.0))
-    history = []
-    last_active_date = None
-    for idx, r in enumerate(races):
-        cur_d = parsed_dates[idx]
-        eff_pace = ComputeEffortPaceSec(r, model)
-        dom_groups = model.get("domain_groups") or {}
-        cur_grade = r.get("terrain_grade") or model.get("default_terrain_grade", "road")
-        cur_disc = r.get("discipline") or model.get("default_discipline", "run")
-        if not ((disc_profiles or {}).get(cur_disc) or {}).get("effort_enabled"):
-            r["trend_threshold_pace"] = None
-            r["relative_effort_index"] = None
-            continue
-        cur_dom = next((dg for dg, gs in dom_groups.items() if cur_grade in gs), cur_grade)
-        dom_win = sorted(p for d, p, dm in history if dm == cur_dom and 0 < (cur_d - d).days <= lookback)
-        window = dom_win if dom_win else sorted(p for d, p, _ in history if 0 < (cur_d - d).days <= lookback)
-        if window:
-            q_idx = min(len(window) - 1, max(0, int(round((len(window) - 1) * pct))))
-            base_thr = window[q_idx]
-            gap = (cur_d - last_active_date).days if last_active_date else 0
-            factor = 1.0
-            for st in steps:
-                if gap >= int(st["min_gap_days"]):
-                    factor = float(st["factor"])
-            if r.get("raced_with_active_pain"):
-                factor *= pain_factor
-            adj_thr = base_thr * factor
-            km_val = float(r["actual_km"])
-            d_plus = r.get("elevation_d_plus_m")
-            d_val = float(d_plus) if isinstance(d_plus, (int, float)) and d_plus > 0 else 0.0
-            d_plus_div = float(model.get("d_plus_per_km_equiv", 130.0))
-            ref_km = float(model.get("reference_km", 10.0))
-            fatigue_exp = float(model.get("fatigue_exponent", 1.06))
-            eq_km = km_val + (d_val / d_plus_div)
-            t_factors = model.get("terrain_factors") or {}
-            t_grade = r.get("terrain_grade")
-            eff_grade = t_grade or model.get("default_terrain_grade", "road")
-            t_mult = float(t_factors.get(eff_grade, 1.0))
-            course_thr_sec = (adj_thr / ((ref_km / eq_km) ** (fatigue_exp - 1.0))) * t_mult * (eq_km / km_val)
-            r["trend_threshold_pace"] = FormatPace(course_thr_sec)
-            r["relative_effort_index"] = round(adj_thr / eff_pace, 3) if eff_pace else None
-        else:
-            r["trend_threshold_pace"] = None
-            r["relative_effort_index"] = None
-        if r.get("finish_status", "finished") != "dns" and isinstance(r.get("actual_km"), (int, float)) and r["actual_km"] > 0:
-            last_active_date = cur_d
-        if (
-            eff_pace
-            and r.get("effort_type") in eligible_types
-            and r.get("finish_status", "finished") == "finished" and r.get("issue_onset") not in ("pre_race", "in_race")
-            and not r.get("raced_with_active_pain")
-        ):
-            history.append((cur_d, eff_pace, cur_dom))
-
-def ApplySeriesComparison(races, parsed_dates, model, disc_profiles=None):
-    eligible_types = set(model.get("eligible_trend_efforts", ["competitive_max"]))
-    max_km_delta = float(model.get("series_max_km_delta_ratio", 0.15))
-    by_slug = {}
-    for idx, r in enumerate(races):
-        cur_d = parsed_dates[idx]
-        slug = r.get("race_series_slug")
-        km = r.get("actual_km")
-        eff_pace = ComputeEffortPaceSec(r, model)
-        is_eligible = (
-            bool(slug)
-            and isinstance(km, (int, float))
-            and km > 0
-            and bool(eff_pace)
-            and r.get("effort_type") in eligible_types
-            and r.get("finish_status", "finished") == "finished" and r.get("issue_onset") not in ("pre_race", "in_race")
-        )
-        r["series_prev_date"] = None
-        r["series_delta_pct"] = None
-        cur_disc = r.get("discipline") or model.get("default_discipline", "run")
-        if not is_eligible or not ((disc_profiles or {}).get(cur_disc) or {}).get("effort_enabled"):
-            continue
-        prev_entries = by_slug.get(slug, [])
-        match = None
-        for p_date, p_km, p_pace in reversed(prev_entries):
-            if p_date >= cur_d:
-                continue
-            km_ratio = abs(float(km) - float(p_km)) / max(float(km), float(p_km))
-            if km_ratio <= max_km_delta:
-                match = (p_date, p_pace)
-                break
-        if match:
-            p_date, p_pace = match
-            r["series_prev_date"] = p_date.isoformat()
-            r["series_delta_pct"] = round(((eff_pace - p_pace) / p_pace) * 100.0, 2)
-        by_slug.setdefault(slug, []).append((cur_d, float(km), eff_pace))
-
-def NormalizeRacesHistories(check_only=False, effort_model=None, completeness_rules=None, disc_profiles=None):
-    athletes_root = os.path.join("public", "data", "athletes")
-    if not os.path.isdir(athletes_root):
-        return
-    for name in sorted(os.listdir(athletes_root)):
-        fp = os.path.join(athletes_root, name, "races-history.json")
-        if not os.path.isfile(fp):
-            continue
-        with open(fp, "r", encoding="utf-8-sig") as f:
-            raw = f.read()
-        data = json.loads(raw)
-        races = data.get("races", [])
-        parsed_dates = [date.fromisoformat(r["date"]) for r in races]
-        for idx, r in enumerate(races):
-            cur_d = parsed_dates[idx]
-            prev_dates = [d for j, d in enumerate(parsed_dates) if j < idx and d <= cur_d]
-            days_prev = (cur_d - prev_dates[-1]).days if prev_dates else None
-            r["rolling_load"] = {
-                "days_since_prev_race": days_prev,
-                "races_last_14d": sum(1 for d in prev_dates if 0 <= (cur_d - d).days <= 14),
-                "races_last_30d": sum(1 for d in prev_dates if 0 <= (cur_d - d).days <= 30),
-            }
-            dur = ParseDurationSec(r.get("best_time_str"))
-            km = r.get("actual_km")
-            r_disc = r.get("discipline") or (effort_model or {}).get("default_discipline", "run")
-            if dur and isinstance(km, (int, float)) and km > 0:
-                p_mode = ((disc_profiles or {}).get(r_disc) or {}).get("pace_mode", "none")
-                if p_mode == "per_km":
-                    r["avg_pace"] = FormatPace(dur / float(km))
-                elif p_mode == "per_100m":
-                    r["avg_pace"] = FormatPace(dur / (float(km) * 10.0))
-                else:
-                    r["avg_pace"] = None
-            if r.get("effort_type") == "non_competitive":
-                r["event_format"] = "non_competitive"
-                r["effort_type"] = "training_controlled"
-            elif "event_format" not in r:
-                r["event_format"] = "competitive"
-            if not r.get("discipline"):
-                r["discipline"] = (effort_model or {}).get("default_discipline", "run")
-            effort = r.get("effort_type") or ""
-            ev_fmt = r.get("event_format") or "competitive"
-            missing = []
-            core_missing = False
-            cr = completeness_rules or {}
-            exempt = set(cr.get("exempt_efforts", ("pacer_duty",)))
-            exempt_fin = set(cr.get("exempt_finish_statuses", ("dnf", "dns")))
-            fin_st = r.get("finish_status") or "finished"
-            d_prof = (disc_profiles or {}).get(r_disc) or {}
-            auto_na = []
-            if not d_prof.get("uses_terrain", True):
-                auto_na.append("terrain_grade")
-            if d_prof.get("dplus_mode") == "none":
-                auto_na.append("elevation_d_plus_m")
-            if d_prof.get("pace_mode") == "none":
-                auto_na.append("avg_pace")
-            if auto_na:
-                cur_na = list(r.get("not_applicable_fields") or ())
-                for k_na in auto_na:
-                    if k_na not in cur_na:
-                        cur_na.append(k_na)
-                r["not_applicable_fields"] = cur_na
-            unavail = set(r.get("unavailable_fields") or ()) | set(r.get("not_applicable_fields") or ())
-            if r.get("podium_prize"):
-                unavail.update((cr.get("skip_secondary_by_prize_scope") or {}).get(r.get("prize_scope") or "", ()))
-            if effort not in exempt and fin_st not in exempt_fin and ev_fmt != "non_competitive":
-                for k in cr.get("core_fields", ("actual_km", "best_time_str", "avg_pace", "pos_overall")):
-                    if k not in unavail and r.get(k) in (None, ""):
-                        missing.append(k)
-                        core_missing = True
-                for k in cr.get("secondary_fields", ("pos_category", "elevation_d_plus_m", "avg_hr_bpm")):
-                    if k not in unavail and r.get(k) in (None, ""):
-                        missing.append(k)
-            elif ev_fmt == "non_competitive" and effort not in exempt and fin_st not in exempt_fin:
-                for k in cr.get("partial_fields", ("actual_km", "best_time_str", "elevation_d_plus_m", "avg_hr_bpm")):
-                    if k not in unavail and r.get(k) in (None, ""):
-                        missing.append(k)
-            r["missing_fields"] = missing
-            r["incomplete_core_data"] = core_missing
-            r["incomplete_secondary_data"] = (not core_missing) and bool(missing)
-        if effort_model:
-            ApplyEffortTrend(races, parsed_dates, effort_model, disc_profiles)
-            ApplySeriesComparison(races, parsed_dates, effort_model, disc_profiles)
-        data["total_races"] = len(races)
-        data["prized_races"] = sum(1 for r in races if r.get("podium_prize"))
-        out = json.dumps(data, ensure_ascii=False, indent=4) + "\n"
-        if check_only:
-            if raw.replace("\r\n", "\n") != out:
-                raise SystemExit(f"races-history non normalizzato: {fp}")
-        elif raw.replace("\r\n", "\n") != out:
-            with open(fp, "w", encoding="utf-8", newline="\n") as f:
-                f.write(out)
-
 def CheckRuntimeAbstraction():
     athletes_dir = os.path.join("public", "data", "athletes")
     idx_path = os.path.join(athletes_dir, "index.json")
@@ -934,7 +560,7 @@ def main():
     report_only = "--report-only" in sys.argv
     check_staged = "--check-staged" in sys.argv
     if check_staged:
-        staged_errs = CheckStagedDocsSync()
+        staged_errs = STYLE_MOD.CheckStagedDocsSync()
         if staged_errs:
             for line in staged_errs:
                 print(line)
@@ -947,7 +573,7 @@ def main():
             if not report_only:
                 raise SystemExit(1)
     ValidateAllJson()
-    style_errs = CheckCodeStyleAndNaming(report_only=report_only)
+    style_errs = STYLE_MOD.CheckCodeStyleAndNaming(report_only=report_only)
     if report_only:
         print(f"REPORT_ONLY_TOTAL={len(style_errs)}")
         return
@@ -956,7 +582,7 @@ def main():
     CheckDataContracts()
     with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
         cfg = json.load(f)
-    NormalizeRacesHistories(check_only=check_only, effort_model=cfg.get("effort_model"), completeness_rules=cfg.get("completeness_rules"), disc_profiles=cfg.get("discipline_profiles"))
+    NORM_MOD.NormalizeRacesHistories(check_only=check_only, effort_model=cfg.get("effort_model"), completeness_rules=cfg.get("completeness_rules"), disc_profiles=cfg.get("discipline_profiles"))
     SyncTemplatesFromData(check_only=check_only)
     ver = cfg["version"]
     expected_js = BuildUiJs(cfg)
