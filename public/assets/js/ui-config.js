@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261223bg",
+    "version": "20261223bh",
     "races_page_size": 20,
     "pb_fields": [
         {

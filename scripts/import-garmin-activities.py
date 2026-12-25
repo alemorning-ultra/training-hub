@@ -130,8 +130,6 @@ def main():
     local_imp = json.loads(local_imp_p.read_text(encoding="utf-8-sig")) if local_imp_p.is_file() else {}
     exclusions = local_imp.get("garmin_import_exclusions", [])
     splits = local_imp.get("garmin_import_splits", [])
-    domain_groups = eff_model.get("domain_groups") or {}
-    default_grade = eff_model.get("default_terrain_grade", "road")
 
     existing = {}
     if out_path.is_file():

@@ -513,16 +513,20 @@ function RenderSportYearSummary(selected_year) {
     const offroad = new Set(Array.isArray(dg.offroad) ? dg.offroad : []);
     const def_grade = em.default_terrain_grade || "road";
     const stats = { road_km: 0, road_dp: 0, trail_km: 0, trail_dp: 0, str_n: 0, str_s: 0, bike_km: 0, bike_s: 0, swim_km: 0, swim_s: 0 };
+    const m_cols = (window.TRAINING_HUB_UI && Array.isArray(window.TRAINING_HUB_UI.monthly_sport_columns)) ? window.TRAINING_HUB_UI.monthly_sport_columns : [];
+    const dp_cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.discipline_profiles) || {};
     ((current_workouts_payload && current_workouts_payload.workouts) || []).forEach(function (w) {
         if (!w || w.linked_race_date || (yr !== "all" && !String(w.date || "").startsWith(yr))) return;
         const sec = Number(w.moving_time_sec || w.duration_sec) || 0;
         const km = Number(w.distance_km) || 0;
         const dp = Number(w.elevation_d_plus_m) || 0;
-        if (w.sport === "run") { stats.road_km += km; stats.road_dp += dp; }
-        else if (w.sport === "trail_run") { stats.trail_km += km; stats.trail_dp += dp; }
-        else if (w.sport === "strength") { stats.str_n += 1; stats.str_s += sec; }
-        else if (w.sport === "ride" || w.sport === "virtual_ride") { stats.bike_km += km; stats.bike_s += sec; }
-        else if (w.sport === "swim") { stats.swim_km += km; stats.swim_s += sec; }
+        const col = m_cols.find(function (mc) { return Array.isArray(mc.sports) && mc.sports.indexOf(w.sport) >= 0; });
+        const bkt = (dp_cfg[w.sport] || {}).summary_bucket || (col ? col.key : "");
+        if (col && col.race_domain === "road") { stats.road_km += km; stats.road_dp += dp; }
+        else if (col && col.race_domain === "offroad") { stats.trail_km += km; stats.trail_dp += dp; }
+        else if (col && !col.unit) { stats.str_n += 1; stats.str_s += sec; }
+        else if (bkt === "bike" || (col && (col.key === "ride" || col.key === "virtual_ride"))) { stats.bike_km += km; stats.bike_s += sec; }
+        else if (bkt === "swim") { stats.swim_km += km; stats.swim_s += sec; }
     });
     const def_disc = em.default_discipline || "run";
     ((current_races_payload && current_races_payload.races) || []).forEach(function (r) {

@@ -259,12 +259,12 @@ async function LoadAthleteReport() {
     const m_hdrs = ["Mese"].concat(active_m_cols.map(function (mc) { return mc.label; }), ["Sonno (score)", "HRV", "FC riposo", "Età fitness"]);
     const m_tbl = MkTable(m_hdrs, m_rows);
     AttachSectionSelect(root, m_tbl, m_rows, { id: "report-month-select", label: "Seleziona mese", defVal: String(m_rows.length - 1), pinIdx: m_keys.length ? m_rows.length - 1 : undefined, fmt: function (r) { return r[0]; } });
-    const bio_rows = [["run", "Strada"], ["trail_run", "Trail"]].map(function (pair) {
-        const sub = yr_ws.filter(function (w) { return w.sport === pair[0] && (w.distance_km || 0) > 0; });
+    const bio_rows = Object.keys(dp_map).filter(function (dk) { return Boolean((dp_map[dk] || {}).uses_terrain); }).map(function (dk) {
+        const sub = yr_ws.filter(function (w) { return w.sport === dk && (w.distance_km || 0) > 0; });
         if (!sub.length) return null;
         const eff = sub.filter(function (w) { return !w.hr_avg_suspect && w.avg_power_w > 0 && w.avg_hr_bpm > 0; }).map(function (w) { return { v: w.avg_power_w / w.avg_hr_bpm }; });
         const g = AvgNums(sub, "ground_contact_ms"), v = AvgNums(sub, "vertical_osc_cm"), e = AvgNums(eff, "v");
-        return [pair[1], sub.length, g ? Math.round(g) + " ms" : "N/D", v ? v.toFixed(1) + " cm" : "N/D", e ? e.toFixed(2) + " W/bpm" : "N/D"];
+        return [disc_dict[dk] || dk, sub.length, g ? Math.round(g) + " ms" : "N/D", v ? v.toFixed(1) + " cm" : "N/D", e ? e.toFixed(2) + " W/bpm" : "N/D"];
     }).filter(Boolean);
     if (bio_rows.length) {
         root.appendChild(MkNode("h3", "", "Tecnica di corsa"));
