@@ -3,7 +3,7 @@ training-hub-dev-sources-*.zip
 training-hub-dev-bundle-*.txt
 *-trip.local.json
 public/data/training-hub-dev-context.txt
-public/data/coach-bootstrap.json
+docs/coach-bootstrap.json
 reports/
 __pycache__/
 *.pyc

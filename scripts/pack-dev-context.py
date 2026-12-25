@@ -10,8 +10,8 @@ ROOT_FILES = ["README.md", ".editorconfig", ".gitignore", os.path.join("scripts"
 ALLOWED_EXT = {".html", ".css", ".js", ".json", ".md", ".py", ".svg", ".yml", ".yaml"}
 SKIP_DIRS = {"__pycache__", ".git", "node_modules", ".venv", "venv"}
 MANIFEST_REL = "docs/dev-context-manifest.json"
-SINGLE_BUNDLE_REL = "public/data/training-hub-dev-context.txt"
-COACH_BOOT_REL = "public/data/coach-bootstrap.json"
+SINGLE_BUNDLE_REL = ""
+COACH_BOOT_REL = "docs/coach-bootstrap.json"
 CFG_REL = "public/data/project-config.json"
 ATHLETE_DATA_RX = re.compile(r"^public/data/athletes/[^/]+/.+\.json$")
 
@@ -101,11 +101,7 @@ def main():
         chunks.append(f"=== FILE: {rel} ===\n{body}\n=== END FILE: {rel} ===\n\n")
 
     CleanOldBundles()
-    out_full = os.path.join(ROOT_DIR, SINGLE_BUNDLE_REL)
-    os.makedirs(os.path.dirname(out_full), exist_ok=True)
     payload = "".join(chunks)
-    with open(out_full, "w", encoding="utf-8", newline="\n") as f:
-        f.write(payload)
     rules_md = open(os.path.join(ROOT_DIR, "docs", "architecture-and-rules.md"), "r", encoding="utf-8-sig").read().replace("\r\n", "\n")
     m_inv = re.search(r"<INVARIANT_DIRECTIVES>[\s\S]*?</INVARIANT_DIRECTIVES>", rules_md)
     m_s3 = re.search(r"8\. \*\*Standard Esecuzione Esercizi Unilaterali[\s\S]*?(?=\n11\. \*\*Guide Trasferta Condivisibili|\n## 4\.)", rules_md)
@@ -114,7 +110,7 @@ def main():
     with open(os.path.join(ROOT_DIR, COACH_BOOT_REL), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"directives_and_rules": coach_rules, "daily_check_labels": cfg.get("daily_check_labels") or {}, "repo_tree_index": tree_index}, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
-    print(f"OK: {SINGLE_BUNDLE_REL} ({len(payload.encode('utf-8')) / 1024:.1f} KB)")
+    print(f"OK: {COACH_BOOT_REL} ({len(payload.encode('utf-8')) / 1024:.1f} KB)")
 
 if __name__ == "__main__":
     main()

@@ -9,7 +9,7 @@ Piattaforma web statica e data-driven per organizzare piani di preparazione endu
 * **Promemoria Atleta Scorrevoli:** Barra compatta in dashboard guidata da `reminder_defaults` e `reminder_defaults.labels` (piano `active` e viaggi con `has_trip_guide: true` e `meta.status: "active"`, finestre `start_date`/`due_date`, scaduti in rosso e voci future nella sola modale `Tutti`).
 * **Esportazione Allenamenti & Percorsi:** Generazione lato client di file compatibili con dispositivi GPS da polso e stampa impaginata in PDF.
 * **Guide Trasferta Condivisibili:** Pagina dedicata e isolata per i compagni di squadra con checklist, riepilogo spese e separazione tra dati pubblici e riferimenti privati locali.
-* **Check Mattutino in Linguaggio Naturale:** Dizionario `daily_check_labels` in `public/data/project-config.json` (propagato in `public/data/coach-bootstrap.json` con filtro `requires_prev_load` sul carico del giorno precedente).
+* **Check Mattutino in Linguaggio Naturale:** Dizionario `daily_check_labels` in `public/data/project-config.json` (propagato in `docs/coach-bootstrap.json` con filtro `requires_prev_load` sul carico del giorno precedente).
 * **Privacy by Design:** Nessun dato clinico sensibile o recapito privato nei file pubblici.
 
 * **Totali Dichiarativi Trasferta:** Conteggi e conversioni valutarie calcolati direttamente dai metadati JSON della sezione.
@@ -80,3 +80,5 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Gare Multi-Disciplina Opzionali:** Supportato `discipline` (`run`, `trail_run`, `swim`, `bike`, `duathlon`, `triathlon` con frazioni libere `legs`) in `project-config.json`, `races-history.json`, `import-garmin-activities.py`, `dashboard-loader.js` e `athlete-report.js`, raggruppando in `Quadro stagionale gare` prima i totalizzatori unici da `season_summary_totals` su una riga allineata e poi le discipline attive senza scorrimento orizzontale (flex-wrap adattivo a coppie con ultima cella dispari centrata su mobile e riga unica adattiva su desktop).
 * **Modularita Report Atleta:** Logica analitica (`MedNums`, `ComputeAthleteScore`, `RenderScoreTrendSvg`, `BuildClinicalExport`) separata in `public/assets/js/athlete-report-analytics.js`.
 * **Report Atleta (`report.html`):** Struttura a 3 capitoli (`1. Valutazione & Indice Atleta`, `2. Gare & Carichi Mensili`, `3. Eventi critici e valutazione clinica`), indice a 4 pilastri (`Motore`, `Solidità meccanica`, `Recupero biologico`, `Carico/scarico`) con legenda `i` con pesi, sotto-pesi, `load_balance_model` e `min_pillars` in `public/data/project-config.json`, catena causale `recovery_model.event_chain`, `Segnali d'allarme` (inclusa `dense_races_30d`) e lessico `Storico` / `Globale dello storico` / `Espandi tutti`.
+
+* **Admin Locale Export:** `py scripts/local-admin.py` espone su `127.0.0.1:8000` i download `Bundle AI + Diff` e `Contesto Plan`.
