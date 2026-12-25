@@ -483,5 +483,11 @@
             ],
             "min_distinct_sports": 0
         }
-    }
+    },
+    "season_summary_totals": [
+        {
+            "key": "",
+            "label": ""
+        }
+    ]
 }

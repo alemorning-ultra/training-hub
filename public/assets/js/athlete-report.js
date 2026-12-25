@@ -341,34 +341,54 @@ async function LoadAthleteReport() {
     render_s5(yr === "all" ? "all" : yr);
     root.appendChild(MkNode("h2", "", "2. Gare & Carichi Mensili"));
     root.appendChild(MkNode("h3", "", "Quadro stagionale gare"));
-    const dg_cfg = ((window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.effort_model) || {}).domain_groups || {};
-    const road_dom = new Set(dg_cfg.road || []), off_dom = new Set(dg_cfg.offroad || []);
-    const rei_diff_thr = Number((((rm.athlete_score_model || {}).narrative_rules) || {}).rei_balance_max_diff);
-    const bal_lbl = function (r_list) {
-        const pick = function (dom) { return r_list.filter(function (r) { return r.effort_type === "competitive_max" && r.finish_status === "finished" && dom.has(r.terrain_grade) && typeof r.relative_effort_index === "number"; }).map(function (r) { return r.relative_effort_index; }); };
-        const m_r = MedNums(pick(road_dom)), m_o = MedNums(pick(off_dom));
-        if (m_r === null || m_o === null) return "N/D";
-        return Math.abs(m_r - m_o) <= rei_diff_thr ? "Simile" : "Diversa";
-    };
-    const s_keys = Object.keys(by_s).sort();
-    const s_rows = s_keys.map(function (k) { const b = by_s[k]; return [k, b.n, b.prize, b.ov, b.ct, b.km.toFixed(1) + " km", Math.round(b.dp) + " m", b.dnf, b.pain, bal_lbl(b.list)]; });
-    if (s_keys.length > 1) {
-        const st = s_keys.reduce(function (a, k) { const b = by_s[k]; return { n: a.n + b.n, prize: a.prize + b.prize, ov: a.ov + b.ov, ct: a.ct + b.ct, km: a.km + b.km, dp: a.dp + b.dp, dnf: a.dnf + b.dnf, pain: a.pain + b.pain }; }, { n: 0, prize: 0, ov: 0, ct: 0, km: 0, dp: 0, dnf: 0, pain: 0 });
-        s_rows.push(["Totale " + (yr === "all" ? "storico" : yr), st.n, st.prize, st.ov, st.ct, st.km.toFixed(1) + " km", Math.round(st.dp) + " m", st.dnf, st.pain, bal_lbl(yr_races)]);
-    }
-    const s_tbl = MkTable(["Stagione", "Gare", "Premi", "Assoluti", "Categoria", "Distanza", "D+", "DNF", "Gare con dolore", "Resa strada/trail"], s_rows);
-    AttachSectionSelect(root, s_tbl, s_rows, { id: "report-season-select", label: "Seleziona stagione gare", defVal: String(s_rows.length - 1), pinIdx: s_keys.length > 1 ? s_rows.length - 1 : undefined, fmt: function (r) { return r[0]; } });
-    const disc_cnt = {};
+    const em_s = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.effort_model) || {};
+    const dg_cfg = em_s.domain_groups || {};
+    const off_dom = new Set(dg_cfg.offroad || []);
+    const def_tgr = em_s.default_terrain_grade || "";
     const dp_map = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.discipline_profiles) || {};
-    yr_races.forEach(function (r) { const d = r.discipline || "run"; if (!(dp_map[d] && dp_map[d].uses_terrain)) disc_cnt[d] = (disc_cnt[d] || 0) + 1; });
-    const disc_rows = Object.keys(disc_cnt).map(function (d) {
-        const sub = yr_races.filter(function (r) { return (r.discipline || "run") === d; });
-        const d_km = sub.reduce(function (a, r) { return a + (Number(r.actual_km) || 0); }, 0);
-        const d_dp = sub.reduce(function (a, r) { return a + (Number(r.elevation_d_plus_m) || 0); }, 0);
-        const lbl = window.TrainingHubUI ? window.TrainingHubUI.FormatEnumLabel("discipline", d) : d;
-        return [lbl, sub.length, d_km.toFixed(1) + " km", Math.round(d_dp) + " m"];
+    const disc_dict = ((window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.race_enum_labels) || {}).discipline || {};
+    const disc_of = function (r) {
+        const raw_d = r.discipline || em_s.default_discipline || "run";
+        if ((dp_map[raw_d] || {}).uses_terrain) {
+            return off_dom.has(r.terrain_grade || def_tgr) ? "trail_run" : "run";
+        }
+        return raw_d;
+    };
+    const active_discs = Object.keys(disc_dict).filter(function (dk) {
+        return yr_races.some(function (r) { return disc_of(r) === dk; });
     });
-    if (disc_rows.length) root.appendChild(MkTable(["Disciplina", "Gare", "Distanza", "D+"], disc_rows));
+    const fmt_disc_cell = function (r_list, dk) {
+        const sub = r_list.filter(function (r) { return disc_of(r) === dk; });
+        if (!sub.length) return "";
+        const d_km = sub.reduce(function (a, r) { return a + (Number(r.actual_km) || 0); }, 0);
+        const d_dp = Math.round(sub.reduce(function (a, r) { return a + (Number(r.elevation_d_plus_m) || 0); }, 0));
+        const show_dp = ((dp_map[dk] || {}).dplus_mode !== "none") && d_dp > 0;
+        return d_km.toFixed(1) + " km" + (show_dp ? " (" + d_dp + " m D+)" : "");
+    };
+    const s_tot_defs = (window.TRAINING_HUB_UI && Array.isArray(window.TRAINING_HUB_UI.season_summary_totals)) ? window.TRAINING_HUB_UI.season_summary_totals : [];
+    const s_keys = Object.keys(by_s).sort();
+    const build_s_row = function (label, r_list, bag) {
+        const t_cells = s_tot_defs.map(function (td) { return bag[td.key]; });
+        const d_cells = active_discs.map(function (dk) { return fmt_disc_cell(r_list, dk); });
+        return [label].concat(t_cells, d_cells);
+    };
+    const s_rows = s_keys.map(function (k) { return build_s_row(k, by_s[k].list, by_s[k]); });
+    if (s_keys.length > 1) {
+        const st = {};
+        s_tot_defs.forEach(function (td) { st[td.key] = s_keys.reduce(function (a, k) { return a + (Number(by_s[k][td.key]) || 0); }, 0); });
+        s_rows.push(build_s_row("Totale " + (yr === "all" ? "storico" : yr), yr_races, st));
+    }
+    const s_hdrs = ["Stagione"].concat(s_tot_defs.map(function (td) { return td.label; }), active_discs.map(function (dk) { return disc_dict[dk] || dk; }));
+    const s_tbl = MkTable(s_hdrs, s_rows);
+    s_tbl.classList.add("report-season-table");
+    Array.from(s_tbl.querySelectorAll("tbody tr")).forEach(function (tr) {
+        Array.from(tr.children).forEach(function (td, ci) {
+            if (td.textContent === "") td.classList.add("empty-dash-cell");
+            if (ci > 0 && ci <= s_tot_defs.length) td.setAttribute("data-season-group", "total");
+            else if (ci > s_tot_defs.length) td.setAttribute("data-season-group", "discipline");
+        });
+    });
+    AttachSectionSelect(root, s_tbl, s_rows, { id: "report-season-select", label: "Seleziona stagione gare", defVal: String(s_rows.length - 1), pinIdx: s_keys.length > 1 ? s_rows.length - 1 : undefined, fmt: function (r) { return r[0]; } });
     const months = {};
     const m_cols = (window.TRAINING_HUB_UI && Array.isArray(window.TRAINING_HUB_UI.monthly_sport_columns)) ? window.TRAINING_HUB_UI.monthly_sport_columns : [];
     const em_cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.effort_model) || {};

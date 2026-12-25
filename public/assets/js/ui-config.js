@@ -1,5 +1,5 @@
 window.TRAINING_HUB_UI = {
-    "version": "20261223as",
+    "version": "20261223ax",
     "races_page_size": 20,
     "pb_fields": [
         {
@@ -851,7 +851,29 @@ window.TRAINING_HUB_UI = {
             ],
             "min_distinct_sports": 3
         }
-    }
+    },
+    "season_summary_totals": [
+        {
+            "key": "n",
+            "label": "Gare"
+        },
+        {
+            "key": "prize",
+            "label": "Premi"
+        },
+        {
+            "key": "ov",
+            "label": "Assoluti"
+        },
+        {
+            "key": "ct",
+            "label": "Categoria"
+        },
+        {
+            "key": "dnf",
+            "label": "DNF"
+        }
+    ]
 };
 
 window.TrainingHubUI = {

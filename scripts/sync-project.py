@@ -193,6 +193,7 @@ def BuildUiJs(cfg):
         "garmin_sport_rules",
         "monthly_sport_columns",
         "discipline_profiles",
+        "season_summary_totals",
     )
     runtime = {k: cfg[k] for k in keys if k in cfg}
     helpers = r"""window.TrainingHubUI = {
