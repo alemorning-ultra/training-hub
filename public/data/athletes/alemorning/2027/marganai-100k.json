@@ -796,8 +796,8 @@
                         "date": "Ven 25 Dic",
                         "run": "Riposo corsa",
                         "shoe": "",
-                        "gym": "ANKLE-PRO (opz.)",
-                        "mobility": "Core 10' + Upper 2",
+                        "gym": "&mdash;",
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
                         "iso_date": "2026-12-25"
                     },
                     {
@@ -2616,6 +2616,29 @@
             },
             "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
             "notes": "Sonno 5h35m (23:14-05:19; profondo 1h49m, leggero 3h10m, REM 36m insufficiente, sveglio 30m). FC riposo 49 bpm (alta 64 bpm). HRV notte 38 ms, media 7g 41 ms (Bassa), max 5m 70 ms. Step-down sx 5/10 senza cedimento; nessun dolore al ginocchio. Sx: intorpidimento e fastidio su zona antero-laterale prossimale coscia / fascia lata (sotto piega inguinale). Dx: indolenzimento post-corsa e sensazione di presenza (no dolore) del flessore anca/ileopsoas in flessione. Rientro 23 Dic: 5,84 km in 30:02 a 5:09/km (km 3-6 tra 4:59 e 5:06, punta 4:44, FC media 140 max 160) con dolore 1-2/10 costante per tutta la seduta (non spento nei primi 5-10 min), riacutizzato dopo alcune ore. Nessun pasto saltato."
+        },
+        {
+            "date": "2026-12-25",
+            "gate_status": "PHASE_0_STOP_RUN_LEVEL_2",
+            "biometrics": {
+                "pain_score": 5,
+                "giving_way": false,
+                "rpe": null,
+                "resting_hr": 49,
+                "sleep_quality_1_5": 2,
+                "hrv_ms": 24,
+                "sleep_hours": 6.15,
+                "nutrition_status": "holiday_with_alcohol"
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": false
+            },
+            "coach_decision": "level_2_total_lower_body_rest_48h_plus_heat",
+            "notes": "Sonno 6h9m (01:16-07:46; profondo 1h1m, leggero 5h3m, REM 5m, sveglio 21m). FC riposo 49 bpm (alta 102 bpm). HRV notte 24 ms, media 7g 38 ms (Bassa), max 5m 37 ms. Step-down sx 5/10 (fitta prima discesa e inizio risalita, lieve indolenzimento dopo pochi minuti) senza cedimento. Gambe al risveglio meglio di ieri, lato dx ok, aderenza 24 Dic completa, nessuna seduta attiva. Cena vigilia con alcol."
         }
     ],
     "race_nutrition_strategy": {

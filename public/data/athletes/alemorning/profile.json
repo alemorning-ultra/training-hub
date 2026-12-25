@@ -283,13 +283,13 @@
         }
     ],
     "current_status": {
-        "last_updated": "2026-12-24",
-        "current_phase": "PHASE_0_STOP_RUN_LEVEL_2 (Semaforo Rosso: step-down sx 5/10 senza cedimento, intorpidimento antero-laterale prossimale sx; stop corsa e gambe)",
-        "clinical_focus": "Scarico totale gambe 48h (Gio 24 e Ven 25 Dic) + calore serale e valutazione medica per intorpidimento antero-laterale prossimale sx.",
+        "last_updated": "2026-12-25",
+        "current_phase": "PHASE_0_STOP_RUN_LEVEL_2 (Semaforo Rosso: step-down sx 5/10 senza cedimento; secondo giorno scarico 48h gambe)",
+        "clinical_focus": "Completare 48h scarico totale gambe (Ven 25 Dic) + calore serale; rivalutazione medica se persiste intorpidimento sx.",
         "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; Vitamina D3 + Acido Folico/Metilfolato invernale fino a prelievo 03/02/2027)",
         "pending_actions": [
-            "Gio 24 Dic: Riposo corsa + Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
-            "Ven 25 Dic: rivalutazione daily_check completo dopo le prime 24h di scarico"
+            "Ven 25 Dic: Riposo corsa + Core 10' (solo Crunch corto + Plank frontale) + Calore sera",
+            "Sab 26 Dic: rivalutazione daily_check completo dopo le 48h di scarico"
         ]
     },
     "clinical_gate": {
