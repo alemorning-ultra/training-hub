@@ -21,11 +21,7 @@ function FormatStepSummary(st) {
 
 function FormatWorkoutSpecHtml(spec) {
     if (!spec) return "";
-    const mod_badge = spec.variant_tag ? '<span class="workout-mod-badge">[' + spec.variant_tag + ']</span>' : "";
-    const title_part = spec.label ? "<strong>" + spec.label + ":</strong> " : "";
-    const steps_txt = (spec.steps || []).map(FormatStepSummary).join(" + ");
-    const notes_txt = spec.notes ? " " + spec.notes : "";
-    return mod_badge + title_part + steps_txt + notes_txt;
+    return (spec.steps || []).map(FormatStepSummary).join(" + ");
 }
 
 function BuildFitFilename(iso_date, spec) {

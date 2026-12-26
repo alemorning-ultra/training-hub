@@ -82,3 +82,7 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Report Atleta (`report.html`):** Struttura a 3 capitoli (`1. Valutazione & Indice Atleta`, `2. Gare & Carichi Mensili`, `3. Eventi critici e valutazione clinica`), indice a 4 pilastri (`Motore`, `Solidità meccanica`, `Recupero biologico`, `Carico/scarico`) con legenda `i` con pesi, sotto-pesi, `load_balance_model` e `min_pillars` in `public/data/project-config.json`, catena causale `recovery_model.event_chain`, `Segnali d'allarme` (inclusa `dense_races_30d`) e lessico `Storico` / `Globale dello storico` / `Espandi tutti`.
 
 * **Admin Locale Export:** `py backend/admin.py` espone su `127.0.0.1:8000` i download `Bundle AI + Diff` e `Contesto Plan`.
+
+* **Vista Corsa Essenziale:** `FormatWorkoutSpecHtml()` in `public/assets/js/plan-workouts.js` mostra solo gli step operativi (durata, passo e scarpa) senza etichette o note da coach.
+
+* **Convenzioni Git nel Bootstrap Coach:** `scripts/pack-dev-context.py` include il punto `6. Convenzioni Git` di `docs/architecture-and-rules.md` in `docs/coach-bootstrap.json`.

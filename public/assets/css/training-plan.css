@@ -46,7 +46,6 @@ td:has(> a.yt-btn) { text-align: center; vertical-align: middle; }
 .schedule-warning-banner { display: flex; align-items: center; gap: 8px; background: var(--yt-bg); border: 1px solid var(--yt-border); border-left: 4px solid var(--yt-border); color: var(--yt-text); padding: 5px 10px; border-radius: var(--radius); margin: 4px 0 6px 0; font-size: 8.2pt; font-weight: 600; }
 .schedule-warning-badge { background: var(--yt-border); color: var(--yt-text); font: 700 6.8pt var(--mono); padding: 2px 6px; border-radius: var(--radius); white-space: nowrap; }
 .schedule-today-badge { background: var(--accent); color: var(--ink); font: 700 7pt var(--mono); padding: 1px 5px; border-radius: var(--radius); margin-left: 4px; }
-.workout-mod-badge { background: var(--yt-border); color: var(--yt-text); font: 700 6.8pt var(--mono); padding: 1px 4px; border-radius: var(--radius); margin-right: 4px; }
 .setup-kit-line { margin: 4px 0 0; font-size: 7.4pt; text-align: center; color: var(--muted); }
 .plan-footer-card { margin-top: 14px; font-size: 8.2pt; color: var(--muted); }
 a.yt-btn, .fit-week-btn, .fit-day-btn { display: inline-flex; align-items: center; padding: 4px 8px; font: 700 6.8pt/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }

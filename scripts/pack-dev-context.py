@@ -104,9 +104,10 @@ def main():
     payload = "".join(chunks)
     rules_md = open(os.path.join(ROOT_DIR, "docs", "architecture-and-rules.md"), "r", encoding="utf-8-sig").read().replace("\r\n", "\n")
     m_inv = re.search(r"<INVARIANT_DIRECTIVES>[\s\S]*?</INVARIANT_DIRECTIVES>", rules_md)
+    m_git = re.search(r"6\. \*\*Convenzioni Git:\*\*[^\n]+", rules_md)
     m_s3 = re.search(r"8\. \*\*Standard Esecuzione Esercizi Unilaterali[\s\S]*?(?=\n11\. \*\*Guide Trasferta Condivisibili|\n## 4\.)", rules_md)
     m_s4 = re.search(r"## 4\. Direttive AI Tassative[\s\S]*?(?=\n## 5\.|$)", rules_md)
-    coach_rules = "\n\n".join(x.group(0).strip() for x in (m_inv, m_s3, m_s4) if x)
+    coach_rules = "\n\n".join(x.group(0).strip() for x in (m_inv, m_git, m_s3, m_s4) if x)
     with open(os.path.join(ROOT_DIR, COACH_BOOT_REL), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"directives_and_rules": coach_rules, "daily_check_labels": cfg.get("daily_check_labels") or {}, "repo_tree_index": tree_index}, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
