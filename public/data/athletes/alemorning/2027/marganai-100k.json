@@ -850,27 +850,28 @@
           },
           {
             "date": "Mar 29 Dic",
-            "run": "8 km corsa facile Z2 4:45\"-4:55\"/km + 4 allunghi sciolti",
-            "shoe": "Saucony Azura",
+            "run": "30' corsa facile rientro 5:15\"-5:25\"/km",
+            "shoe": "NB Rebel v5",
             "gym": "&mdash;",
-            "mobility": "Core 10' + MOB-10",
+            "mobility": "Core 10' (solo Crunch corto + Plank frontale) + MOB-10",
             "iso_date": "2026-12-29",
             "workout_spec": {
-              "title": "S03-Mar 8km corsa facile",
-              "label": "Corsa facile z2",
+              "title": "S03-Mar 30min rientro",
+              "label": "",
+              "variant_tag": "",
               "sub_sport": "generic",
               "steps": [
                 {
                   "type": "active",
-                  "name": "8km",
-                  "duration_type": "distance",
-                  "duration_m": 8000,
+                  "name": "30m Rientro",
+                  "duration_type": "time",
+                  "duration_sec": 1800,
                   "target_type": "pace",
-                  "pace_min_km": "4:45",
-                  "pace_max_km": "4:55"
+                  "pace_min_km": "5:15",
+                  "pace_max_km": "5:25"
                 }
               ],
-              "notes": "+ 4 allunghi sciolti"
+              "notes": ""
             }
           },
           {
@@ -2695,6 +2696,29 @@
       },
       "coach_decision": "hold_conditional_phase_1_rest_run_filter_gym_b2_no_single_leg_hip_load",
       "notes": "Sonno 8h42m (61/100 Discreto non ristoratore; profondo 1h9m, leggero 6h19m, REM 1h14m, veglia 43m, stress 36). FC riposo 51 bpm (media 7g 48, alta 84). HRV 41 ms (media 7g 38 ms Bassa, max 5m 73 ms, 22:46-08:11). Step-down sx 1/10 senza cedimento, sede invariata. Dieta da giorni di festa."
+    },
+    {
+      "date": "2026-12-29",
+      "gate_status": "PHASE_1_RETURN_RUN_CONDITIONAL",
+      "biometrics": {
+        "pain_score": 1,
+        "giving_way": false,
+        "rpe": null,
+        "resting_hr": 46,
+        "sleep_quality_1_5": 4,
+        "hrv_ms": 47,
+        "sleep_hours": 6.2,
+        "nutrition_status": "on_plan"
+      },
+      "load_actual": {
+        "run_km": 0,
+        "elevation_d_plus": 0,
+        "cross_training_min": 0,
+        "strength_done": false,
+        "core_mobility_done": false
+      },
+      "coach_decision": "unlock_conditional_flat_easy_run_30min_5_15_to_5_25_rebel_v5_no_strides",
+      "notes": "Sonno 6h12m Buono (profondo 1h47m, leggero 3h33m, REM 52m, sveglio 1m, 22:58-05:11). FC riposo 46 bpm (alta 68). HRV notte 47 ms (normale), media 7g 38 ms Bassa, max 5m 58 ms. Step-down sx 0,5/10 (registrato 1/10 prudenziale) in un solo punto della risalita, senza cedimento, sede invariata. Alimentazione normale."
     }
   ],
   "race_nutrition_strategy": {
