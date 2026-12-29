@@ -86,3 +86,5 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Vista Corsa Essenziale:** `FormatWorkoutSpecHtml()` in `public/assets/js/plan-workouts.js` mostra solo gli step operativi (durata, passo e scarpa) senza etichette o note da coach.
 
 * **Convenzioni Git nel Bootstrap Coach:** `scripts/pack-dev-context.py` include il punto `6. Convenzioni Git` di `docs/architecture-and-rules.md` in `docs/coach-bootstrap.json`.
+
+* **Token Ripiego Mobilita (`RIPIEGO_MOB`):** Gruppo `ripiego-mob` nella Sezione E (riuso `knee_to_wall_ankle` senza carico su anca) e regola badge dedicata in `public/data/project-config.json`.

@@ -289,6 +289,11 @@ window.TRAINING_HUB_UI = {
                 "href": "#ex-ripiego-upper-1"
             },
             {
+                "match": "RIPIEGO MOB",
+                "badge_class": "badge-mob",
+                "href": "#ex-ripiego-mob"
+            },
+            {
                 "match": "RIPIEGO",
                 "badge_class": "badge-ripiego-hip",
                 "href": "#section-strength"

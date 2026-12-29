@@ -619,6 +619,16 @@
                         "est_min": 5,
                         "prefix": "RIPIEGO UPPER 2 — 3.",
                         "row_group": "ripiego-upper-2"
+                    },
+                    {
+                        "exercise_id": "knee_to_wall_ankle",
+                        "sets": 2,
+                        "reps": "10 per lato",
+                        "rest_sec": 30,
+                        "est_min": 2,
+                        "prefix": "RIPIEGO MOB — 1.",
+                        "side_pause": "0-10 s",
+                        "row_group": "ripiego-mob"
                     }
                 ]
             }
