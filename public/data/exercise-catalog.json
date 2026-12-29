@@ -297,6 +297,15 @@
             "yt_id": "PBHUZ8WpJOA",
             "yt_for": "Curl con Bilanciere EZ",
             "impact_profile": "none"
+        },
+        "single_leg_hip_hike": {
+            "name": "Hip Hike Monopodalico su Step (Medio Gluteo)",
+            "load": "Step 10-15 cm (corpo libero, poi manubrio 4-6 kg lato opposto)",
+            "cues": "In piedi su un piede a ginocchio teso: lascia scendere lento il bacino libero 2 s e risali col gluteo.",
+            "est_min": 5,
+            "yt_id": "8q9LVgN2RD4",
+            "yt_for": "Hip Hike Monopodalico su Step (Medio Gluteo)",
+            "impact_profile": "low_controlled"
         }
     }
 }

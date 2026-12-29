@@ -296,6 +296,15 @@
                         "est_min": 5,
                         "prefix": "4.",
                         "side_pause": "0-10 s"
+                    },
+                    {
+                        "exercise_id": "single_leg_hip_hike",
+                        "sets": 3,
+                        "reps": "10-12 per lato",
+                        "rest_sec": 45,
+                        "est_min": 5,
+                        "prefix": "5.",
+                        "side_pause": "15-20 s"
                     }
                 ]
             },

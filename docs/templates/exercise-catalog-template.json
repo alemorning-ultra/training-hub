@@ -297,6 +297,15 @@
             "yt_id": "",
             "yt_for": "",
             "impact_profile": ""
+        },
+        "single_leg_hip_hike": {
+            "name": "",
+            "load": "",
+            "cues": "",
+            "est_min": 0,
+            "yt_id": "",
+            "yt_for": "",
+            "impact_profile": ""
         }
     }
 }
