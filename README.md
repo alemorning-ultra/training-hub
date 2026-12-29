@@ -88,3 +88,5 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Convenzioni Git nel Bootstrap Coach:** `scripts/pack-dev-context.py` include il punto `6. Convenzioni Git` di `docs/architecture-and-rules.md` in `docs/coach-bootstrap.json`.
 
 * **Token Ripiego Mobilita (`RIPIEGO_MOB`):** Gruppo `ripiego-mob` nella Sezione E (riuso `knee_to_wall_ankle` senza carico su anca) e regola badge dedicata in `public/data/project-config.json`.
+
+* **Carico Forza del Giorno (`strength_load_overrides`):** Il record odierno di `daily_logs` puo indicare il peso puntuale deciso al check mattutino, mostrato automaticamente nella colonna `Carico / Attrezzo` di `plan.html` senza alterare il catalogo.

@@ -289,8 +289,8 @@ function RenderNutritionSection(nutrition_data, schedule_data, meta_data) {
     container.innerHTML = html;
 }
 
-function FormatExerciseDose(ex){if(ex.dose)return ex.dose;const p=new Array();if(ex.sets&&ex.reps)p.push(ex.sets+' serie &times; '+ex.reps);else if(ex.reps)p.push(ex.reps);if(ex.side_pause)p.push('pausa lati '+ex.side_pause);if(ex.rest_sec)p.push('recupero '+ex.rest_sec+' s');if(ex.est_min)p.push('~'+ex.est_min+' min');if(ex.notes)p.push(ex.notes);return p.join(' &bull; ');}function ResolveCatalogExercise(r,m){const b=(r&&r.exercise_id&&m[r.exercise_id])||{};return{name:r.prefix?(r.prefix+' '+(r.name||b.name||'')):(r.name||b.name||''),dose:FormatExerciseDose(Object.assign({},b,Object.fromEntries(Object.entries(r||{}).filter(function(kv){return kv[1]!==''&&kv[1]!==null&&kv[1]!==0;})))),load:r.load||b.load||'',cues:r.cues||b.cues||'',yt_id:r.yt_id||b.yt_id||'',yt_start:r.yt_start||b.yt_start||0,row_group:r.row_group||''};}
-function RenderStrengthSection(strength_data, catalog_map) {
+function FormatExerciseDose(ex){if(ex.dose)return ex.dose;const p=new Array();if(ex.sets&&ex.reps)p.push(ex.sets+' serie &times; '+ex.reps);else if(ex.reps)p.push(ex.reps);if(ex.side_pause)p.push('pausa lati '+ex.side_pause);if(ex.rest_sec)p.push('recupero '+ex.rest_sec+' s');if(ex.est_min)p.push('~'+ex.est_min+' min');if(ex.notes)p.push(ex.notes);return p.join(' &bull; ');}function ResolveCatalogExercise(r,m,ov){const b=(r&&r.exercise_id&&m[r.exercise_id])||{};const ov_load=(ov&&r&&r.exercise_id&&typeof ov[r.exercise_id]==='string'&&ov[r.exercise_id].trim())?ov[r.exercise_id].trim():'';return{name:r.prefix?(r.prefix+' '+(r.name||b.name||'')):(r.name||b.name||''),dose:FormatExerciseDose(Object.assign({},b,Object.fromEntries(Object.entries(r||{}).filter(function(kv){return kv[1]!==''&&kv[1]!==null&&kv[1]!==0;})))),load:ov_load||r.load||b.load||'',cues:r.cues||b.cues||'',yt_id:r.yt_id||b.yt_id||'',yt_start:r.yt_start||b.yt_start||0,row_group:r.row_group||''};}
+function RenderStrengthSection(strength_data, catalog_map, load_overrides) {
     const container = document.getElementById("section-strength");
     if (!container || !strength_data) {
         return;
@@ -308,7 +308,7 @@ function RenderStrengthSection(strength_data, catalog_map) {
         const routine = routines[r_idx];
         let rows_html = "";
         for (let e_idx = 0; e_idx < routine.exercises.length; e_idx++) {
-            const ex = ResolveCatalogExercise(routine.exercises[e_idx], catalog_map || {});
+            const ex = ResolveCatalogExercise(routine.exercises[e_idx], catalog_map || {}, load_overrides || {});
             const yt_attr = ex.yt_id ? ' data-yt="' + ex.yt_id + '" data-start="' + (ex.yt_start || 0) + '"' : "";
             const grp_cls = ex.row_group ? ' class="row-group-' + ex.row_group + '"' : "";
             const ex_anchor = GetExerciseAnchorId(ex, seen_groups);
@@ -531,7 +531,7 @@ async function LoadTrainingPlan() {
                 trip_btn.classList.remove("is-hidden");
             }).catch(function () {});
         }
-        const cat_res = await fetch((window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.exercise_catalog_path) || "", { cache: "no-store" }).catch(function () { return null; }); const cat_json = cat_res && cat_res.ok ? await cat_res.json() : {}; RenderStrengthSection(plan_data.strength, cat_json.exercises || {});
+        const cat_res = await fetch((window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.exercise_catalog_path) || "", { cache: "no-store" }).catch(function () { return null; }); const cat_json = cat_res && cat_res.ok ? await cat_res.json() : {}; const today_iso_str = window.TrainingHubUI ? window.TrainingHubUI.GetLocalIsoDate() : ''; const today_log = (plan_data.daily_logs || []).find(function (dl) { return dl && dl.date === today_iso_str; }); RenderStrengthSection(plan_data.strength, cat_json.exercises || {}, (today_log && today_log.strength_load_overrides) || {});
         const merged_reminders = Array.isArray(plan_data.reminders) ? plan_data.reminders.slice() : new Array();
         const rem_cfg = (window.TRAINING_HUB_UI && window.TRAINING_HUB_UI.reminder_defaults) || {};
         const b_tests = (prof_json && prof_json.clinical_and_hematology && prof_json.clinical_and_hematology.blood_tests) || new Array();
