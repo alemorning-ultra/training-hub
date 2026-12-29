@@ -74,12 +74,12 @@
             "impact_profile": "low_controlled"
         },
         "bent_knee_calf_raise": {
-            "name": "Bent-Knee Calf Raise (Soleo)",
-            "load": "Panca + rialzo + 10-15 kg sulle ginocchia",
-            "cues": "Seduto, ginocchia a 90 gradi, punte su rialzo. Spingi su e scendi lento.",
+            "name": "Bent-Knee Calf Raise Monopodalico (Soleo)",
+            "load": "Panca + rialzo + 15-20 kg sul ginocchio",
+            "cues": "Seduto, ginocchio a 90 gradi, punta su rialzo. Lati alternati dal sx (15-20 s): fermo 1 s giu, scendi 3 s.",
             "est_min": 5,
             "yt_id": "Zog2A0-SmMU",
-            "yt_for": "Bent-Knee Calf Raise (Soleo)",
+            "yt_for": "Bent-Knee Calf Raise Monopodalico (Soleo)",
             "impact_profile": "low_controlled"
         },
         "tibialis_wall_raise": {

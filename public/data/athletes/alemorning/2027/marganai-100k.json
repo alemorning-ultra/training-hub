@@ -88,7 +88,7 @@
             },
             {
                 "area": "Regole Salti & Semaforo Clinico",
-                "details": "<strong>Mai recuperare comprimendo i giorni successivi:</strong> 1) Lungo Sabato salta: spostare a Domenica cancellando recupero attivo (Lunedi riposo corsa). 2) Qualita/Collinare salta: se salta Mar spostare a Gio; se salta Gio archiviare (mai qualita Ven pre-lungo). 3) Rigeneranti Mer/Dom: sacrificabili a zero impatto.<br><strong>Semaforo Clinico (0-10):</strong> <em>0-1/10</em> (sparisce in 5-10'): OK | <em>2-3/10</em> (percepibile): rallentare in Z1, zero salite/discese, accorciare | <em>&ge;4/10 o cedimento:</em> <strong>STOP immediato</strong> + 48h scarico gambe e calore dolce serale."
+                "details": "<strong>Mai recuperare comprimendo i giorni successivi:</strong> 1) Lungo Sabato salta: spostare a Domenica cancellando recupero attivo (Lunedi riposo corsa). 2) Qualita/Collinare salta: se salta Mar spostare a Gio; se salta Gio archiviare (mai qualita Ven pre-lungo). 3) Rigeneranti Mer/Dom: sacrificabili a zero impatto.<br><strong>Semaforo Clinico (0-10):</strong> <em>0-1/10</em> (sparisce in 5-10'): OK | <em>2-3/10</em> (percepibile): rallentare in Z1, zero salite/discese, accorciare | <em>&ge;4/10 o cedimento:</em> <strong>STOP immediato</strong> + 48h scarico gambe e calore dolce serale. <strong>Filtro GYM-B2 anca &gt;0/10:</strong> escludendo single_leg_wall_sit affiancare sempre RIPIEGO_ANCA (glute_bridge, front_plank, side_plank)."
             },
             {
                 "area": "Rotazione Scarpe",
@@ -347,11 +347,12 @@
                     {
                         "exercise_id": "bent_knee_calf_raise",
                         "sets": 3,
-                        "reps": "15 rip.",
+                        "reps": "12-15 per lato",
                         "rest_sec": 45,
                         "est_min": 5,
                         "prefix": "2.",
-                        "row_group": "gym-b2"
+                        "row_group": "gym-b2",
+                        "side_pause": "15-20 s"
                     },
                     {
                         "exercise_id": "tibialis_wall_raise",
