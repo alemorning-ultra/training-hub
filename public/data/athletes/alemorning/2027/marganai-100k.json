@@ -846,7 +846,7 @@
                         "run": "30' corsa facile rientro 5:15\"-5:25\"/km",
                         "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + MOB-10",
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + RIPIEGO_MOB",
                         "iso_date": "2026-12-29",
                         "workout_spec": {
                             "title": "S03-Mar 30min rientro",
