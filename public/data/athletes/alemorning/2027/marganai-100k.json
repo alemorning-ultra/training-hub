@@ -260,7 +260,7 @@
         "intro": "<strong>Architettura Carico Forza:</strong> Upper Body ridotto a 2 sedute/settimana (Lun e Ven). Forza eccentrica gambe (GYM-B1) al Mercoledi (72h prima del trail del sabato). Core Mattutino (10'): tutti i giorni al risveglio senza flessione d'anca.<br><strong>Regola Esecuzione Unilaterale (Lati Alternati):</strong> Alternare sempre i due lati ad ogni serie (Lato A &rarr; micro-pausa &rarr; Lato B &rarr; recupero completo da scheda; mai tutte le serie su un solo lato). <strong>Micro-pausa tra i lati:</strong> 15-20\" per gambe pesanti/eccentriche (Bulgarian, Step-Up, Eccentric Step-Down); 0-10\" (cambio rapido) per Upper Body, Core e Caviglie. <strong>Priorità Lato Infortunato:</strong> Negli esercizi arti inferiori iniziare sempre dal lato sinistro a sistema nervoso fresco, senza superare sul destro le ripetizioni pulite eseguite sul sinistro.",
         "routines": [
             {
-                "title": "A. GYM-A1 — Forza Gambe & Glutei (Lunedi | ~28 min | Step-Down <=1/10)",
+                "title": "A. GYM-A1 — Forza Gambe & Glutei (Lunedi | ~33 min | Step-Down <=1/10)",
                 "exercises": [
                     {
                         "exercise_id": "bulgarian_split_squat",
@@ -439,7 +439,8 @@
                         "rest_sec": 45,
                         "est_min": 5,
                         "prefix": "UPPER 2 — 4.",
-                        "row_group": "upper-2"
+                        "row_group": "upper-2",
+                        "side_pause": "0-10 s"
                     }
                 ]
             },
@@ -462,7 +463,8 @@
                         "rest_sec": 30,
                         "est_min": 3,
                         "prefix": "CORE — 2.",
-                        "row_group": "core-10"
+                        "row_group": "core-10",
+                        "side_pause": "0-10 s"
                     },
                     {
                         "exercise_id": "front_plank",
@@ -515,11 +517,12 @@
                     {
                         "exercise_id": "hip_switch_90_90",
                         "sets": 2,
-                        "reps": "8 cambi lenti/lato",
+                        "reps": "8 per lato alternati",
                         "rest_sec": 30,
                         "est_min": 5,
                         "prefix": "MOB-10 — 1.",
-                        "row_group": "mob-10"
+                        "row_group": "mob-10",
+                        "side_pause": "0-10 s"
                     },
                     {
                         "exercise_id": "couch_stretch",
