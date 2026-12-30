@@ -284,19 +284,18 @@
   ],
   "current_status": {
     "last_updated": "2026-12-30",
-    "current_phase": "PHASE_1_RETURN_RUN_CONDITIONAL (Semaforo Verde Condizionato: step-down sx 0,5->1/10 in risalita senza cedimento; RHR 46 bpm, HRV 47 ms)",
-    "clinical_focus": "Rimodulazione 30' rientro piano 5:15\"-5:25\"/km con NB Rebel v5 (zero allunghi) + Core corto/plank + MOB-10.",
+    "current_phase": "PHASE_1_RETURN_RUN_CONDITIONAL (Semaforo Verde Condizionato: step-down sx 1/10 senza cedimento; RHR 50 bpm, HRV 40 ms)",
+    "clinical_focus": "Mer 30 Dic: Riposo corsa + ANKLE-PRO (solo Eversione Caviglia con Elastico (Peronei) + Calf Raise con Pallina tra i Talloni) + Core 10' (solo Crunch corto + Plank frontale).",
     "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; Vitamina D3 + Acido Folico/Metilfolato invernale fino a prelievo 03/02/2027)",
     "pending_actions": [
-      "Mar 29 Dic: 30' corsa facile rientro 5:15\"-5:25\"/km (NB Rebel v5) + Core 10' (solo Crunch corto + Plank frontale) + MOB-10",
-      "Mer 30 Dic: rivalutazione daily_check completo e tolleranza post-corsa prima di corsa rigenerante e ANKLE-PRO"
+      "Gio 31 Dic: rivalutazione daily_check completo e rientro HRV/RHR prima di 8 km collinare facile asfalto"
     ]
   },
   "clinical_gate": {
     "status": "PHASE_1_RETURN_RUN_CONDITIONAL",
     "left_hip_stepdown_pain": 1,
     "giving_way_active": false,
-    "run_unlocked": true,
+    "run_unlocked": false,
     "gyma1_unlocked": false,
     "gymb1_unlocked": false,
     "recovery_deadline": "2026-12-23",
