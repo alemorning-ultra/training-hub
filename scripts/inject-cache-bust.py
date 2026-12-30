@@ -17,7 +17,8 @@ def main():
                         if quote_idx != -1:
                             line = head + marker + COMMIT_SHA + tail[quote_idx:]
             out.append(line)
-        path.write_text("".join(out), encoding="utf-8")
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write("".join(out))
 
 if __name__ == "__main__":
     main()

@@ -64,8 +64,8 @@ def CheckStagedDocsSync():
     staged = [ln.strip() for ln in res.stdout.splitlines() if ln.strip()]
     code_changed = [p for p in staged if re.match(r"^(public/assets/|public/.*\.html$|scripts/|\.githooks/)", p)]
     docs_changed = [p for p in staged if p in {"README.md", "docs/architecture-and-rules.md"}]
-    if code_changed and not docs_changed:
-        return ["DOCS_SYNC | git:staged | modifica a codice/UI senza README.md o docs/architecture-and-rules.md in stage"]
+    if code_changed and not {"README.md", "docs/architecture-and-rules.md"}.issubset(set(docs_changed)):
+        return ["DOCS_SYNC | git:staged | modifica a codice/UI senza README.md e docs/architecture-and-rules.md in stage"]
     return []
 
 def CheckCodeStyleAndNaming(report_only=False):

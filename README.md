@@ -91,4 +91,4 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 
 * **Carico Forza del Giorno (`strength_load_overrides`):** Il record odierno di `daily_logs` puo indicare il peso puntuale deciso al check mattutino, mostrato automaticamente nella colonna `Carico / Attrezzo` di `plan.html` senza alterare il catalogo.
 
-* **Memoria Ultimo Carico Forza (`last_strength_loads`):** L'export `Contesto Plan` in `backend/admin.py` conserva l'ultimo carico valido per ciascun esercizio anche oltre la finestra di 7 giorni di `recent_daily_logs`.
+* **Memoria Ultimo Carico Forza (`last_strength_loads`):** L'export `Contesto Plan` in `backend/admin.py` espone le chiavi canoniche `schedule.weeks` e `daily_logs` (finestra 7 giorni) e conserva l'ultimo carico valido per ciascun esercizio.

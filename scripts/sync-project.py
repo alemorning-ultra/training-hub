@@ -419,6 +419,7 @@ def CheckDataContracts():
     max_lbl = int(dc.get("garmin_label_max_chars") or 12)
     max_note = int(dc.get("garmin_note_max_chars") or 180)
     ascii_rx = re.compile(r"^[A-Z0-9 +/_:\-]+$")
+    cfg_tok = (json.load(open(CFG_PATH, "r", encoding="utf-8-sig")).get("schedule_tokens") or {})
     ath_root = os.path.join("public", "data", "athletes")
     for cur, _, files in os.walk(ath_root):
         for name in sorted(files):
@@ -457,9 +458,8 @@ def CheckDataContracts():
                 lu = (prof_d.get("current_status") or {}).get("last_updated")
                 active_id = next((pl.get("plan_id") for pl in (prof_d.get("plans") or []) if pl.get("status") == "active"), None)
                 is_active = active_id and name == f"{active_id}.json"
-                cfg_tok = (json.load(open(CFG_PATH, "r", encoding="utf-8-sig")).get("schedule_tokens") or {})
                 rest_prefs = tuple(cfg_tok.get("rest_prefixes") or ())
-                non_run_marks = tuple(m.lower() for m in (cfg_tok.get("non_run_markers") or ()))
+                non_run_marks = tuple(m.lower() for m in (cfg_tok.get("stop_markers") or ()) + (cfg_tok.get("non_run_markers") or ()))
                 opt_mark = str(cfg_tok.get("optional_alt_marker") or "")
                 opt_non_run = tuple(t.lower() for t in (cfg_tok.get("optional_non_run_terms") or ()))
                 run_on = (prof_d.get("clinical_gate") or {}).get("run_unlocked") is True
