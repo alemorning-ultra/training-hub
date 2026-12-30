@@ -457,17 +457,29 @@ def CheckDataContracts():
                 lu = (prof_d.get("current_status") or {}).get("last_updated")
                 active_id = next((pl.get("plan_id") for pl in (prof_d.get("plans") or []) if pl.get("status") == "active"), None)
                 is_active = active_id and name == f"{active_id}.json"
+                cfg_tok = (json.load(open(CFG_PATH, "r", encoding="utf-8-sig")).get("schedule_tokens") or {})
+                rest_prefs = tuple(cfg_tok.get("rest_prefixes") or ())
+                non_run_marks = tuple(m.lower() for m in (cfg_tok.get("non_run_markers") or ()))
+                opt_mark = str(cfg_tok.get("optional_alt_marker") or "")
+                opt_non_run = tuple(t.lower() for t in (cfg_tok.get("optional_non_run_terms") or ()))
+                run_on = (prof_d.get("clinical_gate") or {}).get("run_unlocked") is True
                 log_dates = {x.get("date") for x in data["daily_logs"] if isinstance(x, dict)}
                 for wk in (data["schedule"].get("weeks") or []):
                     for dy in (wk.get("days") or []):
                         r_txt = str(dy.get("run") or "").strip()
+                        r_low = r_txt.lower()
                         iso = dy.get("iso_date")
-                        no_run = (r_txt.startswith("Riposo") and "(o " not in r_txt) or "rulli agilita pura" in r_txt
-                        if no_run and dy.get("workout_spec"):
+                        has_opt = bool(opt_mark) and opt_mark in r_txt
+                        opt_tail = r_txt.split(opt_mark, 1)[1].lower() if has_opt else ""
+                        opt_run = has_opt and not any(t in opt_tail for t in opt_non_run)
+                        is_rest = bool(rest_prefs) and r_txt.startswith(rest_prefs) and not opt_run
+                        no_run = is_rest or any(m in r_low for m in non_run_marks) or (is_active and iso == lu and not run_on)
+                        ws_cur = dy.get("workout_spec")
+                        if no_run and ws_cur:
                             raise SystemExit(f"STALE_WORKOUT_SPEC: {iso} in {fp}")
                         if no_run and str(dy.get("shoe") or "").strip():
                             raise SystemExit(f"STALE_SHOE: {iso} in {fp}")
-                        if is_active and iso == lu and no_run and (prof_d.get("clinical_gate") or {}).get("run_unlocked") is True:
+                        if is_active and iso == lu and not no_run and (not run_on or not isinstance(ws_cur, dict) or not (ws_cur.get("steps") or [])):
                             raise SystemExit(f"CLINICAL_GATE_RUN_MISMATCH: {lu} in {prof_fp}")
                 if is_active and lu and lu not in log_dates:
                     raise SystemExit(f"DAILY_LOG_MISSING: {lu} in {fp}")

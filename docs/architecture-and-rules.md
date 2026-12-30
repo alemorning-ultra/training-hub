@@ -109,7 +109,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |-- import-garmin-wellness.py               # Importazione idempotente zero-PII sonno, HRV (con fallback .fit GMN 370 da DI-Connect-Uploaded-Files), FC a riposo ed eta fitness da DI_CONNECT
     |   |-- inject-cache-bust.py                    # Iniezione hash commit nei tag CSS/JS in CI (senza regex)
     |   |-- pack-dev-context.py                     # Generatore idempotente manifest e docs/coach-bootstrap.json (include Convenzioni Git)
-    |   |-- sync-project.py                         # Validazione JSON, contratti calendario/diario/cancello, normalizzazione gare, ui-config.js e ?v=
+    |   |-- sync-project.py                         # Validazione JSON, contratti data-driven calendario/diario/cancello, normalizzazione gare, ui-config.js e ?v=
     |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (Data API v3 / oEmbed)
     |   |-- test-domain-models.py               # Suite test sintetici zero-PII (CI deploy-pages) su sforzo, linking gare, FIT COURSE, saldi trasferta e indice atleta
     |   |-- hooks/

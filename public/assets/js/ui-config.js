@@ -452,6 +452,16 @@ window.TRAINING_HUB_UI = {
         "diet_carboload_weekdays": [
             "gioved",
             "venerd"
+        ],
+        "rest_prefixes": [
+            "Riposo"
+        ],
+        "non_run_markers": [
+            "rulli agilita pura"
+        ],
+        "optional_alt_marker": "(o ",
+        "optional_non_run_terms": [
+            "rulli"
         ]
     },
     "subtitle_strip_patterns": [

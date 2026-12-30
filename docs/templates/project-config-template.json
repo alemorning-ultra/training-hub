@@ -279,6 +279,16 @@
         "diet_carboload_table": "",
         "diet_carboload_weekdays": [
             ""
+        ],
+        "rest_prefixes": [
+            ""
+        ],
+        "non_run_markers": [
+            ""
+        ],
+        "optional_alt_marker": "",
+        "optional_non_run_terms": [
+            ""
         ]
     },
     "subtitle_strip_patterns": [
