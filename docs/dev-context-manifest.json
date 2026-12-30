@@ -1,8 +1,8 @@
 {
     "schema_version": "training-hub-dev-manifest-v3",
     "bundle_format": "utf8-txt-single-minified-json",
-    "updated_at": "2026-12-25T19:23:44",
-    "file_count": 64,
+    "updated_at": "2026-12-30T16:06:44",
+    "file_count": 66,
     "sources": [
         ".editorconfig",
         ".github/workflows/deploy-pages.yml",
@@ -54,8 +54,10 @@
         "public/data/project-config.json",
         "public/data/race-strategy-dictionary.v1.json",
         "public/index.html",
+        "public/manifest.json",
         "public/plan.html",
         "public/report.html",
+        "public/service-worker.js",
         "public/trip.html",
         "scripts/annual-review.py",
         "scripts/code-style-checker.py",
@@ -321,6 +323,11 @@
             "role": "Pagine web statiche (dashboard, piano, report, trasferta)"
         },
         {
+            "path": "public/manifest.json",
+            "bundled_in_dev": true,
+            "role": "File sorgente del repository"
+        },
+        {
             "path": "public/plan.html",
             "bundled_in_dev": true,
             "role": "Pagine web statiche (dashboard, piano, report, trasferta)"
@@ -329,6 +336,11 @@
             "path": "public/report.html",
             "bundled_in_dev": true,
             "role": "Pagine web statiche (dashboard, piano, report, trasferta)"
+        },
+        {
+            "path": "public/service-worker.js",
+            "bundled_in_dev": true,
+            "role": "File sorgente del repository"
         },
         {
             "path": "public/trip.html",

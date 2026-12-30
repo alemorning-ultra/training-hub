@@ -317,12 +317,22 @@ def BuildUiJs(cfg):
         document.addEventListener("cancel", function (e) {
             if (e.target && e.target.tagName === "DIALOG") e.preventDefault();
         }, true);
+    },
+    RegisterServiceWorker: function () {
+        if (!("serviceWorker" in navigator)) return;
+        const h = String(window.location.hostname || "").toLowerCase();
+        const ok_proto = window.location.protocol === "https:" || h === "localhost" || h === "127.0.0.1";
+        if (!ok_proto) return;
+        window.addEventListener("load", function () {
+            navigator.serviceWorker.register("./service-worker.js").catch(function () {});
+        });
     }
 };
 window.TrainingHubUI.BindButtonHover();
 window.TrainingHubUI.AttachInputClearButtons();
 window.TrainingHubUI.BindModalGuard();
 window.TrainingHubUI.BindBackToTopVisibility();
+window.TrainingHubUI.RegisterServiceWorker();
 """
     return "window.TRAINING_HUB_UI = " + json.dumps(runtime, ensure_ascii=False, indent=4) + ";\n\n" + helpers
 

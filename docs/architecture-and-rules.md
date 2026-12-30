@@ -65,6 +65,8 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |-- data/project-config.json                # Config centrale multi-atleta (versione, PB, enum, modali)
     |   |-- data/exercise-catalog.json              # Catalogo astratto riusabile esercizi forza, core e mobilita
     |   |-- data/race-strategy-dictionary.v1.json   # Dizionario globale strategie gara & vincoli COURSE .fit
+    |   |-- manifest.json                           # Manifest PWA installabile con avvio su index.html
+    |   |-- service-worker.js                       # Service worker offline network-first con percorsi relativi
     |   |-- index.html                              # Dashboard multi-atleta, piani, storico gare & medagliere
     |   |-- plan.html                               # Vista piano giornaliero/settimanale, export AI & PDF
     |   |-- report.html                             # Vista stampabile A4 quadro atleta (gare, carichi, wellness, celle centrate, griglia mobile 2 colonne, date/enum italiani, totali periodo, filtro Stagione, selettori riga sezioni 1/2, sottotitolo compatto)
@@ -89,7 +91,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |       |-- rules-modal.js                  # Modale Regole & Integrazione e rinumerazione sezioni piano
     |   |       |-- trip-expenses.js                # Calcolo saldi, bonifici minimi e modale spese trasferta
     |   |       |-- trip-loader.js                  # Motore guida trasferta data-driven e spese offline
-    |   |       |-- ui-config.js                    # Config runtime e helper condivisi (generato da sync-project.py)
+    |   |       |-- ui-config.js                    # Config runtime, helper condivisi e registrazione service worker (generato da sync-project.py)
     |   |-- data/
     |       |-- athletes/
     |           |-- index.json                      # Registro anagrafico atleti attivi nella piattaforma
