@@ -65,7 +65,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |-- data/project-config.json                # Config centrale multi-atleta (versione, PB, enum, modali)
     |   |-- data/exercise-catalog.json              # Catalogo astratto riusabile esercizi forza, core e mobilita
     |   |-- data/race-strategy-dictionary.v1.json   # Dizionario globale strategie gara & vincoli COURSE .fit
-    |   |-- manifest.json                           # Manifest PWA installabile con avvio su index.html
+    |   |-- manifest.json                           # Manifest PWA installabile con avvio su index.html e icone maskable
     |   |-- service-worker.js                       # Service worker offline network-first con percorsi relativi
     |   |-- index.html                              # Dashboard multi-atleta, piani, storico gare & medagliere
     |   |-- plan.html                               # Vista piano giornaliero/settimanale, export AI & PDF

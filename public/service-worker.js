@@ -1,4 +1,4 @@
-const CACHE_NAME = "training-hub-pwa-v1";
+const CACHE_NAME = "training-hub-pwa-v2";
 const PRECACHE_URLS = [
     "./",
     "./index.html",

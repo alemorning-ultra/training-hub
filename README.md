@@ -10,7 +10,7 @@ Piattaforma web statica e data-driven per organizzare piani di preparazione endu
 * **Esportazione Allenamenti & Percorsi:** Generazione lato client di file compatibili con dispositivi GPS da polso e stampa impaginata in PDF.
 * **Guide Trasferta Condivisibili:** Pagina dedicata e isolata per i compagni di squadra con checklist, riepilogo spese e separazione tra dati pubblici e riferimenti privati locali.
 * **Check Mattutino in Linguaggio Naturale:** Dizionario `daily_check_labels` in `public/data/project-config.json` (propagato in `docs/coach-bootstrap.json` con filtro `requires_prev_load` sul carico del giorno precedente).
-* **PWA Installabile (Home Dashboard):** `public/manifest.json` (`start_url: "./index.html"`), icone `icon-192.png` / `icon-512.png` e `public/service-worker.js` *network-first* con fallback offline.
+* **PWA Installabile (Home Dashboard):** `public/manifest.json` (`start_url: "./index.html"`), icone `icon-192.png` / `icon-512.png` (centrate nella safe zone maskable) e `public/service-worker.js` *network-first* con fallback offline.
 * **Privacy by Design:** Nessun dato clinico sensibile o recapito privato nei file pubblici.
 
 * **Totali Dichiarativi Trasferta:** Conteggi e conversioni valutarie calcolati direttamente dai metadati JSON della sezione.
