@@ -109,7 +109,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
     |   |-- import-garmin-wellness.py               # Importazione idempotente zero-PII sonno, HRV (con fallback .fit GMN 370 da DI-Connect-Uploaded-Files), FC a riposo ed eta fitness da DI_CONNECT
     |   |-- inject-cache-bust.py                    # Iniezione hash commit nei tag CSS/JS in CI (senza regex)
     |   |-- pack-dev-context.py                     # Generatore idempotente manifest e docs/coach-bootstrap.json (include Convenzioni Git)
-    |   |-- sync-project.py                         # Validazione JSON, normalizzazione gare, ui-config.js e ?v=
+    |   |-- sync-project.py                         # Validazione JSON, contratti calendario/diario/cancello, normalizzazione gare, ui-config.js e ?v=
     |   |-- sync-youtube-shorts.py                  # Servizio automatico risoluzione YouTube Shorts verticali (Data API v3 / oEmbed)
     |   |-- test-domain-models.py               # Suite test sintetici zero-PII (CI deploy-pages) su sforzo, linking gare, FIT COURSE, saldi trasferta e indice atleta
     |   |-- hooks/
@@ -205,7 +205,7 @@ PRE_RESPONSE_GATE: Before outputting, verify: (1) Clinical/plan edit blocked if 
 ### AI Execution Gate (Obbligatorio prima di ogni patch)
 - `REQUIRED_FILES`: prima di scrivere qualsiasi script che modifica uno o più file, elencare tutti i file target e verificare di avere il testo completo e aggiornato di ciascuno nel contesto corrente. Se anche un solo file manca o è scaduto, non emettere alcuna patch e chiedere solo i file mancanti o il bundle `.txt` aggiornato.
 - `BUNDLE_FORMAT`: file unico UTF-8 `audit_ai_bundle.txt` (scaricato da `backend/admin.py` su `127.0.0.1:8000`) generato da `py scripts/pack-dev-context.py` con JSON compattati (`separators=(',', ':')`) e mappa `repo_tree_index` dei file esclusi.
-- `SAFE_PATCH_WRITE`: ogni script Python di modifica deve prima leggere in memoria tutti i file target, verificare con `assert` tutte le ancore previste e scrivere su disco solo dopo che ogni verifica è passata.
+- `SAFE_PATCH_WRITE`: ogni script Python di modifica deve prima leggere e validare in memoria tutti i file target (sui JSON modificando sempre l'albero parsato e preservando l'indentazione nativa a 4 spazi sui piani e 2 sul profilo, mai tramite sostituzioni testuali basate sugli spazi) e scrivere su disco solo dopo che ogni verifica è passata.
 - `PRE_CHECK_ABSTRACTION`: prima di emettere qualsiasi modifica a CSS, JS, HTML o JSON, dichiarare in 1-2 righe dove vive la responsabilità unica (`theme.css` per token/bottoni, `ui-config.js` / `project-config.json` per config e comportamenti comuni, regola base singola per stili identici su desktop e mobile).
 - `FORBIDDEN`: duplicare regole identiche tra `@media (min-width: 769px)` e `@media (max-width: 768px)`, accodare override a fine file, cablare ID atleta o casi singoli nel runtime.
 - `DOCS_SYNC`: ogni modifica a UI, modali, endpoint dati, schema JSON o script deve aggiornare nello stesso turno sia `README.md` sia `docs/architecture-and-rules.md` (albero file e sezioni architetturali).

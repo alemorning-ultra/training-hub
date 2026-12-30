@@ -451,6 +451,26 @@ def CheckDataContracts():
                         raise SystemExit(f"GARMIN_LABEL_INVALID: '{lbl}' in {fp}")
                     if len(note) > max_note or (note and not ascii_rx.match(note)):
                         raise SystemExit(f"GARMIN_NOTE_INVALID: '{cp.get('code')}' in {fp}")
+            if isinstance(data.get("schedule"), dict) and isinstance(data.get("daily_logs"), list):
+                prof_fp = os.path.join(ath_root, os.path.relpath(cur, ath_root).replace("\\", "/").split("/")[0], "profile.json")
+                prof_d = json.load(open(prof_fp, "r", encoding="utf-8-sig")) if os.path.isfile(prof_fp) else {}
+                lu = (prof_d.get("current_status") or {}).get("last_updated")
+                active_id = next((pl.get("plan_id") for pl in (prof_d.get("plans") or []) if pl.get("status") == "active"), None)
+                is_active = active_id and name == f"{active_id}.json"
+                log_dates = {x.get("date") for x in data["daily_logs"] if isinstance(x, dict)}
+                for wk in (data["schedule"].get("weeks") or []):
+                    for dy in (wk.get("days") or []):
+                        r_txt = str(dy.get("run") or "").strip()
+                        iso = dy.get("iso_date")
+                        no_run = (r_txt.startswith("Riposo") and "(o " not in r_txt) or "rulli agilita pura" in r_txt
+                        if no_run and dy.get("workout_spec"):
+                            raise SystemExit(f"STALE_WORKOUT_SPEC: {iso} in {fp}")
+                        if no_run and str(dy.get("shoe") or "").strip():
+                            raise SystemExit(f"STALE_SHOE: {iso} in {fp}")
+                        if is_active and iso == lu and no_run and (prof_d.get("clinical_gate") or {}).get("run_unlocked") is True:
+                            raise SystemExit(f"CLINICAL_GATE_RUN_MISMATCH: {lu} in {prof_fp}")
+                if is_active and lu and lu not in log_dates:
+                    raise SystemExit(f"DAILY_LOG_MISSING: {lu} in {fp}")
 
 def PlaceholderFor(val):
     if isinstance(val, bool):
