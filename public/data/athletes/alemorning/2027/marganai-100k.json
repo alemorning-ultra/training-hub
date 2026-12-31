@@ -880,24 +880,28 @@
                     },
                     {
                         "date": "Gio 31 Dic",
-                        "run": "8 km collinare facile asfalto 4:50\"-5:05\"/km eq. (200 m D+)",
-                        "shoe": "Saucony Azura",
+                        "run": "30' corsa facile rientro 5:15\"-5:25\"/km",
+                        "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + MOB-10",
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + RIPIEGO_MOB",
                         "iso_date": "2026-12-31",
                         "workout_spec": {
-                            "title": "S03-Gio 8 km collinare fac",
+                            "title": "S03-Gio 30min rientro",
                             "label": "",
+                            "variant_tag": "",
                             "sub_sport": "generic",
                             "steps": [
                                 {
                                     "type": "active",
-                                    "name": "8 km collinare fac",
-                                    "duration_type": "open",
-                                    "target_type": "open",
-                                    "label_duration": "8 km collinare facile asfalto 4:50\"-5:05\"/km eq. (200 m D+)"
+                                    "name": "30m Rientro",
+                                    "duration_type": "time",
+                                    "duration_sec": 1800,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:15",
+                                    "pace_max_km": "5:25"
                                 }
-                            ]
+                            ],
+                            "notes": ""
                         }
                     },
                     {
@@ -2721,6 +2725,29 @@
             },
             "coach_decision": "hold_conditional_phase_1_rest_run_today_low_hrv_elevated_rhr_filter_ankle_pro",
             "notes": "Sonno 6h2m (profondo 1h50m, leggero 3h39m, REM 33m, sveglio 13m, 01:39-07:54). FC riposo 50 bpm (picco 97 bpm). HRV notte 40 ms, media 7g 38 ms (Bassa), max 5m 77 ms. Step-down sx 1/10 senza cedimento. Cena con pizzata societaria e birra."
+        },
+        {
+            "date": "2026-12-31",
+            "gate_status": "PHASE_1_RETURN_RUN_CONDITIONAL",
+            "biometrics": {
+                "pain_score": 1,
+                "giving_way": false,
+                "rpe": null,
+                "resting_hr": 47,
+                "sleep_quality_1_5": 4,
+                "hrv_ms": 39,
+                "sleep_hours": 6.8,
+                "nutrition_status": "on_plan"
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": false
+            },
+            "coach_decision": "unlock_conditional_flat_easy_run_30min_5_15_to_5_25_rebel_v5_block_hilly_collinare",
+            "notes": "Sonno 6h48m (profondo 1h55m, leggero 3h58m, REM 55m, sveglio 17m, 23:13-06:18). FC riposo 47 bpm (alta 67 bpm). HRV notte 39 ms, media 7g 38 ms (Bassa), max 5m 73 ms. Step-down sx 0,5/10 (registrato 1/10 prudenziale) in piccola fase di risalita, senza cedimento, sede invariata; leggero fastidio residuo al ginocchio dx. Alimentazione come da Tabella A."
         }
     ],
     "race_nutrition_strategy": {
