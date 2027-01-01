@@ -909,7 +909,7 @@
                         "run": "Riposo corsa",
                         "shoe": "",
                         "gym": "&mdash;",
-                        "mobility": "Core 10' + Upper 2",
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale) + Upper 2 + Calore sera",
                         "iso_date": "2027-01-01"
                     },
                     {
@@ -2740,7 +2740,7 @@
                 "nutrition_status": "on_plan"
             },
             "load_actual": {
-                "run_km": 0,
+                "run_km": 5.65,
                 "elevation_d_plus": 0,
                 "cross_training_min": 0,
                 "strength_done": false,
@@ -2748,6 +2748,30 @@
             },
             "coach_decision": "unlock_conditional_flat_easy_run_30min_5_15_to_5_25_rebel_v5_block_hilly_collinare",
             "notes": "Sonno 6h48m (profondo 1h55m, leggero 3h58m, REM 55m, sveglio 17m, 23:13-06:18). FC riposo 47 bpm (alta 67 bpm). HRV notte 39 ms, media 7g 38 ms (Bassa), max 5m 73 ms. Step-down sx 0,5/10 (registrato 1/10 prudenziale) in piccola fase di risalita, senza cedimento, sede invariata; leggero fastidio residuo al ginocchio dx. Alimentazione come da Tabella A."
+        },
+        {
+            "date": "2027-01-01",
+            "gate_status": "PHASE_1_RETURN_RUN_CONDITIONAL",
+            "biometrics": {
+                "pain_score": 1,
+                "giving_way": false,
+                "intra_session_pain_after_10m": true,
+                "rpe": null,
+                "resting_hr": 53,
+                "sleep_quality_1_5": 2,
+                "hrv_ms": 26,
+                "sleep_hours": 6.25,
+                "nutrition_status": "holiday_new_year"
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": false
+            },
+            "coach_decision": "hold_conditional_phase_1_rest_run_today_low_hrv_elevated_rhr_anterior_thigh_watch",
+            "notes": "Sonno 6h15m non ristoratore (profondo 59m, leggero 5h16m, REM --, sveglio 25m, 03:12-09:52). FC riposo 53 bpm (alta 96 bpm). HRV notte 26 ms, media 7g 38 ms (Bassa), max 5m 48 ms. Step-down 1/10 senza cedimento; fastidio lieve spostato su coscia anteriore sopra ginocchio. Uscita 31 Dic: 5,65 km in 30:30 (5:24/km, FC media 139 bpm, 354 kcal, lap 5:11/5:08 sotto 5:15); fastidi sparsi <=1/10 oltre i 10' e fatica serale, rientrati al mattino. Cena di Capodanno."
         }
     ],
     "race_nutrition_strategy": {
