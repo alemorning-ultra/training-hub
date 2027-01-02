@@ -138,9 +138,9 @@
                                     "target_type": "",
                                     "pace_min_km": "",
                                     "pace_max_km": "",
-                                    "label_duration": "",
                                     "duration_m": 0,
                                     "ui_suffix": "",
+                                    "label_duration": "",
                                     "repeat_count": 0,
                                     "steps": [
                                         {

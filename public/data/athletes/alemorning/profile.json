@@ -283,12 +283,12 @@
     }
   ],
   "current_status": {
-    "last_updated": "2027-01-01",
-    "current_phase": "PHASE_1_RETURN_RUN_CONDITIONAL (Semaforo Verde Condizionato: step-down 1/10 senza cedimento, fastidio lieve anteriore coscia/sopra ginocchio; RHR 53 bpm, HRV 26 ms)",
-    "clinical_focus": "Ven 1 Gen: Riposo corsa | Core 10' (solo Crunch corto + Plank frontale) + Upper 2 + Calore sera.",
+    "last_updated": "2027-01-02",
+    "current_phase": "PHASE_1_RETURN_RUN_CONDITIONAL (Semaforo Verde Condizionato: step-down 1/10 prudenziale senza cedimento, fastidio lieve coscia anteriore sopra ginocchio; RHR 46 bpm, HRV 42 ms)",
+    "clinical_focus": "Sab 2 Gen: 30' corsa facile rientro 5:15\"-5:25\"/km su piano (NB Rebel v5) | Core 10' (solo Crunch corto + Plank frontale).",
     "hematology_status": "Controllo 11/12/2026 superato (stop Ferrograd confermato; Vitamina D3 + Acido Folico/Metilfolato invernale fino a prelievo 03/02/2027)",
     "pending_actions": [
-      "Sab 2 Gen: rivalutazione daily_check completo (step-down, zona anteriore coscia/ginocchio, HRV e RHR) prima del trail leggero"
+      "Dom 3 Gen: rivalutazione daily_check completo (step-down, coscia anteriore/ginocchio, HRV e RHR)"
     ]
   },
   "clinical_gate": {

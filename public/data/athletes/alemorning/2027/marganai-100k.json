@@ -914,24 +914,28 @@
                     },
                     {
                         "date": "Sab 2 Gen",
-                        "run": "Trail leggero: 1h20' (~11 km, 300 m D+) sforzo facile + bastoncini",
-                        "shoe": "Asics Trabuco Max 5",
+                        "run": "30' corsa facile rientro 5:15\"-5:25\"/km",
+                        "shoe": "NB Rebel v5",
                         "gym": "&mdash;",
-                        "mobility": "Core 10'",
+                        "mobility": "Core 10' (solo Crunch corto + Plank frontale)",
                         "iso_date": "2027-01-02",
                         "workout_spec": {
-                            "title": "S03-Sab Trail leggero",
+                            "title": "S03-Sab 30min rientro",
                             "label": "",
-                            "sub_sport": "trail",
+                            "variant_tag": "",
+                            "sub_sport": "generic",
                             "steps": [
                                 {
                                     "type": "active",
-                                    "name": "Trail leggero",
-                                    "duration_type": "open",
-                                    "target_type": "open",
-                                    "label_duration": "Trail leggero: 1h20' (~11 km, 300 m D+) sforzo facile + bastoncini"
+                                    "name": "30m Rientro",
+                                    "duration_type": "time",
+                                    "duration_sec": 1800,
+                                    "target_type": "pace",
+                                    "pace_min_km": "5:15",
+                                    "pace_max_km": "5:25"
                                 }
-                            ]
+                            ],
+                            "notes": ""
                         }
                     },
                     {
@@ -2772,6 +2776,29 @@
             },
             "coach_decision": "hold_conditional_phase_1_rest_run_today_low_hrv_elevated_rhr_anterior_thigh_watch",
             "notes": "Sonno 6h15m non ristoratore (profondo 59m, leggero 5h16m, REM --, sveglio 25m, 03:12-09:52). FC riposo 53 bpm (alta 96 bpm). HRV notte 26 ms, media 7g 38 ms (Bassa), max 5m 48 ms. Step-down 1/10 senza cedimento; fastidio lieve spostato su coscia anteriore sopra ginocchio. Uscita 31 Dic: 5,65 km in 30:30 (5:24/km, FC media 139 bpm, 354 kcal, lap 5:11/5:08 sotto 5:15); fastidi sparsi <=1/10 oltre i 10' e fatica serale, rientrati al mattino. Cena di Capodanno."
+        },
+        {
+            "date": "2027-01-02",
+            "gate_status": "PHASE_1_RETURN_RUN_CONDITIONAL",
+            "biometrics": {
+                "pain_score": 1,
+                "giving_way": false,
+                "rpe": null,
+                "resting_hr": 46,
+                "sleep_quality_1_5": 4,
+                "hrv_ms": 42,
+                "sleep_hours": 7.35,
+                "nutrition_status": "table_a_mild_post_holiday_restriction"
+            },
+            "load_actual": {
+                "run_km": 0,
+                "elevation_d_plus": 0,
+                "cross_training_min": 0,
+                "strength_done": false,
+                "core_mobility_done": false
+            },
+            "coach_decision": "unlock_conditional_flat_easy_run_30min_5_15_to_5_25_rebel_v5_hold_trail_300dplus",
+            "notes": "Sonno 7h21m (profondo 1h40m, leggero 4h52m, REM 49m, sveglio 23m, 22:37-06:21). FC riposo 46 bpm (alta 72 bpm). HRV notte 42 ms, media 7g 38 ms (Bassa), max 5m 67 ms. Step-down quasi a 0 (registrato 1/10 prudenziale) senza cedimento; fastidio localizzato su coscia anteriore sopra ginocchio come ieri. Tabella A con lieve restrizione post-Capodanno."
         }
     ],
     "race_nutrition_strategy": {
