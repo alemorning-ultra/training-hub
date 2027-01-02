@@ -105,7 +105,7 @@ def main():
     rules_md = open(os.path.join(ROOT_DIR, "docs", "architecture-and-rules.md"), "r", encoding="utf-8-sig").read().replace("\r\n", "\n")
     m_inv = re.search(r"<INVARIANT_DIRECTIVES>[\s\S]*?</INVARIANT_DIRECTIVES>", rules_md)
     m_git = re.search(r"6\. \*\*Convenzioni Git:\*\*[^\n]+", rules_md)
-    m_s3 = re.search(r"8\. \*\*Standard Esecuzione Esercizi Unilaterali[\s\S]*?(?=\n11\. \*\*Guide Trasferta Condivisibili|\n## 4\.)", rules_md)
+    m_s3 = re.search(r"7\. \*\*Standard Esecuzione Esercizi Unilaterali[\s\S]*?(?=\n10\. \*\*Guide Trasferta Condivisibili|\n## 4\.)", rules_md)
     m_s4 = re.search(r"## 4\. Direttive AI Tassative[\s\S]*?(?=\n## 5\.|$)", rules_md)
     m_gate = re.search(r"### AI Execution Gate[\s\S]*?(?=\n### CURRENT_HANDOFF|$)", rules_md)
     coach_rules = "\n\n".join(x.group(0).strip() for x in (m_inv, m_git, m_s3, m_s4, m_gate) if x)

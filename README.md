@@ -93,3 +93,5 @@ Avviare un server HTTP statico dalla root del repository con `py -m http.server 
 * **Carico Forza del Giorno (`strength_load_overrides`):** Il record odierno di `daily_logs` puo indicare il peso puntuale deciso al check mattutino, mostrato automaticamente nella colonna `Carico / Attrezzo` di `plan.html` senza alterare il catalogo.
 
 * **Memoria Ultimo Carico Forza (`last_strength_loads`):** L'export `Contesto Plan` in `backend/admin.py` espone le chiavi canoniche `schedule.weeks` e `daily_logs` (finestra 7 giorni) e conserva l'ultimo carico valido per ciascun esercizio.
+
+* **Controllo Fence Markdown & Patch SHA-256:** `scripts/code-style-checker.py` verifica la parita dei fence nei `.md` (`MD_UNBALANCED_FENCES`) escludendo `if __name__ == "__main__":` dalle costanti top-level, mentre `backend/admin.py` espone `SHA256` corto per file e `ApplyVerifiedPatch()`.

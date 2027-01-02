@@ -1,5 +1,6 @@
 """Pannello Admin locale (solo 127.0.0.1) per export Bundle AI + Diff e Contesto Plan."""
 from datetime import datetime
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -41,8 +42,31 @@ def BuildDevBundleText(include_diff=True):
             continue
         if fp.suffix.lower() in SKIP_EXT or (rel.startswith("public/data/athletes/") and rel != "public/data/athletes/index.json"):
             continue
-        parts.append("===== FILE: " + rel + " =====" + chr(10) + fp.read_text(encoding="utf-8-sig", errors="replace"))
+        raw_b = fp.read_bytes()
+        sha8 = hashlib.sha256(raw_b).hexdigest()[:8]
+        parts.append("===== FILE: " + rel + " | SHA256: " + sha8 + " =====" + chr(10) + raw_b.decode("utf-8-sig", errors="replace").replace("\r\n", "\n"))
     return chr(10).join(parts) + chr(10)
+
+
+def ApplyVerifiedPatch(rel_path, expected_sha8, replacements):
+    target = Path(rel_path)
+    assert target.is_file(), f'FILE_MISSING: {rel_path}'
+    raw = target.read_bytes()
+    actual_sha8 = hashlib.sha256(raw).hexdigest()[:8]
+    if actual_sha8 != expected_sha8:
+        raise SystemExit(f'SYNC_MISMATCH: {rel_path} ({actual_sha8} != {expected_sha8})')
+    updated = raw.decode('utf-8-sig').replace('\r\n', '\n')
+    for old_block, new_block in replacements:
+        assert updated.count(old_block) == 1, f'ANCHOR_COUNT_ERR: {old_block[:60]}'
+        updated = updated.replace(old_block, new_block, 1)
+    if target.suffix.lower() == '.py':
+        compile(updated, rel_path, 'exec')
+    elif target.suffix.lower() == '.json':
+        json.loads(updated)
+    elif target.suffix.lower() == '.js':
+        subprocess.run(['node', '--input-type=module', '--check'], input=updated, text=True, encoding='utf-8', check=True)
+    target.write_bytes(updated.encode('utf-8'))
+    return hashlib.sha256(updated.encode('utf-8')).hexdigest()[:8]
 
 
 def BuildPlanContextBytes():

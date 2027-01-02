@@ -22,14 +22,27 @@ def ExtractAssignedNames(target_node):
         return names
     return []
 
-def IterDirectScopeStatements(body_nodes):
+def IsMainGuard(stmt):
+    return (
+        isinstance(stmt, ast.If)
+        and isinstance(stmt.test, ast.Compare)
+        and isinstance(stmt.test.left, ast.Name)
+        and stmt.test.left.id == '__name__'
+        and len(stmt.test.comparators) == 1
+        and isinstance(stmt.test.comparators[0], ast.Constant)
+        and stmt.test.comparators[0].value == '__main__'
+    )
+
+def IterDirectScopeStatements(body_nodes, skip_main=False):
     for stmt in body_nodes:
+        if skip_main and IsMainGuard(stmt):
+            continue
         yield stmt
         if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
             continue
         for child in ast.iter_child_nodes(stmt):
             if isinstance(child, ast.stmt):
-                yield from IterDirectScopeStatements([child])
+                yield from IterDirectScopeStatements([child], skip_main=skip_main)
 
 def StripKeepNewlines(match_obj):
     return re.sub(r"[^\n]", " ", match_obj.group(0))
@@ -129,7 +142,7 @@ def CheckCodeStyleAndNaming(report_only=False):
                             for nm in ExtractAssignedNames(tg):
                                 if not re.match(r"^(?:[a-z_][a-z0-9_]*|[A-Z][A-Z0-9_]*)$", nm):
                                     errors.append(f"PY_LOCAL_VAR_CASE | {rel}:{s.lineno} | {nm}")
-            for s in IterDirectScopeStatements(tr.body):
+            for s in IterDirectScopeStatements(tr.body, skip_main=True):
                 tgts = s.targets if isinstance(s, ast.Assign) else ([s.target] if isinstance(s, ast.AnnAssign) else [])
                 for tg in tgts:
                     for nm in ExtractAssignedNames(tg):
@@ -147,6 +160,12 @@ def CheckCodeStyleAndNaming(report_only=False):
     ui_cfg_js = Path(UI_JS_PATH)
     if ui_cfg_js.is_file() and not re.search(r'addEventListener\s*\(\s*["\']cancel["\']', ui_cfg_js.read_text(encoding="utf-8-sig")):
         errors.append(f"MODAL_GUARD_MISSING | {UI_JS_PATH}:1 | cancel")
+    for md_p in sorted(Path('.').rglob('*.md')):
+        if any(x in {'.git', '__pycache__', 'node_modules', 'reports'} for x in md_p.parts):
+            continue
+        md_lines = md_p.read_text(encoding='utf-8-sig').splitlines()
+        if sum(1 for ln in md_lines if ln.lstrip().startswith(chr(96) * 3)) % 2 != 0:
+            errors.append(f'MD_UNBALANCED_FENCES | {md_p.as_posix()}:1 | fence')
     if errors:
         for line in errors:
             print(line)
